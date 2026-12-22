@@ -20,6 +20,21 @@ i-mode was a mobile internet service for Japanese flip phones, started in 1999, 
 
 *Left: the Android version's sprites. Right: the i-mode sprites this project uses.* [All jobs, and how original the art is](docs/ART.md)
 
+## New: every job for every hero
+
+In the original, the two parties each have five jobs of their own, and nobody can use the other side's:
+
+- **Sol, Aigis, Dusk and Sarah:** Dragoon, Bard, Memorist, Paladin and Seer
+- **Nacht, Alba, Diana and Glaive:** Ranger, Dark Knight, Dancer, Ninja and Magus
+
+An option lets everyone use all of them. That makes **40 new combinations**, and i-mode never had sprites for them. We made them from i-mode's own job sprites, recoloured to fit each hero.
+
+![All eight heroes in all their jobs](docs/images/jobs.png)
+
+The new ones are in the last group. They are complete jobs, not just looks: levels, abilities and equipment work, and all 40 were played in battle by the tests.
+
+Turn it on in the game under **Config > Cheat > Characters Can Use All Jobs**. It is off by default, so the game starts as the original does.
+
 ## What it does
 
 - Runs natively on Windows, no emulator

@@ -21,9 +21,6 @@ made, so they can be replaced if the real picture turns up.
 Each hero in every job. The first two groups are official i-mode sprites. The last group is new: 40 **recreations**, recoloured from i-mode's own job sprites. In the original, the two
 parties each have five jobs of their own; the option "Characters Can Use All Jobs" lets everyone use all of them, and these sprites are for that.
 
-The job names above the last two groups fit Sol, Aigis, Dusk and Sarah. For Nacht, Alba, Diana and Glaive the two groups are the other way round: Ranger, Dark Knight, Dancer, Ninja and
-Magus are their own, and Dragoon, Bard, Memorist, Paladin and Seer are the new ones.
-
 ### Recreated characters
 
 ![Fifteen recreated characters](images/recreated_characters.png)
