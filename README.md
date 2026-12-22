@@ -14,6 +14,10 @@ An unofficial native Windows version of **Final Fantasy Dimensions** with the pi
 
 i-mode was a mobile internet service for Japanese flip phones, started in 1999, long before smartphones. Final Fantasy Dimensions first came out there in 2010, as *Final Fantasy Legends*, drawn in classic pixel art. The later iPhone and Android version replaced that art. This project brings it back. [More about i-mode](docs/I-MODE.md)
 
+![The eight heroes in their parties' own jobs: Android on the left, i-mode on the right](docs/images/android_vs_imode.png)
+
+*Left: the Android version's sprites. Right: the i-mode sprites this project uses.* [All jobs, and how original the art is](docs/ART.md)
+
 ## What it does
 
 - Runs natively on Windows, no emulator
