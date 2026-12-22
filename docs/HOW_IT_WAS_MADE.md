@@ -50,7 +50,7 @@ control, new menus in the i-mode style, saving anywhere, a dash button and other
 ## The pixel art
 
 The characters, monsters, map tiles, effects and menu parts come from the original Japanese i-mode version (*Final Fantasy Legends*, 2010). Where i-mode had no picture,
-a recoloured or newly drawn one in the same style is used and labelled as such. **The art is not in this source code, but it is included in the release download.**
+a recoloured or newly drawn one in the same style is used and labelled as such.
 
 ## Known gaps
 

@@ -85,4 +85,4 @@ See there for the current status. "Missing" means the wiki does not list it as p
 The game also came out for au phones (EZweb) a few months after each i-mode release, so a copy from an au phone may help too.
 
 **If you still have an old Japanese phone with this game on it,** please keep it, do not reset it, and get in touch with the people at [Keitai Wiki](https://keitaiwiki.com/), who
-preserve these games. You can also open an issue here to tell us about it. Please do not attach game files to an issue.
+preserve these games. You can also open an issue here to tell us about it.
