@@ -429,6 +429,7 @@ FLASH_RUNS="stairs stairs_240 stairs_reentry tick_town tick_world tick_scene tic
     encount transition menu castle load resume quick harbour help_skip help_skip1
     t108_60 t108_240 t108_canary t113_shop t113_shop_240 t113_leave t113_inn t113_innno t113_moogle t113_canary
     t202c_save t202c_saveno t202c_deck t202c_deckno t202c_nil t202c_nilleave"
+FLASH_RUNS=${FLASH_RUNS//$'\n'/ }  # (the last name of a line was never found: run() looks for " name ")
 run() {  # run <name> <expected-exit> args...
     local name=$1 want=$2; shift 2
     local log="$OUT/$name.log" rc=0 sd="$FFD_SAVE_DIR"

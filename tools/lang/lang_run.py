@@ -67,12 +67,19 @@ RUNS = {
 }
 
 
+# T162 (user 2026-12-22) changed two pages on purpose, after the locked commit. The shop's lists have more rows: these runs are compared with the former
+# row counts (FFD_T152_CANARY=old, every frame equal; the new ones: block t152). The party page's hand stands on the hero who asked from the
+# page's first picture: its 12 frames of fade-in may differ (block party8_deck has the hand).
+T162_ROWS = ("max_sell", "shop_weapons")
+T162_HAND = {"party_edit_bench": (143, 154), "deck503_bench": (143, 154)}
+
+
 def rows_of(a):
     rows = [dict(name=n, args=v[0], replay=v[1], allow=v[2], env="") for n, v in RUNS.items()]
     for n, r in enumerate(pad_crawl.ROUTES):
         if "--fast" in a and (n % 6 or r["env"] == "OPENING"):
             continue
-        rows.append(dict(name=r["name"], args=r["args"], replay=pad_crawl.replay(r)[0], allow=None, env=r["env"]))
+        rows.append(dict(name=r["name"], args=r["args"], replay=pad_crawl.replay(r)[0], allow=T162_HAND.get(r["name"]), env=r["env"]))
     if "--only" in a:
         only = a[a.index("--only") + 1].split(",")
         rows = [r for r in rows if r["name"] in only]
@@ -144,7 +151,7 @@ def lock(a, out, jobs):
         key = hashlib.sha256(repr((r["args"], r["replay"], r["env"], open(os.path.join(ROOT, "tools/lang/frame_hash.c")).read())).encode()).hexdigest()
         if base and os.path.exists(os.path.join(kept, key)):
             return 0, open(os.path.join(kept, key)).read().split()
-        rc = one(r, d, BASE if base else ROOT, dict({} if base else canary, FRAME_HASH=h), pre)
+        rc = one(r, d, BASE if base else ROOT, dict({} if base else dict(canary, **({"FFD_T152_CANARY": "old"} if r["name"] in T162_ROWS else {})), FRAME_HASH=h), pre)
         got = [x.split()[1] for x in open(h)]
         if base and rc == 0:
             with open(os.path.join(kept, key + ".new"), "w") as f:
@@ -165,7 +172,7 @@ def lock(a, out, jobs):
             if rc0 or rc1 or wrong or len(h1) < 100:
                 bad += 1
                 print("english lock: FAIL %s: exit %d / %d, %d of %d frames differ, the first %s" % (r["name"], rc0, rc1, len(wrong), len(h1), wrong[:1]))
-    print("english lock: %d runs, %d frames against %s, %d differ in the Settings tab with the Language row, %d runs wrong: %s" %
+    print("english lock: %d runs, %d frames against %s, %d differ in the Settings tab with the Language row or T162's hand, %d runs wrong: %s" %
           (len(rows), frames, BASE_COMMIT, allowed, bad, "FAILED" if bad else "passed"))
     return bad
 
