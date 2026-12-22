@@ -2,6 +2,8 @@
 
 An unofficial native Windows version of **Final Fantasy Dimensions** with the pixel art of the original Japanese mobile (i-mode) release. You build it on your own PC from your own copy of the Android game (version 1.2.0).
 
+**[Join our Final Fantasy Dimensions Discord](https://discord.gg/6HrKvaS52U)** to talk about this project.
+
 [![Watch the first 30 minutes on YouTube](https://img.youtube.com/vi/FGkd3dp_STo/hqdefault.jpg)](https://www.youtube.com/watch?v=FGkd3dp_STo)
 
 **[Watch the first 30 minutes on YouTube](https://www.youtube.com/watch?v=FGkd3dp_STo)**
@@ -73,7 +75,7 @@ The game's logic was decompiled from the Android library into C++17 and checked 
 
 ## Found a problem?
 
-Please [open an issue](../../issues/new/choose). A screenshot and the place in the game help most.
+Please [open an issue](../../issues/new/choose). A screenshot and the place in the game help most. For questions and everything else, come to [our Discord](https://discord.gg/6HrKvaS52U).
 
 ## Legal
 
