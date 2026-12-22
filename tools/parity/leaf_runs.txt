@@ -1,0 +1,92 @@
+# tools/parity/leaf_runs.py --collect: <address> <instructions> <function>: the harnesses whose runs take every instruction
+3638d8 3 vector2::operator=(vector2 const&): emu_btlact emu_efc emu_fieldefc emu_fieldtick
+36390c 5 vector2::operator+(vector2 const&): emu_btlact emu_page
+363920 5 vector2::operator-(vector2 const&): emu_btlact emu_page
+363980 5 vector2::Length(): emu_page
+363b00 5 vector3::operator=(vector3 const&): emu_anm emu_btlact emu_efc emu_fdraw
+363b38 9 vector3::operator+=(vector3 const&): emu_anm emu_efc
+363da0 7 vector3::Mul(float): emu_fieldtick emu_mapdraw
+363f90 3 vector4::operator=(vector4 const&): emu_fdraw emu_fieldtick emu_mapdraw
+36521c 29 matrix44::Ortho(float, float, float, float, float, float): emu_fieldtick
+367558 3 color4b::ToRGBA(): emu_anm emu_efc emu_view
+367cd4 3 Rectf::operator=(Rectf const&): emu_anm emu_btlact emu_efc emu_fieldefc
+3682a4 7 calcUpper2Pow(int): emu_fieldtick
+36da24 11 MtxFileManager::Initialize(): emu_fieldtick emu_ticks
+376544 12 _STRDUP(char const*): emu_fieldtick emu_load
+3765fc 13 setMemoryListType(int): emu_charact emu_fieldtick emu_page emu_ticks
+377390 4 MtxParticle::SetPositionVelocity(float, float, float): emu_scene emu_ticks
+3773a0 4 MtxParticle::SetPositionAccelerate(float, float, float): emu_scene
+3773b0 4 MtxParticle::SetPositionDecelerate(float, float, float): emu_scene
+3773c0 4 MtxParticle::SetScale(float, float, float): emu_scene
+3773d0 4 MtxParticle::SetScaleVelocity(float, float, float): emu_scene
+3773e0 4 MtxParticle::SetScaleAccelerate(float, float, float): emu_scene
+3773f0 4 MtxParticle::SetScaleDecelerate(float, float, float): emu_scene
+377400 4 MtxParticle::SetRotate(float, float, float): emu_scene
+377410 4 MtxParticle::SetRotateVelocity(float, float, float): emu_scene
+377420 4 MtxParticle::SetRotateAccelerate(float, float, float): emu_scene
+377430 4 MtxParticle::SetRotateDecelerate(float, float, float): emu_scene
+377454 5 MtxParticle::SetColorVelocity(float, float, float, float): emu_scene
+377468 5 MtxParticle::SetColorAccelerate(float, float, float, float): emu_scene
+37747c 5 MtxParticle::SetColorDecelerate(float, float, float, float): emu_scene
+3774a0 4 MtxParticle::SetGravityVelocity(float, float, float): emu_scene
+3774b0 4 MtxParticle::SetGravityAccelerate(float, float, float): emu_scene
+3774c0 4 MtxParticle::SetGravityDecelerate(float, float, float): emu_scene
+37d120 14 MyLocalStringArray::new_array(int): emu_abil emu_bsc emu_bscexec emu_btlact
+37d158 16 MyLocalStringArray::free(): emu_fieldtick emu_load
+37d198 3 MyLocalStringArray::set(int, char*): emu_abil emu_bsc emu_bscexec emu_btlact
+37d1a4 64 MyLocalStringArray::create(): emu_load
+37ff24 4 GetTouchInfo(): emu_charact
+37ff54 2 IsIPad(): emu_charact emu_fieldtick
+38067c 3 MATH_ABS(int): emu_bscexec emu_btlact emu_btlinit emu_flow
+380688 3 MATH_MINF(float, float): emu_btlwin emu_efc emu_fdraw emu_fieldefc
+380694 3 MATH_MAXF(float, float): emu_btlend emu_btlwin emu_efc emu_fdraw
+380d70 16 bytearray::new_byte(int): emu_save
+380db0 12 bytearray::free(): emu_fieldtick emu_load emu_save
+3821c4 11 GetBuffToFloat(char*, int): emu_script
+382274 4 SetWordToBuff(int, char*, int): emu_save
+3822a0 3 SetLongToBuff(int, char*, int): emu_save
+388e14 7 BattleClass::GetBuffToInt3(char*, int): emu_fieldefc emu_fieldtick
+3989f4 14 BattleClass::IsImgWorkSet(int): emu_fieldtick
+3ac914 14 StringArray::new_array(int): emu_fieldtick emu_load
+3ac98c 3 StringArray::set(int, char*): emu_fieldtick emu_load
+3aceec 51 createArray2D(int, int, int): emu_fieldtick emu_load
+3ad168 14 BufferControl::Init(): emu_fieldtick
+3ad1a0 20 BufferControl::Set(char const*): emu_fieldtick emu_load
+3ad348 4 BufferControl::Exist(): emu_fieldtick emu_load
+3ad358 3 BufferControl::Get(): emu_bsc emu_bscexec emu_fieldtick emu_load
+3ad6d0 9 GameClass::isFileExist(char const*): emu_fieldtick emu_ticks
+3afdd4 4 FieldClass::GetChara(int): emu_fieldefc emu_fieldtick
+3bddb0 3 FieldClass::SetMessageList(char const**, char const**): emu_abil emu_bsc emu_bscexec emu_btlact
+3bfebc 5 FieldClass::IsCharaShow(int*): emu_mapdraw
+3ca2dc 3 FieldClass::InitScreenFilter(): emu_fieldtick
+3ca2e8 3 FieldClass::ReleaseScreenFilter(): emu_fieldtick
+3d232c 6 FieldClass::GetScriptWorkParams(): emu_fieldefc emu_fieldtick
+3d6334 10 FieldClass::InitScriptButton(): emu_fieldtick
+3d663c 7 GetFileManager(): emu_fieldtick emu_sound emu_ticks
+3d6658 7 GetTextureManager(): emu_fieldtick emu_ticks
+3d6674 8 GetTexture(int): emu_btlact emu_fieldtick emu_ticks
+3d6694 7 GetAnmManager(): emu_btlact emu_fieldtick emu_ticks
+3d66b0 7 GetObjManager(): emu_fieldtick emu_ticks
+3d66cc 7 GetEfcManager(): emu_fieldtick emu_ticks
+3d66e8 7 GetParticleManager(): emu_fieldtick emu_ticks
+3d6720 7 GetSoundManager(): emu_sound
+3d673c 7 GetSoundDataManager(): emu_sound
+3d67fc 7 GameClass::IsSmallFontUseLanguage(): emu_btlact emu_ticks emu_view
+3d985c 2 GameClass::ReserveSoft(int, int): emu_ticks
+3d9b98 4 GameClass::IsDialogExec(): emu_menu
+3dcb98 7 GameClass::CreateDataBuffer(char const*): emu_fieldtick emu_load emu_ticks
+3e1b54 5 GameClass::ModeChange(int): emu_fieldtick emu_ticks emu_title
+3e245c 7 GameClass::GetPassiveAbilityData(int): emu_btlact emu_btlcmd emu_view
+3e27ac 7 GameClass::GetCommandAbilityData(int): emu_bscexec emu_btlact emu_fusion emu_ticks
+3e27f8 10 GameClass::IsUseMagic(MEMBER_STATUS&, int): emu_fusion
+3e3930 7 GameClass::GetJobData(int): emu_btlact emu_btlmodel emu_btltrans emu_menu
+3e7938 7 GameClass::GetEnemyData(int): emu_bsc emu_bscexec emu_btlact emu_btlcmd
+3e7954 7 GameClass::GetFusionData(int): emu_fusion emu_ticks
+3e7970 14 GameClass::GetFusionToInvokeMagic(int): emu_view
+3e94a8 6 GameClass::DrawAnime(MtxAnmCtrl&): emu_view
+3eb2f8 2 GameClass::GetStringWidth(char const*): emu_fieldtick
+3ec7b8 6 GameClass::AddKeyState(int): emu_fieldtick
+3ec7d0 6 GameClass::DelTrigger(int): emu_fieldtick emu_script
+3f3430 4 GameClass::GetHelpColumnCount(): emu_page
+43301c 2 operator new[](unsigned long): emu_fieldtick emu_font emu_sound emu_ticks
+433074 2 operator delete[](void*): emu_fieldtick emu_font emu_sound emu_ticks

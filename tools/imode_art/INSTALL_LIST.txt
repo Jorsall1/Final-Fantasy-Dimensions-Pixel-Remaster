@@ -1,0 +1,322 @@
+# Phase 2 step 1: GO = goes into the game, NO = never. Written by install_list.py; check with install_list.py --check.
+# Already in the game and staying: the 103 generated enemy sheets (assets/imode_battle/STAND-INS.txt) and the other stand-ins.
+
+## characters (12): 15
+GO d2b53440ad8ac98c1a179944b684291323a9e39d build/scratch/ch2/redraw/129_00.png
+GO 2c2847207696556e9eb482ec66e9c3d1cf612775 build/scratch/ch2/redraw/131_00.png
+GO 9b29a9495eb3debcde0ba45aa015b64850fe43fe build/scratch/ch2/redraw/131_01.png
+GO 1050d0ce4a49ff0c4816b33e6acc81772f213610 build/scratch/ch2/redraw/131_02.png
+GO 0fc6f3f9e9afc9ce24a27dfe6a5df044fdfd451a build/scratch/ch2/redraw/131_03.png
+GO cd88c749948cb7a62764e5fd74f1e5fde01d152a build/scratch/ch2/redraw/164_00.png
+GO 6a52a37015dab171e5c42295b5de04a81c133c0a build/scratch/ch2/redraw/166_00.png
+GO a5630bd2a7d76cf84e20d1e69ea8f708d5873fb8 build/scratch/ch2/redraw/167_00.png
+GO 2a7a7d9ee471c8a05edc4562cc77ce5c9696aae6 build/scratch/ch2/redraw/168_00.png
+GO 22803da0acd8a06e6001aa66563801f27cff1ecc build/scratch/ch2/redraw/171_00.png
+GO 018c6f8feab00c169908ab1f37cfaa0ba7c3369b build/scratch/ch2/redraw/183_00.png
+GO e19858c53887c43586f36458660e101190c39092 build/scratch/ch2/redraw/189_00.png
+GO 15fc43098f5895620f11999da7710495f97cc269 build/scratch/ch2/redraw/190_00.png
+GO 79e597e6786c9811b8344e29a31909ca2cc1483c build/scratch/ch2/redraw/197_00.png
+GO b7ff7fe8d09c6908722d3e84e02d49355bdf7ceb build/scratch/ch2/redraw/207_00.png
+
+## enemies: Odin, Vata, pixie, chocobo, Arachne: 6
+GO 068ccc01a96ac74b9941541f75eb4d571fa0f1ac build/scratch/ch2/round4/imode_battle/mon131_0.png
+GO 93fe127ed2f2ca1ce0a446ddc3a1d572d7b6bda2 build/scratch/ch2/round5/imode_battle/mon98_0.png
+GO 1163e7af0d68b086b8c8a44285be1ae915edbe1c build/scratch/ch2/round7/imode_battle/mon7_0.png
+GO 0b6b3814486756bc601fee2d48dc5da052e750a5 build/scratch/ch2/round7/imode_battle/mon80_0.png
+GO 870d9b535e4f685badc8adb36541de251141a4d2 build/scratch/ch2/round7/imode_battle/mon80_1.png
+GO 298f4c1ec2a1d5e6b4d62f6f10c22ec391d3a65b build/scratch/ch2/round7/imode_battle/mon81_0.png
+
+## field objects: hand, fan, moogle doll: 3
+GO f2476f0c22a615c3593e994136728dd1992d2778 build/scratch/ch2/round4/characters/Postgame/173_00.png
+GO e61e335b8536fce7cd81dad08f1c650e38759b69 build/scratch/ch2/round4/characters/Postgame/185_00.png
+GO 4df7af0c7f2fcfab7febbeaadd5223ad9d61cab9 build/scratch/ch2/round4/characters/Postgame/224_00.png
+
+## statues: Dusk, Sarah: 2
+GO 5c39944af7c82df1ead4a12c1dc485cf9b0ab828 build/scratch/ch2/round7/statues/228_00.png
+GO 2fd869cf405cea9ba87442b2e8ce95736dffed4f build/scratch/ch2/round7/statues/229_00.png
+
+## field objects, glowing and recoloured: 23
+GO 10fe52af3c452f31ffc5b3f855046f1da40a51c7 build/scratch/ch2/round6/characters/009_04.png
+GO a043776d7748921d7e500a3208241e3be76ea984 build/scratch/ch2/round6/characters/010_02.png
+GO 08722c34ce7e47b872ca7e1698916bb2b4e8c6c6 build/scratch/ch2/round6/characters/012_01.png
+GO 08722c34ce7e47b872ca7e1698916bb2b4e8c6c6 build/scratch/ch2/round6/characters/012_02.png
+GO 96573272c911397890c8053463118079cdb2547a build/scratch/ch2/round6/characters/086_01.png
+GO 1f0aab1e415ce054aaa40cddd5b717dc15bc0f8d build/scratch/ch2/round6/characters/086_02.png
+GO ed51b5089a37cf29b878b1566b3f498107d7ef73 build/scratch/ch2/round6/characters/086_03.png
+GO a1cdcf7e5cbc0c03c88deed05338bc1ee3fc1494 build/scratch/ch2/round6/characters/099_01.png
+GO 5036444f25c7063eacc1e677da3ac5bed44e799f build/scratch/ch2/round6/characters/148_01.png
+GO e37158fbe7bc2967ab9638fe85122d3df7833359 build/scratch/ch2/round6/characters/154_01.png
+GO bc83065a6d6c035e8fad69971ab22388e12da02a build/scratch/ch2/round6/characters/172_00.png
+GO ef0dd6ded659e1eb3eef00a13afba4757af7b5dc build/scratch/ch2/round6/characters/176_00.png
+GO 81bee185cebe5be32d09b25a40e5fd3754baf0e0 build/scratch/ch2/round6/characters/177_00.png
+GO aa017da25ae7f0ddfe45eab67494b79cb0531c66 build/scratch/ch2/round6/characters/179_00.png
+GO d9a01a880b2ddb5e42d4793b1135940207188ef5 build/scratch/ch2/round6/characters/193_00.png
+GO 67967f751537522a5a05e0d9e7d6d74b9c7ad23b build/scratch/ch2/round6/characters/194_00.png
+GO ed634e32e296d365b710dd78c2be574a41883ee3 build/scratch/ch2/round6/characters/198_00.png
+GO dd09a203591539db2620afc257ada295ea51cb7d build/scratch/ch2/round6/characters/198_01.png
+GO f6a793f59bca343fa28ec66a3c27e80bb20d3929 build/scratch/ch2/round6/characters/198_02.png
+GO 64d0a57067b5e6973ec917efb93c1caa424f97ed build/scratch/ch2/round6/characters/201_00.png
+GO 85754edbd9776aaf675db02cf64198725c8f53a3 build/scratch/ch2/round6/characters/218_00.png
+GO 9ba80d3a6cacffedcb3a5d50177a3cc4cb4111f4 build/scratch/ch2/round6/characters/225_00.png
+GO e795da513e9a9422a2669d99f1ade29479550941 build/scratch/ch2/round6/characters/234_00.png
+
+## effects, recoloured i-mode (27): 34
+GO db5b48ae06b310691cdfd826bcf6d2e551c8bcb5 build/scratch/ch2/round7/effects_recoloured/efcimg2_100_0__g2_057.png
+GO 8b586858c74d2066626fa36ac6003b6979273cc5 build/scratch/ch2/round7/effects_recoloured/efcimg2_105_0__g2_016.png
+GO d179de9ec046b25739319cb1ec7e163ba6238f5c build/scratch/ch2/round7/effects_recoloured/efcimg2_107_0__g2_021.png
+GO 3f9f0d41436015b4e94ae17b451a946b1737844f build/scratch/ch2/round7/effects_recoloured/efcimg2_108_0__g2_019.png
+GO e4f5608d45b9cc29ca09162c2a70d0fbdf729ceb build/scratch/ch2/round7/effects_recoloured/efcimg2_109_0__g2_052.png
+GO 1c5d5bd461c5cca2cb6ee03a9822732deb05ccf6 build/scratch/ch2/round7/effects_recoloured/efcimg2_110_0__g2_033.png
+GO 49c4833b52ba93bd537bb460cc9ebad754ec8f83 build/scratch/ch2/round7/effects_recoloured/efcimg2_112_0__g2_009.png
+GO 4a6bd6d012c6e40fb9ab73ab1f0e004b49999b06 build/scratch/ch2/round7/effects_recoloured/efcimg2_114_0__g2_065.png
+GO 42a7497f9b08766ea5499ce80f277beae3d34216 build/scratch/ch2/round7/effects_recoloured/efcimg2_114_0__g2_067.png
+GO 203f2819fced92e7824f511752ca30f92d140211 build/scratch/ch2/round7/effects_recoloured/efcimg2_114_0__g2_068.png
+GO 40384430aacb71c0d2627cf12a5bc9bc18c0da30 build/scratch/ch2/round7/effects_recoloured/efcimg2_114_0__g2_088.png
+GO 4ed3174763d24236b86bc5351823cd24ed4137f8 build/scratch/ch2/round7/effects_recoloured/efcimg2_115_0__g2_075.png
+GO 0577d13cf78427d1c555a7997d3433b20f199abe build/scratch/ch2/round7/effects_recoloured/efcimg2_116_0__g2_069.png
+GO 0fdd335460d32e0e85b992c8573fa794f88b2780 build/scratch/ch2/round7/effects_recoloured/efcimg2_116_0__g2_070.png
+GO 00ad95c6552473ec3859364f033647fe5987dfea build/scratch/ch2/round7/effects_recoloured/efcimg2_120_0__g2_083.png
+GO 22a78eaf31dafc9ba03bedfa48a2635a309e52fe build/scratch/ch2/round7/effects_recoloured/efcimg2_121_0__g2_013.png
+GO 9fda4e6f0eaf163f50993df27d480e9c6ed68a5d build/scratch/ch2/round7/effects_recoloured/efcimg2_122_0__g2_033.png
+GO fc454360aa0ea0d390e7d8be9fa9927e88131062 build/scratch/ch2/round7/effects_recoloured/efcimg2_123_0__g2_014.png
+GO 012c8d41d80b2fc7331107ed4cacdb22c7c29df9 build/scratch/ch2/round7/effects_recoloured/efcimg2_125_0__g2_020.png
+GO 219c08241c38e38894198dd5a45cccbbc9d7f3f5 build/scratch/ch2/round7/effects_recoloured/efcimg2_125_0__g2_067.png
+GO 52b633c8758289d453d80bb42971103407c466f2 build/scratch/ch2/round7/effects_recoloured/efcimg2_133_0__g2_032.png
+GO 714661ac49dc45ea32f13dbd3fb400a8603866d9 build/scratch/ch2/round7/effects_recoloured/efcimg2_134_0__g2_061.png
+GO 3d4530627c951354117dfd31012e61c9c8d8e691 build/scratch/ch2/round7/effects_recoloured/efcimg2_135_0__g2_008.png
+GO 4244038f6bcd64e79764e133c051f96bdcaa655d build/scratch/ch2/round7/effects_recoloured/efcimg2_136_0__g2_006.png
+GO 0706df76b31a42be082b0900fd24e554f8a06aa1 build/scratch/ch2/round7/effects_recoloured/efcimg2_138_0__g2_002.png
+GO 08d43c78d36eac55923ee4e6404bbdca3f6145ba build/scratch/ch2/round7/effects_recoloured/efcimg2_139_0__g2_033.png
+GO 75f5bf53b14f624bed596ab116873089813e4c82 build/scratch/ch2/round7/effects_recoloured/efcimg2_142_0__g2_005.png
+GO 6281beaab43cf57e929efb5404fbf03ee1ebba84 build/scratch/ch2/round7/effects_recoloured/efcimg2_143_0__g2_023.png
+GO f29702d11e14166693f44e3ca3c3b23548afb670 build/scratch/ch2/round7/effects_recoloured/efcimg2_144_0__g2_056.png
+GO 6284f57e38dd34994c84d4690697658eb38d3b8b build/scratch/ch2/round7/effects_recoloured/efcimg2_145_0__g2_028.png
+GO a3a90843c5cae3e42c81baf70b5ac5f066025d24 build/scratch/ch2/round7/effects_recoloured/efcimg2_145_0__g2_044.png
+GO faba3def49a324ce1079bea78e2cfc2158343228 build/scratch/ch2/round7/effects_recoloured/efcimg2_146_0__g2_056.png
+GO ac3ca8b487903f1bb8e91d5a1c77abf30374edb2 build/scratch/ch2/round7/effects_recoloured/efcimg2_98_0__g1_001.png
+GO 913c9f48a0205d5551d2f525dbfd2f293ac470f4 build/scratch/ch2/round7/effects_recoloured/efcimg2_98_1__g1_001.png
+
+## effects, new (15): 15
+GO e09bbb27f2197e47961308d450f43303129aacfc build/scratch/ch2/round7/effects_new/efcimg2_106_0.png
+GO e1da38a90615eeb4117a97491898d22fead31c1b build/scratch/ch2/round7/effects_new/efcimg2_111_0.png
+GO 830c740600684ceed888a5ccf4a16e849c1b4dd5 build/scratch/ch2/round7/effects_new/efcimg2_119_0.png
+GO 2b6742b4ea0c0fac0a06358bee00eff7d3f89b6e build/scratch/ch2/round7/effects_new/efcimg2_124_0.png
+GO d64be8480f9ff26298ac5967dce7a0a41980cd29 build/scratch/ch2/round7/effects_new/efcimg2_126_0.png
+GO b1eea340e09d1f0bf1c099e3637d0891fce2ca91 build/scratch/ch2/round7/effects_new/efcimg2_127_0.png
+GO 6e5c243afc475d08de5c4e1c2f010227d79d629c build/scratch/ch2/round7/effects_new/efcimg2_130_0.png
+GO 3a004626ea7bb87f67c7752bd1ba97e7a70bfafe build/scratch/ch2/round7/effects_new/efcimg2_131_0.png
+GO ec3a9c33385c45621ed027bcb3f47952e6d93342 build/scratch/ch2/round7/effects_new/efcimg2_132_0.png
+GO 04de4c0ede340c05303abd3538f0e44638274c29 build/scratch/ch2/round7/effects_new/efcimg2_140_0.png
+GO 1953bf3969cd8dfb10731af961dfbcea19d5e294 build/scratch/ch2/round7/effects_new/efcimg2_141_0.png
+GO a5565ddadb9bbda854bc1ccf9e76ad8fb1d25d99 build/scratch/ch2/round7/effects_new/efcimg2_148_0.png
+GO 7fad92f988e5bd8875dd595bea6dd14597c293d9 build/scratch/ch2/round7/effects_new/efcimg2_149_0.png
+GO dbb6c834144be1b8eddec021de4aad7c4fe79604 build/scratch/ch2/round7/effects_new/efcimg2_150_0.png
+GO ae6a219357d40acf403fef170be7600a72766904 build/scratch/ch2/round7/effects_new/efcimg2_151_0.png
+
+## effects, crystals (2): 2
+GO 5f4aa23b45f54a712c6273d8200df4fa09f3979b build/scratch/ch2/round6/effects/efcimg2_153_0.png
+GO c3ec9226c250674458f034af7bb4967c02b7e5a3 build/scratch/ch2/round6/effects/efcimg2_154_0.png
+
+## battle backgrounds: 11
+GO 4a948e39b1f76e6452b65da6759edd7874299778 build/scratch/ch2/round7/backgrounds/btlbg17_0.png
+GO f49e042302a5ae2741b6c3ff1afb9f5e83126419 build/scratch/ch2/round7/backgrounds/btlbg17_1.png
+GO e10ac420fb66116898bdb41d8675b157318b6549 build/scratch/ch2/round7/backgrounds/btlbg17_2.png
+GO c2232e6264a7684825b3547be41ab7e0d5242489 build/scratch/ch2/round7/backgrounds/btlbg17_3.png
+GO 436a6dffd4138127b5c6c7a76cb60a17834d6b16 build/scratch/ch2/round7/backgrounds/btlbg17_4.png
+GO b4638003df95e544c9684e78e41f6cd02b2a3f4c build/scratch/ch2/round7/backgrounds/btlbg1_0.png
+GO b4a99ab204d2555e6829ad7f21852da45d3d7083 build/scratch/ch2/round7/backgrounds/btlbg1_1.png
+GO 1d1bdd217539e5374b6389204d20d6111e06376d build/scratch/ch2/round7/backgrounds/btlbg1_2.png
+GO d70d2ccacb2e01e3e8e317c9b6596c909726f64d build/scratch/ch2/staged/backgrounds/btlbg10_1.png
+GO 1afb3837e27588ffe19b6af94177401f44a282bc build/scratch/ch2/staged/backgrounds/btlbg11_2.png
+GO 16cfd9bb755ee1b445891dc7db23a3648b7479ac build/scratch/ch2/staged/backgrounds/btlbg8_3.png
+
+## map tile sheets (173 recoloured tiles): 66
+GO 556c0017219fc1b634731fd39bfa2abed48e096f build/scratch/ch2/round4/imode_chips/mc0_2.png
+GO 8c6ef60037468a2ca2f3156acdf250754be443b6 build/scratch/ch2/round4/imode_chips/mc12_2.png
+GO 1ecf41af466c4822b5d79619484197c373ad10c8 build/scratch/ch2/round4/imode_chips/mc14_0.png
+GO 846ae1589dad7fe789f5df98ed20d2ba487d263d build/scratch/ch2/round4/imode_chips/mc15_0.png
+GO e499cc2211fe932dd096f58a10a390cf48049a49 build/scratch/ch2/round4/imode_chips/mc15_1.png
+GO f1ab2fc00e3cf0f54c6818c5fa37f5abef0e22fd build/scratch/ch2/round4/imode_chips/mc16_1.png
+GO a86b69257191bfa9ea7a67a89dcbf0877842592f build/scratch/ch2/round4/imode_chips/mc17_0.png
+GO c2014c429f92d8d96579d9f6ddc54df4e8c55d34 build/scratch/ch2/round4/imode_chips/mc17_1.png
+GO 04750fe0eec451927fb4a7da39b659b0c67b44c7 build/scratch/ch2/round4/imode_chips/mc19_0.png
+GO 58c5c7e7d94836dcd1f1f53b5ebb8283b6eeb140 build/scratch/ch2/round4/imode_chips/mc19_1.png
+GO b56955d460440eeb29e79e9b7d683aca0789d04b build/scratch/ch2/round4/imode_chips/mc1_2.png
+GO c82d9c3a35b00eea6f79d2ca4539aa4a153333ab build/scratch/ch2/round4/imode_chips/mc21_0.png
+GO 55819360448cb1523e92259be9bc593b7fa21436 build/scratch/ch2/round4/imode_chips/mc23_0.png
+GO b680c3c39bd81bab8a835119d0fdd6eb669eaf50 build/scratch/ch2/round4/imode_chips/mc23_1.png
+GO 463d164efae5ce8d21666abb20636e88b431077b build/scratch/ch2/round4/imode_chips/mc23_2.png
+GO c038566c398bd7c7f2ed8f1a9011c6a0827866b5 build/scratch/ch2/round4/imode_chips/mc24_0.png
+GO 3c3420737774b8eb3edebe68c43f1132d6070b92 build/scratch/ch2/round4/imode_chips/mc24_1.png
+GO 4831b329b81c06135ff8ef27748da1e6aea368ec build/scratch/ch2/round4/imode_chips/mc25_0.png
+GO 2e1b125107bf7506c1e802db0d7051a477861dfb build/scratch/ch2/round4/imode_chips/mc25_1.png
+GO d43ddba3326a9e100c75f11056402eb35fe544d9 build/scratch/ch2/round4/imode_chips/mc25_2.png
+GO 7bf735ea0d348808da1bdecf32ba35720813fb95 build/scratch/ch2/round4/imode_chips/mc25_3.png
+GO e5a861b736fc161ec45cd093611a6fc95d8befa3 build/scratch/ch2/round4/imode_chips/mc26_1.png
+GO 16dbe9fcd7dd72dc3c24aea4ae4d771d260546b5 build/scratch/ch2/round4/imode_chips/mc27_1.png
+GO e09e8e070e3c10114e93a8faa434b4835cf933e5 build/scratch/ch2/round4/imode_chips/mc28_1.png
+GO 43a5155c699ce928da77a35da8dee796ae589408 build/scratch/ch2/round4/imode_chips/mc29_0.png
+GO a4ea8d959e1e882e4a9a58751a2c4e86b2a76c2c build/scratch/ch2/round4/imode_chips/mc29_1.png
+GO feaf19138584ffac697591eee5bfa0b873ad3dde build/scratch/ch2/round4/imode_chips/mc2_0.png
+GO bd7d37f834a0509b9af0c1033e272409cad6f1cd build/scratch/ch2/round4/imode_chips/mc30_0.png
+GO 2641bf4fd87018a174f4976601585c0e8901400d build/scratch/ch2/round4/imode_chips/mc30_1.png
+GO 00c76124151e4cc02c642ea442a11d1d00f4e0ff build/scratch/ch2/round4/imode_chips/mc31_0.png
+GO c3b414e18d397310fdc474e7392477c443f78a51 build/scratch/ch2/round4/imode_chips/mc32_0.png
+GO 254d50523ccf88bb009dca52ea2e3fc5c632c7d9 build/scratch/ch2/round4/imode_chips/mc33_0.png
+GO 5c3ca46d8907556847f0455d82f83f503a05e470 build/scratch/ch2/round4/imode_chips/mc38_1.png
+GO c08087db4d055cbc98eeba3ad3ec47c1db2211c2 build/scratch/ch2/round4/imode_chips/mc38_2.png
+GO 4dda74a6cd29d56ad04102f6017ed698edebb9d0 build/scratch/ch2/round4/imode_chips/mc38_3.png
+GO b598e3854dc4f389eba9787341e33f6851a01876 build/scratch/ch2/round4/imode_chips/mc39_0.png
+GO 2f5f30a1dbc298439822674fda58f8fc39967646 build/scratch/ch2/round4/imode_chips/mc3_0.png
+GO ddbd4b561a9764a0a929c4c2d584e7e41855cba1 build/scratch/ch2/round4/imode_chips/mc42_0.png
+GO 7e9df7f97fdde51412221362805f97f0df261457 build/scratch/ch2/round4/imode_chips/mc50_1.png
+GO 6fd727085ba87f1197f645249c40127114430caf build/scratch/ch2/round4/imode_chips/mc50_2.png
+GO 80add1b7143e8a5a1713f3857b72b372788e14c9 build/scratch/ch2/round4/imode_chips/mc51_1.png
+GO cf61d2440a63161dfcf592c09ebe5a645bc1e101 build/scratch/ch2/round4/imode_chips/mc51_2.png
+GO e4bf3ba97e119f069de1c8a59607500fd71b15e1 build/scratch/ch2/round4/imode_chips/mc52_2.png
+GO 01257699cb59a9f8c7554857cd764ff14599c66a build/scratch/ch2/round4/imode_chips/mc54_0.png
+GO 392160c9c6c51f07a61ecbc4fa174bd92bf3109c build/scratch/ch2/round4/imode_chips/mc54_1.png
+GO c57cf2f80c7393f1a5e3b5296ed329097b74fd7d build/scratch/ch2/round4/imode_chips/mc55_0.png
+GO dda1dfea83ce87abbf3c9b5160d89cb6116b279f build/scratch/ch2/round4/imode_chips/mc55_1.png
+GO e007d4b170d18ec785537358fbcfeb487eb80197 build/scratch/ch2/round4/imode_chips/mc57_0.png
+GO f0993d39b9fc3d525097b7ebcc345c02c4fa98fe build/scratch/ch2/round4/imode_chips/mc59_0.png
+GO 9f038fae43c1bb7d5ac99be80a6e8602bb73e3dc build/scratch/ch2/round4/imode_chips/mc5_0.png
+GO 15c535b10e4b7643a11f9fad088415dae094e07d build/scratch/ch2/round4/imode_chips/mc5_1.png
+GO 782faf09b8bb9339ee9c33fc6acbc34596317c72 build/scratch/ch2/round4/imode_chips/mc5_2.png
+GO 6355b4dbd2c802abfc0f938ea1d7e9119f9783f8 build/scratch/ch2/round4/imode_chips/mc61_0.png
+GO f5f00b0b5600bd22f66416271e899ddf9338ed37 build/scratch/ch2/round4/imode_chips/mc64_0.png
+GO 6af64ceb05bfe64e13437545ee3fd6a7d0dda033 build/scratch/ch2/round4/imode_chips/mc64_1.png
+GO c8d0b59e7dfce1966947d28bb14ddc29116c44d8 build/scratch/ch2/round4/imode_chips/mc65_2.png
+GO 3038dfb1981c5854c89d62c43bdaa801f91651d1 build/scratch/ch2/round4/imode_chips/mc69_0.png
+GO 46110b0e1a5d4a5799bb92b8875865805fc12fdd build/scratch/ch2/round4/imode_chips/mc70_0.png
+GO a8043a78c6e11358626b131473260d3abb7cb0b4 build/scratch/ch2/round4/imode_chips/mc72_0.png
+GO 57c3ed48d2b0e45b9c0cc0017873b5828a7e7c3b build/scratch/ch2/round4/imode_chips/mc76_0.png
+GO 3dfcf0f254936fc2f6dce684fec23825bbcfa285 build/scratch/ch2/round4/imode_chips/mc77_2.png
+GO 755ba7f8fed02583c9b5a4eeefeab17fd1cbcd00 build/scratch/ch2/round4/imode_chips/mc78_1.png
+GO 8b97fbd86a10d119dc4db4efd4e724daf62df3cd build/scratch/ch2/round4/imode_chips/mc79_0.png
+GO ea541a5e8c94f02695419ad081ab849d30471907 build/scratch/ch2/round4/imode_chips/mc9_0.png
+GO 1a04067bc66b97e07feba8014a72f10aaa2e2a66 build/scratch/ch2/round4/imode_chips/mc9_1.png
+GO f46e6e54d430d6b458e99f42743cddb0bcbaa45c build/scratch/ch2/round4/imode_chips/mc9_2.png
+
+## all-jobs cheat: the 40 recoloured job sprites (T150, tools/imode_art/alljobs/make_all.sh): 40
+GO 329fe7e6864bfa8129e93c0ac6fa49ff105aec22 build/scratch/ch2/alljobs/bard/Bard_Alba_126_05.png
+GO 9c990298640b9660159e83022159a668768c993b build/scratch/ch2/alljobs/bard/Bard_Diana_126_06.png
+GO 16eedf2634e165410428c9cfd4229c1aebda7ee8 build/scratch/ch2/alljobs/bard/Bard_Glaive_042_07.png
+GO 514606d7662ea678edcfbcce400839b57100dd40 build/scratch/ch2/alljobs/bard/Bard_Nacht_042_04.png
+GO 3115f74c44638eef9d103cc40e74ac0691aab2e6 build/scratch/ch2/alljobs/dancer/Dancer_Aigis_045_01.png
+GO 75b9ddb6f1c3e06dd8211d8ed0b33f063ad2e59e build/scratch/ch2/alljobs/dancer/Dancer_Dusk_045_02.png
+GO 0209f4a521c871c5bac37ee05457a2e0316f1b89 build/scratch/ch2/alljobs/dancer/Dancer_Sarah_135_03.png
+GO 49f80d526df824858e45d3503262c491f17d6dc4 build/scratch/ch2/alljobs/dancer/Dancer_Sol_045_00.png
+GO eabefcbf7280ae06b4a004c3be23d2b2aa9e34b3 build/scratch/ch2/alljobs/dark_knight/Dark_Knight_Aigis_043_01.png
+GO 8213f0803bd241676670cbd9b2920b4e1fb9600e build/scratch/ch2/alljobs/dark_knight/Dark_Knight_Dusk_043_02.png
+GO 8ad36dcb590697b052b3304e5fe30a18074520b3 build/scratch/ch2/alljobs/dark_knight/Dark_Knight_Sarah_132_03.png
+GO 4615cfbd2573a6f38d85cd74a560cba9675ecb17 build/scratch/ch2/alljobs/dark_knight/Dark_Knight_Sol_043_00.png
+GO 44834570948d41c517afca61b55f25388cba7ff0 build/scratch/ch2/alljobs/dragoon/Dragoon_Alba_123_05.png
+GO d4fa5960c035634b2c7c82c8e928c1cbb72b91db build/scratch/ch2/alljobs/dragoon/Dragoon_Diana_123_06.png
+GO 05b7bdba9fab5809844f786c9ebce53a1dc92860 build/scratch/ch2/alljobs/dragoon/Dragoon_Glaive_040_07.png
+GO 75aa0d17ea50ebd4589ddc0a8bf0dfa08ffce2f3 build/scratch/ch2/alljobs/dragoon/Dragoon_Nacht_040_04.png
+GO 88380f1eb3800662011fffdd94c501f60d318daf build/scratch/ch2/alljobs/magus/Magus_Aigis_049_01.png
+GO ca78709766e723c5f5c0353f8129d3f265bbed36 build/scratch/ch2/alljobs/magus/Magus_Dusk_049_02.png
+GO a24fd1f89380c912890958d01aefaf9461ba38cb build/scratch/ch2/alljobs/magus/Magus_Sarah_146_03.png
+GO 1a981a5e8c9f3cf06389a0f349f7f97b78514e02 build/scratch/ch2/alljobs/magus/Magus_Sol_049_00.png
+GO 58c87aa466afc563755af253787da93914c2d63d build/scratch/ch2/alljobs/memorist/Memorist_Alba_143_05.png
+GO fc07f315a94183a583caf3363e1a801c163154e7 build/scratch/ch2/alljobs/memorist/Memorist_Diana_143_06.png
+GO 0e4816724cc5eaa05eb8f23f89561043913cae54 build/scratch/ch2/alljobs/memorist/Memorist_Glaive_044_07.png
+GO ee21491177b81849b28de584e6d1d55527fb78fc build/scratch/ch2/alljobs/memorist/Memorist_Nacht_044_04.png
+GO 9650382bf935315b8c8c86bb93af1d7e0d01d395 build/scratch/ch2/alljobs/ninja/Ninja_Aigis_047_01.png
+GO 1c453f60d5d3eca7ecfd54dddcd1edac8b165ee4 build/scratch/ch2/alljobs/ninja/Ninja_Dusk_047_02.png
+GO 6a0ffd52c54d68772aea02b2eb308b9a6089b63c build/scratch/ch2/alljobs/ninja/Ninja_Sarah_142_03.png
+GO 599cf4dafd367dd0d1b7f3deab1363f7439d04d0 build/scratch/ch2/alljobs/ninja/Ninja_Sol_047_00.png
+GO 964ff812c3e820862d1d22d09265d425cbea2ff9 build/scratch/ch2/alljobs/paladin/Paladin_Alba_144_05.png
+GO 4b4f8ed5c2eaa1b256ad1770f201f61124930485 build/scratch/ch2/alljobs/paladin/Paladin_Diana_144_06.png
+GO 5965ac34c3455f6ecb48fd1066d1364075ab0c70 build/scratch/ch2/alljobs/paladin/Paladin_Glaive_046_07.png
+GO a65bc3a879c92667332d334d33c5d9f9ab4aeef5 build/scratch/ch2/alljobs/paladin/Paladin_Nacht_046_04.png
+GO a94a57cf19a3c7d7e832ba80053c2ffbe056c628 build/scratch/ch2/alljobs/ranger/Ranger_Aigis_041_01.png
+GO e27b6c0a75a9322c2d63d4a7b21a406bd55b133e build/scratch/ch2/alljobs/ranger/Ranger_Dusk_041_02.png
+GO cc4fd7fb57182cd57d7e75ee69fd7f74ed33de6b build/scratch/ch2/alljobs/ranger/Ranger_Sarah_124_03.png
+GO bd80c38ab1ad17794e39dd44a02d85df559f1593 build/scratch/ch2/alljobs/ranger/Ranger_Sol_041_00.png
+GO 1ea3c838abb4ffccbe85ceae9816b2a70f9e51ef build/scratch/ch2/alljobs/seer/Seer_Alba_145_05.png
+GO eeef82d81db51bbfe7c1135ec392ed6bd7db0c27 build/scratch/ch2/alljobs/seer/Seer_Diana_145_06.png
+GO 170632f580f29216d0ffea2f1198c26065769b70 build/scratch/ch2/alljobs/seer/Seer_Glaive_048_07.png
+GO 6d8af077c08aaa2039d59651a68455ad0099659b build/scratch/ch2/alljobs/seer/Seer_Nacht_048_04.png
+
+## NOT: turned down or replaced: 50
+NO build/scratch/ch2/round4/not_used/mon161_0.png
+NO build/scratch/ch2/round6/ours_kept_for_later/172_00.png
+NO build/scratch/ch2/round6/ours_kept_for_later/193_00.png
+NO build/scratch/ch2/round6/ours_kept_for_later/194_00.png
+NO build/scratch/ch2/round6/ours_kept_for_later/198_00.png
+NO build/scratch/ch2/round6/ours_kept_for_later/198_01.png
+NO build/scratch/ch2/round6/ours_kept_for_later/198_02.png
+NO build/scratch/ch2/round6/ours_kept_for_later/201_00.png
+NO build/scratch/ch2/round6/ours_kept_for_later/218_00.png
+NO build/scratch/ch2/round6/ours_kept_for_later/225_00.png
+NO build/scratch/ch2/round6/ours_kept_for_later/234_00.png
+NO build/scratch/ch2/round6/ours_kept_for_later/efcimg2_153_0.png
+NO build/scratch/ch2/round6/ours_kept_for_later/efcimg2_154_0.png
+NO build/scratch/ch2/round7/barrier_source/201_00.png
+NO build/scratch/ch2/round7/barrier_source/glass_dome.png
+NO build/scratch/ch2/round7/not_used/barrier/ball_1.png
+NO build/scratch/ch2/round7/not_used/barrier/ball_2.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_105_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_107_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_108_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_109_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_110_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_112_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_114_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_115_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_116_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_121_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_122_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_123_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_133_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_134_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_135_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_136_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_138_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_139_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_142_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_143_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_144_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_145_0.png
+NO build/scratch/ch2/round7/not_used/effects_rebuilt/efcimg2_146_0.png
+NO build/scratch/ch2/round7/not_used/whirlpool/btlbg19_0.png
+NO build/scratch/ch2/round7/not_used/whirlpool/btlbg19_1.png
+NO build/scratch/ch2/round7/not_used/whirlpool/btlbg19_2.png
+NO build/scratch/ch2/round7/starburst_source/A.png
+NO build/scratch/ch2/round7/starburst_source/B.png
+NO build/scratch/ch2/round7/starburst_source/C.png
+NO build/scratch/ch2/round7/starburst_source/C2.png
+NO build/scratch/ch2/round7/starburst_source/D.png
+NO build/scratch/ch2/round7/starburst_source/E.png
+NO build/scratch/ch2/staged/backgrounds/old_red_draft_11_2.png
+
+## NOT: previews: 27
+NO build/scratch/ch2/redraw/front/129.png
+NO build/scratch/ch2/redraw/front/131.png
+NO build/scratch/ch2/redraw/front/166.png
+NO build/scratch/ch2/redraw/front/168.png
+NO build/scratch/ch2/redraw/front/171.png
+NO build/scratch/ch2/redraw/front/183.png
+NO build/scratch/ch2/redraw/front/189.png
+NO build/scratch/ch2/redraw/front/190.png
+NO build/scratch/ch2/redraw/front/197.png
+NO build/scratch/ch2/redraw/front/207.png
+NO build/scratch/ch2/redraw/run1/171_00.png
+NO build/scratch/ch2/redraw/run1/183_00.png
+NO build/scratch/ch2/redraw/run1/189_00.png
+NO build/scratch/ch2/redraw/run1/190_00.png
+NO build/scratch/ch2/redraw/run1/197_00.png
+NO build/scratch/ch2/redraw/run1/207_00.png
+NO build/scratch/ch2/redraw/run1/207_00_v2.png
+NO build/scratch/ch2/redraw/run2/167_00.png
+NO build/scratch/ch2/redraw/run2/167_bandana.png
+NO build/scratch/ch2/redraw/run2/167_bright.png
+NO build/scratch/ch2/redraw/run2/167_dark.png
+NO build/scratch/ch2/redraw/run2/171_00.png
+NO build/scratch/ch2/redraw/run2/183_00.png
+NO build/scratch/ch2/redraw/run2/189_00.png
+NO build/scratch/ch2/redraw/run2/190_00.png
+NO build/scratch/ch2/round4/t1.png
+NO build/scratch/ch2/round4/t2.png

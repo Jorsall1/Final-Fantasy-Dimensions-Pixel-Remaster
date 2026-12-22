@@ -1,0 +1,4 @@
+1 ICON "builder.ico"
+1 24 "app.manifest"
+10 RCDATA "logo.png"
+11 RCDATA "art.png"

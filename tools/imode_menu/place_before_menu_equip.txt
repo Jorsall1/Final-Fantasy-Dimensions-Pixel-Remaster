@@ -1,0 +1,562 @@
+place: 0.0 frame 1 106 48
+place: 0.0 win 0 0 384 334
+place: 0.0 pic 13 36 36 1
+place: 0.0 text 76 14 FFFFFF s Sol @ 76 14 34 2
+place: 0.0 text 208 14 FFFFFF s Jobless @ 208 14 82 2
+place: 0.0 text 76 36 FFFFFF s LV @ 76 36 22 2
+place: 0.0 text 146 36 FFFFFF s 3 @ 146 36 10 2
+place: 0.0 text 208 36 FFFFFF s HP @ 208 36 22 2
+place: 0.0 text 280 36 FFFFFF s 71 @ 280 36 22 2
+place: 0.0 text 304 36 FFFFFF s / @ 304 36 10 2
+place: 0.0 text 316 36 FFFFFF s 71 @ 316 36 22 2
+place: 0.0 text 208 54 FFFFFF s MP @ 208 54 22 2
+place: 0.0 text 280 54 FFFFFF s 21 @ 280 54 22 2
+place: 0.0 text 304 54 FFFFFF s / @ 304 54 10 2
+place: 0.0 text 316 54 FFFFFF s 21 @ 316 54 22 2
+place: 0.0 line 6 70 376 70
+place: 0.0 pic 19 36 98 1
+place: 0.0 text 76 76 FFFFFF s Diana @ 76 76 58 2
+place: 0.0 text 208 76 FFFFFF s Jobless @ 208 76 82 2
+place: 0.0 text 76 98 FFFFFF s LV @ 76 98 22 2
+place: 0.0 text 146 98 FFFFFF s 1 @ 146 98 10 2
+place: 0.0 text 208 98 FFFFFF s HP @ 208 98 22 2
+place: 0.0 text 280 98 FFFFFF s 38 @ 280 98 22 2
+place: 0.0 text 304 98 FFFFFF s / @ 304 98 10 2
+place: 0.0 text 316 98 FFFFFF s 38 @ 316 98 22 2
+place: 0.0 text 208 116 FFFFFF s MP @ 208 116 22 2
+place: 0.0 text 280 116 FFFFFF s 25 @ 280 116 22 2
+place: 0.0 text 304 116 FFFFFF s / @ 304 116 10 2
+place: 0.0 text 316 116 FFFFFF s 25 @ 316 116 22 2
+place: 0.0 line 6 132 376 132
+place: 0.0 pic 14 36 160 1
+place: 0.0 text 76 138 FFFFFF s Aigis @ 76 138 58 2
+place: 0.0 text 208 138 FFFFFF s Jobless @ 208 138 82 2
+place: 0.0 text 76 160 FFFFFF s LV @ 76 160 22 2
+place: 0.0 text 134 160 FFFFFF s 10 @ 134 160 22 2
+place: 0.0 text 208 160 FFFFFF s HP @ 208 160 22 2
+place: 0.0 text 268 160 FFFFFF s 161 @ 268 160 34 2
+place: 0.0 text 304 160 FFFFFF s / @ 304 160 10 2
+place: 0.0 text 316 160 FFFFFF s 161 @ 316 160 34 2
+place: 0.0 text 208 178 FFFFFF s MP @ 208 178 22 2
+place: 0.0 text 280 178 FFFFFF s 49 @ 280 178 22 2
+place: 0.0 text 304 178 FFFFFF s / @ 304 178 10 2
+place: 0.0 text 316 178 FFFFFF s 49 @ 316 178 22 2
+place: 0.0 line 6 194 376 194
+place: 0.0 pic 20 36 222 1
+place: 0.0 text 76 200 FFFFFF s Glaive @ 76 200 70 2
+place: 0.0 text 208 200 FFFFFF s Jobless @ 208 200 82 2
+place: 0.0 text 76 222 FFFFFF s LV @ 76 222 22 2
+place: 0.0 text 146 222 FFFFFF s 3 @ 146 222 10 2
+place: 0.0 text 208 222 FFFFFF s HP @ 208 222 22 2
+place: 0.0 text 280 222 FFFFFF s 81 @ 280 222 22 2
+place: 0.0 text 304 222 FFFFFF s / @ 304 222 10 2
+place: 0.0 text 316 222 FFFFFF s 81 @ 316 222 22 2
+place: 0.0 text 208 240 FFFFFF s MP @ 208 240 22 2
+place: 0.0 text 280 240 FFFFFF s 16 @ 280 240 22 2
+place: 0.0 text 304 240 FFFFFF s / @ 304 240 10 2
+place: 0.0 text 316 240 FFFFFF s 16 @ 316 240 22 2
+place: 0.0 win 388 0 252 262
+place: 0.0 text 428 14 FFFFFF s Job @ 428 14 34 2
+place: 0.0 text 428 38 FFFFFF s Ability @ 428 38 82 2
+place: 0.0 text 428 62 000000 p Item @ 428 62 46 2
+place: 0.0 text 426 60 F8F800 p Item @ 426 60 46 2
+place: 0.0 hand 394 52
+place: 0.0 text 428 86 FFFFFF s Magic/Skills @ 428 86 142 2
+place: 0.0 text 428 110 FFFFFF s Equipment @ 428 110 106 2
+place: 0.0 text 428 134 FFFFFF s Status @ 428 134 70 2
+place: 0.0 text 428 158 FFFFFF s Row @ 428 158 34 2
+place: 0.0 text 428 182 FFFFFF s Config @ 428 182 70 2
+place: 0.0 text 428 206 FFFFFF s Quick Save @ 428 206 118 2
+place: 0.0 text 428 230 FFFFFF s Save @ 428 230 46 2
+place: 0.0 win 388 266 252 118
+place: 0.0 text 406 302 FFFFFF s Time @ 406 302 46 2
+place: 0.0 text 574 302 FFFFFF s 0 00 @ 574 302 46 2
+place: 0.0 text 406 324 FFFFFF s Gil @ 406 324 34 2
+place: 0.0 text 610 324 FFFFFF s 0 @ 610 324 10 2
+place: 0.0 win 0 338 190 46
+place: 0.0 text 60 352 FFFFFF s Change @ 60 352 70 2
+place: 0.0 win 194 338 190 46
+place: 0.0 text 266 352 FFFFFF s Back @ 266 352 46 2
+place: 0.0 frame 2 106 48
+place: 0.0 win 0 0 384 334
+place: 0.0 pic 13 36 36 1
+place: 0.0 text 76 14 FFFFFF s Sol @ 76 14 34 2
+place: 0.0 text 208 14 FFFFFF s Jobless @ 208 14 82 2
+place: 0.0 text 76 36 FFFFFF s LV @ 76 36 22 2
+place: 0.0 text 146 36 FFFFFF s 3 @ 146 36 10 2
+place: 0.0 text 208 36 FFFFFF s HP @ 208 36 22 2
+place: 0.0 text 280 36 FFFFFF s 71 @ 280 36 22 2
+place: 0.0 text 304 36 FFFFFF s / @ 304 36 10 2
+place: 0.0 text 316 36 FFFFFF s 71 @ 316 36 22 2
+place: 0.0 text 208 54 FFFFFF s MP @ 208 54 22 2
+place: 0.0 text 280 54 FFFFFF s 21 @ 280 54 22 2
+place: 0.0 text 304 54 FFFFFF s / @ 304 54 10 2
+place: 0.0 text 316 54 FFFFFF s 21 @ 316 54 22 2
+place: 0.0 line 6 70 376 70
+place: 0.0 pic 19 36 98 1
+place: 0.0 text 76 76 FFFFFF s Diana @ 76 76 58 2
+place: 0.0 text 208 76 FFFFFF s Jobless @ 208 76 82 2
+place: 0.0 text 76 98 FFFFFF s LV @ 76 98 22 2
+place: 0.0 text 146 98 FFFFFF s 1 @ 146 98 10 2
+place: 0.0 text 208 98 FFFFFF s HP @ 208 98 22 2
+place: 0.0 text 280 98 FFFFFF s 38 @ 280 98 22 2
+place: 0.0 text 304 98 FFFFFF s / @ 304 98 10 2
+place: 0.0 text 316 98 FFFFFF s 38 @ 316 98 22 2
+place: 0.0 text 208 116 FFFFFF s MP @ 208 116 22 2
+place: 0.0 text 280 116 FFFFFF s 25 @ 280 116 22 2
+place: 0.0 text 304 116 FFFFFF s / @ 304 116 10 2
+place: 0.0 text 316 116 FFFFFF s 25 @ 316 116 22 2
+place: 0.0 line 6 132 376 132
+place: 0.0 pic 14 36 160 1
+place: 0.0 text 76 138 FFFFFF s Aigis @ 76 138 58 2
+place: 0.0 text 208 138 FFFFFF s Jobless @ 208 138 82 2
+place: 0.0 text 76 160 FFFFFF s LV @ 76 160 22 2
+place: 0.0 text 134 160 FFFFFF s 10 @ 134 160 22 2
+place: 0.0 text 208 160 FFFFFF s HP @ 208 160 22 2
+place: 0.0 text 268 160 FFFFFF s 161 @ 268 160 34 2
+place: 0.0 text 304 160 FFFFFF s / @ 304 160 10 2
+place: 0.0 text 316 160 FFFFFF s 161 @ 316 160 34 2
+place: 0.0 text 208 178 FFFFFF s MP @ 208 178 22 2
+place: 0.0 text 280 178 FFFFFF s 49 @ 280 178 22 2
+place: 0.0 text 304 178 FFFFFF s / @ 304 178 10 2
+place: 0.0 text 316 178 FFFFFF s 49 @ 316 178 22 2
+place: 0.0 line 6 194 376 194
+place: 0.0 pic 20 36 222 1
+place: 0.0 text 76 200 FFFFFF s Glaive @ 76 200 70 2
+place: 0.0 text 208 200 FFFFFF s Jobless @ 208 200 82 2
+place: 0.0 text 76 222 FFFFFF s LV @ 76 222 22 2
+place: 0.0 text 146 222 FFFFFF s 3 @ 146 222 10 2
+place: 0.0 text 208 222 FFFFFF s HP @ 208 222 22 2
+place: 0.0 text 280 222 FFFFFF s 81 @ 280 222 22 2
+place: 0.0 text 304 222 FFFFFF s / @ 304 222 10 2
+place: 0.0 text 316 222 FFFFFF s 81 @ 316 222 22 2
+place: 0.0 text 208 240 FFFFFF s MP @ 208 240 22 2
+place: 0.0 text 280 240 FFFFFF s 16 @ 280 240 22 2
+place: 0.0 text 304 240 FFFFFF s / @ 304 240 10 2
+place: 0.0 text 316 240 FFFFFF s 16 @ 316 240 22 2
+place: 0.0 win 388 0 252 262
+place: 0.0 text 428 14 FFFFFF s Job @ 428 14 34 2
+place: 0.0 text 428 38 FFFFFF s Ability @ 428 38 82 2
+place: 0.0 text 428 62 000000 p Item @ 428 62 46 2
+place: 0.0 text 426 60 F8F800 p Item @ 426 60 46 2
+place: 0.0 hand 394 52
+place: 0.0 text 428 86 FFFFFF s Magic/Skills @ 428 86 142 2
+place: 0.0 text 428 110 FFFFFF s Equipment @ 428 110 106 2
+place: 0.0 text 428 134 FFFFFF s Status @ 428 134 70 2
+place: 0.0 text 428 158 FFFFFF s Row @ 428 158 34 2
+place: 0.0 text 428 182 FFFFFF s Config @ 428 182 70 2
+place: 0.0 text 428 206 FFFFFF s Quick Save @ 428 206 118 2
+place: 0.0 text 428 230 FFFFFF s Save @ 428 230 46 2
+place: 0.0 win 388 266 252 118
+place: 0.0 text 406 302 FFFFFF s Time @ 406 302 46 2
+place: 0.0 text 574 302 FFFFFF s 0:00 @ 574 302 46 2
+place: 0.0 text 406 324 FFFFFF s Gil @ 406 324 34 2
+place: 0.0 text 610 324 FFFFFF s 0 @ 610 324 10 2
+place: 0.0 win 0 338 190 46
+place: 0.0 text 60 352 FFFFFF s Change @ 60 352 70 2
+place: 0.0 win 194 338 190 46
+place: 0.0 text 266 352 FFFFFF s Back @ 266 352 46 2
+place: 3.0 frame 4 106 48
+place: 3.0 win 0 0 180 94
+place: 3.0 text 50 14 000000 p Use @ 50 14 34 2
+place: 3.0 text 48 12 F8F800 p Use @ 48 12 34 2
+place: 3.0 hand 16 4
+place: 3.0 text 50 38 FFFFFF s Discard @ 50 38 82 2
+place: 3.0 text 50 62 FFFFFF s Organize @ 50 62 94 2
+place: 3.0 win 184 0 456 94
+place: 3.0 text 202 12 FFFFFF s Uses an item. @ 202 12 154 2
+place: 3.0 win 0 98 640 286
+place: 3.0 text 290 112 FFFFFF s 2 @ 290 112 10 2
+place: 3.0 text 68 112 FFFFFF s Potion @ 68 112 70 2
+place: 3.0 text 610 112 FFFFFF s 1 @ 610 112 10 2
+place: 3.0 text 388 112 FFFFFF s Broadsword @ 388 112 118 2
+place: 3.0 text 290 136 FFFFFF s 1 @ 290 136 10 2
+place: 3.0 text 68 136 FFFFFF s Iron Sword @ 68 136 118 2
+place: 0.0 frame 6 106 48
+place: 0.0 win 0 0 384 334
+place: 0.0 pic 13 36 36 1
+place: 0.0 text 76 14 FFFFFF s Sol @ 76 14 34 2
+place: 0.0 text 208 14 FFFFFF s Jobless @ 208 14 82 2
+place: 0.0 text 76 36 FFFFFF s LV @ 76 36 22 2
+place: 0.0 text 146 36 FFFFFF s 3 @ 146 36 10 2
+place: 0.0 text 208 36 FFFFFF s HP @ 208 36 22 2
+place: 0.0 text 280 36 FFFFFF s 71 @ 280 36 22 2
+place: 0.0 text 304 36 FFFFFF s / @ 304 36 10 2
+place: 0.0 text 316 36 FFFFFF s 71 @ 316 36 22 2
+place: 0.0 text 208 54 FFFFFF s MP @ 208 54 22 2
+place: 0.0 text 280 54 FFFFFF s 21 @ 280 54 22 2
+place: 0.0 text 304 54 FFFFFF s / @ 304 54 10 2
+place: 0.0 text 316 54 FFFFFF s 21 @ 316 54 22 2
+place: 0.0 line 6 70 376 70
+place: 0.0 pic 19 36 98 1
+place: 0.0 text 76 76 FFFFFF s Diana @ 76 76 58 2
+place: 0.0 text 208 76 FFFFFF s Jobless @ 208 76 82 2
+place: 0.0 text 76 98 FFFFFF s LV @ 76 98 22 2
+place: 0.0 text 146 98 FFFFFF s 1 @ 146 98 10 2
+place: 0.0 text 208 98 FFFFFF s HP @ 208 98 22 2
+place: 0.0 text 280 98 FFFFFF s 38 @ 280 98 22 2
+place: 0.0 text 304 98 FFFFFF s / @ 304 98 10 2
+place: 0.0 text 316 98 FFFFFF s 38 @ 316 98 22 2
+place: 0.0 text 208 116 FFFFFF s MP @ 208 116 22 2
+place: 0.0 text 280 116 FFFFFF s 25 @ 280 116 22 2
+place: 0.0 text 304 116 FFFFFF s / @ 304 116 10 2
+place: 0.0 text 316 116 FFFFFF s 25 @ 316 116 22 2
+place: 0.0 line 6 132 376 132
+place: 0.0 pic 14 36 160 1
+place: 0.0 text 76 138 FFFFFF s Aigis @ 76 138 58 2
+place: 0.0 text 208 138 FFFFFF s Jobless @ 208 138 82 2
+place: 0.0 text 76 160 FFFFFF s LV @ 76 160 22 2
+place: 0.0 text 134 160 FFFFFF s 10 @ 134 160 22 2
+place: 0.0 text 208 160 FFFFFF s HP @ 208 160 22 2
+place: 0.0 text 268 160 FFFFFF s 161 @ 268 160 34 2
+place: 0.0 text 304 160 FFFFFF s / @ 304 160 10 2
+place: 0.0 text 316 160 FFFFFF s 161 @ 316 160 34 2
+place: 0.0 text 208 178 FFFFFF s MP @ 208 178 22 2
+place: 0.0 text 280 178 FFFFFF s 49 @ 280 178 22 2
+place: 0.0 text 304 178 FFFFFF s / @ 304 178 10 2
+place: 0.0 text 316 178 FFFFFF s 49 @ 316 178 22 2
+place: 0.0 line 6 194 376 194
+place: 0.0 pic 20 36 222 1
+place: 0.0 text 76 200 FFFFFF s Glaive @ 76 200 70 2
+place: 0.0 text 208 200 FFFFFF s Jobless @ 208 200 82 2
+place: 0.0 text 76 222 FFFFFF s LV @ 76 222 22 2
+place: 0.0 text 146 222 FFFFFF s 3 @ 146 222 10 2
+place: 0.0 text 208 222 FFFFFF s HP @ 208 222 22 2
+place: 0.0 text 280 222 FFFFFF s 81 @ 280 222 22 2
+place: 0.0 text 304 222 FFFFFF s / @ 304 222 10 2
+place: 0.0 text 316 222 FFFFFF s 81 @ 316 222 22 2
+place: 0.0 text 208 240 FFFFFF s MP @ 208 240 22 2
+place: 0.0 text 280 240 FFFFFF s 16 @ 280 240 22 2
+place: 0.0 text 304 240 FFFFFF s / @ 304 240 10 2
+place: 0.0 text 316 240 FFFFFF s 16 @ 316 240 22 2
+place: 0.0 win 388 0 252 262
+place: 0.0 text 428 14 FFFFFF s Job @ 428 14 34 2
+place: 0.0 text 428 38 FFFFFF s Ability @ 428 38 82 2
+place: 0.0 text 428 62 FFFFFF s Item @ 428 62 46 2
+place: 0.0 text 428 86 000000 p Magic/Skills @ 428 86 142 2
+place: 0.0 text 426 84 F8F800 p Magic/Skills @ 426 84 142 2
+place: 0.0 hand 394 76
+place: 0.0 text 428 110 FFFFFF s Equipment @ 428 110 106 2
+place: 0.0 text 428 134 FFFFFF s Status @ 428 134 70 2
+place: 0.0 text 428 158 FFFFFF s Row @ 428 158 34 2
+place: 0.0 text 428 182 FFFFFF s Config @ 428 182 70 2
+place: 0.0 text 428 206 FFFFFF s Quick Save @ 428 206 118 2
+place: 0.0 text 428 230 FFFFFF s Save @ 428 230 46 2
+place: 0.0 win 388 266 252 118
+place: 0.0 text 406 302 FFFFFF s Time @ 406 302 46 2
+place: 0.0 text 574 302 FFFFFF s 0 00 @ 574 302 46 2
+place: 0.0 text 406 324 FFFFFF s Gil @ 406 324 34 2
+place: 0.0 text 610 324 FFFFFF s 0 @ 610 324 10 2
+place: 0.0 win 0 338 190 46
+place: 0.0 text 60 352 FFFFFF s Change @ 60 352 70 2
+place: 0.0 win 194 338 190 46
+place: 0.0 text 266 352 FFFFFF s Back @ 266 352 46 2
+place: 0.0 frame 7 106 48
+place: 0.0 win 0 0 384 334
+place: 0.0 pic 13 36 36 1
+place: 0.0 text 76 14 FFFFFF s Sol @ 76 14 34 2
+place: 0.0 text 208 14 FFFFFF s Jobless @ 208 14 82 2
+place: 0.0 text 76 36 FFFFFF s LV @ 76 36 22 2
+place: 0.0 text 146 36 FFFFFF s 3 @ 146 36 10 2
+place: 0.0 text 208 36 FFFFFF s HP @ 208 36 22 2
+place: 0.0 text 280 36 FFFFFF s 71 @ 280 36 22 2
+place: 0.0 text 304 36 FFFFFF s / @ 304 36 10 2
+place: 0.0 text 316 36 FFFFFF s 71 @ 316 36 22 2
+place: 0.0 text 208 54 FFFFFF s MP @ 208 54 22 2
+place: 0.0 text 280 54 FFFFFF s 21 @ 280 54 22 2
+place: 0.0 text 304 54 FFFFFF s / @ 304 54 10 2
+place: 0.0 text 316 54 FFFFFF s 21 @ 316 54 22 2
+place: 0.0 line 6 70 376 70
+place: 0.0 pic 19 36 98 1
+place: 0.0 text 76 76 FFFFFF s Diana @ 76 76 58 2
+place: 0.0 text 208 76 FFFFFF s Jobless @ 208 76 82 2
+place: 0.0 text 76 98 FFFFFF s LV @ 76 98 22 2
+place: 0.0 text 146 98 FFFFFF s 1 @ 146 98 10 2
+place: 0.0 text 208 98 FFFFFF s HP @ 208 98 22 2
+place: 0.0 text 280 98 FFFFFF s 38 @ 280 98 22 2
+place: 0.0 text 304 98 FFFFFF s / @ 304 98 10 2
+place: 0.0 text 316 98 FFFFFF s 38 @ 316 98 22 2
+place: 0.0 text 208 116 FFFFFF s MP @ 208 116 22 2
+place: 0.0 text 280 116 FFFFFF s 25 @ 280 116 22 2
+place: 0.0 text 304 116 FFFFFF s / @ 304 116 10 2
+place: 0.0 text 316 116 FFFFFF s 25 @ 316 116 22 2
+place: 0.0 line 6 132 376 132
+place: 0.0 pic 14 36 160 1
+place: 0.0 text 76 138 FFFFFF s Aigis @ 76 138 58 2
+place: 0.0 text 208 138 FFFFFF s Jobless @ 208 138 82 2
+place: 0.0 text 76 160 FFFFFF s LV @ 76 160 22 2
+place: 0.0 text 134 160 FFFFFF s 10 @ 134 160 22 2
+place: 0.0 text 208 160 FFFFFF s HP @ 208 160 22 2
+place: 0.0 text 268 160 FFFFFF s 161 @ 268 160 34 2
+place: 0.0 text 304 160 FFFFFF s / @ 304 160 10 2
+place: 0.0 text 316 160 FFFFFF s 161 @ 316 160 34 2
+place: 0.0 text 208 178 FFFFFF s MP @ 208 178 22 2
+place: 0.0 text 280 178 FFFFFF s 49 @ 280 178 22 2
+place: 0.0 text 304 178 FFFFFF s / @ 304 178 10 2
+place: 0.0 text 316 178 FFFFFF s 49 @ 316 178 22 2
+place: 0.0 line 6 194 376 194
+place: 0.0 pic 20 36 222 1
+place: 0.0 text 76 200 FFFFFF s Glaive @ 76 200 70 2
+place: 0.0 text 208 200 FFFFFF s Jobless @ 208 200 82 2
+place: 0.0 text 76 222 FFFFFF s LV @ 76 222 22 2
+place: 0.0 text 146 222 FFFFFF s 3 @ 146 222 10 2
+place: 0.0 text 208 222 FFFFFF s HP @ 208 222 22 2
+place: 0.0 text 280 222 FFFFFF s 81 @ 280 222 22 2
+place: 0.0 text 304 222 FFFFFF s / @ 304 222 10 2
+place: 0.0 text 316 222 FFFFFF s 81 @ 316 222 22 2
+place: 0.0 text 208 240 FFFFFF s MP @ 208 240 22 2
+place: 0.0 text 280 240 FFFFFF s 16 @ 280 240 22 2
+place: 0.0 text 304 240 FFFFFF s / @ 304 240 10 2
+place: 0.0 text 316 240 FFFFFF s 16 @ 316 240 22 2
+place: 0.0 win 388 0 252 262
+place: 0.0 text 428 14 FFFFFF s Job @ 428 14 34 2
+place: 0.0 text 428 38 FFFFFF s Ability @ 428 38 82 2
+place: 0.0 text 428 62 FFFFFF s Item @ 428 62 46 2
+place: 0.0 text 428 86 FFFFFF s Magic/Skills @ 428 86 142 2
+place: 0.0 text 428 110 000000 p Equipment @ 428 110 106 2
+place: 0.0 text 426 108 F8F800 p Equipment @ 426 108 106 2
+place: 0.0 hand 394 100
+place: 0.0 text 428 134 FFFFFF s Status @ 428 134 70 2
+place: 0.0 text 428 158 FFFFFF s Row @ 428 158 34 2
+place: 0.0 text 428 182 FFFFFF s Config @ 428 182 70 2
+place: 0.0 text 428 206 FFFFFF s Quick Save @ 428 206 118 2
+place: 0.0 text 428 230 FFFFFF s Save @ 428 230 46 2
+place: 0.0 win 388 266 252 118
+place: 0.0 text 406 302 FFFFFF s Time @ 406 302 46 2
+place: 0.0 text 574 302 FFFFFF s 0 00 @ 574 302 46 2
+place: 0.0 text 406 324 FFFFFF s Gil @ 406 324 34 2
+place: 0.0 text 610 324 FFFFFF s 0 @ 610 324 10 2
+place: 0.0 win 0 338 190 46
+place: 0.0 text 60 352 FFFFFF s Change @ 60 352 70 2
+place: 0.0 win 194 338 190 46
+place: 0.0 text 266 352 FFFFFF s Back @ 266 352 46 2
+place: 0.1 frame 9 106 48
+place: 0.1 win 0 0 384 334
+place: 0.1 pic 13 36 36 1
+place: 0.1 text 76 14 000000 p Sol @ 76 14 34 2
+place: 0.1 text 74 12 F8F800 p Sol @ 74 12 34 2
+place: 0.1 hand 42 4
+place: 0.1 text 208 14 FFFFFF s Jobless @ 208 14 82 2
+place: 0.1 text 76 36 FFFFFF s LV @ 76 36 22 2
+place: 0.1 text 146 36 FFFFFF s 3 @ 146 36 10 2
+place: 0.1 text 208 36 FFFFFF s HP @ 208 36 22 2
+place: 0.1 text 280 36 FFFFFF s 71 @ 280 36 22 2
+place: 0.1 text 304 36 FFFFFF s / @ 304 36 10 2
+place: 0.1 text 316 36 FFFFFF s 71 @ 316 36 22 2
+place: 0.1 text 208 54 FFFFFF s MP @ 208 54 22 2
+place: 0.1 text 280 54 FFFFFF s 21 @ 280 54 22 2
+place: 0.1 text 304 54 FFFFFF s / @ 304 54 10 2
+place: 0.1 text 316 54 FFFFFF s 21 @ 316 54 22 2
+place: 0.1 line 6 70 376 70
+place: 0.1 pic 19 36 98 1
+place: 0.1 text 76 76 FFFFFF s Diana @ 76 76 58 2
+place: 0.1 text 208 76 FFFFFF s Jobless @ 208 76 82 2
+place: 0.1 text 76 98 FFFFFF s LV @ 76 98 22 2
+place: 0.1 text 146 98 FFFFFF s 1 @ 146 98 10 2
+place: 0.1 text 208 98 FFFFFF s HP @ 208 98 22 2
+place: 0.1 text 280 98 FFFFFF s 38 @ 280 98 22 2
+place: 0.1 text 304 98 FFFFFF s / @ 304 98 10 2
+place: 0.1 text 316 98 FFFFFF s 38 @ 316 98 22 2
+place: 0.1 text 208 116 FFFFFF s MP @ 208 116 22 2
+place: 0.1 text 280 116 FFFFFF s 25 @ 280 116 22 2
+place: 0.1 text 304 116 FFFFFF s / @ 304 116 10 2
+place: 0.1 text 316 116 FFFFFF s 25 @ 316 116 22 2
+place: 0.1 line 6 132 376 132
+place: 0.1 pic 14 36 160 1
+place: 0.1 text 76 138 FFFFFF s Aigis @ 76 138 58 2
+place: 0.1 text 208 138 FFFFFF s Jobless @ 208 138 82 2
+place: 0.1 text 76 160 FFFFFF s LV @ 76 160 22 2
+place: 0.1 text 134 160 FFFFFF s 10 @ 134 160 22 2
+place: 0.1 text 208 160 FFFFFF s HP @ 208 160 22 2
+place: 0.1 text 268 160 FFFFFF s 161 @ 268 160 34 2
+place: 0.1 text 304 160 FFFFFF s / @ 304 160 10 2
+place: 0.1 text 316 160 FFFFFF s 161 @ 316 160 34 2
+place: 0.1 text 208 178 FFFFFF s MP @ 208 178 22 2
+place: 0.1 text 280 178 FFFFFF s 49 @ 280 178 22 2
+place: 0.1 text 304 178 FFFFFF s / @ 304 178 10 2
+place: 0.1 text 316 178 FFFFFF s 49 @ 316 178 22 2
+place: 0.1 line 6 194 376 194
+place: 0.1 pic 20 36 222 1
+place: 0.1 text 76 200 FFFFFF s Glaive @ 76 200 70 2
+place: 0.1 text 208 200 FFFFFF s Jobless @ 208 200 82 2
+place: 0.1 text 76 222 FFFFFF s LV @ 76 222 22 2
+place: 0.1 text 146 222 FFFFFF s 3 @ 146 222 10 2
+place: 0.1 text 208 222 FFFFFF s HP @ 208 222 22 2
+place: 0.1 text 280 222 FFFFFF s 81 @ 280 222 22 2
+place: 0.1 text 304 222 FFFFFF s / @ 304 222 10 2
+place: 0.1 text 316 222 FFFFFF s 81 @ 316 222 22 2
+place: 0.1 text 208 240 FFFFFF s MP @ 208 240 22 2
+place: 0.1 text 280 240 FFFFFF s 16 @ 280 240 22 2
+place: 0.1 text 304 240 FFFFFF s / @ 304 240 10 2
+place: 0.1 text 316 240 FFFFFF s 16 @ 316 240 22 2
+place: 0.1 win 388 0 252 262
+place: 0.1 text 428 14 FFFFFF s Job @ 428 14 34 2
+place: 0.1 text 428 38 FFFFFF s Ability @ 428 38 82 2
+place: 0.1 text 428 62 FFFFFF s Item @ 428 62 46 2
+place: 0.1 text 428 86 FFFFFF s Magic/Skills @ 428 86 142 2
+place: 0.1 text 428 110 FFFFFF s Equipment @ 428 110 106 2
+place: 0.1 text 428 134 FFFFFF s Status @ 428 134 70 2
+place: 0.1 text 428 158 FFFFFF s Row @ 428 158 34 2
+place: 0.1 text 428 182 FFFFFF s Config @ 428 182 70 2
+place: 0.1 text 428 206 FFFFFF s Quick Save @ 428 206 118 2
+place: 0.1 text 428 230 FFFFFF s Save @ 428 230 46 2
+place: 0.1 win 0 338 190 46
+place: 0.1 text 60 352 FFFFFF s Change @ 60 352 70 2
+place: 0.1 win 194 338 190 46
+place: 0.1 text 266 352 FFFFFF s Back @ 266 352 46 2
+place: 0.1 win 388 266 252 118
+place: 0.1 text 406 302 FFFFFF s Time @ 406 302 46 2
+place: 0.1 text 574 302 FFFFFF s 0:00 @ 574 302 46 2
+place: 0.1 text 406 324 FFFFFF s Gil @ 406 324 34 2
+place: 0.1 text 610 324 FFFFFF s 0 @ 610 324 10 2
+place: 5.1 frame 10 106 48
+place: 5.1 win 0 0 640 112
+place: 5.1 pic 13 36 36 1
+place: 5.1 text 76 12 FFFFFF s Sol @ 76 12 34 2
+place: 5.1 text 76 34 FFFFFF s Jobless @ 76 34 82 2
+place: 5.1 text 224 12 FFFFFF s STR @ 224 12 34 2
+place: 5.1 text 302 12 FFFFFF s 12 @ 302 12 22 2
+place: 5.1 text 224 30 FFFFFF s SPD @ 224 30 34 2
+place: 5.1 text 302 30 FFFFFF s 12 @ 302 30 22 2
+place: 5.1 text 224 48 FFFFFF s VIT @ 224 48 34 2
+place: 5.1 text 302 48 FFFFFF s 11 @ 302 48 22 2
+place: 5.1 text 224 66 FFFFFF s INT @ 224 66 34 2
+place: 5.1 text 314 66 FFFFFF s 5 @ 314 66 10 2
+place: 5.1 text 224 84 FFFFFF s MND @ 224 84 34 2
+place: 5.1 text 314 84 FFFFFF s 5 @ 314 84 10 2
+place: 5.1 text 432 12 FFFFFF s ATK @ 432 12 34 2
+place: 5.1 text 510 12 FFFFFF s 27 @ 510 12 22 2
+place: 5.1 text 432 30 FFFFFF s ACC @ 432 30 34 2
+place: 5.1 text 498 30 FFFFFF s 100 @ 498 30 34 2
+place: 5.1 text 432 48 FFFFFF s EVA @ 432 48 34 2
+place: 5.1 text 522 48 FFFFFF s 0 @ 522 48 10 2
+place: 5.1 text 432 66 FFFFFF s DEF @ 432 66 34 2
+place: 5.1 text 522 66 FFFFFF s 3 @ 522 66 10 2
+place: 5.1 text 432 84 FFFFFF s RES @ 432 84 34 2
+place: 5.1 text 522 84 FFFFFF s 2 @ 522 84 10 2
+place: 5.1 win 0 116 340 220
+place: 5.1 text 50 130 000000 p R-Hand @ 50 130 70 2
+place: 5.1 text 48 128 F8F800 p R-Hand @ 48 128 70 2
+place: 5.1 hand 16 120
+place: 5.1 text 142 130 FFFFFF s Short Sword @ 142 130 130 2
+place: 5.1 text 50 154 FFFFFF s L-Hand @ 50 154 70 2
+place: 5.1 text 50 178 FFFFFF s Head @ 50 178 46 2
+place: 5.1 text 50 202 FFFFFF s Body @ 50 202 46 2
+place: 5.1 text 142 202 FFFFFF s Leather Shirt @ 142 202 154 2
+place: 5.1 text 50 226 FFFFFF s Acc. @ 50 226 46 2
+place: 5.1 win 344 116 296 220
+place: 5.1 text 394 130 FFFFFF s Remove @ 394 130 70 2
+place: 5.1 text 412 154 FFFFFF s Iron Sword @ 412 154 118 2
+place: 5.1 text 610 154 FFFFFF s 1 @ 610 154 10 2
+place: 5.1 text 412 178 FFFFFF s Broadsword @ 412 178 118 2
+place: 5.1 text 610 178 FFFFFF s 1 @ 610 178 10 2
+place: 5.1 win 0 340 640 44
+place: 5.1 text 18 352 FFFFFF s ATK 9 @ 18 352 58 2
+place: 5.2 frame 11 106 48
+place: 5.2 win 0 0 640 112
+place: 5.2 pic 13 36 36 1
+place: 5.2 text 76 12 FFFFFF s Sol @ 76 12 34 2
+place: 5.2 text 76 34 FFFFFF s Jobless @ 76 34 82 2
+place: 5.2 text 224 12 FFFFFF s STR @ 224 12 34 2
+place: 5.2 text 302 12 FFFFFF s 12 @ 302 12 22 2
+place: 5.2 text 386 12 FFFFFF s 12 @ 386 12 22 2
+place: 5.2 text 224 30 FFFFFF s SPD @ 224 30 34 2
+place: 5.2 text 302 30 FFFFFF s 12 @ 302 30 22 2
+place: 5.2 text 386 30 FFFFFF s 12 @ 386 30 22 2
+place: 5.2 text 224 48 FFFFFF s VIT @ 224 48 34 2
+place: 5.2 text 302 48 FFFFFF s 11 @ 302 48 22 2
+place: 5.2 text 386 48 FFFFFF s 11 @ 386 48 22 2
+place: 5.2 text 224 66 FFFFFF s INT @ 224 66 34 2
+place: 5.2 text 314 66 FFFFFF s 5 @ 314 66 10 2
+place: 5.2 text 398 66 FFFFFF s 5 @ 398 66 10 2
+place: 5.2 text 224 84 FFFFFF s MND @ 224 84 34 2
+place: 5.2 text 314 84 FFFFFF s 5 @ 314 84 10 2
+place: 5.2 text 398 84 FFFFFF s 5 @ 398 84 10 2
+place: 5.2 text 432 12 FFFFFF s ATK @ 432 12 34 2
+place: 5.2 text 510 12 FFFFFF s 27 @ 510 12 22 2
+place: 5.2 text 594 12 4AFF4A s 34 @ 594 12 22 2
+place: 5.2 text 432 30 FFFFFF s ACC @ 432 30 34 2
+place: 5.2 text 498 30 FFFFFF s 100 @ 498 30 34 2
+place: 5.2 text 582 30 FFFFFF s 100 @ 582 30 34 2
+place: 5.2 text 432 48 FFFFFF s EVA @ 432 48 34 2
+place: 5.2 text 522 48 FFFFFF s 0 @ 522 48 10 2
+place: 5.2 text 606 48 FFFFFF s 0 @ 606 48 10 2
+place: 5.2 text 432 66 FFFFFF s DEF @ 432 66 34 2
+place: 5.2 text 522 66 FFFFFF s 3 @ 522 66 10 2
+place: 5.2 text 606 66 FFFFFF s 3 @ 606 66 10 2
+place: 5.2 text 432 84 FFFFFF s RES @ 432 84 34 2
+place: 5.2 text 522 84 FFFFFF s 2 @ 522 84 10 2
+place: 5.2 text 606 84 FFFFFF s 2 @ 606 84 10 2
+place: 5.2 win 0 116 340 220
+place: 5.2 text 50 130 FFFFFF s R-Hand @ 50 130 70 2
+place: 5.2 hand 16 120
+place: 5.2 text 142 130 FFFFFF s Short Sword @ 142 130 130 2
+place: 5.2 text 50 154 FFFFFF s L-Hand @ 50 154 70 2
+place: 5.2 text 50 178 FFFFFF s Head @ 50 178 46 2
+place: 5.2 text 50 202 FFFFFF s Body @ 50 202 46 2
+place: 5.2 text 142 202 FFFFFF s Leather Shirt @ 142 202 154 2
+place: 5.2 text 50 226 FFFFFF s Acc. @ 50 226 46 2
+place: 5.2 win 344 116 296 220
+place: 5.2 text 394 130 FFFFFF s Remove @ 394 130 70 2
+place: 5.2 text 412 154 000000 p Iron Sword @ 412 154 118 2
+place: 5.2 text 410 152 F8F800 p Iron Sword @ 410 152 118 2
+place: 5.2 hand 360 144
+place: 5.2 text 610 154 FFFFFF s 1 @ 610 154 10 2
+place: 5.2 text 412 178 FFFFFF s Broadsword @ 412 178 118 2
+place: 5.2 text 610 178 FFFFFF s 1 @ 610 178 10 2
+place: 5.2 win 0 340 640 44
+place: 5.2 text 18 352 FFFFFF s ATK 16 @ 18 352 70 2
+place: 5.2 frame 12 106 48
+place: 5.2 win 0 0 640 112
+place: 5.2 pic 13 36 36 1
+place: 5.2 text 76 12 FFFFFF s Sol @ 76 12 34 2
+place: 5.2 text 76 34 FFFFFF s Jobless @ 76 34 82 2
+place: 5.2 text 224 12 FFFFFF s STR @ 224 12 34 2
+place: 5.2 text 302 12 FFFFFF s 12 @ 302 12 22 2
+place: 5.2 text 386 12 FFFFFF s 12 @ 386 12 22 2
+place: 5.2 text 224 30 FFFFFF s SPD @ 224 30 34 2
+place: 5.2 text 302 30 FFFFFF s 12 @ 302 30 22 2
+place: 5.2 text 386 30 FFFFFF s 12 @ 386 30 22 2
+place: 5.2 text 224 48 FFFFFF s VIT @ 224 48 34 2
+place: 5.2 text 302 48 FFFFFF s 11 @ 302 48 22 2
+place: 5.2 text 386 48 FFFFFF s 11 @ 386 48 22 2
+place: 5.2 text 224 66 FFFFFF s INT @ 224 66 34 2
+place: 5.2 text 314 66 FFFFFF s 5 @ 314 66 10 2
+place: 5.2 text 398 66 FFFFFF s 5 @ 398 66 10 2
+place: 5.2 text 224 84 FFFFFF s MND @ 224 84 34 2
+place: 5.2 text 314 84 FFFFFF s 5 @ 314 84 10 2
+place: 5.2 text 398 84 FFFFFF s 5 @ 398 84 10 2
+place: 5.2 text 432 12 FFFFFF s ATK @ 432 12 34 2
+place: 5.2 text 510 12 FFFFFF s 27 @ 510 12 22 2
+place: 5.2 text 594 12 4AFF4A s 30 @ 594 12 22 2
+place: 5.2 text 432 30 FFFFFF s ACC @ 432 30 34 2
+place: 5.2 text 498 30 FFFFFF s 100 @ 498 30 34 2
+place: 5.2 text 582 30 FFFFFF s 100 @ 582 30 34 2
+place: 5.2 text 432 48 FFFFFF s EVA @ 432 48 34 2
+place: 5.2 text 522 48 FFFFFF s 0 @ 522 48 10 2
+place: 5.2 text 606 48 FFFFFF s 0 @ 606 48 10 2
+place: 5.2 text 432 66 FFFFFF s DEF @ 432 66 34 2
+place: 5.2 text 522 66 FFFFFF s 3 @ 522 66 10 2
+place: 5.2 text 606 66 FFFFFF s 3 @ 606 66 10 2
+place: 5.2 text 432 84 FFFFFF s RES @ 432 84 34 2
+place: 5.2 text 522 84 FFFFFF s 2 @ 522 84 10 2
+place: 5.2 text 606 84 FFFFFF s 2 @ 606 84 10 2
+place: 5.2 win 0 116 340 220
+place: 5.2 text 50 130 FFFFFF s R-Hand @ 50 130 70 2
+place: 5.2 hand 16 120
+place: 5.2 text 142 130 FFFFFF s Short Sword @ 142 130 130 2
+place: 5.2 text 50 154 FFFFFF s L-Hand @ 50 154 70 2
+place: 5.2 text 50 178 FFFFFF s Head @ 50 178 46 2
+place: 5.2 text 50 202 FFFFFF s Body @ 50 202 46 2
+place: 5.2 text 142 202 FFFFFF s Leather Shirt @ 142 202 154 2
+place: 5.2 text 50 226 FFFFFF s Acc. @ 50 226 46 2
+place: 5.2 win 344 116 296 220
+place: 5.2 text 394 130 FFFFFF s Remove @ 394 130 70 2
+place: 5.2 text 412 154 FFFFFF s Iron Sword @ 412 154 118 2
+place: 5.2 text 610 154 FFFFFF s 1 @ 610 154 10 2
+place: 5.2 text 412 178 000000 p Broadsword @ 412 178 118 2
+place: 5.2 text 410 176 F8F800 p Broadsword @ 410 176 118 2
+place: 5.2 hand 360 168
+place: 5.2 text 610 178 FFFFFF s 1 @ 610 178 10 2
+place: 5.2 win 0 340 640 44
+place: 5.2 text 18 352 FFFFFF s ATK 12 @ 18 352 70 2

@@ -1,0 +1,6 @@
+# T118 after M207: nothing open. M206's billboard finding (13 runs on the 3D world maps) was the check's (M207, summary 207):
+# CheckBillboard compared the effect's FIRST SetTransposeMatrix -- a hidden layer (MtxEfcData::Draw places a top layer at the
+# effect's position + half its canvas + its anchor key KeyFrameParam +0x98, the verified SetViewParam tween toward the anchor
+# object with the data's offset, e.g. half the chara's height) -- with the anchor record, and between two ticks the anchor key is
+# interpolated while the object is not (14:1's 2 px). Now every shown top layer is checked against its own place from the frame's
+# words: the 13 runs + 240 Hz: 73,698 billboards, 0 off; FFD_T70_CANARY=1: 1,026 of 1,026 off.

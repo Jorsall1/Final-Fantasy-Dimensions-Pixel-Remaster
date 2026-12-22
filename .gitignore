@@ -1,0 +1,8 @@
+build/
+assets/
+orig/
+dist/
+*.apk
+*.obb
+*.jar
+tools/sdk/

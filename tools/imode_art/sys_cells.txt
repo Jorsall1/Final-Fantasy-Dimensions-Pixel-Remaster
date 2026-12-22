@@ -1,0 +1,272 @@
+# sys_cells.txt -- written by tools/imode_art/sys_table.py: every picture of sysimg0_0 / sysimg1_0 and what the game draws for it.
+# <sheet> <x y w h> <name> <state> ...    (states: imode / ours = drawn from that picture; recr = from a labelled recreation of an i-mode picture; guide = Android's at the user's guide; code / none / lang = not drawn, why)
+sysimg0 161 113  30  30  0:0            imode icon_all 8 40 16 16
+sysimg0   1 209  22  22  0:1            none  a dialog button of the touch screen (back / OK / close): i-mode has none
+sysimg0  25 209  22  22  0:2            none  a dialog button of the touch screen (back / OK / close): i-mode has none
+sysimg0  49 209  22  24  0:3            none  a dialog button of the touch screen (back / OK / close): i-mode has none
+sysimg0  96   2  32  11  0:4            imode icon_all 72 0 8 6
+sysimg0 128   2  32  11  0:5            imode icon_all 88 0 8 6
+sysimg0 160   2  32  11  0:6            imode icon_all 64 0 8 6
+sysimg0 192   2  32  11  0:7            imode icon_all 80 0 8 6
+sysimg0 224   0  16  16  0:8            imode icon_all 112 0 8 8
+sysimg0 240   0  16  16  0:9            none  a hollow arrow: i-mode has the filled ones only
+sysimg0   0  16  16  16  0:10           imode icon_all 120 0 8 8
+sysimg0  16  16  16  16  0:11           none  a hollow arrow: i-mode has the filled ones only
+sysimg0  75 209  26  14  0:12           none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg0 107 209  26  14  0:13           none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg0 139 208  26  15  0:14           none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg0 171 208  26  15  0:15           none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg0 203 208  26  16  0:16           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 109 224  22   3  0:17           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 141 225  22   6  0:18           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  77 229  22   3  0:19           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0  80   8   8  0:20           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   8  80   8   8  0:21           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0  88   8   8  0:22           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   8  88   8   8  0:23           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   4  80   8   8  0:24           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   4  88   8   8  0:25           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0  84   8   8  0:26           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   8  84   8   8  0:27           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  16  80   8   8  0:28           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  24  80   8   8  0:29           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  16  88   8   8  0:30           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  24  88   8   8  0:31           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  20  80   8   8  0:32           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  20  88   8   8  0:33           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  16  84   8   8  0:34           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  24  84   8   8  0:35           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0 128  16  16  0:36           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 136 128  16  16  0:37           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0 152  16  16  0:38           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 136 152  16  16  0:39           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  16 128 120  20  0:40           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  16 148 120  20  0:41           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0 144  16   8  0:42           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 136 144  16   8  0:43           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0 168  16  16  0:44           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 136 168  16  16  0:45           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0 192  16  16  0:46           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 136 192  16  16  0:47           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  16 168 120  20  0:48           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  16 188 120  20  0:49           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   0 184  16   8  0:50           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 136 184  16   8  0:51           code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0   1   1  15  15  0:52           imode icon_all 1 1 7 7
+sysimg0  17   1  15  15  0:53           imode icon_all 9 1 7 7
+sysimg0  33   1  15  15  0:54           imode icon_all 17 1 7 7
+sysimg0  49   1  15  15  0:55           imode icon_all 24 0 8 8
+sysimg0  65   1  15  15  0:56           imode icon_all 33 2 7 6
+sysimg0  81   1  15  15  0:57           imode icon_all 41 1 6 7
+sysimg0  96  64  15  15  0:58           none  the item bag (item lists, the result's drops): i-mode draws no picture beside a plain item (j.c(): kind 0 -> b[] 0 -> no icon; M148)
+sysimg0 112  64  15  15  0:59           none  the item bag (item lists, the result's drops): i-mode draws no picture beside a plain item (j.c(): kind 0 -> b[] 0 -> no icon; M148)
+sysimg0  32  16  15  15  0:60           imode icon_all 1 9 5 6
+sysimg0  48  16  15  15  0:61           imode icon_all 1 17 5 6
+sysimg0  64  16  15  15  0:62           imode icon_all 8 8 7 7
+sysimg0  80  16  15  15  0:63           imode icon_all 8 16 7 7
+sysimg0  96  16  15  15  0:64           imode icon_all 16 8 7 8
+sysimg0 112  16  15  15  0:65           imode icon_all 16 16 7 8
+sysimg0 128  16  15  15  0:66           imode icon_all 24 8 7 8
+sysimg0 144  16  15  15  0:67           imode icon_all 24 16 7 8
+sysimg0 160  16  15  15  0:68           imode icon_all 32 8 7 8
+sysimg0 176  16  15  15  0:69           imode icon_all 32 16 7 8
+sysimg0 192  16  15  15  0:70           imode icon_all 40 8 7 8
+sysimg0 208  16  15  15  0:71           imode icon_all 40 16 7 8
+sysimg0 224  16  15  15  0:72           imode icon_all 48 8 7 7
+sysimg0 240  16  15  15  0:73           imode icon_all 48 16 7 7
+sysimg0   0  32  15  15  0:74           imode icon_all 56 8 7 8
+sysimg0  16  32  15  15  0:75           imode icon_all 56 16 7 8
+sysimg0  32  32  15  15  0:76           imode icon_all 64 8 7 7
+sysimg0  48  32  15  15  0:77           imode icon_all 64 16 7 7
+sysimg0  64  32  15  15  0:78           imode icon_all 72 8 6 7
+sysimg0  80  32  15  15  0:79           imode icon_all 72 16 6 7
+sysimg0  96  32  15  15  0:80           imode icon_all 80 8 7 8
+sysimg0 112  32  15  15  0:81           imode icon_all 80 16 7 8
+sysimg0 128  32  15  15  0:82           imode icon_all 88 8 7 8
+sysimg0 144  32  15  15  0:83           imode icon_all 88 16 7 8
+sysimg0 160  32  15  15  0:84           imode icon_all 96 8 7 8
+sysimg0 176  32  15  15  0:85           imode icon_all 96 16 7 8
+sysimg0 192  32  15  15  0:86           imode icon_all 104 8 7 8
+sysimg0 208  32  15  15  0:87           imode icon_all 104 16 7 8
+sysimg0 224  32  15  15  0:88           imode icon_all 113 9 6 6
+sysimg0 240  32  15  15  0:89           imode icon_all 113 17 6 6
+sysimg0   0  48  15  15  0:90           imode icon_all 120 8 7 8
+sysimg0  16  48  15  15  0:91           imode icon_all 120 16 7 8
+sysimg0  32  48  15  15  0:92           imode icon_all 128 8 7 8
+sysimg0  48  48  15  15  0:93           imode icon_all 128 16 7 8
+sysimg0  64  48  15  15  0:94           imode icon_all 136 8 7 8
+sysimg0  80  48  15  15  0:95           imode icon_all 136 16 7 8
+sysimg0  96  48  15  15  0:96           imode icon_all 144 8 7 8
+sysimg0 112  48  15  15  0:97           imode icon_all 144 16 7 8
+sysimg0 128  48  15  15  0:98           imode icon_all 152 8 7 8
+sysimg0 144  48  15  15  0:99           imode icon_all 152 16 7 8
+sysimg0 160  48  15  15  0:100          imode icon_all 160 8 7 8
+sysimg0 176  48  15  15  0:101          imode icon_all 160 16 7 8
+sysimg0 192  48  15  15  0:102          imode icon_all 168 8 7 8
+sysimg0 208  48  15  15  0:103          imode icon_all 168 16 7 8
+sysimg0 224  48  15  15  0:104          imode icon_all 176 9 7 7
+sysimg0 240  48  15  15  0:105          imode icon_all 176 17 7 7
+sysimg0   0  64  15  15  0:106          imode icon_all 185 9 6 6
+sysimg0  16  64  15  15  0:107          imode icon_all 185 17 6 6
+sysimg0  32  64  15  15  0:108          imode icon_all 193 9 6 6
+sysimg0  48  64  15  15  0:109          imode icon_all 193 17 6 6
+sysimg0  64  64  15  15  0:110          imode icon_all 201 9 6 6
+sysimg0  80  64  15  15  0:111          imode icon_all 201 17 6 6
+sysimg0   0  97  15  14  0:112          imode icon_all 0 24 7 7
+sysimg0  16  97  15  14  0:113          imode icon_all 8 24 7 7
+sysimg0  32  97  15  14  0:114          imode icon_all 16 24 7 7
+sysimg0  48  97  15  14  0:115          imode icon_all 24 24 7 7
+sysimg0  64  97  15  14  0:116          imode icon_all 32 24 7 7
+sysimg0  80  97  15  14  0:117          imode icon_all 40 24 7 7
+sysimg0  96  97  15  14  0:118          imode icon_all 48 24 7 7
+sysimg0 112  97  15  14  0:119          imode icon_all 56 24 7 7
+sysimg0 128  97  15  14  0:120          imode icon_all 64 24 7 7
+sysimg0 144  97  15  14  0:121          imode icon_all 72 24 7 7
+sysimg0 160  97  15  14  0:122          imode icon_all 80 24 8 7
+sysimg0 176  97  15  14  0:123          imode icon_all 88 24 7 7
+sysimg0 192  97  15  14  0:124          imode icon_all 96 24 7 7
+sysimg0 208  97  15  14  0:125          imode icon_all 104 24 7 7
+sysimg0 224  97  15  14  0:126          imode icon_all 104 32 7 7
+sysimg0 240  97  15  14  0:127          imode icon_all 112 32 7 7
+sysimg0   0 113  15  14  0:128          imode icon_all 120 32 7 7
+sysimg0  16 113  15  14  0:129          imode icon_all 128 32 7 7
+sysimg0  32 113  15  14  0:130          imode icon_all 136 32 7 7
+sysimg0  33  80   6  16  0:131          none  the equip compare's grey 'no change' arrow: i-mode's code draws icon_all (128,0) only in j.a(G,I,I,I)'s symbol table, none for no change (M148)
+sysimg0  41  80   6  16  0:132          imode icon_all 128 0 8 8
+sysimg0  49  80   6  16  0:133          imode icon_all 136 0 8 8
+sysimg0  64  80   8  16  0:134          imode icon_all 91 40 3 10
+sysimg0 129  80  30  16  0:135          imode icon_all 56 32 15 8
+sysimg0 106 115  52  10  0:136          recr  the ATB gauge's frame: btl_system (0, 64) lengthened (T117 J3), sys_atb_frame.png (make_atb_frame.py), drawn by battle_system's AtbFrame
+sysimg0 110 118  44   4  0:137          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  17  81   4   4  0:138          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  27  81   4   4  0:139          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  17  91   4   4  0:140          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  27  91   4   4  0:141          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  22  81   4   4  0:142          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  22  91   4   4  0:143          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  17  86   4   4  0:144          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0  27  86   4   4  0:145          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 176 144  15  18  0:146          imode icon_all 176 24 8 8
+sysimg0 153 145  22  22  0:147          imode icon_all 96 0 8 7
+sysimg0 153 169  22  22  0:148          imode icon_all 104 0 8 6
+sysimg0  50 113  28  14  0:149          imode icon_all 26 49 12 7
+sysimg0  88  80   8  16  0:150          imode icon_all 1 35 5 1
+sysimg0 104  80   8  16  0:151          imode icon_all 9 34 5 3
+sysimg0 120  80   8  16  0:152          imode icon_all 17 33 5 5
+sysimg0 192 112   8   8  0:153          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 248 112   8   8  0:154          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 192 160   8   8  0:155          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 248 160   8   8  0:156          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 200 112   8   8  0:157          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 200 160   8   8  0:158          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 192 120   8   8  0:159          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg0 248 120   8   8  0:160          code  a window / list frame piece: i-mode draws its windows by code (STEP 3)
+sysimg1  64  96  64  40  0:161          none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg1 192  96  64  40  0:162          none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg1   0  96  64  40  0:163          none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg1 128  96  64  40  0:164          none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg0   1 241  14  14  0:165          none  the world map's player / ship / airship marker: DrawWorldMap's map part stays exact to Android (CLAUDE.md; M148)
+sysimg0  17 241  14  14  0:166          none  the world map's player / ship / airship marker: DrawWorldMap's map part stays exact to Android (CLAUDE.md; M148)
+sysimg0  33 241  14  14  0:167          none  the world map's player / ship / airship marker: DrawWorldMap's map part stays exact to Android (CLAUDE.md; M148)
+sysimg0  49 241  15  15  0:168          imode icon_all 184 24 8 8
+sysimg0 176 168  16  24  0:169          none  i-mode has no such mark
+sysimg0 177 173  14  14  0:170          imode icon_all 144 0 8 8
+sysimg0 109 224   3   3  0:171          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0 128 224   3   3  0:172          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0  77 229   3   3  0:173          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0  96 229   3   3  0:174          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0 112 224   3   3  0:175          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0  80 229   3   3  0:176          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0 141 225   3   3  0:177          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0 160 225   3   3  0:178          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0 144 225   3   3  0:179          code  a page dot: drawn by code in i-mode (STEP 3)
+sysimg0 144  64  15  15  0:180          lang  French HP+
+sysimg0 128  64  15  15  0:181          imode icon_all 57 1 7 7
+sysimg1 193 193  62  62  0:182          none  a large logo button of the touch screen: i-mode has none
+sysimg1   0   0  15  15  1:0            imode btl_system 0 16 8 8
+sysimg1   0  16  15  15  1:1            imode btl_system 0 24 8 8
+sysimg1   0  32  15  15  1:2            imode btl_system 0 32 8 8
+sysimg1   0  48  15  15  1:3            imode btl_system 0 40 8 8
+sysimg1 164   1  24  14  1:4            imode icon_all 26 49 12 7
+sysimg1 196   1  24  14  1:5            imode icon_all 26 49 12 7
+sysimg1 228   1  24  14  1:6            imode icon_all 26 49 12 7
+sysimg1   8 176  56  16  1:7            lang  Japanese MISS (i-mode's own: btl_system 0 48 16 8)
+sysimg1  80 176  72  16  1:8            lang  Japanese STUN (i-mode's own: btl_system 48 64 32 8)
+sysimg1 160  16  32  16  1:9            imode btl_system 64 56 15 8
+sysimg1 192  16  32  16  1:10           imode btl_system 64 56 15 8
+sysimg1 224  16  32  16  1:11           imode btl_system 64 56 15 8
+sysimg1 192  32  32  16  1:12           imode btl_system 2 10 12 6
+sysimg1 224  32  32  16  1:13           imode btl_system 2 2 12 6
+sysimg1 160  48  16  16  1:14           imode btl_system 50 58 4 4
+sysimg1 176  48  16  16  1:15           imode btl_system 57 57 6 6
+sysimg1 192  48  16  16  1:16           imode btl_system 73 64 7 8
+sysimg1 208  48  16  16  1:17           imode btl_system 33 49 5 5
+sysimg1 224  48  16  16  1:18           imode btl_system 40 48 8 8
+sysimg1 240  48  16  16  1:19           imode btl_system 48 48 8 8
+sysimg1   0  64  32  32  1:20           imode btl_system 16 0 14 9
+sysimg1  32  64  16  16  1:21           imode btl_system 20 10 4 3
+sysimg1  48  64  16  16  1:22           imode btl_system 25 10 7 6
+sysimg1  64  64  16  32  1:23           imode btl_system 32 0 4 16
+sysimg1  80  64  16  32  1:24           imode btl_system 38 0 3 16
+sysimg1  96  64  16  32  1:25           imode btl_system 42 0 4 16
+sysimg1 128  64  32  32  1:26           imode btl_system 51 3 10 10
+sysimg1 160  64  32  16  1:27           imode btl_system 65 3 15 5
+sysimg1 160  80  32  16  1:28           imode btl_system 65 9 15 4
+sysimg1   0  96  32  32  1:29           none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg1  32  96  32  32  1:30           none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg1  64  96  32  32  1:31           none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg1  96  96  32  32  1:32           none  a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)
+sysimg1   8 192  56  16  1:33           ours standin 0 0 21 7
+sysimg1   8 208  56  16  1:34           lang  French / Chinese MISS / STUN
+sysimg1   8 224  56  16  1:35           lang  French / Chinese MISS / STUN
+sysimg1   8 240  56  16  1:36           lang  French / Chinese MISS / STUN
+sysimg1  80 192  72  16  1:37           ours standin 0 8 18 7
+sysimg1  80 208  72  16  1:38           lang  French / Chinese MISS / STUN
+sysimg1  80 224  72  16  1:39           lang  French / Chinese MISS / STUN
+sysimg1  80 240  72  16  1:40           lang  French / Chinese MISS / STUN
+sysimg1   0   0 112 112  2:0            none  a whole part of the sheet: no caller draws it
+sysimg1 112   0 112 112  2:1            none  a whole part of the sheet: no caller draws it
+sysimg1 224   0 112 112  2:2            none  a whole part of the sheet: no caller draws it
+sysimg1   0 112  80  80  2:3            none  a whole part of the sheet: no caller draws it
+sysimg1 161  66  30  14  3:10           imode btl_system 65 3 15 5
+sysimg1 192  64  32  32  3:11           none  an empty frame
+sysimg1 161  82  30  14  3:18           imode btl_system 65 9 15 4
+sysimg1 192  64  32  16  3:19           none  an empty frame
+sysimg1  16   0  15  15  digit 1 row 0  imode btl_system 9 16 6 8
+sysimg1  32   0  15  15  digit 2 row 0  imode btl_system 16 16 8 8
+sysimg1  48   0  15  15  digit 3 row 0  imode btl_system 24 16 8 8
+sysimg1  64   0  15  15  digit 4 row 0  imode btl_system 32 16 8 8
+sysimg1  80   0  15  15  digit 5 row 0  imode btl_system 40 16 8 8
+sysimg1  96   0  15  15  digit 6 row 0  imode btl_system 48 16 8 8
+sysimg1 112   0  15  15  digit 7 row 0  imode btl_system 56 16 8 8
+sysimg1 128   0  15  15  digit 8 row 0  imode btl_system 64 16 8 8
+sysimg1 144   0  15  15  digit 9 row 0  imode btl_system 72 16 8 8
+sysimg1  16  16  15  15  digit 1 row 1  imode btl_system 9 24 6 8
+sysimg1  32  16  15  15  digit 2 row 1  imode btl_system 16 24 8 8
+sysimg1  48  16  15  15  digit 3 row 1  imode btl_system 24 24 8 8
+sysimg1  64  16  15  15  digit 4 row 1  imode btl_system 32 24 8 8
+sysimg1  80  16  15  15  digit 5 row 1  imode btl_system 40 24 8 8
+sysimg1  96  16  15  15  digit 6 row 1  imode btl_system 48 24 8 8
+sysimg1 112  16  15  15  digit 7 row 1  imode btl_system 56 24 8 8
+sysimg1 128  16  15  15  digit 8 row 1  imode btl_system 64 24 8 8
+sysimg1 144  16  15  15  digit 9 row 1  imode btl_system 72 24 8 8
+sysimg1  16  32  15  15  digit 1 row 2  imode btl_system 9 32 6 8
+sysimg1  32  32  15  15  digit 2 row 2  imode btl_system 16 32 8 8
+sysimg1  48  32  15  15  digit 3 row 2  imode btl_system 24 32 8 8
+sysimg1  64  32  15  15  digit 4 row 2  imode btl_system 32 32 8 8
+sysimg1  80  32  15  15  digit 5 row 2  imode btl_system 40 32 8 8
+sysimg1  96  32  15  15  digit 6 row 2  imode btl_system 48 32 8 8
+sysimg1 112  32  15  15  digit 7 row 2  imode btl_system 56 32 8 8
+sysimg1 128  32  15  15  digit 8 row 2  imode btl_system 64 32 8 8
+sysimg1 144  32  15  15  digit 9 row 2  imode btl_system 72 32 8 8
+sysimg1  16  48  15  15  digit 1 row 3  imode btl_system 9 40 6 8
+sysimg1  32  48  15  15  digit 2 row 3  imode btl_system 16 40 8 8
+sysimg1  48  48  15  15  digit 3 row 3  imode btl_system 24 40 8 8
+sysimg1  64  48  15  15  digit 4 row 3  imode btl_system 32 40 8 8
+sysimg1  80  48  15  15  digit 5 row 3  imode btl_system 40 40 8 8
+sysimg1  96  48  15  15  digit 6 row 3  imode btl_system 48 40 8 8
+sysimg1 112  48  15  15  digit 7 row 3  imode btl_system 56 40 8 8
+sysimg1 128  48  15  15  digit 8 row 3  imode btl_system 64 40 8 8
+sysimg1 144  48  15  15  digit 9 row 3  imode btl_system 72 40 8 8
+sysimg1   8 160  56  16  MISS Korean    lang  Korean MISS
+sysimg1  80 160  72  16  STUN Korean    lang  Korean STUN

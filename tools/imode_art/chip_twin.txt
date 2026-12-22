@@ -1,0 +1,18 @@
+# chip_meet.py TWIN (Milestone 209, PHASE2.md T147): whole chips over TWIN_OFF whose own ground (where their see-through twin has nothing) is not the plain ground
+# beside them, and why each stays. WALL: no thing on a ground: the twin is a piece of the same wall / arch / edge, the "ground" is the wall's own drawing.
+# IMODE: i-mode's own map picture shows the chip so (chip_proof.txt). INSIDE: the twin itself covers the cell's ground; composing it over the plain chip is further
+# from Android (chip_search/sets.py COMPOSE tried: 2_x:126 32 -> 96 / 24 -> 37 off). Fixed in Milestone 209 (sets.py COMPOSE): 15_0:197, 15_1:197, 15_1:199,
+# 54_0:212, 35_0:212, 63_1:30; in Milestone 210 (T149, the user's request over i-mode's map picture): 13_0:197.
+30_0:66 WALL the cornice over the arch (5:601); its twin 121 is the cornice's other end
+30_0:65 WALL the cornice over the arch (5:601)
+30_0:67 WALL the cornice over the arch (8:1800)
+5_2:65 WALL the cornice (0:450)
+19_0:75 WALL the bed's head against the wooden wall (0:501)
+23_0:181 WALL the pillar's foot (0:603)
+13_0:231 WALL the roof's eave (0:500)
+2_2:209 WALL the brick wall between two windows (8:610)
+51_0:237 WALL the altar's middle (15:400)
+51_2:116 WALL the window in the wall (7:380)
+63_0:42 INSIDE the flowers on the stone floor of 12:1103 / 12:401: the grass in the corners is the twin 31's own (it is the whole cell but 6 px)
+2_0:126 INSIDE the pink flowers on the grass (0:800): the twin 127 covers 207 of 256 pixels; composing is further from Android
+2_2:126 INSIDE the same in 0:802's red grass

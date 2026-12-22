@@ -1,0 +1,10 @@
+# chip_odd.txt (odd_frames.py --fix writes it, T151): the animated chips whose odd frame stays: sheet, chip, why (moves = i-mode's own motion), kinds, share
+mc38_1 3 moves moves:III 0.917
+mc38_1 35 moves moves:III 0.962 i-mode's river rows flowing
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 3 moves moves:III 0.917
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 9 moves moves:III 0.342
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 35 moves moves:III 0.962 i-mode's river rows flowing
+mc52_1 12 moves moves:III 0.536 the waterfall under the wall
+mc69_0 112 moves moves:III 0.403 the blue fire in its brazier
+mc69_0 131 moves moves:III 0.471 the blue fire in its brazier (its side)
+mc76_1 105 moves moves:III 0.466

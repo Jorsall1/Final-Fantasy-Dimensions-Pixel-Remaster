@@ -1,0 +1,12 @@
+// ffd_win.rc -- Windows resources for ffd.exe: the application icon
+// (assets/icon/ffd.ico: the i-mode game's own 48 x 48 application icon, the crystal with the two
+// heroes, unedited; sizes 48 / 96 / 144 / 192 / 240 = whole-number nearest scales only. User 2026-12-17;
+// the old logo icon is kept in build/scratch/icon_old/). Explorer shows the first icon resource, and SDL2 registers it
+// as the window / taskbar icon (SDL_RegisterApp: ExtractIconEx index 0).
+//
+// This software may be modified and distributed under the terms of the MIT license.
+
+1 ICON "../../assets/icon/ffd.ico"
+// The narrow file calls (fopen, std::filesystem) take UTF-8, as SDL's paths are: the game runs from a folder with any name
+// (2026-12-21: a user folder with an accented letter could not open main.obb). Windows 10 1903 and later.
+1 24 "ffd_win.manifest"

@@ -1,0 +1,15 @@
+# place_moved.txt -- the places the i-mode look moved (PHASE2.md section 3: "Positions move only where ... a text would be cut off or overlap (the smallest
+# move that cures it, listed)"). check_place.py compare applies these to the places before; every line must match at least one place.
+#   <pages> text <x0> <x1> <y0> <y1> => <dx> <dy> [every <step> <count>]   texts whose old top left (x, y) lies in the box move by dx, dy
+#   <pages> win <x> <y> <w> <h> => <x> <y> <w> <h> [every <step> <count>]  a window's new place
+# "every": the same for <count> rows <step> apart (y). Places relative to the page's origin, layout pixels (one i-mode pixel = 2).
+
+# Milestone 151 (T26): the top page is redrawn by THE T26 STYLE; its places are place_before_*.txt's 0.x lines, written from the new
+# drawing (the user's rule, PHASE2.md T26) and guarded by check_t26.py against T26's numbers; M138's moves of that page are gone.
+
+# (Milestone 166's head-window move 176 -> 188 is gone: M169 (T60 / T48) wrote the before files from the new drawing again -- the job
+#  column 104, the "/" columns, the place window and Back; guarded by check_t26.py / check_pages.py / check_textroom.py's gap and slash.)
+
+# (Milestone 180's Equipment move (the parts' item names 4 i-mode px left) is gone: M181 (T103 / T106 / T76) wrote the before files from the new
+#  drawing again -- the Item page's commands and bag, Status's and the formation's windows without the key hints, the Equipment list's 8-row
+#  view; guarded by check_pages.py / check_textroom.py / check_t76.py.)

@@ -1,0 +1,45 @@
+# T118's sample (block t118): "<scenario> <map> <state>" rows of appear.py's plan -- one map per movement pattern per scenario (1 steps
+# in place, 2 random walk, 3 the scenario-1/2 map 1203's own), scenario 11's airship deck 11:500 with its heroes, map 12:1698 (the orb's
+# map) -- M203: 12:1698, 7:395 and 11:2113 wait for their open place findings (summary 203, FIRST in M204) --, 0:2621 (M203's find: a walker under the battle pause), 0:2010 (the hidden charas: canary hidden), 0:1012 (chests: a part above
+# the feet), 0:2603 (a drifting layer), 0:2300 (forest cuts, T64)
+# M206 (the open list's families, each closed in M206): 12:1698 / 7:395 / 11:2113 back; 5:801 (i-mode's own rock block 18), 11:2642 (the
+# whirl's MOVED place), 14:1101 (a turned part), 9:450 (the looping layer's wrap + two jumpers crossing), 7:100 (a scene cut),
+# 8:1110 (a chara coming in while it walks), 6:1001 (two events' same picture on one cell)
+0 9999 0
+0 2300 0
+0 2621 0
+0 2010 0
+0 1012 1
+0 2603 0
+1 500 0
+1 1203 0
+2 1203 0
+3 1000 0
+3 105 0
+4 400 0
+4 200 0
+5 701 0
+5 300 0
+6 1601 0
+6 1615 0
+7 340 0
+8 606 0
+8 600 0
+9 301 0
+10 300 0
+10 500 0
+11 500 0
+11 2115 0
+12 1800 0
+14 700 0
+15 200 0
+12 1698 0
+7 395 2
+11 2113 1
+5 801 0
+11 2642 2
+14 1101 0
+9 450 0
+7 100 0
+8 1110 0
+6 1001 1

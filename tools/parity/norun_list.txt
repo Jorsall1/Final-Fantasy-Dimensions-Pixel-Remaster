@@ -1,0 +1,421 @@
+0 300 5 line 27: formation 150 flags 2 -> CANNOT RUN (losing: no game over)
+0 902 10 line 44: formation 151 flags 0 -> CANNOT RUN
+0 1009 0 line 170: formation 152 flags 2 -> CANNOT RUN (losing: no game over)
+0 2010 13 line 110: formation 153 flags 0 -> CANNOT RUN
+0 2500 6 line 3: formation 156 flags 0 -> CANNOT RUN
+0 2500 7 line 3: formation 156 flags 0 -> CANNOT RUN
+0 2500 18 line 3: formation 156 flags 0 -> CANNOT RUN
+0 2501 3 line 3: formation 159 flags 0 -> CANNOT RUN
+0 2504 7 line 5: formation 160 flags 0 -> CANNOT RUN
+0 2504 7 line 9: formation 161 flags 0 -> CANNOT RUN
+0 2504 7 line 13: formation 162 flags 0 -> CANNOT RUN
+0 2504 7 line 17: formation 166 flags 0 -> CANNOT RUN
+0 2504 7 line 21: formation 167 flags 0 -> CANNOT RUN
+0 2504 7 line 25: formation 121 flags 0 -> CANNOT RUN
+0 2504 8 line 5: formation 160 flags 0 -> CANNOT RUN
+0 2504 8 line 9: formation 161 flags 0 -> CANNOT RUN
+0 2504 8 line 13: formation 162 flags 0 -> CANNOT RUN
+0 2504 8 line 17: formation 163 flags 0 -> CANNOT RUN
+0 2504 8 line 21: formation 165 flags 0 -> CANNOT RUN
+0 2504 8 line 25: formation 167 flags 0 -> CANNOT RUN
+0 2504 9 line 5: formation 160 flags 0 -> CANNOT RUN
+0 2504 9 line 9: formation 162 flags 0 -> CANNOT RUN
+0 2504 9 line 13: formation 163 flags 0 -> CANNOT RUN
+0 2504 9 line 17: formation 164 flags 0 -> CANNOT RUN
+0 2504 9 line 21: formation 165 flags 0 -> CANNOT RUN
+0 2504 9 line 25: formation 168 flags 0 -> CANNOT RUN
+0 2512 6 line 5: formation 160 flags 0 -> CANNOT RUN
+0 2512 6 line 9: formation 161 flags 0 -> CANNOT RUN
+0 2512 6 line 13: formation 162 flags 0 -> CANNOT RUN
+0 2512 6 line 17: formation 163 flags 0 -> CANNOT RUN
+0 2512 6 line 21: formation 165 flags 0 -> CANNOT RUN
+0 2512 6 line 25: formation 167 flags 0 -> CANNOT RUN
+0 2512 7 line 5: formation 160 flags 0 -> CANNOT RUN
+0 2512 7 line 9: formation 161 flags 0 -> CANNOT RUN
+0 2512 7 line 13: formation 162 flags 0 -> CANNOT RUN
+0 2512 7 line 17: formation 163 flags 0 -> CANNOT RUN
+0 2512 7 line 21: formation 165 flags 0 -> CANNOT RUN
+0 2512 7 line 25: formation 167 flags 0 -> CANNOT RUN
+0 2512 8 line 5: formation 160 flags 0 -> CANNOT RUN
+0 2512 8 line 9: formation 162 flags 0 -> CANNOT RUN
+0 2512 8 line 13: formation 163 flags 0 -> CANNOT RUN
+0 2512 8 line 17: formation 164 flags 0 -> CANNOT RUN
+0 2512 8 line 21: formation 165 flags 0 -> CANNOT RUN
+0 2512 8 line 25: formation 168 flags 0 -> CANNOT RUN
+0 2512 9 line 5: formation 160 flags 0 -> CANNOT RUN
+0 2512 9 line 9: formation 161 flags 0 -> CANNOT RUN
+0 2512 9 line 13: formation 162 flags 0 -> CANNOT RUN
+0 2512 9 line 17: formation 166 flags 0 -> CANNOT RUN
+0 2512 9 line 21: formation 167 flags 0 -> CANNOT RUN
+0 2512 9 line 25: formation 121 flags 0 -> CANNOT RUN
+0 2601 1 line 87: formation 144 flags 0 -> CANNOT RUN
+0 2603 11 line 68: formation 155 flags 0 -> CANNOT RUN
+0 2603 14 line 23: formation 141 flags 0 -> CANNOT RUN
+0 2603 21 line 24: formation 154 flags 0 -> CANNOT RUN
+0 2603 29 line 58: formation 143 flags 0 -> CANNOT RUN
+0 2603 30 line 62: formation 145 flags 0 -> CANNOT RUN
+0 2604 8 line 38: formation 144 flags 0 -> CANNOT RUN
+0 2605 8 line 44: formation 144 flags 0 -> CANNOT RUN
+0 2605 12 line 39: formation 144 flags 0 -> CANNOT RUN
+0 2606 6 line 44: formation 144 flags 0 -> CANNOT RUN
+0 2609 5 line 26: formation 146 flags 0 -> CANNOT RUN
+0 2614 2 line 17: formation 144 flags 0 -> CANNOT RUN
+0 2614 3 line 17: formation 140 flags 0 -> CANNOT RUN
+0 2615 2 line 18: formation 145 flags 0 -> CANNOT RUN
+0 2615 4 line 18: formation 140 flags 0 -> CANNOT RUN
+0 2617 3 line 18: formation 140 flags 0 -> CANNOT RUN
+0 2620 3 line 18: formation 144 flags 0 -> CANNOT RUN
+0 2620 6 line 18: formation 145 flags 0 -> CANNOT RUN
+0 2620 7 line 18: formation 140 flags 0 -> CANNOT RUN
+0 2621 2 line 18: formation 144 flags 0 -> CANNOT RUN
+0 2621 8 line 18: formation 140 flags 0 -> CANNOT RUN
+0 2621 9 line 18: formation 145 flags 0 -> CANNOT RUN
+0 2625 3 line 2: formation 158 flags 0 -> CANNOT RUN
+0 2625 4 line 15: formation 145 flags 0 -> CANNOT RUN
+0 3002 6 line 3: formation 189 flags 0 -> CANNOT RUN
+0 10000 259 line 38: formation ? flags ? -> ?
+0 10000 262 line 64: formation ? flags ? -> ?
+1 405 1 line 41: formation 50 flags 0 -> CANNOT RUN
+1 600 13 line 88: formation 90 flags 0 -> CANNOT RUN
+1 800 3 line 3: formation 64 flags 0 -> CANNOT RUN
+1 805 9 line 129: formation 65 flags 0 -> CANNOT RUN
+1 1012 3 line 98: formation 93 flags 0 -> CANNOT RUN
+1 1012 21 line 180: formation 92 flags 0 -> CANNOT RUN
+1 1012 24 line 246: formation 91 flags 0 -> CANNOT RUN
+1 1303 7 line 130: formation 94 flags 0 -> CANNOT RUN
+1 1303 30 line 4: formation 94 flags 0 -> CANNOT RUN
+1 10000 259 line 38: formation ? flags ? -> ?
+1 10000 262 line 64: formation ? flags ? -> ?
+2 405 1 line 41: formation 50 flags 0 -> CANNOT RUN
+2 600 13 line 88: formation 90 flags 0 -> CANNOT RUN
+2 800 3 line 3: formation 64 flags 0 -> CANNOT RUN
+2 805 9 line 130: formation 65 flags 0 -> CANNOT RUN
+2 850 3 line 3: formation 64 flags 0 -> CANNOT RUN
+2 855 9 line 116: formation 65 flags 0 -> CANNOT RUN
+2 1012 3 line 98: formation 93 flags 0 -> CANNOT RUN
+2 1012 21 line 185: formation 92 flags 0 -> CANNOT RUN
+2 1012 24 line 246: formation 91 flags 0 -> CANNOT RUN
+2 1062 3 line 98: formation 93 flags 0 -> CANNOT RUN
+2 1062 21 line 180: formation 92 flags 0 -> CANNOT RUN
+2 1062 23 line 246: formation 91 flags 0 -> CANNOT RUN
+2 1303 7 line 130: formation 94 flags 0 -> CANNOT RUN
+2 1303 30 line 4: formation 94 flags 0 -> CANNOT RUN
+2 1403 8 line 3: formation 140 flags 0 -> CANNOT RUN
+2 10000 259 line 38: formation ? flags ? -> ?
+2 10000 262 line 64: formation ? flags ? -> ?
+3 3 6 line 9: formation 5 flags 0 -> CANNOT RUN
+3 101 5 line 4: formation 62 flags 0 -> CANNOT RUN
+3 105 13 line 7: formation 180 flags 0 -> CANNOT RUN
+3 105 13 line 11: formation 183 flags 0 -> CANNOT RUN
+3 105 13 line 15: formation 184 flags 0 -> CANNOT RUN
+3 105 13 line 20: formation 187 flags 1 -> can run
+3 105 14 line 7: formation 180 flags 0 -> CANNOT RUN
+3 105 14 line 11: formation 183 flags 0 -> CANNOT RUN
+3 105 14 line 15: formation 184 flags 0 -> CANNOT RUN
+3 105 14 line 20: formation 187 flags 1 -> can run
+3 105 15 line 7: formation 180 flags 0 -> CANNOT RUN
+3 105 15 line 11: formation 183 flags 0 -> CANNOT RUN
+3 105 15 line 15: formation 184 flags 0 -> CANNOT RUN
+3 105 15 line 20: formation 187 flags 1 -> can run
+3 105 16 line 7: formation 180 flags 0 -> CANNOT RUN
+3 105 16 line 11: formation 183 flags 0 -> CANNOT RUN
+3 105 16 line 15: formation 184 flags 0 -> CANNOT RUN
+3 105 16 line 20: formation 187 flags 1 -> can run
+3 105 17 line 7: formation 180 flags 0 -> CANNOT RUN
+3 105 17 line 11: formation 183 flags 0 -> CANNOT RUN
+3 105 17 line 15: formation 184 flags 0 -> CANNOT RUN
+3 105 17 line 20: formation 187 flags 1 -> can run
+3 155 13 line 10: formation 180 flags 0 -> CANNOT RUN
+3 155 13 line 17: formation 183 flags 0 -> CANNOT RUN
+3 155 13 line 24: formation 184 flags 0 -> CANNOT RUN
+3 155 13 line 32: formation 187 flags 1 -> can run
+3 155 14 line 10: formation 180 flags 0 -> CANNOT RUN
+3 155 14 line 17: formation 183 flags 0 -> CANNOT RUN
+3 155 14 line 24: formation 184 flags 0 -> CANNOT RUN
+3 155 14 line 32: formation 187 flags 1 -> can run
+3 155 15 line 10: formation 180 flags 0 -> CANNOT RUN
+3 155 15 line 17: formation 183 flags 0 -> CANNOT RUN
+3 155 15 line 24: formation 184 flags 0 -> CANNOT RUN
+3 155 15 line 32: formation 187 flags 1 -> can run
+3 155 16 line 10: formation 180 flags 0 -> CANNOT RUN
+3 155 16 line 17: formation 183 flags 0 -> CANNOT RUN
+3 155 16 line 24: formation 184 flags 0 -> CANNOT RUN
+3 155 16 line 32: formation 187 flags 1 -> can run
+3 155 17 line 10: formation 180 flags 0 -> CANNOT RUN
+3 155 17 line 17: formation 183 flags 0 -> CANNOT RUN
+3 155 17 line 24: formation 184 flags 0 -> CANNOT RUN
+3 155 17 line 32: formation 187 flags 1 -> can run
+3 1000 14 line 58: formation 83 flags 0 -> CANNOT RUN
+3 1000 27 line 8: formation 83 flags 0 -> CANNOT RUN
+3 1204 4 line 33: formation 100 flags 0 -> CANNOT RUN
+3 1305 11 line 3: formation 116 flags 0 -> CANNOT RUN
+3 1315 3 line 3: formation 117 flags 0 -> CANNOT RUN
+3 1327 16 line 250: formation 115 flags 0 -> CANNOT RUN
+3 1327 19 line 277: formation 113 flags 0 -> CANNOT RUN
+3 1327 28 line 23: formation 114 flags 0 -> CANNOT RUN
+3 1603 9 line 3: formation 159 flags 0 -> CANNOT RUN
+3 10000 259 line 38: formation ? flags ? -> ?
+3 10000 262 line 64: formation ? flags ? -> ?
+4 2 23 line 6: formation 185 flags 0 -> CANNOT RUN
+4 209 0 line 114: formation 149 flags 0 -> CANNOT RUN
+4 302 3 line 19: formation 42 flags 0 -> CANNOT RUN
+4 302 5 line 19: formation 42 flags 0 -> CANNOT RUN
+4 302 7 line 19: formation 42 flags 0 -> CANNOT RUN
+4 302 8 line 19: formation 42 flags 0 -> CANNOT RUN
+4 524 2 line 68: formation 42 flags 0 -> CANNOT RUN
+4 524 11 line 43: formation 43 flags 0 -> CANNOT RUN
+4 608 3 line 90: formation 150 flags 0 -> CANNOT RUN
+4 801 15 line 109: formation 88 flags 0 -> CANNOT RUN
+4 910 5 line 80: formation 118 flags 0 -> CANNOT RUN
+4 910 15 line 7: formation 118 flags 0 -> CANNOT RUN
+4 1002 4 line 3: formation 147 flags 0 -> CANNOT RUN
+4 1004 3 line 3: formation 147 flags 0 -> CANNOT RUN
+4 1007 3 line 3: formation 147 flags 0 -> CANNOT RUN
+4 1010 3 line 3: formation 147 flags 0 -> CANNOT RUN
+4 1015 11 line 42: formation 148 flags 0 -> CANNOT RUN
+4 10000 259 line 38: formation ? flags ? -> ?
+4 10000 262 line 64: formation ? flags ? -> ?
+5 403 4 line 4: formation 40 flags 0 -> CANNOT RUN
+5 603 10 line 43: formation 70 flags 0 -> CANNOT RUN
+5 605 8 line 38: formation 71 flags 0 -> CANNOT RUN
+5 701 6 line 8: formation 196 flags 0 -> CANNOT RUN
+5 802 7 line 5: formation 190 flags 0 -> CANNOT RUN
+5 802 7 line 9: formation 191 flags 0 -> CANNOT RUN
+5 802 7 line 13: formation 192 flags 0 -> CANNOT RUN
+5 802 7 line 17: formation 193 flags 0 -> CANNOT RUN
+5 802 7 line 21: formation 194 flags 0 -> CANNOT RUN
+5 802 8 line 5: formation 190 flags 0 -> CANNOT RUN
+5 802 8 line 9: formation 191 flags 0 -> CANNOT RUN
+5 802 8 line 13: formation 192 flags 0 -> CANNOT RUN
+5 802 8 line 17: formation 193 flags 0 -> CANNOT RUN
+5 802 8 line 21: formation 194 flags 0 -> CANNOT RUN
+5 802 9 line 5: formation 190 flags 0 -> CANNOT RUN
+5 802 9 line 9: formation 191 flags 0 -> CANNOT RUN
+5 802 9 line 13: formation 192 flags 0 -> CANNOT RUN
+5 802 9 line 17: formation 193 flags 0 -> CANNOT RUN
+5 802 9 line 21: formation 194 flags 0 -> CANNOT RUN
+5 802 10 line 5: formation 190 flags 0 -> CANNOT RUN
+5 802 10 line 9: formation 191 flags 0 -> CANNOT RUN
+5 802 10 line 13: formation 192 flags 0 -> CANNOT RUN
+5 802 10 line 17: formation 193 flags 0 -> CANNOT RUN
+5 802 10 line 21: formation 194 flags 0 -> CANNOT RUN
+5 802 11 line 5: formation 190 flags 0 -> CANNOT RUN
+5 802 11 line 9: formation 191 flags 0 -> CANNOT RUN
+5 802 11 line 13: formation 192 flags 0 -> CANNOT RUN
+5 802 11 line 17: formation 193 flags 0 -> CANNOT RUN
+5 802 11 line 21: formation 194 flags 0 -> CANNOT RUN
+5 802 12 line 5: formation 190 flags 0 -> CANNOT RUN
+5 802 12 line 9: formation 191 flags 0 -> CANNOT RUN
+5 802 12 line 13: formation 192 flags 0 -> CANNOT RUN
+5 802 12 line 17: formation 193 flags 0 -> CANNOT RUN
+5 802 12 line 21: formation 194 flags 0 -> CANNOT RUN
+5 802 13 line 5: formation 190 flags 0 -> CANNOT RUN
+5 802 13 line 9: formation 191 flags 0 -> CANNOT RUN
+5 802 13 line 13: formation 192 flags 0 -> CANNOT RUN
+5 802 13 line 17: formation 193 flags 0 -> CANNOT RUN
+5 802 13 line 21: formation 194 flags 0 -> CANNOT RUN
+5 806 11 line 5: formation 190 flags 0 -> CANNOT RUN
+5 806 11 line 9: formation 191 flags 0 -> CANNOT RUN
+5 806 11 line 13: formation 192 flags 0 -> CANNOT RUN
+5 806 11 line 17: formation 193 flags 0 -> CANNOT RUN
+5 806 11 line 21: formation 194 flags 0 -> CANNOT RUN
+5 806 12 line 5: formation 190 flags 0 -> CANNOT RUN
+5 806 12 line 9: formation 191 flags 0 -> CANNOT RUN
+5 806 12 line 13: formation 192 flags 0 -> CANNOT RUN
+5 806 12 line 17: formation 193 flags 0 -> CANNOT RUN
+5 806 12 line 21: formation 194 flags 0 -> CANNOT RUN
+5 806 13 line 5: formation 190 flags 0 -> CANNOT RUN
+5 806 13 line 9: formation 191 flags 0 -> CANNOT RUN
+5 806 13 line 13: formation 192 flags 0 -> CANNOT RUN
+5 806 13 line 17: formation 193 flags 0 -> CANNOT RUN
+5 806 13 line 21: formation 194 flags 0 -> CANNOT RUN
+5 806 14 line 5: formation 190 flags 0 -> CANNOT RUN
+5 806 14 line 9: formation 191 flags 0 -> CANNOT RUN
+5 806 14 line 13: formation 192 flags 0 -> CANNOT RUN
+5 806 14 line 17: formation 193 flags 0 -> CANNOT RUN
+5 806 14 line 21: formation 194 flags 0 -> CANNOT RUN
+5 806 15 line 5: formation 190 flags 0 -> CANNOT RUN
+5 806 15 line 9: formation 191 flags 0 -> CANNOT RUN
+5 806 15 line 13: formation 192 flags 0 -> CANNOT RUN
+5 806 15 line 17: formation 193 flags 0 -> CANNOT RUN
+5 806 15 line 21: formation 194 flags 0 -> CANNOT RUN
+5 806 16 line 5: formation 190 flags 0 -> CANNOT RUN
+5 806 16 line 9: formation 191 flags 0 -> CANNOT RUN
+5 806 16 line 13: formation 192 flags 0 -> CANNOT RUN
+5 806 16 line 17: formation 193 flags 0 -> CANNOT RUN
+5 806 16 line 21: formation 194 flags 0 -> CANNOT RUN
+5 806 17 line 5: formation 190 flags 0 -> CANNOT RUN
+5 806 17 line 9: formation 191 flags 0 -> CANNOT RUN
+5 806 17 line 13: formation 192 flags 0 -> CANNOT RUN
+5 806 17 line 17: formation 193 flags 0 -> CANNOT RUN
+5 806 17 line 21: formation 194 flags 0 -> CANNOT RUN
+5 806 18 line 5: formation 190 flags 0 -> CANNOT RUN
+5 806 18 line 9: formation 191 flags 0 -> CANNOT RUN
+5 806 18 line 13: formation 192 flags 0 -> CANNOT RUN
+5 806 18 line 17: formation 193 flags 0 -> CANNOT RUN
+5 806 18 line 21: formation 194 flags 0 -> CANNOT RUN
+5 808 2 line 34: formation 195 flags 0 -> CANNOT RUN
+5 813 11 line 96: formation 200 flags 0 -> CANNOT RUN
+5 813 15 line 47: formation 201 flags 0 -> CANNOT RUN
+5 909 2 line 83: formation 147 flags 0 -> CANNOT RUN
+5 909 15 line 12: formation 147 flags 0 -> CANNOT RUN
+5 2002 13 line 5: formation ? flags 0 -> CANNOT RUN
+5 2002 13 line 8: formation 215 flags 0 -> CANNOT RUN
+5 2004 13 line 5: formation ? flags 0 -> CANNOT RUN
+5 2004 13 line 8: formation 225 flags 0 -> CANNOT RUN
+5 2005 13 line 5: formation ? flags 0 -> CANNOT RUN
+5 2005 13 line 8: formation 235 flags 0 -> CANNOT RUN
+5 2006 13 line 5: formation ? flags 0 -> CANNOT RUN
+5 2006 13 line 8: formation 245 flags 0 -> CANNOT RUN
+5 2020 5 line 3: formation 202 flags 0 -> CANNOT RUN
+5 10000 259 line 38: formation ? flags ? -> ?
+5 10000 262 line 64: formation ? flags ? -> ?
+6 606 6 line 9: formation 23 flags 0 -> CANNOT RUN
+6 606 9 line 9: formation 23 flags 0 -> CANNOT RUN
+6 1005 3 line 66: formation 80 flags 0 -> CANNOT RUN
+6 1005 14 line 13: formation 70 flags 0 -> CANNOT RUN
+6 1102 1 line 57: formation 96 flags 0 -> CANNOT RUN
+6 1125 11 line 191: formation 120 flags 0 -> CANNOT RUN
+6 1125 12 line 33: formation 121 flags 0 -> CANNOT RUN
+6 1125 13 line 68: formation 122 flags 0 -> CANNOT RUN
+6 1125 14 line 82: formation 123 flags 0 -> CANNOT RUN
+6 1503 4 line 60: formation 213 flags 0 -> CANNOT RUN
+6 1503 21 line 3: formation 213 flags 0 -> CANNOT RUN
+6 1513 4 line 60: formation 213 flags 0 -> CANNOT RUN
+6 1513 21 line 3: formation 213 flags 0 -> CANNOT RUN
+6 1601 33 line 29: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+6 1601 35 line 23: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+6 1601 36 line 23: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+6 1611 33 line 29: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+6 1611 35 line 23: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+6 1611 36 line 23: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+6 2020 2 line 2: formation 260 flags 0 -> CANNOT RUN
+6 10000 259 line 38: formation ? flags ? -> ?
+6 10000 262 line 64: formation ? flags ? -> ?
+7 253 7 line 69: formation 157 flags 0 -> CANNOT RUN
+7 340 19 line 2: formation 1 flags 0 -> CANNOT RUN
+7 340 20 line 2: formation 1 flags 0 -> CANNOT RUN
+7 340 21 line 2: formation 1 flags 0 -> CANNOT RUN
+7 503 4 line 4: formation 150 flags 0 -> CANNOT RUN
+7 505 12 line 31: formation 151 flags 0 -> CANNOT RUN
+7 505 13 line 18: formation 152 flags 0 -> CANNOT RUN
+7 506 10 line 25: formation 153 flags 0 -> CANNOT RUN
+7 507 11 line 41: formation 154 flags 0 -> CANNOT RUN
+7 609 11 line 74: formation 149 flags 0 -> CANNOT RUN
+7 720 9 line 113: formation 155 flags 0 -> CANNOT RUN
+7 1001 7 line 55: formation 156 flags 0 -> CANNOT RUN
+7 1101 1 line 2: formation ? flags 1 -> can run
+7 1102 1 line 2: formation ? flags 1 -> can run
+7 1103 1 line 2: formation ? flags 1 -> can run
+7 1104 1 line 2: formation ? flags 1 -> can run
+7 1105 2 line 4: formation 158 flags 0 -> CANNOT RUN
+7 10000 259 line 38: formation ? flags ? -> ?
+7 10000 262 line 64: formation ? flags ? -> ?
+8 708 8 line 50: formation 150 flags 0 -> CANNOT RUN
+8 1110 21 line 25: formation 151 flags 0 -> CANNOT RUN
+8 1124 2 line 2: formation 155 flags 0 -> CANNOT RUN
+8 1130 12 line 82: formation 152 flags 2 -> CANNOT RUN (losing: no game over)
+8 1130 13 line 148: formation 154 flags 2 -> CANNOT RUN (losing: no game over)
+8 1130 29 line 61: formation 153 flags 2 -> CANNOT RUN (losing: no game over)
+8 1139 2 line 2: formation 156 flags 0 -> CANNOT RUN
+8 1140 17 line 210: formation 158 flags 0 -> CANNOT RUN
+8 1141 7 line 130: formation 157 flags 0 -> CANNOT RUN
+8 1915 3 line 4: formation 160 flags 0 -> CANNOT RUN
+8 10000 259 line 38: formation ? flags ? -> ?
+8 10000 262 line 64: formation ? flags ? -> ?
+9 101 9 line 2: formation 170 flags 0 -> CANNOT RUN
+9 101 10 line 2: formation 170 flags 0 -> CANNOT RUN
+9 101 11 line 2: formation 170 flags 0 -> CANNOT RUN
+9 405 10 line 33: formation 171 flags 0 -> CANNOT RUN
+9 700 12 line 124: formation 178 flags 0 -> CANNOT RUN
+9 706 6 line 29: formation 185 flags 0 -> CANNOT RUN
+9 726 12 line 78: formation 179 flags 0 -> CANNOT RUN
+9 731 8 line 6: formation 180 flags 0 -> CANNOT RUN
+9 731 9 line 115: formation 181 flags 0 -> CANNOT RUN
+9 731 15 line 60: formation 182 flags 0 -> CANNOT RUN
+9 810 10 line 30: formation 173 flags 2 -> CANNOT RUN (losing: no game over)
+9 811 2 line 39: formation 174 flags 2 -> CANNOT RUN (losing: no game over)
+9 813 11 line 24: formation 175 flags 2 -> CANNOT RUN (losing: no game over)
+9 825 8 line 21: formation 176 flags 2 -> CANNOT RUN (losing: no game over)
+9 830 13 line 117: formation 177 flags 2 -> CANNOT RUN (losing: no game over)
+9 1115 3 line 4: formation 210 flags 0 -> CANNOT RUN
+9 1211 2 line 97: formation 184 flags 0 -> CANNOT RUN
+9 10000 259 line 38: formation ? flags ? -> ?
+9 10000 262 line 64: formation ? flags ? -> ?
+10 100 16 line 135: formation 10 flags 0 -> CANNOT RUN
+10 100 20 line 199: formation 10 flags 0 -> CANNOT RUN
+10 412 4 line 15: formation 33 flags 0 -> CANNOT RUN
+10 421 8 line 15: formation 29 flags 0 -> CANNOT RUN
+10 432 2 line 95: formation 34 flags 0 -> CANNOT RUN
+10 436 9 line 41: formation 35 flags 0 -> CANNOT RUN
+10 441 8 line 99: formation 36 flags 0 -> CANNOT RUN
+10 714 8 line 66: formation 126 flags 0 -> CANNOT RUN
+10 714 9 line 61: formation 127 flags 0 -> CANNOT RUN
+10 764 8 line 48: formation 126 flags 0 -> CANNOT RUN
+10 764 9 line 61: formation 127 flags 0 -> CANNOT RUN
+10 809 8 line 76: formation 65 flags 0 -> CANNOT RUN
+10 812 4 line 93: formation 96 flags 0 -> CANNOT RUN
+10 812 13 line 9: formation 96 flags 0 -> CANNOT RUN
+10 1013 9 line 16: formation ? flags 0 -> CANNOT RUN
+10 1014 5 line 14: formation ? flags 0 -> CANNOT RUN
+10 1015 13 line 16: formation ? flags 0 -> CANNOT RUN
+10 1024 17 line 118: formation 177 flags 0 -> CANNOT RUN
+10 1024 32 line 9: formation 177 flags 0 -> CANNOT RUN
+10 1025 9 line 157: formation 175 flags 0 -> CANNOT RUN
+10 1025 12 line 171: formation 176 flags 0 -> CANNOT RUN
+10 1111 5 line 2: formation 94 flags 0 -> CANNOT RUN
+10 1120 13 line 2: formation 94 flags 0 -> CANNOT RUN
+10 10000 259 line 38: formation ? flags ? -> ?
+10 10000 262 line 64: formation ? flags ? -> ?
+11 600 19 line 140: formation 20 flags 0 -> CANNOT RUN
+11 600 22 line 55: formation 21 flags 0 -> CANNOT RUN
+11 1001 12 line 177: formation 12 flags 0 -> CANNOT RUN
+11 1201 12 line 131: formation 10 flags 0 -> CANNOT RUN
+11 1401 12 line 166: formation 11 flags 0 -> CANNOT RUN
+11 1500 5 line 6: formation 22 flags 0 -> CANNOT RUN
+11 1500 7 line 6: formation 23 flags 0 -> CANNOT RUN
+11 1500 9 line 6: formation 24 flags 0 -> CANNOT RUN
+11 1605 12 line 53: formation 26 flags 0 -> CANNOT RUN
+11 1605 13 line 146: formation 27 flags 0 -> CANNOT RUN
+11 2113 3 line 2: formation 227 flags 3 -> can run (losing: no game over)
+11 2113 4 line 5: formation 228 flags 3 -> can run (losing: no game over)
+11 2113 14 line 21: formation 229 flags 3 -> can run (losing: no game over)
+11 2115 5 line 21: formation 220 flags 3 -> can run (losing: no game over)
+11 2115 7 line 9: formation 225 flags 3 -> can run (losing: no game over)
+11 2115 19 line 8: formation 223 flags 3 -> can run (losing: no game over)
+11 2116 3 line 98: formation 230 flags 0 -> CANNOT RUN
+11 2300 1 line 3: formation 25 flags 0 -> CANNOT RUN
+11 2430 8 line 15: formation 103 flags 0 -> CANNOT RUN
+11 2435 8 line 15: formation 101 flags 0 -> CANNOT RUN
+11 2505 12 line 85: formation 14 flags 0 -> CANNOT RUN
+11 2650 11 line 93: formation 13 flags 0 -> CANNOT RUN
+11 2750 2 line 51: formation 17 flags 0 -> CANNOT RUN
+11 2750 13 line 91: formation 15 flags 0 -> CANNOT RUN
+11 10000 259 line 38: formation ? flags ? -> ?
+11 10000 262 line 64: formation ? flags ? -> ?
+12 300 25 line 168: formation 22 flags 0 -> CANNOT RUN
+12 300 27 line 80: formation 10 flags 0 -> CANNOT RUN
+12 812 3 line 8: formation 19 flags 0 -> CANNOT RUN
+12 900 21 line 48: formation 21 flags 0 -> CANNOT RUN
+12 903 11 line 71: formation 15 flags 0 -> CANNOT RUN
+12 1150 12 line 77: formation 16 flags 0 -> CANNOT RUN
+12 1351 11 line 112: formation 17 flags 0 -> CANNOT RUN
+12 1450 2 line 79: formation 18 flags 0 -> CANNOT RUN
+12 1620 22 line 5: formation 151 flags 0 -> CANNOT RUN
+12 1620 23 line 5: formation 150 flags 0 -> CANNOT RUN
+12 1630 53 line 5: formation 153 flags 0 -> CANNOT RUN
+12 1631 12 line 5: formation 152 flags 0 -> CANNOT RUN
+12 1699 11 line 380: formation 11 flags 0 -> CANNOT RUN
+12 1699 21 line 77: formation 13 flags 0 -> CANNOT RUN
+12 1900 16 line 264: formation 12 flags 0 -> CANNOT RUN
+12 2301 2 line 72: formation 23 flags 0 -> CANNOT RUN
+12 2400 2 line 14: formation 20 flags 0 -> CANNOT RUN
+12 10000 259 line 38: formation ? flags ? -> ?
+12 10000 262 line 64: formation ? flags ? -> ?
+14 10000 259 line 38: formation ? flags ? -> ?
+14 10000 262 line 64: formation ? flags ? -> ?
+15 300 2 line 21: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+15 400 2 line 21: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+15 500 2 line 21: formation ? flags 2 -> CANNOT RUN (losing: no game over)
+15 10000 259 line 38: formation ? flags ? -> ?
+15 10000 262 line 64: formation ? flags ? -> ?

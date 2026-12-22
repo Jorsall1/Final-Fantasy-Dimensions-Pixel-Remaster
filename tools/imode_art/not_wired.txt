@@ -1,0 +1,2 @@
+# i-mode art installed that the live loader does not draw yet (Android's or a stand-in shows; PHASE2.md STEP 2 empties this list). Written by art_table.py --write.
+

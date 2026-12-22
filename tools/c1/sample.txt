@@ -1,0 +1,24 @@
+# C1's sample (block c1field, M208): "<scenario> <map> <state>" rows of tools/t118/appear.py's plan run through tools/c1/sweep.py
+# (shots 10, 45, 90, 150): chests 0:1012, hidden charas 0:2010, a drifting layer 0:2603, the 3D world map 1:1203 (T2's sky and the
+# lake: known), idle poses 3:1000 / 7:340, a message with a name box 4:400 (i-mode's box: known), i-mode's own rock block 5:801,
+# steppers 6:1615, a scene cut 8:1110, the airship deck 11:500, the table's MOVED parts 11:2642, 14:700, 15:200.
+# M211: the original's text masked (the ending's credits 14:1426, the coin window 7:390; canary C1_NO_TEXT_MASK=1), the sampling
+# of a resampled draw (4:910's sparkles; canary C1_NO_RESAMPLE=1).
+# The whole plan is the sweep outside run_tests.sh (summary 208); the open findings: tools/c1/open_m208.txt.
+0 1012 1
+0 2010 0
+0 2603 0
+1 1203 0
+3 1000 0
+4 400 0
+5 801 0
+6 1615 0
+7 340 0
+8 1110 0
+11 500 0
+11 2642 2
+14 700 0
+15 200 0
+4 910 0
+7 390 0
+14 1426 0

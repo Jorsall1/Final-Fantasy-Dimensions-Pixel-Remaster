@@ -1,0 +1,37 @@
+# C1 after M211 (summary 211): M210's 250 failing states (open_m210_states.txt) rerun with tools/c1/field_frame.py's M211 rules;
+# 81 pass, 169 fail (open_m211_states.txt). emu_fieldtick 0 mismatches in every run. AND C1 over REAL PLAY for the first time: the
+# opening (block tick_opening's run, 2,777 field ticks, 9 maps) every 100 ticks: 23 of 27 frames pixel-exact (block c1field).
+# VISUAL CHANGES NEED THE USER'S APPROVAL; ONLY REAL PLAY GOES TO THE USER; THE USER'S DECISIONS WIN (PHASE2.md): re-check first.
+#
+# CLOSED (the tool's faults, fixed in field_frame.py):
+#  - TEXT: the original's glyphs come from the Java side (MtxFont::CreateUniCharGlyph), absent under the emulator, so its strings drew
+#    nothing; every GameClass / MtxGraphics3D DrawString* call now masks its string's box from the anchor (16 px a letter, 24 high, a
+#    sentence's line one line deeper: the port wraps with its pixel font). Closed the ending's credits 14:1405-1490 (20+ maps), the
+#    coin window 7:320-399 / 7:9901 / 7:9999, 0:2900, 12:2200, 10:442 ... (canary C1_NO_TEXT_MASK=1).
+#  - SAMPLING of a RESAMPLED draw (scaled / turned: the 3D rule of M207 on flat frames, only over such a draw's triangles + 1 px):
+#    4:906 / 4:910's sparkles, 5:808's fire, 10:809's crystal tip, 10:442 (canary C1_NO_RESAMPLE=1).
+#  - V5 (DECLINED by the user: the 3D structures keep the port's size): the port names each structure's drawn box as known in its C1
+#    shot (field_scene.cpp, "structure"): 22 of the 164 "3d" states pass.
+#
+# LEFT, in this order for M212 (each traced as far as written; none shown to the user unless reproduced in real play):
+# (1) REAL PLAY, the opening: tick 1400 = THE AIRSHIP'S SHADOW (PHASE2.md section 2b V8: the original's DrawChara draws the airship
+#     record's second anime -- a 32 x 16 shadow picture, alpha 0.5, on the ground below -- the port's chara host returns on a texture
+#     outside the chara slots, field_chara_draw.cpp "tex < kTex ... return", so the shadow is dropped silently). Ticks 1800 / 1900 /
+#     2400 = the tilted world map while the airship flies: the whole plane a few pixels apart (not a one-tick lag: C1_LAG=+-1 no
+#     better; not one shift: perspective) -- the 3D camera in flight, trace FieldClass's 3D camera words at those ticks.
+# (2) "centre" 5:2000:0, 7:1100:0 and "thin" 3:1603 (6): ONE family -- chara 125's sheet (fldchr125, 128 x 32, one row) drawn with
+#     an anime cell of row 1 (v 1..2): a device's GL_CLAMP_TO_EDGE (MtxTexture::CreateTexture @ 0x37e3b8 sets 0x812f) stretches the
+#     sheet's last row into a 2 px teal line; the port draws nothing. Artificial states only so far: find it in real play first.
+#     8:1152:1: the player drawn twice (two prims of tex 1004 at 296,160), a few pixels at its right edge -- trace.
+# (3) ARTIFICIAL-STATE suspects (charas dropped in at map corners): 0:2601:4 (the propellers: the port's renderer places recs 22 / 30
+#     at the record's map spot 1328-1360, the verified matrix at 176 / 208 -- a looping / scrolled layer with the player at the map's
+#     corner), 8:300:1 (five members standing on the sea, not drawn by the port: the same placement question), 8:1303 (sparkles the
+#     port draws, the original not), 10:9999 (a dark patch the original draws), 0:2603:8 / 9 (the opening's crystal light: the
+#     original draws the effect OVER the player, the port the player over it -- check in real play: the prologue reaches 0:2603),
+#     12:1651 / 12:1600 / 12:1602 / 9:900 (5-7 px slivers at scaled holes' rims: sampling parts larger than LONE), 15:400 (16 parts
+#     of 4 px at the torches' tips), 12:1800 (the door in the sky: the TOOL's, M208 (6)).
+# (4) "3d" 142 states: 0:2's cloud shadows (probably the same as (1)'s airship shadow kind: a second anime), 14:1-8 / 12:1-14's big
+#     glows (the original's larger: the 1.125 anchor-scale lead of M210 -- FieldClass+0x18 in Set3DMode), 12:1's dark-void layer
+#     (another picture or scroll), 3:10's plane-edge slivers.
+# (5) "big" 12:1698 (4): T70's orb -- KNOWN (the user's decision), never fixed.
+# Rerun: tools/c1/sweep.py build/test/t118/plan.txt OUT --sample <rows "<ch> <map> <state>"> --jobs 28 --bin build/debug/ffd

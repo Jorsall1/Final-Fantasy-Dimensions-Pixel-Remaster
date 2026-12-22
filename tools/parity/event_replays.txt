@@ -1,0 +1,15 @@
+# Items of the event sweep (event_sweep.py: scenario:map:event:n) kept for the bugs it found in Milestone 117.
+0:900:3:0      # a chest: MESSAGE_WAIT 1 asks for the scene pause 0x60001; the port dropped it and the chest never ended
+5:808:16:1     # members come back to the place -1: the word before the party table, then the first free place
+12:1699:24:3000 # RECOVER heals all eight places of the party (the port healed five)
+6:1124:1:1     # the save scene's result word decides the script's next line
+0:2901:0:0     # DOWNLOAD runs the connect pause (trigger 11), its dialog answering "owned"
+12:2500:1:0    # the same, then the script goes on
+11:510:5:0     # the jukebox: a choice of 26 rows (the port kept 16)
+0:9999:45:1    # a direction key's trigger bits (KeyTrigger: they close the map name, a script asks for them)
+0:9:1:0        # PARTY_INFO_SWAP: the second party's bag
+0:2901:0:0     # ... and back
+# Milestone 119: items made for a line (100000 + 10 * line + n: the state its path asks for; 200000: also the map's own auto events).
+0:10000:273:3  # an encounter word on a map without encounter areas: undefined in the original, 0 on both sides
+4:1001:4:200011 # a parallel event that waits first
+6:10000:267:100030 # a subroutine only another line of the script enters

@@ -1,0 +1,66 @@
+# The finale as one run (CLAUDE.md "M117 MUST check"; event_sweep.py finale): scenario 12's own events from the meeting with Elgo to the title.
+# Elgo (formation 11) -> the story -> 12:1900:16 (party 2: member 14 alone) -> Nil (12) -> 12:1900:0 (the first party and bag again) -> the player has
+# control: a formation swap with pad keys, the walk to Chaos Elgo, his event -> the last battle (13) -> out on foot (1699, 1698, 1651, 1602,
+# 1630) -> the ending scenes -> the save (12:9999) -> scenario 14's maps -> the staff roll -> a key -> the title.
+item 0
+zero
+party 0 1 2 3 5 4 6 7
+result 0
+equip 0 47 232 250 311 365
+level 0 99
+equip 1 47 232 250 311 365
+level 1 99
+equip 2 47 232 250 311 365
+level 2 99
+equip 3 47 232 250 311 365
+level 3 99
+equip 5 47 232 250 311 365
+level 5 99
+equip 4 47 232 250 311 365
+level 4 99
+equip 6 47 232 250 311 365
+level 6 99
+equip 7 47 232 250 311 365
+level 7 99
+equip 14 47 232 250 311 365
+level 14 99
+equip 15 47 232 250 311 365
+level 15 99
+equip 16 47 232 250 311 365
+level 16 99
+fight 1 3000 9999
+map 12 1699 -1 0 0 0 77
+run 300
+start 11
+run 400000
+goal 12 12
+manual 1
+press 6 2 40
+press 1 2 6
+press 1 2 6
+press 1 2 6
+press 1 2 10
+press 4 2 40
+press 4 2 15
+press 1 2 15
+press 4 2 15
+press 5 2 30
+press 5 2 30
+press 5 2 60
+press 0 4 4
+press 4 2 2
+manual 0
+run 400000
+goal 12 33
+run 4000
+goal 10 25
+run 4000
+goal 10 54
+run 4000
+goal 12 25
+run 4000
+goal 13 4
+run 4000
+goal 17 37
+run 400000
+walk 400

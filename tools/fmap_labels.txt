@@ -1,0 +1,30 @@
+# The functions that are not ported on purpose (CLAUDE.md "Sort other", Milestone 114): <label> | <pattern of the name> | <reason>.
+# fmap_status.py reads it for the functions nothing in the source cites; the first match counts. A function without any use in
+# 1.2.0 (tools/parity/callers.txt: no call, no pointer, no vtable) and one that only such functions or the out-of-scope parts
+# call need no line: the tool works them out.
+#
+# REPLACED: the port's own PC version does the job.
+REPLACED | ^(Mtx(File|Memory|Binary)(Manager|Reader)|BufferControl)::|^(loadFile|saveFile|isFileExist|isSaveFileExist|getSaveFileSize|Create(App|Resource)FilePath|Set(Working|Save|Storage)Directory|loadSaveFile|makeSaveFile)\( | files: fs/obb_archive, fs/raw_resource, game/save_live
+REPLACED | ^GameClass::(loadData|saveData|isFileExist|makeSaveFile|CreateDataBuffer|SetFileManager|CreateBootPackBuffer)\( | files: fs/obb_archive, game/save_live
+REPLACED | ^Mtx(Sound(Manager|Source|Buffer|DataReader|DataManager)|WavFileReader|OggFileReader|LinearPCMReader)::|^BufferQueueCallback|^(play|stop)Sound\( | audio playback: audio/sound_system (stb_vorbis, SDL); what is played when is the verified audio/sound_ctrl
+REPLACED | ^Mtx(Element)?Primitive::|^LoadImageBuffer|^SetICPData|^drawQuadTexture|^SetFixScreen|^calcUpper2Pow|^MtxAnmData::Draw(UVDataEx)?\(MtxGraphics3D&, MtxTexture& | drawing backend: render/ (GL vertex arrays, textures padded to powers of two)
+REPLACED | ^GameClass::(SetColor|FillRect|DrawLine|drawString|drawLine|drawRect|fillRect|stringWidth|GetStringWidth|DrawAnime|SetDbgTextureFilter|DrawImage|DrawImageUV)\( | drawing backend: render/ and the pixel font; which calls are made is verified in the callers
+REPLACED | ^(_MALLOC|_FREE|_STRDUP|_MALLOC_CTRL|_FREE_CTRL|_STRDUP_TMP)\(|MemoryList|MemoryCtrl|^(get|getFree|getUse)\w*Memory\w*\(|^operator (new|delete)|^bytearray::|^createArray2D|^MtxObjectAllocater<|^GetMemory | memory: C++ containers
+REPLACED | ^(My)?(Local)?StringArray::|^MyLocalStringArray:: | the text tables' storage: std::string (emu_load compares every text)
+REPLACED | ^HSBColor:: | drawing backend: the Android windows' shaded borders
+REPLACED | ^RunThread|^MtxThread|^MtxView:: | the program's shell: main.cpp, platform/ (one thread, the sound steps with the game)
+REPLACED | ^GetCurrentTimeMillis|^MATH_ABSD | the clock: game/present_clock, MainLive::Now
+REPLACED | ^MtxTextInputControl:: | the phone's keyboard: the letter grid (game/field_menu_name) and typed text (platform::SetTextInput)
+REPLACED | ^Get(FileManager|TextureManager|Texture|AnmManager|ObjManager|EfcManager|ParticleManager|SpriteManager|SoundManager|SoundDataManager|TouchInfo)\( | accessors of the engine's managers: the port's own members
+REPLACED | ^GameClass::(Initialize|release|SuspendRelease|Suspend|Resume|_sprintf|SyncVolumeControl|ReserveSoft|terminate)\(|^(Battle|Purchase)Class::(Suspend|Resume)\(|^BattleClass::(init|Suspend|Resume)\( | the program's start and end: main.cpp, GameCore::Init / Shutdown (no lost GL context, no soft keys on PC)
+REPLACED | ^FieldClass::(FieldImageDispose|LoadCharaImage|ReleaseScreenFilter|FieldSceneBoot)\( | the field's textures: FieldScene's cache (GL_NEAREST always), its palettes are verified (game/palette_ctrl)
+REPLACED | ^Mtx(Anm|Sprite)(Manager)?::(Draw|Initialize|Finalize)\(|^BTLACT::~BTLACT|^GetLanguageType|^IsIPad | the battle's drawing and records are the port's objects; language.dat and the platform answer for the phone
+REPLACED | ^GameClass::(SetRemainDialog|GetDialogResult)\( | one word of the dialog (game/live_dialog); emu_menu and emu_page compare the calls
+REPLACED | ^GameClass::AddTrigger\( | one word of the keys (PadInput); emu_trigger compares the calls
+# NOT NEEDED: nothing on PC has a use for it.
+NOT NEEDED | ^(__cxa|__gxx|__dynamic|__emutls|std::|_Unwind)|type_info | compiler runtime
+NOT NEEDED | ^Mtx(Purchase\w*|HttpConnection)::|^GetUUID|^CreateUUIDFile|^Get(Version|Binary)Code|^SetClipBoard|^GetCampaignCode | the phone's shop, network and device id
+NOT NEEDED | ^FieldClass::(MoveConnectCertify|DrawConnectCertify|SetConnect|SetConnectCertify|SetDialogUserMessage|ReadString)\(|^GameClass::(IsPaymentItemEnable|IsNoPaymentUseChipTuneBGM|CheckScenarioLicense)\( | WEB_CONNECT / CERTIFY / DOWNLOAD: the shop's licence checks; every scenario and every tune is on the PC
+NOT NEEDED | ^vector2::operator-= | the touch drag in MoveMainProcess (the pad moves the hero)
+NOT NEEDED | ^_make_words | third-party (the ogg decoder's code books)
+NOT NEEDED | ^FieldClass::(GetBootConditionName|GetScriptCodeName|GetWaitName)\( | names for the debug log

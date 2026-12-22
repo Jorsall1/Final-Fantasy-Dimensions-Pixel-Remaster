@@ -1,0 +1,30 @@
+# PHASE2.md T135 (Milestone 203): every past fix (M120 on) that changed a SHARED drawing / placement / timing function, each of the
+# function's callers, and the check that now covers that caller (still and in motion). tools/t135/gate.py checks every row: each
+# "block:NAME" is a block of tools/run_tests.sh, each "step:TEXT" a line of it, "sweep:t118" the T118 sample block with its sample
+# list, "unreachable:WHY" a reason proved from the code / data, "open:NEXT" an uncovered caller with the milestone that covers it.
+# Columns (" | "): fix | function (file; the original's address) | caller | coverage (space-separated)
+T70 (a) | EffectGfx::SetTransposeMatrix (game/effect_view.h; MtxGraphics3D::SetTransposeMatrix @ 0x371518) | mtx_efc.cpp MtxEfcData::Draw: every field effect key with a matrix, chara anchors | block:t70 sweep:t118
+T70 (a) | EffectGfx::SetTransposeMatrix | mtx_efc.cpp: field effect keys on map / screen anchors (draw-check anchors in every sweep run) | sweep:t118 block:t89
+T70 (a) | EffectGfx::SetTransposeMatrix | battle_system.cpp: the battle's effects through EffectGfx | block:battle_bgefc block:battle_efc_canary block:battle_efcdraw_canary
+T70 (a) | FieldDrawChara Gfx::SetTransposeMatrix | field_drawchara.cpp DrawCharaAt: the 3D / oblique view's charas (billboard) | block:tick_world open:M204-C1
+T70 (a) | CharaGfx::SetTransposeMatrix (= Translate) | field_chara_draw.cpp: every flat-view chara | sweep:t118 block:t80
+T64 | FieldDrawChara DrawCharaAt (mode-1 scissor, two passes) | forest / water cells, every chara on them (world map forest, towns) | block:t64 sweep:t118
+T64 | FieldDrawChara DrawCharaAt (mode-1) | the 3D view's mode-1 charas | block:t64 open:M204-C1
+T65 / T80 | TownspeopleCell / iart::BodyCell (game/field_chara_draw.cpp) | every walking-sheet chara: standers, steppers, walkers, heroes | block:t65 block:t80 sweep:t118
+T84 / T126 | the lead look (deleted by T126: the walker = the control member) | the player on every map | block:t126 sweep:t118
+T85 | WalkSpeedKeep (game/original_fixes) | chocobo, black chocobo, scenario 11 / 14 airships; the ship has no chara in 1.2.0 | block:t85 block:t137 block:t137b block:t139
+T86 | the airship's landing frames (interpolation of the lift) | scenario 11 / 14 airships at 240 Hz | block:t86 block:t137b
+T89 | the field's screen effects (fill / flash / fade / tint / shake) | every FLASH / FADE / shake script line | block:t89 block:t89b step:check_flash.py
+P12 | FieldScene::CharaShake (the drawn shake) | every shake kind, charas on a shaking map, the trees | block:shake block:shake_kinds block:shake_trees
+P3 | render::SnapPx | every sprite / chip / effect quad at every window size | step:FFD_SNAP_CANARY=1
+B6 / M203 | SyncCharas prev / FieldScene::Draw's map alpha (the tick interpolation) | walking charas, the camera, the frozen field under the battle pause (M203) | block:interp_town block:interp_world block:interp_check sweep:t118
+T140 | the encounter's effect (SceneDraw 0x40002 only, the full white) | New and Classic, kinds 0-3, 60 / 240 Hz, tilted | block:t140n block:t140c block:t140k
+T36 / T49 | party_right (the party drawn on the right) | every battle command, rows, KO, escape, the story's battles | block:t36_a block:t36_b block:t36_c block:t36_story block:t49
+T63 | party_right Mixed (member-and-enemy effects held) | held effects 2:18 / 2:19 | block:t63 unreachable:no-item-or-command-of-1.2.0-uses-held-effects-2:18-2:19-(summary-174)
+T63 | party_right Mixed | every weapon kind's swing, jump, small / wide effects | block:t63_w1 block:t63_w2 block:t63_w3 block:t63_jump block:t63_wide block:t63_small
+T110 / T117 / T141 | BattleGfx::Layout / AtbFrame / AtbFill / the ATB cell's words | every member row state, 640 x 384 / wider, 240 Hz | block:t117 block:t193 block:t195 block:t141
+T83 | the dialogue's window hand-over | every window-to-window tick of the replays | block:t83
+T138 | a scrolling text starts from its beginning | the message window's scroll | block:t138
+C2 | textroom::Layout (every window's text room) | every screen the replays and the crawler reach | step:FFD_TEXTROOM_LOG=1 block:textroom_canary
+C3 | padlist::Step / ViewTop / FieldMenu::PadUpMargin | every list the crawler walks | block:c3_0 block:c3_1 block:c3_2 block:c3_3
+M111 | the hand cursor (game/hand_cursor) | every cursor of every replay (FFD_CURSOR_CHECK) | block:cursor_art block:cursor_canary1 block:cursor_canary2

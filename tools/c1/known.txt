@@ -1,0 +1,5 @@
+# C1's user-approved differences (PHASE2.md "APPROVED DIFFERENCES ARE NEVER FINDINGS"; tools/c1/field_frame.py --key).
+# <chapter:map> <ticks|*> x0 y0 x1 y1 <name> -- why. Screen pixels of the 640 x 384 frame; only these rectangles of these frames, every
+# other pixel still compared. The port's own approved changes (T2's fitted sky) are named by the port itself (c1_<t>.known).
+1:1203 * 0 0 640 384 lake only=lake -- the lake's moving highlights (user, chat 2026-12-20, shown C1's pictures: "Both are fine."): only pixels where BOTH pictures show the lake (water or its reeds)
+2:1203 * 0 0 640 384 lake only=lake -- the same map in scenario 2

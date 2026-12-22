@@ -1,0 +1,1913 @@
+# Map chips that show another installed i-mode tile than the one of their own atlas: sheet chip file tile (assets/..., 16 tiles a row) [cut: to the Android chip's
+# outline]. Milestone 126: found by chip_search/run.sh, most rows looked at in a map. Milestone 127: the tiles the i-mode game's own maps prove (chip_search/proven.py),
+# and animated chips of recoloured sheets that stand still until P7 (chip_search/still.py). Compiled in by chip_table.py --write.
+# cell <sheet> <scenario> <map> <x> <y> <chip> <shown chip> (Milestone 134): one cell of a map shows another chip of its sheet, as i-mode's own picture of the map does.
+mc0_0 31 imode_extract/tilesets/mobile/Chapter_3/entry000_pal0.png 31
+mc0_0 71 imode_extract/tilesets/mobile/Chapter_5/entry000_pal7.png 71
+mc0_0 73 imode_extract/tilesets/mobile/Chapter_3/entry000_pal0.png 73
+mc0_0 74 imode_extract/tilesets/mobile/Chapter_3/entry000_pal0.png 74
+mc0_0 75 imode_extract/tilesets/mobile/Chapter_3/entry000_pal0.png 75
+mc0_1 31 imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png 31
+mc0_1 46 imode_extract/tilesets/mobile/Chapter_5/entry000_pal1.png 46
+mc0_1 62 imode_extract/tilesets/mobile/Chapter_5/entry000_pal1.png 62
+mc0_1 90 imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png 90
+mc0_1 95 imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png 95
+mc0_1 105 imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png 105
+mc0_1 127 imode_extract/tilesets/mobile/Chapter_5/entry000_pal1.png 127
+mc0_1 143 imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png 143
+mc0_1 175 imode_extract/tilesets/mobile/Chapter_5/entry000_pal1.png 175
+mc0_1 179 imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png 179
+mc0_1 191 imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png 191
+mc0_1 243 imode_chips/mc0_1.png 244
+mc0_1 245 imode_chips/mc0_1.png 244
+mc0_2 201 imode_chips/redone/mc0_2.png 202
+mc0_2 205 imode_chips/redone/mc0_2.png 204
+mc0_2 206 imode_chips/redone/mc0_2.png 204
+mc0_2 209 imode_chips/redone/mc0_2.png 208
+mc0_2 212 imode_chips/redone/mc0_2.png 211
+mc0_2 213 imode_chips/redone/mc0_2.png 211
+mc0_2 244 imode_chips/redone/mc0_2.png 243
+mc0_3 2 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 2
+mc0_3 4 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 4
+mc0_3 5 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 5
+mc0_3 8 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 8
+mc0_3 9 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 9
+mc0_3 10 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 10
+mc0_3 11 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 11
+mc0_3 12 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 12
+mc0_3 14 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 14
+mc0_3 15 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 15
+mc0_3 36 imode_extract/tilesets/mobile/Chapter_3/entry000_pal3.png 36
+mc0_3 45 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 45
+mc0_3 46 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 46
+mc0_3 47 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 47
+mc0_3 52 imode_extract/tilesets/mobile/Chapter_3/entry000_pal3.png 52
+mc0_3 54 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 54
+mc0_3 55 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 55
+mc0_3 61 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 61
+mc0_3 62 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 62
+mc0_3 63 imode_extract/tilesets/mobile/Chapter_3/entry000_pal3.png 63
+mc0_3 77 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 77
+mc0_3 188 imode_extract/tilesets/mobile/Chapter_5/entry000_pal3.png 188
+mc0_3 208 imode_extract/tilesets/mobile/Chapter_3/entry000_pal3.png 208
+mc1_0 1 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 1 cut
+mc1_0 2 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 2 cut
+mc1_0 4 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 4 cut
+mc1_0 5 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 5 cut
+mc1_0 7 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 7 cut
+mc1_0 8 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 8 cut
+mc1_0 10 imode_chips/mc1_0.png 9
+mc1_0 11 imode_chips/mc1_0.png 9
+mc1_0 13 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 13 cut
+mc1_0 14 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 14 cut
+mc1_0 17 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 17 cut
+mc1_0 18 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 18 cut
+mc1_0 19 imode_chips/mc1_0.png 21
+mc1_0 20 imode_chips/mc1_0.png 21
+mc1_0 23 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 23 cut
+mc1_0 24 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 24 cut
+mc1_0 26 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 26 cut
+mc1_0 27 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 27 cut
+mc1_0 33 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 33 cut
+mc1_0 34 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 34 cut
+mc1_0 36 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 36 cut
+mc1_0 37 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 37 cut
+mc1_0 39 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 39 cut
+mc1_0 40 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 40 cut
+mc1_0 42 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 42 cut
+mc1_0 43 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 43 cut
+mc1_0 45 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 45 cut
+mc1_0 46 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 46 cut
+mc1_0 49 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 49 cut
+mc1_0 50 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 50 cut
+mc1_0 51 imode_chips/mc1_0.png 51
+mc1_0 52 imode_chips/mc1_0.png 51
+mc1_0 53 imode_chips/mc1_0.png 51
+mc1_0 55 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 55 cut
+mc1_0 56 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 56 cut
+mc1_0 58 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 58 cut
+mc1_0 59 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 59 cut
+mc1_0 86 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 86 cut
+mc1_0 87 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 87 cut
+mc1_0 88 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 88 cut
+mc1_0 89 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 89 cut
+mc1_0 90 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 90 cut
+mc1_0 91 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 91 cut
+mc1_0 92 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 92 cut
+mc1_0 93 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 93 cut
+mc1_0 94 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 94 cut
+mc1_0 97 imode_chips/mc1_0.png 96
+mc1_0 98 imode_chips/mc1_0.png 96
+mc1_0 103 imode_chips/redone/mc1_0.png 102
+mc1_0 104 imode_chips/redone/mc1_0.png 102
+mc1_0 109 imode_chips/mc1_0.png 108
+mc1_0 110 imode_chips/mc1_0.png 108
+mc1_0 113 imode_chips/mc1_0.png 112
+mc1_0 114 imode_chips/mc1_0.png 112
+mc1_0 129 imode_chips/mc1_0.png 128
+mc1_0 130 imode_chips/mc1_0.png 128
+mc1_0 204 imode_chips/redone/mc1_0.png 206
+mc1_0 218 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 218
+mc1_0 219 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 219
+mc1_0 221 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 221
+mc1_0 222 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 222
+mc1_0 224 imode_chips/mc1_0.png 224
+mc1_0 225 imode_chips/mc1_0.png 224
+mc1_0 226 imode_chips/mc1_0.png 224
+mc1_0 227 imode_chips/mc1_0.png 227
+mc1_0 228 imode_chips/mc1_0.png 227
+mc1_0 229 imode_chips/mc1_0.png 227
+mc1_0 231 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 231
+mc1_0 232 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 232
+mc1_0 234 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 234
+mc1_0 235 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 235
+mc1_0 237 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 237
+mc1_0 238 imode_extract/tilesets/mobile/Chapter_1/entry001_pal0.png 238
+mc1_1 7 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 7 cut
+mc1_1 8 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 8 cut
+mc1_1 10 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 10 cut
+mc1_1 11 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 11 cut
+mc1_1 16 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 16 cut
+mc1_1 17 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 17 cut
+mc1_1 18 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 18 cut
+mc1_1 20 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 20 cut
+mc1_1 21 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 21 cut
+mc1_1 23 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 23 cut
+mc1_1 24 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 24 cut
+mc1_1 26 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 26 cut
+mc1_1 27 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 27 cut
+mc1_1 39 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 39 cut
+mc1_1 40 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 40 cut
+mc1_1 42 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 42 cut
+mc1_1 43 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 43 cut
+mc1_1 49 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 49 cut
+mc1_1 50 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 50 cut
+mc1_1 51 imode_chips/mc1_1.png 51
+mc1_1 52 imode_chips/mc1_1.png 51
+mc1_1 53 imode_chips/mc1_1.png 51
+mc1_1 55 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 55 cut
+mc1_1 56 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 56 cut
+mc1_1 58 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 58 cut
+mc1_1 59 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 59 cut
+mc1_1 60 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 60 cut
+mc1_1 61 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 61 cut
+mc1_1 62 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 62 cut
+mc1_1 86 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 86 cut
+mc1_1 87 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 87 cut
+mc1_1 88 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 88 cut
+mc1_1 89 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 89 cut
+mc1_1 90 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 90 cut
+mc1_1 91 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 91 cut
+mc1_1 92 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 92 cut
+mc1_1 93 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 93 cut
+mc1_1 94 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 94 cut
+mc1_1 106 imode_chips/mc1_1.png 105
+mc1_1 107 imode_chips/mc1_1.png 105
+mc1_1 108 imode_chips/mc1_1.png 12
+mc1_1 109 imode_chips/mc1_1.png 13
+mc1_1 110 imode_chips/mc1_1.png 14
+mc1_1 116 imode_chips/mc1_1.png 115
+mc1_1 117 imode_chips/mc1_1.png 115
+mc1_1 131 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 131 cut
+mc1_1 132 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 132 cut
+mc1_1 133 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 133 cut
+mc1_1 134 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 134 cut
+mc1_1 135 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 135 cut
+mc1_1 136 imode_extract/tilesets/mobile/Chapter_1/entry001_pal1.png 136 cut
+mc1_1 147 imode_chips/mc1_1.png 148
+mc1_2 0 imode_chips/redone/mc1_2.png 1
+mc1_2 20 imode_chips/redone/mc1_2.png 19
+mc1_2 21 imode_chips/redone/mc1_2.png 19
+mc1_2 128 imode_chips/redone/mc1_2.png 129
+mc1_2 205 imode_chips/mc1_2.png 204
+mc1_2 206 imode_chips/mc1_2.png 204
+mc1_2 224 imode_chips/redone/mc1_2.png 225
+mc1_3 28 imode_chips/mc1_1.png 28
+mc1_3 29 imode_chips/mc1_1.png 29
+mc1_3 35 imode_chips/mc1_3.png 35
+mc1_3 36 imode_chips/mc1_3.png 35
+mc1_3 37 imode_chips/mc1_3.png 35
+mc1_3 109 imode_chips/mc1_3.png 108
+mc1_3 110 imode_chips/mc1_3.png 108
+mc1_3 140 imode_chips/mc1_3.png 142
+mc1_3 141 imode_chips/mc1_3.png 142
+mc1_3 142 imode_chips/mc1_3.png 142
+mc1_3 147 imode_chips/mc1_3.png 147
+mc1_3 148 imode_chips/mc1_3.png 147
+mc1_3 149 imode_chips/mc1_3.png 147
+mc1_3 222 imode_chips/mc1_3.png 221
+mc2_0 21 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 21
+mc2_0 22 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 22
+mc2_0 54 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 54
+mc2_0 72 imode_chips/mc2_0.png 2
+mc2_0 78 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 1
+mc2_0 79 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 1
+mc2_0 106 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 106
+mc2_0 125 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 125
+mc2_0 126 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 126
+mc2_0 127 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 127
+mc2_0 133 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 133
+mc2_0 141 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 141
+mc2_0 157 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 157
+mc2_0 199 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 199
+mc2_0 201 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 201
+mc2_0 229 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 229
+mc2_0 231 imode_extract/tilesets/mobile/Chapter_1/entry002_pal0.png 231
+mc3_0 12 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 12
+mc3_0 28 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 28
+mc3_0 30 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 30
+mc3_0 65 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 65
+mc3_0 69 imode_chips/mc19_0.png 69
+mc3_0 89 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 89
+mc3_0 90 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 90
+mc3_0 91 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 91
+mc3_0 93 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 93
+mc3_0 94 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 94
+mc3_0 99 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 99
+mc3_0 101 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 101
+mc3_0 147 imode_chips/mc3_0.png 147
+mc3_0 148 imode_chips/mc3_0.png 148
+mc3_0 224 imode_extract/tilesets/mobile/Chapter_1/entry003_pal0.png 224
+mc4_0 0 imode_extract/tilesets/mobile/Chapter_1/entry004_pal0.png 0
+mc4_0 1 imode_extract/tilesets/mobile/Chapter_1/entry004_pal0.png 1
+mc4_0 2 imode_extract/tilesets/mobile/Chapter_1/entry004_pal0.png 2
+mc4_0 4 imode_extract/tilesets/mobile/Chapter_1/entry004_pal0.png 4
+mc4_0 20 imode_extract/tilesets/mobile/Chapter_1/entry004_pal0.png 20
+mc5_0 2 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 2
+mc5_0 18 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 18
+mc5_0 23 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 23
+mc5_0 38 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 2
+mc5_0 39 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 39
+mc5_0 48 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 48
+mc5_0 60 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 60
+mc5_0 75 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 75
+mc5_0 91 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 91
+mc5_0 122 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 122
+mc5_0 151 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 151
+mc5_0 154 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 205
+mc5_0 196 imode_extract/tilesets/mobile/Chapter_1/entry005_pal0.png 196
+mc5_2 59 imode_chips/mc30_0.png 59
+mc6_0 46 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 46
+mc6_0 60 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 60
+mc6_0 96 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 96
+mc6_0 97 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 97
+mc6_0 98 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 98
+mc6_0 112 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 112
+mc6_0 132 imode_chips/mc6_0.png 132
+mc6_0 133 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 133
+mc6_0 139 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 139
+mc6_0 151 imode_chips/mc6_0.png 151
+mc6_0 152 imode_extract/tilesets/mobile/Chapter_4/entry006_pal7.png 152
+mc6_0 158 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 158 cut
+mc6_0 159 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 159 cut
+mc6_0 173 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 173 cut
+mc6_0 175 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 175 cut
+mc6_0 183 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 183 cut
+mc6_0 188 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 188
+mc6_0 190 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 190
+mc6_0 197 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 197 cut
+mc6_0 198 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 198 cut
+mc6_0 200 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 200 cut
+mc6_0 203 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 203
+mc6_0 205 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 205
+mc6_0 213 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 213 cut
+mc6_0 221 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 221
+mc6_0 231 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 231
+mc6_0 249 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 249 cut
+mc6_0 250 imode_extract/tilesets/mobile/Chapter_1/entry006_pal0.png 250 cut
+mc7_0 61 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 61
+mc7_0 64 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 66
+mc7_0 93 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 93
+mc7_0 94 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 94
+mc7_0 109 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 109
+mc7_0 110 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 110
+mc7_0 119 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 119
+mc7_0 140 imode_chips/mc7_0.png 140
+mc7_0 141 imode_chips/mc7_0.png 140
+mc7_0 142 imode_chips/mc7_0.png 140
+mc7_0 151 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 151
+mc7_0 152 imode_extract/tilesets/mobile/Chapter_1/entry007_pal0.png 152
+mc7_2 140 imode_chips/mc7_2.png 141
+mc7_2 141 imode_chips/mc7_2.png 141
+mc7_2 142 imode_chips/mc7_2.png 141
+mc7_3 140 imode_chips/mc7_3.png 142
+mc7_3 141 imode_chips/mc7_3.png 142
+mc8_0 6 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 6
+mc8_0 7 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 7
+mc8_0 8 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 8
+mc8_0 16 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 16
+mc8_0 17 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 17
+mc8_0 38 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 38
+mc8_0 41 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 41
+mc8_0 42 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 42
+mc8_0 43 imode_extract/tilesets/mobile/Chapter_1/entry008_pal0.png 43
+mc8_1 10 imode_chips/mc8_1.png 9
+mc8_1 11 imode_chips/mc8_1.png 9
+mc8_1 48 imode_chips/mc8_1.png 48
+mc8_1 49 imode_chips/mc8_1.png 48
+mc8_1 50 imode_chips/mc8_1.png 48
+mc8_2 19 imode_chips/mc8_2.png 20
+mc8_2 20 imode_chips/mc8_2.png 20
+mc8_2 21 imode_chips/mc8_2.png 20
+mc8_2 35 imode_chips/mc8_2.png 35
+mc8_2 36 imode_chips/mc8_2.png 35
+mc8_2 37 imode_chips/mc8_2.png 35
+mc8_2 51 imode_chips/mc8_2.png 52
+mc8_2 52 imode_chips/mc8_2.png 52
+mc8_2 53 imode_chips/mc8_2.png 52
+mc8_3 9 imode_chips/mc8_3.png 10
+mc8_3 11 imode_chips/mc8_3.png 10
+mc8_3 44 imode_chips/mc8_3.png 46
+mc8_3 45 imode_chips/mc8_3.png 46
+mc8_3 46 imode_chips/mc8_3.png 46
+mc9_0 9 imode_extract/tilesets/mobile/Chapter_1/entry009_pal0.png 9
+mc9_0 22 imode_extract/tilesets/mobile/Chapter_1/entry009_pal0.png 22
+mc9_0 32 imode_extract/tilesets/mobile/Chapter_1/entry009_pal0.png 32
+mc9_0 42 imode_chips/mc79_0.png 42
+mc9_0 70 imode_extract/tilesets/mobile/Chapter_1/entry009_pal0.png 70
+mc9_0 71 imode_extract/tilesets/mobile/Chapter_1/entry009_pal0.png 66
+mc9_0 112 imode_extract/tilesets/mobile/Chapter_1/entry009_pal0.png 115
+mc9_0 132 imode_chips/mc9_0.png 132
+mc9_0 193 imode_extract/tilesets/mobile/Chapter_1/entry009_pal0.png 193
+mc9_0 195 imode_chips/mc79_0.png 195
+mc9_0 196 imode_extract/tilesets/mobile/Chapter_1/entry009_pal0.png 196
+mc9_0 201 imode_chips/mc9_2.png 201
+mc9_1 27 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png 27
+mc9_1 41 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png 9
+mc9_1 43 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png 10
+mc9_1 59 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png 51
+mc9_1 71 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png 66
+mc9_1 78 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 78
+mc9_1 79 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 79
+mc9_1 87 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 87
+mc9_1 88 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 88
+mc9_1 89 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 89
+mc9_1 90 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 90
+mc9_1 103 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 103
+mc9_1 104 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 104
+mc9_1 113 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png 113
+mc9_1 119 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 119
+mc9_1 121 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 121
+mc9_1 122 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 122
+mc9_1 134 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 134
+mc9_1 135 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 135
+mc9_1 136 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 136
+mc9_1 137 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 137
+mc9_1 139 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 123
+mc9_1 150 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 150
+mc9_1 152 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 152
+mc9_1 154 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 154
+mc9_1 214 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png 214
+mc9_1 222 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png 100
+mc9_1 228 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 228
+mc9_1 229 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 229
+mc9_1 230 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 230
+mc9_1 231 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 231
+mc9_1 232 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 232
+mc9_1 242 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 242
+mc9_1 244 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 244
+mc9_1 246 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 246
+mc9_1 248 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 248
+mc9_1 250 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 250
+mc9_1 253 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 253
+mc10_0 22 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 22
+mc10_0 23 imode_extract/tilesets/mobile/Chapter_3/entry010_pal7.png 23
+mc10_0 29 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 29
+mc10_0 38 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 38
+mc10_0 47 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 47
+mc10_0 53 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 53
+mc10_0 54 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 54
+mc10_0 76 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 76
+mc10_0 79 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 79
+mc10_0 82 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 82
+mc10_0 95 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 95
+mc10_0 101 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 101
+mc10_0 110 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 110
+mc10_0 122 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 122
+mc10_0 154 imode_extract/tilesets/mobile/Chapter_1/entry010_pal0.png 154
+mc10_0 172 imode_chips/mc37_0.png 210
+mc10_0 198 imode_extract/tilesets/mobile/Chapter_3/entry010_pal7.png 198
+mc11_0 54 imode_extract/tilesets/mobile/Chapter_1/entry011_pal7.png 54
+mc11_0 70 imode_extract/tilesets/mobile/Chapter_1/entry011_pal0.png 70
+mc11_0 128 imode_extract/tilesets/mobile/Chapter_1/entry011_pal0.png 128
+mc11_0 129 imode_extract/tilesets/mobile/Chapter_1/entry011_pal0.png 129
+mc11_0 130 imode_extract/tilesets/mobile/Chapter_1/entry011_pal0.png 130
+mc11_0 131 imode_extract/tilesets/mobile/Chapter_1/entry011_pal0.png 131
+mc11_0 132 imode_extract/tilesets/mobile/Chapter_1/entry011_pal0.png 132
+mc11_0 133 imode_extract/tilesets/mobile/Chapter_1/entry011_pal0.png 133
+mc11_1 112 imode_chips/mc11_1.png 113
+mc11_1 114 imode_chips/mc11_1.png 113
+mc11_1 115 imode_chips/mc11_1.png 116
+mc11_1 117 imode_chips/mc11_1.png 116
+mc11_1 122 imode_chips/mc11_1.png 121
+mc11_1 123 imode_chips/mc11_1.png 121
+mc11_1 128 imode_chips/mc11_1.png 129
+mc11_1 129 imode_chips/mc11_1.png 129
+mc11_1 130 imode_chips/mc11_1.png 129
+mc11_1 134 imode_chips/mc11_1.png 135
+mc11_1 135 imode_chips/mc11_1.png 135
+mc11_1 136 imode_chips/mc11_1.png 135
+mc12_0 29 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 29
+mc12_0 30 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 30
+mc12_0 113 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 20
+mc12_0 114 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 21
+mc12_0 129 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 128
+mc12_0 130 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 128
+mc12_0 145 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 144
+mc12_0 146 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 144
+mc12_0 160 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 19
+mc12_0 161 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 20
+mc12_0 162 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 21
+mc12_0 176 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 176
+mc12_0 177 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 177
+mc12_0 178 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 178
+mc12_0 186 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 177
+mc12_0 187 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 178
+mc12_0 189 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 157
+mc12_0 190 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 158
+mc12_0 199 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 183
+mc12_0 200 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 184
+mc12_0 202 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 148
+mc12_0 203 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 149
+mc12_0 205 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 154
+mc12_0 206 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 155
+mc12_0 217 imode_chips/mc12_0.png 217
+mc12_0 218 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 132
+mc12_0 219 imode_extract/tilesets/mobile/Chapter_1/entry012_pal0.png 133
+mc12_0 221 imode_chips/mc12_0.png 220
+mc12_0 222 imode_chips/mc12_0.png 220
+mc12_1 41 imode_chips/mc12_1.png 42
+mc12_1 42 imode_chips/mc12_1.png 42
+mc12_1 43 imode_chips/mc12_1.png 42
+mc12_1 129 imode_chips/mc12_1.png 128
+mc12_1 130 imode_chips/mc12_1.png 128
+mc12_1 145 imode_chips/mc12_1.png 144
+mc12_1 146 imode_chips/mc12_1.png 144
+mc12_1 166 imode_chips/mc12_1.png 168
+mc12_1 167 imode_chips/mc12_1.png 168
+mc12_1 168 imode_chips/mc12_1.png 168
+mc12_1 176 imode_chips/mc12_1.png 178
+mc12_1 177 imode_chips/mc12_1.png 178
+mc12_1 178 imode_chips/mc12_1.png 178
+mc12_1 182 imode_chips/mc12_1.png 184
+mc12_1 183 imode_chips/mc12_1.png 184
+mc12_1 184 imode_chips/mc12_1.png 184
+mc13_0 66 imode_extract/tilesets/mobile/Chapter_1/entry013_pal0.png 66
+mc13_0 80 imode_extract/tilesets/mobile/Chapter_1/entry013_pal0.png 80
+mc13_0 199 imode_extract/tilesets/mobile/Chapter_1/entry013_pal0.png 199
+mc13_0 227 imode_extract/tilesets/mobile/Chapter_1/entry013_pal0.png 227
+mc13_0 229 imode_extract/tilesets/mobile/Chapter_1/entry013_pal0.png 229
+mc13_0 243 imode_extract/tilesets/mobile/Chapter_1/entry013_pal0.png 243
+mc13_1 4 imode_extract/tilesets/mobile/Chapter_5/entry024_pal7.png 4
+mc13_1 6 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 6
+mc13_1 10 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 10
+mc13_1 13 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 39
+mc13_1 49 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 53
+mc13_1 66 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 83
+mc13_1 68 imode_extract/tilesets/mobile/Chapter_5/entry024_pal7.png 68
+mc13_1 80 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 66
+mc13_1 84 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 67
+mc13_1 156 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 156
+mc13_1 157 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 157
+mc13_1 158 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 158
+mc13_1 159 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 159
+mc13_1 168 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 168
+mc13_1 169 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 169
+mc13_1 173 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 173
+mc13_1 174 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 174
+mc13_1 189 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 189
+mc13_1 190 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 190
+mc13_1 194 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 194
+mc13_1 198 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 198
+mc13_1 206 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 206
+mc13_1 207 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 207
+mc13_1 208 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 208
+mc13_1 222 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 222
+mc13_1 223 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 223
+mc13_1 226 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 226
+mc13_1 227 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 227
+mc13_1 229 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 229
+mc13_1 232 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 247
+mc13_1 233 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 184
+mc13_1 234 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 251
+mc13_1 238 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 238
+mc13_1 239 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 239
+mc13_1 242 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png 242
+mc13_2 66 imode_chips/redone/mc13_2.png 83
+mc13_3 66 imode_chips/redone/mc13_3.png 83
+mc14_0 1 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 0
+mc14_0 2 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 0
+mc14_0 17 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 16
+mc14_0 18 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 16
+mc14_0 48 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 48
+mc14_0 49 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 49
+mc14_0 50 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 50
+mc14_0 64 imode_chips/mc14_0.png 64
+mc14_0 65 imode_chips/mc14_0.png 64
+mc14_0 66 imode_chips/mc14_0.png 64
+mc14_0 70 imode_chips/mc14_0.png 70
+mc14_0 71 imode_chips/mc14_0.png 70
+mc14_0 72 imode_chips/mc14_0.png 70
+mc14_0 77 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 39
+mc14_0 78 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 40
+mc14_0 90 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 13
+mc14_0 91 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 14
+mc14_0 93 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 29
+mc14_0 94 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 30
+mc14_0 106 imode_chips/mc14_0.png 105
+mc14_0 107 imode_chips/mc14_0.png 105
+mc14_0 109 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 26
+mc14_0 110 imode_extract/tilesets/mobile/Chapter_1/entry014_pal0.png 27
+mc14_1 1 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 0
+mc14_1 2 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 0
+mc14_1 4 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 4
+mc14_1 5 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 5
+mc14_1 17 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 16
+mc14_1 18 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 16
+mc14_1 32 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 38
+mc14_1 33 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 39
+mc14_1 34 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 40
+mc14_1 48 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 38
+mc14_1 49 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 39
+mc14_1 50 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 40
+mc14_1 51 imode_extract/tilesets/mobile/Chapter_4/entry038_pal1.png 51
+mc14_1 52 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 52
+mc14_1 55 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 4
+mc14_1 56 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 5
+mc14_1 61 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 61
+mc14_1 62 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 62
+mc14_1 65 imode_chips/mc14_1.png 64
+mc14_1 66 imode_chips/mc14_1.png 64
+mc14_1 71 imode_chips/mc14_1.png 70
+mc14_1 72 imode_chips/mc14_1.png 70
+mc14_1 77 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 39
+mc14_1 78 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 40
+mc14_1 90 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 13
+mc14_1 91 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 14
+mc14_1 93 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 29
+mc14_1 94 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 30
+mc14_1 106 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 4
+mc14_1 107 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 5
+mc14_1 109 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 26
+mc14_1 110 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 27
+mc14_1 115 imode_extract/tilesets/mobile/Chapter_4/entry038_pal1.png 115
+mc14_1 122 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 39
+mc14_1 123 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 40
+mc14_1 125 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 45
+mc14_1 126 imode_extract/tilesets/mobile/Chapter_3/entry014_pal1.png 46
+mc15_0 6 imode_extract/tilesets/mobile/Chapter_1/entry015_pal0.png 6
+mc15_0 20 imode_extract/tilesets/mobile/Chapter_1/entry015_pal0.png 20
+mc15_0 66 imode_extract/tilesets/mobile/Chapter_1/entry015_pal0.png 83
+mc15_0 74 imode_chips/mc15_0.png 74
+mc15_0 75 imode_chips/mc15_0.png 75
+mc15_0 77 imode_extract/tilesets/mobile/Chapter_1/entry015_pal0.png 76
+mc15_0 83 imode_extract/tilesets/mobile/Chapter_1/entry015_pal0.png 65
+mc15_0 88 imode_chips/mc15_0.png 88
+mc15_0 89 imode_chips/mc15_0.png 89
+mc15_0 156 imode_extract/tilesets/mobile/Chapter_1/entry015_pal0.png 156
+mc15_0 212 imode_extract/tilesets/mobile/Chapter_1/entry015_pal0.png 212
+mc15_0 213 imode_chips/mc15_0.png 213
+mc15_1 66 imode_chips/redone/mc15_1.png 83
+mc16_0 1 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 0
+mc16_0 2 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 0
+mc16_0 17 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 16
+mc16_0 18 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 16
+mc16_0 41 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 41
+mc16_0 42 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 42
+mc16_0 43 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 43
+mc16_0 52 imode_chips/mc16_0.png 51
+mc16_0 53 imode_chips/mc16_0.png 51
+mc16_0 64 imode_chips/mc16_0.png 64
+mc16_0 65 imode_chips/mc16_0.png 64
+mc16_0 66 imode_chips/mc16_0.png 64
+mc16_0 71 imode_chips/mc16_0.png 70
+mc16_0 72 imode_chips/mc16_0.png 70
+mc16_0 77 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 39
+mc16_0 78 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 40
+mc16_0 87 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 20
+mc16_0 88 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 21
+mc16_0 90 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 13
+mc16_0 91 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 14
+mc16_0 105 imode_chips/mc16_0.png 105
+mc16_0 106 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 4
+mc16_0 107 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 5
+mc16_0 109 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 26
+mc16_0 110 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 27
+mc16_0 144 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 144
+mc16_0 145 imode_extract/tilesets/mobile/Chapter_1/entry016_pal0.png 145
+mc16_1 4 imode_chips/mc16_1.png 3
+mc16_1 5 imode_chips/mc16_1.png 3
+mc16_1 106 imode_chips/mc16_1.png 105
+mc16_1 107 imode_chips/mc16_1.png 105
+mc17_0 20 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 20
+mc17_0 21 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 21
+mc17_0 24 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 24
+mc17_0 27 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 27
+mc17_0 28 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 28
+mc17_0 44 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 44
+mc17_0 45 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 45
+mc17_0 46 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 46
+mc17_0 52 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 52
+mc17_0 54 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 54
+mc17_0 55 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 55
+mc17_0 56 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 56
+mc17_0 57 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 57
+mc17_0 89 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 89
+mc17_0 90 imode_chips/mc17_0.png 90
+mc17_0 91 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 91
+mc17_0 101 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 101
+mc17_0 119 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 119
+mc17_0 134 imode_extract/tilesets/mobile/Chapter_5/entry017_pal7.png 134
+mc17_0 171 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 171
+mc17_0 191 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 191
+mc17_0 201 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 201
+mc17_0 224 imode_extract/tilesets/mobile/Chapter_1/entry017_pal0.png 224
+mc17_0 246 imode_chips/mc17_1.png 119
+mc18_0 21 imode_chips/mc6_0.png 128
+mc18_0 25 imode_extract/tilesets/mobile/Chapter_4/entry018_pal7.png 25
+mc18_0 48 imode_extract/tilesets/mobile/Chapter_4/entry018_pal7.png 48
+mc18_0 51 imode_extract/tilesets/mobile/Chapter_4/entry018_pal7.png 51
+mc18_0 70 imode_extract/tilesets/mobile/Chapter_4/entry018_pal7.png 70
+mc19_0 12 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 12
+mc19_0 20 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 20
+mc19_0 21 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 21
+mc19_0 28 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 28
+mc19_0 89 imode_chips/mc19_0.png 89
+mc19_0 90 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 90
+mc19_0 91 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 91
+mc19_0 100 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 118
+mc19_0 102 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 4
+mc19_0 129 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 129
+mc19_0 142 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 32
+mc19_0 224 imode_extract/tilesets/mobile/Chapter_1/entry019_pal0.png 224
+mc19_1 20 imode_extract/tilesets/mobile/Chapter_1/entry019_pal1.png 20
+mc19_1 21 imode_extract/tilesets/mobile/Chapter_1/entry019_pal1.png 21
+mc19_1 52 imode_extract/tilesets/mobile/Chapter_1/entry019_pal1.png 52
+mc19_1 89 imode_chips/mc19_0.png 89
+mc19_1 90 imode_extract/tilesets/mobile/Chapter_1/entry019_pal1.png 90
+mc19_1 173 imode_extract/tilesets/mobile/Chapter_1/entry019_pal1.png 173
+mc19_1 174 imode_extract/tilesets/mobile/Chapter_1/entry019_pal1.png 174
+mc19_1 175 imode_extract/tilesets/mobile/Chapter_1/entry019_pal1.png 175
+mc19_1 208 imode_chips/mc19_0.png 208
+mc19_1 210 imode_chips/mc19_0.png 210
+mc19_1 225 imode_extract/tilesets/mobile/Chapter_1/entry019_pal1.png 225
+mc19_1 226 imode_chips/mc19_0.png 226
+mc21_0 29 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 29
+mc21_0 86 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 86
+mc21_0 95 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 95
+mc21_0 105 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 105
+mc21_0 121 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 121
+mc21_0 123 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 123
+mc21_0 124 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 124
+mc21_0 157 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 157
+mc21_0 160 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 160
+mc21_0 179 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 179
+mc21_0 188 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 188
+mc21_0 189 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 189
+mc21_0 201 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 201
+mc21_0 203 imode_extract/tilesets/mobile/Chapter_1/entry021_pal0.png 203
+mc23_0 7 imode_chips/mc23_0.png 6
+mc23_0 8 imode_chips/mc23_0.png 6
+mc23_0 13 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 13
+mc23_0 15 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 15
+mc23_0 47 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 47
+mc23_0 81 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 65
+mc23_0 82 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 66
+mc23_0 89 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 89
+mc23_0 90 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 90
+mc23_0 91 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 91
+mc23_0 93 imode_chips/mc23_0.png 92
+mc23_0 94 imode_chips/mc23_0.png 92
+mc23_0 105 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 105
+mc23_0 106 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 106
+mc23_0 107 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 107
+mc23_0 109 imode_chips/mc23_0.png 108
+mc23_0 110 imode_chips/mc23_0.png 108
+mc23_0 170 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 170
+mc23_0 176 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 176
+mc23_0 184 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 184
+mc23_0 185 imode_extract/tilesets/mobile/Chapter_1/entry023_pal0.png 185
+mc23_1 204 imode_chips/mc57_0.png 180
+mc23_2 93 imode_chips/mc23_2.png 92
+mc23_2 94 imode_chips/mc23_2.png 92
+mc23_2 109 imode_chips/mc23_2.png 108
+mc23_2 110 imode_chips/mc23_2.png 108
+mc24_0 5 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 5
+mc24_0 9 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 9
+mc24_0 10 imode_extract/tilesets/mobile/Chapter_5/entry024_pal7.png 10
+mc24_0 11 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 11
+mc24_0 12 imode_extract/tilesets/mobile/Chapter_5/entry024_pal7.png 12
+mc24_0 14 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 14
+mc24_0 16 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 16
+mc24_0 18 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 36
+mc24_0 19 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 19
+mc24_0 20 imode_chips/mc58_0.png 20
+mc24_0 22 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 22
+mc24_0 25 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 25
+mc24_0 33 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 33
+mc24_0 38 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 38
+mc24_0 50 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 50
+mc24_0 51 imode_extract/tilesets/mobile/Chapter_5/entry024_pal7.png 51
+mc24_0 55 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 8
+mc24_0 61 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 61
+mc24_0 66 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 83
+mc24_0 83 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 65
+mc24_0 84 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 67
+mc24_0 101 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 101
+mc24_0 106 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 106
+mc24_0 109 imode_extract/tilesets/mobile/Chapter_5/entry024_pal7.png 109
+mc24_0 126 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 126
+mc24_0 147 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 147
+mc24_0 156 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 156
+mc24_0 157 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 157
+mc24_0 158 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 158
+mc24_0 159 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 159
+mc24_0 167 imode_extract/tilesets/mobile/Chapter_5/entry024_pal7.png 167
+mc24_0 168 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 168
+mc24_0 169 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 169
+mc24_0 170 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 170
+mc24_0 172 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 172
+mc24_0 173 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 173
+mc24_0 174 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 174
+mc24_0 177 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 177
+mc24_0 180 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 180
+mc24_0 184 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 184
+mc24_0 186 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 186
+mc24_0 189 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 189
+mc24_0 190 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 190
+mc24_0 194 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 194
+mc24_0 196 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 196
+mc24_0 198 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 198
+mc24_0 199 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 199
+mc24_0 200 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 200
+mc24_0 206 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 206
+mc24_0 207 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 207
+mc24_0 208 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 208
+mc24_0 209 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 209
+mc24_0 210 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 210
+mc24_0 214 imode_chips/mc58_0.png 214
+mc24_0 216 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 216
+mc24_0 217 imode_extract/tilesets/mobile/Chapter_5/entry024_pal7.png 217
+mc24_0 222 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 222
+mc24_0 223 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 223
+mc24_0 225 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 225
+mc24_0 226 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 226
+mc24_0 227 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 227
+mc24_0 231 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 231
+mc24_0 234 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 234
+mc24_0 238 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 238
+mc24_0 239 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 239
+mc24_0 241 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 241
+mc24_0 242 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 242
+mc24_0 249 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 249
+mc24_0 250 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 250
+mc24_0 251 imode_extract/tilesets/mobile/Chapter_3/entry024_pal0.png 251
+mc24_1 24 imode_extract/tilesets/mobile/Chapter_3/entry024_pal1.png 24
+mc24_1 25 imode_extract/tilesets/mobile/Chapter_3/entry024_pal1.png 25
+mc24_1 156 imode_extract/tilesets/mobile/Chapter_3/entry024_pal1.png 156
+mc24_1 199 imode_extract/tilesets/mobile/Chapter_3/entry024_pal1.png 199
+mc24_1 206 imode_extract/tilesets/mobile/Chapter_3/entry024_pal1.png 206
+mc24_1 210 imode_extract/tilesets/mobile/Chapter_3/entry024_pal1.png 210
+mc24_1 248 imode_extract/tilesets/mobile/Chapter_3/entry024_pal1.png 248
+mc24_2 64 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 64
+mc24_2 65 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 65
+mc24_2 66 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 68
+mc24_2 80 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 80
+mc24_2 83 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 68
+mc24_2 93 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 93
+mc24_2 108 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 108
+mc24_2 109 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 109
+mc24_2 110 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 110
+mc24_2 111 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 111
+mc24_2 142 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 142
+mc24_2 156 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 156
+mc24_2 157 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 157
+mc24_2 158 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 158
+mc24_2 159 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 159
+mc24_2 168 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 168
+mc24_2 169 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 169
+mc24_2 170 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 170
+mc24_2 174 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 174
+mc24_2 184 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 184
+mc24_2 185 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 185
+mc24_2 189 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 189
+mc24_2 193 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 193
+mc24_2 197 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 197
+mc24_2 198 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 198
+mc24_2 199 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 199
+mc24_2 200 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 200
+mc24_2 201 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 201
+mc24_2 202 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 202
+mc24_2 206 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 206
+mc24_2 207 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 207
+mc24_2 216 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 216
+mc24_2 218 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 218
+mc24_2 235 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 235
+mc24_2 239 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 239
+mc24_2 247 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 247
+mc24_2 248 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 248
+mc24_2 249 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 249
+mc24_2 254 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 254
+mc24_2 255 imode_extract/tilesets/mobile/Chapter_5/entry024_pal2.png 255
+mc25_0 1 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 0
+mc25_0 2 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 0
+mc25_0 6 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 6
+mc25_0 16 imode_extract/tilesets/mobile/Chapter_4/entry038_pal1.png 16
+mc25_0 17 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 16
+mc25_0 18 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 16
+mc25_0 22 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 22
+mc25_0 25 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 25
+mc25_0 28 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 28
+mc25_0 35 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 35
+mc25_0 41 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 41
+mc25_0 49 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 49
+mc25_0 51 imode_extract/tilesets/mobile/Chapter_4/entry038_pal1.png 51
+mc25_0 54 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 54
+mc25_0 57 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 57
+mc25_0 65 imode_chips/mc25_0.png 64
+mc25_0 66 imode_chips/mc25_0.png 64
+mc25_0 71 imode_chips/mc25_0.png 70
+mc25_0 72 imode_chips/mc25_0.png 70
+mc25_0 76 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 38
+mc25_0 77 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 39
+mc25_0 78 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 40
+mc25_0 89 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 12
+mc25_0 90 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 13
+mc25_0 91 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 14
+mc25_0 92 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 28
+mc25_0 93 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 29
+mc25_0 94 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 30
+mc25_0 105 imode_chips/mc27_0.png 105
+mc25_0 106 imode_chips/mc27_0.png 105
+mc25_0 107 imode_chips/mc27_0.png 105
+mc25_0 108 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 25
+mc25_0 109 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 26
+mc25_0 110 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 27
+mc25_0 124 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 51
+mc25_0 125 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 52
+mc25_0 126 imode_extract/tilesets/mobile/Chapter_3/entry025_pal0.png 53
+mc25_1 0 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 0
+mc25_1 1 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 0
+mc25_1 2 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 0
+mc25_1 16 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 16
+mc25_1 17 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 16
+mc25_1 18 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 16
+mc25_1 20 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 20
+mc25_1 51 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 51
+mc25_1 64 imode_chips/mc25_1.png 64
+mc25_1 65 imode_chips/mc25_1.png 64
+mc25_1 66 imode_chips/mc25_1.png 64
+mc25_1 70 imode_chips/mc25_1.png 70
+mc25_1 71 imode_chips/mc25_1.png 70
+mc25_1 72 imode_chips/mc25_1.png 70
+mc25_1 77 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 39
+mc25_1 78 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 40
+mc25_1 80 imode_chips/mc25_1.png 81
+mc25_1 82 imode_chips/mc25_1.png 81
+mc25_1 85 imode_chips/mc25_1.png 84
+mc25_1 86 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 86
+mc25_1 87 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 87
+mc25_1 88 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 88
+mc25_1 90 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 13
+mc25_1 91 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 14
+mc25_1 93 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 29
+mc25_1 94 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 30
+mc25_1 109 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 26
+mc25_1 110 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 27
+mc25_1 125 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 52
+mc25_1 126 imode_extract/tilesets/mobile/Chapter_5/entry025_pal1.png 53
+mc25_2 1 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 0
+mc25_2 2 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 0
+mc25_2 3 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 3
+mc25_2 17 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 16
+mc25_2 18 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 16
+mc25_2 32 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 32
+mc25_2 33 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 33
+mc25_2 34 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 34
+mc25_2 35 imode_chips/mc25_2.png 36
+mc25_2 36 imode_chips/mc25_2.png 36
+mc25_2 37 imode_chips/mc25_2.png 36
+mc25_2 41 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 41
+mc25_2 44 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 44
+mc25_2 50 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 50
+mc25_2 51 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 51
+mc25_2 57 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 57
+mc25_2 65 imode_chips/mc25_2.png 64
+mc25_2 66 imode_chips/mc25_2.png 64
+mc25_2 71 imode_chips/mc25_2.png 70
+mc25_2 72 imode_chips/mc25_2.png 70
+mc25_2 89 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 12
+mc25_2 90 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 12
+mc25_2 91 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 12
+mc25_2 92 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 28
+mc25_2 93 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 29
+mc25_2 94 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 30
+mc25_2 106 imode_chips/mc25_2.png 105
+mc25_2 107 imode_chips/mc25_2.png 105
+mc25_2 108 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 25
+mc25_2 109 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 26
+mc25_2 110 imode_extract/tilesets/mobile/Chapter_5/entry025_pal2.png 27
+mc25_3 1 imode_chips/redone/mc25_3.png 0
+mc25_3 2 imode_chips/redone/mc25_3.png 0
+mc25_3 4 imode_chips/mc25_3.png 3
+mc25_3 5 imode_chips/mc25_3.png 3
+mc25_3 7 imode_chips/redone/mc25_3.png 6
+mc25_3 8 imode_chips/redone/mc25_3.png 6
+mc25_3 10 imode_chips/mc25_3.png 9
+mc25_3 11 imode_chips/mc25_3.png 9
+mc25_3 13 imode_chips/redone/mc25_3.png 12
+mc25_3 14 imode_chips/redone/mc25_3.png 12
+mc25_3 17 imode_chips/redone/mc25_3.png 16
+mc25_3 18 imode_chips/redone/mc25_3.png 16
+mc25_3 20 imode_chips/mc25_3.png 19
+mc25_3 21 imode_chips/mc25_3.png 19
+mc25_3 23 imode_chips/redone/mc25_3.png 22
+mc25_3 24 imode_chips/redone/mc25_3.png 22
+mc25_3 25 imode_chips/redone/mc25_3.png 27
+mc25_3 29 imode_chips/redone/mc25_3.png 28
+mc25_3 30 imode_chips/redone/mc25_3.png 28
+mc25_3 42 imode_chips/mc25_3.png 41
+mc25_3 43 imode_chips/mc25_3.png 41
+mc25_3 44 imode_chips/redone/mc25_3.png 45
+mc25_3 51 imode_chips/redone/mc25_3.png 52
+mc25_3 55 imode_chips/mc25_3.png 54
+mc25_3 56 imode_chips/mc25_3.png 54
+mc25_3 58 imode_chips/mc25_3.png 57
+mc25_3 59 imode_chips/mc25_3.png 57
+mc25_3 61 imode_chips/mc25_3.png 60
+mc25_3 62 imode_chips/mc25_3.png 60
+mc25_3 87 imode_chips/redone/mc25_3.png 86
+mc25_3 88 imode_chips/redone/mc25_3.png 86
+mc25_3 90 imode_chips/redone/mc25_3.png 89
+mc25_3 91 imode_chips/redone/mc25_3.png 89
+mc25_3 93 imode_chips/redone/mc25_3.png 92
+mc25_3 94 imode_chips/redone/mc25_3.png 92
+mc25_3 106 imode_chips/mc25_3.png 105
+mc25_3 107 imode_chips/mc25_3.png 105
+mc25_3 109 imode_chips/redone/mc25_3.png 108
+mc25_3 110 imode_chips/redone/mc25_3.png 108
+mc25_3 124 imode_chips/redone/mc25_3.png 125
+mc26_0 66 imode_chips/redone/mc26_0.png 83
+mc26_0 112 imode_chips/mc26_0.png 190
+mc26_0 150 imode_chips/mc26_0.png 136
+mc26_0 161 imode_chips/mc26_0.png 154
+mc26_0 174 imode_chips/mc26_0.png 190
+mc26_0 194 imode_chips/mc51_1.png 141
+mc26_1 12 imode_chips/mc70_0.png 12
+mc26_1 51 imode_chips/mc28_1.png 51
+mc26_1 65 imode_chips/mc28_1.png 65
+mc26_1 108 imode_chips/mc29_1.png 117
+mc26_1 112 imode_chips/mc26_1.png 190
+mc26_1 150 imode_chips/mc26_1.png 136
+mc26_1 161 imode_chips/mc26_1.png 154
+mc26_1 162 imode_chips/mc70_1.png 162
+mc26_1 198 imode_chips/mc70_0.png 199
+mc27_0 7 imode_chips/redone/mc27_0.png 6
+mc27_0 8 imode_chips/redone/mc27_0.png 6
+mc27_0 51 imode_chips/mc38_1.png 51
+mc27_0 52 imode_chips/mc38_1.png 51
+mc27_0 53 imode_chips/mc38_1.png 51
+mc27_0 65 imode_chips/mc27_0.png 64
+mc27_0 66 imode_chips/mc27_0.png 64
+mc27_0 71 imode_chips/mc27_0.png 70
+mc27_0 72 imode_chips/mc27_0.png 70
+mc27_0 80 imode_chips/redone/mc27_0.png 81
+mc27_0 82 imode_chips/redone/mc27_0.png 81
+mc27_0 85 imode_chips/redone/mc27_0.png 84
+mc27_0 106 imode_chips/mc27_0.png 105
+mc27_0 107 imode_chips/mc27_0.png 105
+mc27_0 244 imode_chips/mc27_0.png 244
+mc27_0 245 imode_chips/mc27_0.png 244
+mc27_0 246 imode_chips/mc27_0.png 244
+mc27_0@3_500+3_505 0 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 1
+mc27_0@3_500+3_505 1 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 1
+mc27_0@3_500+3_505 2 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 1
+mc27_0@3_500+3_505 7 imode_chips/redone/mc27_0.png 6
+mc27_0@3_500+3_505 8 imode_chips/redone/mc27_0.png 6
+mc27_0@3_500+3_505 15 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 1
+mc27_0@3_500+3_505 16 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 185
+mc27_0@3_500+3_505 17 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 186
+mc27_0@3_500+3_505 18 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 187
+mc27_0@3_500+3_505 28 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 211
+mc27_0@3_500+3_505 29 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 212
+mc27_0@3_500+3_505 30 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 213
+mc27_0@3_500+3_505 31 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 204
+mc27_0@3_500+3_505 32 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 140
+mc27_0@3_500+3_505 33 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 141
+mc27_0@3_500+3_505 34 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 142
+mc27_0@3_500+3_505 44 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 198
+mc27_0@3_500+3_505 45 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 199
+mc27_0@3_500+3_505 46 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 200
+mc27_0@3_500+3_505 48 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 140
+mc27_0@3_500+3_505 49 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 141
+mc27_0@3_500+3_505 50 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 142
+mc27_0@3_500+3_505 51 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 185
+mc27_0@3_500+3_505 52 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 186
+mc27_0@3_500+3_505 53 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 187
+mc27_0@3_500+3_505 54 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 195
+mc27_0@3_500+3_505 55 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 196
+mc27_0@3_500+3_505 56 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 197
+mc27_0@3_500+3_505 65 imode_chips/mc27_0.png 64
+mc27_0@3_500+3_505 66 imode_chips/mc27_0.png 64
+mc27_0@3_500+3_505 71 imode_chips/mc27_0.png 70
+mc27_0@3_500+3_505 72 imode_chips/mc27_0.png 70
+mc27_0@3_500+3_505 76 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 140
+mc27_0@3_500+3_505 77 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 141
+mc27_0@3_500+3_505 78 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 142
+mc27_0@3_500+3_505 80 imode_chips/redone/mc27_0.png 81
+mc27_0@3_500+3_505 82 imode_chips/redone/mc27_0.png 81
+mc27_0@3_500+3_505 85 imode_chips/redone/mc27_0.png 84
+mc27_0@3_500+3_505 89 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 182
+mc27_0@3_500+3_505 90 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 183
+mc27_0@3_500+3_505 91 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 184
+mc27_0@3_500+3_505 92 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 211
+mc27_0@3_500+3_505 93 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 212
+mc27_0@3_500+3_505 94 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 213
+mc27_0@3_500+3_505 106 imode_chips/mc27_0.png 105
+mc27_0@3_500+3_505 107 imode_chips/mc27_0.png 105
+mc27_0@3_500+3_505 121 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 198
+mc27_0@3_500+3_505 122 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 199
+mc27_0@3_500+3_505 123 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 200
+mc27_0@3_500+3_505 124 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 198
+mc27_0@3_500+3_505 125 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 199
+mc27_0@3_500+3_505 126 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 200
+mc27_0@3_500+3_505 218 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 140
+mc27_0@3_500+3_505 219 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 141
+mc27_0@3_500+3_505 220 imode_extract/tilesets/mobile/Chapter_1/entry000_pal1.png 142
+mc27_1 1 imode_chips/redone/mc27_1.png 0
+mc27_1 2 imode_chips/redone/mc27_1.png 0
+mc27_1 7 imode_chips/redone/mc27_1.png 6
+mc27_1 8 imode_chips/redone/mc27_1.png 6
+mc27_1 10 imode_chips/redone/mc27_1.png 9
+mc27_1 11 imode_chips/redone/mc27_1.png 9
+mc27_1 13 imode_chips/redone/mc27_1.png 12
+mc27_1 14 imode_chips/redone/mc27_1.png 12
+mc27_1 17 imode_chips/redone/mc27_1.png 16
+mc27_1 18 imode_chips/redone/mc27_1.png 16
+mc27_1 20 imode_chips/mc27_1.png 19
+mc27_1 21 imode_chips/mc27_1.png 19
+mc27_1 23 imode_chips/redone/mc27_1.png 22
+mc27_1 24 imode_chips/redone/mc27_1.png 22
+mc27_1 29 imode_chips/redone/mc27_1.png 28
+mc27_1 30 imode_chips/redone/mc27_1.png 28
+mc27_1 42 imode_chips/redone/mc27_1.png 41
+mc27_1 43 imode_chips/redone/mc27_1.png 41
+mc27_1 51 imode_chips/redone/mc27_1.png 52
+mc27_1 55 imode_chips/redone/mc27_1.png 54
+mc27_1 56 imode_chips/redone/mc27_1.png 54
+mc27_1 58 imode_chips/mc27_1.png 57
+mc27_1 59 imode_chips/mc27_1.png 57
+mc27_1 61 imode_chips/redone/mc27_1.png 60
+mc27_1 62 imode_chips/redone/mc27_1.png 60
+mc27_1 87 imode_chips/redone/mc27_1.png 86
+mc27_1 88 imode_chips/redone/mc27_1.png 86
+mc27_1 90 imode_chips/redone/mc27_1.png 89
+mc27_1 91 imode_chips/redone/mc27_1.png 89
+mc27_1 106 imode_chips/mc27_1.png 105
+mc27_1 107 imode_chips/mc27_1.png 105
+mc27_1 109 imode_chips/redone/mc27_1.png 108
+mc27_1 110 imode_chips/redone/mc27_1.png 108
+mc27_1 244 imode_chips/mc27_1.png 244
+mc27_1 245 imode_chips/mc27_1.png 244
+mc27_1 246 imode_chips/mc27_1.png 244
+mc28_0 9 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 9
+mc28_0 10 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 10
+mc28_0 11 imode_extract/tilesets/mobile/Chapter_5/entry028_pal7.png 11
+mc28_0 12 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 12
+mc28_0 17 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 17
+mc28_0 19 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 19
+mc28_0 21 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 21
+mc28_0 23 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 23
+mc28_0 26 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 26
+mc28_0 35 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 35
+mc28_0 40 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 40
+mc28_0 45 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 45
+mc28_0 46 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 46
+mc28_0 189 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 189
+mc28_0 198 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 198
+mc28_0 206 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 206
+mc28_0 223 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 223
+mc28_0 227 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 227
+mc28_0 239 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 239
+mc28_0 243 imode_extract/tilesets/mobile/Chapter_5/entry028_pal0.png 243
+mc28_1 66 imode_chips/redone/mc28_1.png 83
+mc29_0 0 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 0
+mc29_0 1 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 0
+mc29_0 2 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 0
+mc29_0 6 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 6
+mc29_0 8 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 8
+mc29_0 16 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 16
+mc29_0 17 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 16
+mc29_0 18 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 16
+mc29_0 19 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 19
+mc29_0 20 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 20
+mc29_0 21 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 21
+mc29_0 22 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 22
+mc29_0 23 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 23
+mc29_0 24 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 24
+mc29_0 48 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 48
+mc29_0 49 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 49
+mc29_0 50 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 50
+mc29_0 54 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 3
+mc29_0 55 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 4
+mc29_0 56 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 5
+mc29_0 57 imode_chips/mc29_0.png 58
+mc29_0 59 imode_chips/mc29_0.png 58
+mc29_0 64 imode_chips/mc29_0.png 64
+mc29_0 65 imode_chips/mc29_0.png 64
+mc29_0 66 imode_chips/mc29_0.png 64
+mc29_0 70 imode_chips/mc29_0.png 70
+mc29_0 71 imode_chips/mc29_0.png 70
+mc29_0 72 imode_chips/mc29_0.png 70
+mc29_0 77 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 39
+mc29_0 78 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 40
+mc29_0 86 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 86
+mc29_0 87 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 87
+mc29_0 88 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 88
+mc29_0 90 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 13
+mc29_0 91 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 14
+mc29_0 92 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 28
+mc29_0 93 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 29
+mc29_0 94 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 30
+mc29_0 109 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 26
+mc29_0 110 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 27
+mc29_0 125 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 52
+mc29_0 126 imode_extract/tilesets/mobile/Chapter_5/entry029_pal0.png 53
+mc29_1 1 imode_chips/redone/mc29_1.png 0
+mc29_1 2 imode_chips/redone/mc29_1.png 0
+mc29_1 4 imode_chips/mc29_1.png 3
+mc29_1 5 imode_chips/mc29_1.png 3
+mc29_1 7 imode_chips/redone/mc29_1.png 6
+mc29_1 8 imode_chips/redone/mc29_1.png 6
+mc29_1 10 imode_chips/mc29_1.png 9
+mc29_1 11 imode_chips/mc29_1.png 9
+mc29_1 13 imode_chips/mc29_1.png 12
+mc29_1 14 imode_chips/mc29_1.png 12
+mc29_1 17 imode_chips/mc29_1.png 16
+mc29_1 18 imode_chips/mc29_1.png 16
+mc29_1 20 imode_chips/mc29_1.png 19
+mc29_1 21 imode_chips/mc29_1.png 19
+mc29_1 23 imode_chips/redone/mc29_1.png 22
+mc29_1 24 imode_chips/redone/mc29_1.png 22
+mc29_1 42 imode_chips/mc29_1.png 41
+mc29_1 43 imode_chips/mc29_1.png 41
+mc29_1 44 imode_chips/redone/mc29_1.png 45
+mc29_1 51 imode_chips/redone/mc29_1.png 53
+mc29_1 55 imode_chips/mc29_1.png 54
+mc29_1 56 imode_chips/mc29_1.png 54
+mc29_1 87 imode_chips/mc29_1.png 86
+mc29_1 88 imode_chips/mc29_1.png 86
+mc29_1 90 imode_chips/mc29_1.png 89
+mc29_1 91 imode_chips/mc29_1.png 89
+mc29_1 93 imode_chips/redone/mc29_1.png 92
+mc29_1 94 imode_chips/redone/mc29_1.png 92
+mc29_1 109 imode_chips/redone/mc29_1.png 108
+mc29_1 110 imode_chips/redone/mc29_1.png 108
+mc29_1 124 imode_chips/redone/mc29_1.png 125
+mc30_0 29 imode_extract/tilesets/mobile/Chapter_5/entry030_pal0.png 29
+mc30_0 31 imode_extract/tilesets/mobile/Chapter_5/entry030_pal0.png 31
+mc30_0 38 imode_extract/tilesets/mobile/Chapter_5/entry030_pal0.png 2
+mc30_0 48 imode_extract/tilesets/mobile/Chapter_5/entry030_pal0.png 48
+mc30_0 60 imode_extract/tilesets/mobile/Chapter_5/entry030_pal0.png 60
+mc30_0 61 imode_chips/mc30_0.png 62
+mc30_0 94 imode_extract/tilesets/mobile/Chapter_5/entry030_pal0.png 94
+mc30_0 122 imode_extract/tilesets/mobile/Chapter_5/entry030_pal0.png 122
+mc30_0 125 imode_extract/tilesets/mobile/Chapter_5/entry030_pal0.png 125
+mc31_0 53 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 53
+mc31_0 54 imode_chips/mc11_1.png 76
+mc31_0 70 imode_chips/mc31_0.png 92
+mc31_0 98 imode_chips/mc30_0.png 102
+mc31_0 121 imode_chips/mc31_0.png 121
+mc31_0 140 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 140
+mc31_0 155 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 155
+mc31_0 156 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 156
+mc31_0 157 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 157
+mc31_0 159 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 159
+mc31_0 166 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 166
+mc31_0 170 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 170
+mc31_0 200 imode_extract/tilesets/mobile/Chapter_5/entry031_pal0.png 201
+mc32_0 61 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 61
+mc32_0 64 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 66
+mc32_0 93 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 93
+mc32_0 94 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 94
+mc32_0 109 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 109
+mc32_0 110 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 110
+mc32_0 119 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 119
+mc32_0 136 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 136
+mc32_0 140 imode_chips/mc32_0.png 140
+mc32_0 141 imode_chips/mc32_0.png 140
+mc32_0 142 imode_chips/mc32_0.png 140
+mc32_0 152 imode_extract/tilesets/mobile/Chapter_4/entry032_pal0.png 152
+mc32_1 35 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 35
+mc32_1 51 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 51
+mc32_1 67 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 67
+mc32_1 70 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 35
+mc32_1 83 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 83
+mc32_1 86 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 51
+mc32_1 93 imode_chips/mc32_1.png 93
+mc32_1 94 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 94
+mc32_1 109 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 109
+mc32_1 120 imode_chips/mc7_1.png 120
+mc32_1 127 imode_chips/mc32_1.png 127
+mc32_1 140 imode_chips/mc32_1.png 140
+mc32_1 141 imode_chips/mc32_1.png 140
+mc32_1 142 imode_chips/mc32_1.png 140
+mc32_1 145 imode_extract/tilesets/mobile/Chapter_4/entry032_pal1.png 145
+mc32_2 7 imode_extract/tilesets/mobile/Chapter_4/entry032_pal2.png 7
+mc32_2 61 imode_extract/tilesets/mobile/Chapter_4/entry032_pal2.png 61
+mc32_2 93 imode_extract/tilesets/mobile/Chapter_4/entry032_pal2.png 93
+mc32_2 94 imode_extract/tilesets/mobile/Chapter_4/entry032_pal2.png 94
+mc32_2 109 imode_extract/tilesets/mobile/Chapter_4/entry032_pal2.png 109
+mc32_2 110 imode_extract/tilesets/mobile/Chapter_4/entry032_pal2.png 110
+mc32_2 136 imode_extract/tilesets/mobile/Chapter_4/entry032_pal2.png 136
+mc32_2 140 imode_chips/mc32_2.png 140
+mc32_2 141 imode_chips/mc32_2.png 140
+mc32_2 142 imode_chips/mc32_2.png 140
+mc32_2 152 imode_extract/tilesets/mobile/Chapter_4/entry032_pal2.png 152
+mc33_0 6 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 6
+mc33_0 7 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 7
+mc33_0 8 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 8
+mc33_0 16 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 16
+mc33_0 17 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 17
+mc33_0 38 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 38
+mc33_0 41 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 41
+mc33_0 42 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 42
+mc33_0 43 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 43
+mc33_0 92 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 92
+mc33_0 93 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 93
+mc33_0 112 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 112
+mc33_0 113 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 113
+mc33_0 114 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 114
+mc33_0 119 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 119
+mc33_0 127 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 127
+mc33_0 143 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 143
+mc33_0 145 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 145
+mc33_0 150 imode_extract/tilesets/mobile/Chapter_4/entry033_pal0.png 150
+mc33_0 158 imode_chips/mc33_0.png 157
+mc33_0 159 imode_chips/mc33_0.png 157
+mc33_1 0 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 0
+mc33_1 1 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 1
+mc33_1 2 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 2
+mc33_1 10 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 10
+mc33_1 11 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 11
+mc33_1 16 imode_chips/mc33_1.png 16
+mc33_1 17 imode_chips/mc33_1.png 17
+mc33_1 18 imode_chips/mc33_1.png 18
+mc33_1 19 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 19
+mc33_1 20 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 20
+mc33_1 21 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 21
+mc33_1 33 imode_chips/mc33_1.png 33
+mc33_1 34 imode_chips/mc33_1.png 34
+mc33_1 35 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 35
+mc33_1 36 imode_extract/tilesets/mobile/Chapter_4/entry033_pal1.png 36
+mc33_2 19 imode_chips/mc33_2.png 20
+mc33_2 20 imode_chips/mc33_2.png 20
+mc33_2 21 imode_chips/mc33_2.png 20
+mc33_2 35 imode_chips/mc33_2.png 35
+mc33_2 36 imode_chips/mc33_2.png 35
+mc33_2 37 imode_chips/mc33_2.png 35
+mc33_2 44 imode_chips/mc33_2.png 45
+mc33_2 45 imode_chips/mc33_2.png 45
+mc33_2 46 imode_chips/mc33_2.png 45
+mc33_2 51 imode_chips/mc33_2.png 52
+mc33_2 52 imode_chips/mc33_2.png 52
+mc33_2 53 imode_chips/mc33_2.png 52
+mc35_0 23 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 23
+mc35_0 29 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 29
+mc35_0 38 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 38
+mc35_0 47 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 47
+mc35_0 54 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 54
+mc35_0 77 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 77
+mc35_0 79 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 79
+mc35_0 82 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 82
+mc35_0 95 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 95
+mc35_0 111 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 111
+mc35_0 135 imode_chips/mc54_0.png 135
+mc35_0 158 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 158
+mc35_0 167 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 167
+mc35_0 168 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 168
+mc35_0 187 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 187
+mc35_0 192 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 192
+mc35_0 193 imode_extract/tilesets/mobile/Chapter_3/entry035_pal0.png 193
+mc35_0 211 imode_chips/mc10_0.png 249
+mc36_0 48 imode_extract/tilesets/mobile/Chapter_3/entry036_pal0.png 48
+mc38_0 0 imode_chips/mc38_0.png 0
+mc38_0 1 imode_chips/mc38_0.png 0
+mc38_0 2 imode_chips/mc38_0.png 0
+mc38_0 16 imode_chips/mc38_0.png 16
+mc38_0 17 imode_chips/mc38_0.png 16
+mc38_0 18 imode_chips/mc38_0.png 16
+mc38_0 32 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 38
+mc38_0 33 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 39
+mc38_0 34 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 40
+mc38_0 64 imode_chips/mc38_0.png 64
+mc38_0 65 imode_chips/mc38_0.png 64
+mc38_0 66 imode_chips/mc38_0.png 64
+mc38_0 70 imode_chips/mc38_0.png 70
+mc38_0 71 imode_chips/mc38_0.png 70
+mc38_0 72 imode_chips/mc38_0.png 70
+mc38_0 77 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 39
+mc38_0 78 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 40
+mc38_0 87 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 20
+mc38_0 88 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 21
+mc38_0 200 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 13
+mc38_0 201 imode_extract/tilesets/mobile/Chapter_4/entry038_pal0.png 14
+mc38_1 9 imode_chips/mc50_1.png 169
+mc38_1 10 imode_chips/mc50_1.png 169
+mc38_1 11 imode_chips/mc50_1.png 169
+mc38_1 12 imode_chips/mc50_1.png 172
+mc38_1 13 imode_chips/mc50_1.png 172
+mc38_1 14 imode_chips/mc50_1.png 172
+mc38_1 26 imode_chips/redone/mc38_1.png 25
+mc38_1 27 imode_chips/redone/mc38_1.png 25
+mc38_1 28 imode_chips/mc50_1.png 188
+mc38_1 29 imode_chips/mc50_1.png 188
+mc38_1 30 imode_chips/mc50_1.png 188
+mc38_1 32 imode_chips/mc50_1.png 192
+mc38_1 41 imode_chips/mc50_1.png 201
+mc38_1 42 imode_chips/mc50_1.png 201
+mc38_1 43 imode_chips/mc50_1.png 201
+mc38_1 44 imode_chips/mc50_1.png 204
+mc38_1 45 imode_chips/mc50_1.png 204
+mc38_1 46 imode_chips/mc50_1.png 204
+mc38_1 52 imode_chips/mc38_1.png 51
+mc38_1 53 imode_chips/mc38_1.png 51
+mc38_1 54 imode_chips/mc50_1.png 195
+mc38_1 55 imode_chips/mc50_1.png 195
+mc38_1 56 imode_chips/mc50_1.png 195
+mc38_1 65 imode_chips/mc38_1.png 64
+mc38_1 66 imode_chips/mc38_1.png 64
+mc38_1 71 imode_chips/mc38_1.png 70
+mc38_1 72 imode_chips/mc38_1.png 70
+mc38_1 84 imode_chips/mc38_1.png 83
+mc38_1 85 imode_chips/mc38_1.png 83
+mc38_1 170 imode_chips/mc38_1.png 218
+mc38_1 172 imode_chips/mc38_1.png 220
+mc38_1 173 imode_extract/tilesets/mobile/Chapter_4/entry038_pal1.png 173
+mc38_1 186 imode_chips/mc38_1.png 234
+mc38_1 189 imode_extract/tilesets/mobile/Chapter_4/entry038_pal1.png 189
+mc38_1 200 imode_chips/mc38_1.png 199
+mc38_1 201 imode_chips/mc38_1.png 199
+mc38_1 216 imode_chips/mc38_1.png 215
+mc38_1 217 imode_chips/mc38_1.png 215
+mc38_1 241 imode_chips/mc38_1.png 240
+mc38_1 242 imode_chips/mc38_1.png 240
+mc38_1 247 imode_chips/mc38_1.png 246
+mc38_1 248 imode_chips/mc38_1.png 246
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 13 imode_chips/mc50_1.png 172
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 14 imode_chips/mc50_1.png 172
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 26 imode_chips/redone/mc38_1.png 25
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 27 imode_chips/redone/mc38_1.png 25
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 29 imode_chips/mc50_1.png 188
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 30 imode_chips/mc50_1.png 188
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 42 imode_chips/mc50_1.png 201
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 43 imode_chips/mc50_1.png 201
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 45 imode_chips/mc50_1.png 204
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 46 imode_chips/mc50_1.png 204
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 52 imode_chips/mc38_1.png 51
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 53 imode_chips/mc38_1.png 51
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 55 imode_chips/mc50_1.png 195
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 56 imode_chips/mc50_1.png 195
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 65 imode_chips/mc38_1.png 64
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 66 imode_chips/mc38_1.png 64
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 71 imode_chips/mc38_1.png 70
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 72 imode_chips/mc38_1.png 70
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 84 imode_chips/mc38_1.png 83
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 85 imode_chips/mc38_1.png 83
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 200 imode_chips/mc38_1.png 199
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 201 imode_chips/mc38_1.png 199
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 216 imode_chips/redone/mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511.png 215
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 217 imode_chips/redone/mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511.png 215
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 241 imode_chips/mc38_1.png 240
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 242 imode_chips/mc38_1.png 240
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 247 imode_chips/redone/mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511.png 246
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 248 imode_chips/redone/mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511.png 246
+mc38_2 1 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 0
+mc38_2 2 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 0
+mc38_2 12 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 12
+mc38_2 17 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 16
+mc38_2 18 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 16
+mc38_2 28 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 28
+mc38_2 35 imode_chips/mc25_1.png 35
+mc38_2 44 imode_chips/mc25_1.png 44
+mc38_2 48 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 48
+mc38_2 49 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 49
+mc38_2 50 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 50
+mc38_2 51 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 51
+mc38_2 52 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 52
+mc38_2 53 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 53
+mc38_2 54 imode_chips/mc25_1.png 54
+mc38_2 64 imode_chips/mc38_2.png 64
+mc38_2 65 imode_chips/mc38_2.png 64
+mc38_2 66 imode_chips/mc38_2.png 64
+mc38_2 70 imode_chips/mc38_2.png 70
+mc38_2 71 imode_chips/mc38_2.png 70
+mc38_2 72 imode_chips/mc38_2.png 70
+mc38_2 77 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 39
+mc38_2 78 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 40
+mc38_2 80 imode_chips/mc38_2.png 80
+mc38_2 81 imode_chips/mc38_2.png 80
+mc38_2 82 imode_chips/mc38_2.png 80
+mc38_2 83 imode_chips/mc38_2.png 83
+mc38_2 84 imode_chips/mc38_2.png 83
+mc38_2 85 imode_chips/mc38_2.png 83
+mc38_2 86 imode_chips/mc38_2.png 86
+mc38_2 87 imode_chips/mc38_2.png 86
+mc38_2 88 imode_chips/mc38_2.png 86
+mc38_2 92 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 92
+mc38_2 93 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 93
+mc38_2 108 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 108
+mc38_2 127 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 127
+mc38_2 136 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 136
+mc38_2 141 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 141
+mc38_2 143 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 143
+mc38_2 202 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 199
+mc38_2 203 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 200
+mc38_2 204 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 201
+mc38_2 214 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 214
+mc38_2 218 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 202
+mc38_2 219 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 203
+mc38_2 220 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 204
+mc38_2 234 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 218
+mc38_2 235 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 219
+mc38_2 236 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 220
+mc38_2 246 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 28
+mc38_2 247 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 29
+mc38_2 248 imode_extract/tilesets/mobile/Chapter_4/entry038_pal2.png 30
+mc38_3 4 imode_chips/mc38_3.png 3
+mc38_3 5 imode_chips/mc38_3.png 3
+mc38_3 7 imode_chips/redone/mc38_3.png 6
+mc38_3 8 imode_chips/redone/mc38_3.png 6
+mc38_3 10 imode_chips/mc38_3.png 9
+mc38_3 11 imode_chips/mc38_3.png 9
+mc38_3 13 imode_chips/redone/mc38_3.png 12
+mc38_3 14 imode_chips/redone/mc38_3.png 12
+mc38_3 17 imode_chips/redone/mc38_3.png 16
+mc38_3 18 imode_chips/redone/mc38_3.png 16
+mc38_3 20 imode_chips/mc38_3.png 19
+mc38_3 21 imode_chips/mc38_3.png 19
+mc38_3 23 imode_chips/redone/mc38_3.png 22
+mc38_3 24 imode_chips/redone/mc38_3.png 22
+mc38_3 26 imode_chips/redone/mc38_3.png 25
+mc38_3 27 imode_chips/redone/mc38_3.png 25
+mc38_3 29 imode_chips/redone/mc38_3.png 28
+mc38_3 30 imode_chips/redone/mc38_3.png 28
+mc38_3 36 imode_chips/mc38_3.png 35
+mc38_3 37 imode_chips/mc38_3.png 35
+mc38_3 42 imode_chips/mc38_3.png 41
+mc38_3 43 imode_chips/mc38_3.png 41
+mc38_3 45 imode_chips/mc38_3.png 44
+mc38_3 46 imode_chips/mc38_3.png 44
+mc38_3 51 imode_chips/redone/mc38_3.png 52
+mc38_3 55 imode_chips/mc38_3.png 54
+mc38_3 56 imode_chips/mc38_3.png 54
+mc38_3 87 imode_chips/mc38_3.png 86
+mc38_3 88 imode_chips/mc38_3.png 86
+mc38_3 93 imode_chips/mc38_3.png 93
+mc38_3 94 imode_chips/mc38_3.png 94
+mc38_3 200 imode_chips/mc38_3.png 199
+mc38_3 201 imode_chips/mc38_3.png 199
+mc38_3 216 imode_chips/redone/mc38_3.png 215
+mc38_3 217 imode_chips/redone/mc38_3.png 215
+mc38_3 241 imode_chips/mc38_3.png 240
+mc38_3 242 imode_chips/mc38_3.png 240
+mc38_3 247 imode_chips/redone/mc38_3.png 246
+mc38_3 248 imode_chips/redone/mc38_3.png 246
+mc40_0 17 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 41
+mc40_0 53 imode_extract/tilesets/mobile/Chapter_5/entry040_pal0.png 53
+mc40_0 71 imode_extract/tilesets/mobile/Chapter_5/entry040_pal0.png 66
+mc40_0 125 imode_extract/tilesets/mobile/Chapter_5/entry040_pal0.png 125
+mc40_0 132 imode_extract/tilesets/mobile/Chapter_5/entry040_pal0.png 132
+mc40_0 214 imode_extract/tilesets/mobile/Chapter_5/entry040_pal0.png 214
+mc40_0 222 imode_extract/tilesets/mobile/Chapter_5/entry040_pal0.png 100
+mc40_0 249 imode_extract/tilesets/mobile/Chapter_5/entry040_pal7.png 249
+mc41_0 29 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 33
+mc41_0 30 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 34
+mc41_0 36 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 33
+mc41_0 37 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 34
+mc41_0 39 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 33
+mc41_0 40 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 34
+mc41_0 42 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 33
+mc41_0 43 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 34
+mc41_0 45 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 33
+mc41_0 46 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 34
+mc41_0 68 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 68
+mc41_0 97 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 97
+mc41_0 100 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 100
+mc41_0 103 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 103
+mc41_0 132 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 113
+mc41_0 133 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 114
+mc41_0 135 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 116
+mc41_0 136 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 117
+mc41_0 138 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 119
+mc41_0 139 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 120
+mc41_0 141 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 122
+mc41_0 142 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 123
+mc41_0 145 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 125
+mc41_0 146 imode_extract/tilesets/mobile/Chapter_5/entry041_pal0.png 126
+mc42_0 23 imode_chips/mc42_0.png 33
+mc42_0 52 imode_chips/mc42_0.png 41
+mc42_0 58 imode_chips/mc42_0.png 50
+mc42_0 68 imode_chips/mc42_0.png 33
+mc42_0 81 imode_chips/mc42_0.png 170
+mc44_0 49 imode_extract/tilesets/mobile/Chapter_1/entry044_pal0.png 49
+mc45_0 12 imode_extract/tilesets/mobile/Chapter_5/entry045_pal0.png 12
+mc45_0 13 imode_extract/tilesets/mobile/Chapter_5/entry045_pal0.png 13
+mc45_0 14 imode_extract/tilesets/mobile/Chapter_5/entry045_pal0.png 14
+mc45_0 19 imode_extract/tilesets/mobile/Chapter_5/entry045_pal0.png 19
+mc45_0 33 imode_extract/tilesets/mobile/Chapter_5/entry045_pal0.png 33
+mc45_0 36 imode_extract/tilesets/mobile/Chapter_5/entry045_pal0.png 36
+mc45_0 61 imode_extract/tilesets/mobile/Chapter_5/entry045_pal0.png 61
+mc46_0 7 imode_extract/tilesets/mobile/Chapter_3/entry046_pal0.png 7
+mc46_0 93 imode_extract/tilesets/mobile/Chapter_3/entry046_pal0.png 93
+mc46_0 94 imode_extract/tilesets/mobile/Chapter_3/entry046_pal0.png 94
+mc46_0 109 imode_extract/tilesets/mobile/Chapter_3/entry046_pal0.png 109
+mc46_0 126 imode_extract/tilesets/mobile/Chapter_3/entry046_pal0.png 126
+mc46_0 190 imode_extract/tilesets/mobile/Chapter_3/entry046_pal0.png 190
+mc46_0 198 imode_extract/tilesets/mobile/Chapter_3/entry046_pal0.png 199
+mc46_0 219 imode_extract/tilesets/mobile/Chapter_3/entry046_pal0.png 219
+mc47_0 2 imode_chips/mc47_0.png 1
+mc47_0 3 imode_chips/mc47_0.png 1
+mc47_0 5 imode_chips/mc47_0.png 4
+mc47_0 6 imode_chips/mc47_0.png 4
+mc47_0 8 imode_chips/mc47_0.png 7
+mc47_0 9 imode_chips/mc47_0.png 7
+mc48_0 23 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 23
+mc48_0 29 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 29
+mc48_0 32 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 32
+mc48_0 38 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 38
+mc48_0 46 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 46
+mc48_0 53 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 53
+mc48_0 82 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 82
+mc48_0 158 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 158
+mc48_0 191 imode_extract/tilesets/mobile/Chapter_3/entry048_pal0.png 191
+mc49_0 6 imode_chips/mc49_0.png 7
+mc49_0 41 imode_chips/mc49_0.png 42
+mc49_0 42 imode_chips/mc49_0.png 42
+mc49_0 43 imode_chips/mc49_0.png 42
+mc49_0 44 imode_chips/mc49_0.png 45
+mc49_0 45 imode_chips/mc49_0.png 45
+mc49_0 46 imode_chips/mc49_0.png 45
+mc49_0 77 imode_chips/mc49_0.png 78
+mc49_1 10 imode_chips/mc49_1.png 9
+mc49_1 11 imode_chips/mc49_1.png 9
+mc49_1 48 imode_chips/mc49_1.png 48
+mc49_1 49 imode_chips/mc49_1.png 48
+mc49_1 50 imode_chips/mc49_1.png 48
+mc49_2 7 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 10
+mc49_2 8 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 11
+mc49_2 41 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 41
+mc49_2 42 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 42
+mc49_2 43 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 43
+mc49_2 52 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 49
+mc49_2 53 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 50
+mc49_2 209 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 164
+mc49_2 210 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 165
+mc49_2 212 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 177
+mc49_2 213 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 178
+mc49_2 215 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 180
+mc49_2 216 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 181
+mc49_2 218 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 193
+mc49_2 219 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 194
+mc49_2 221 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 196
+mc49_2 222 imode_extract/tilesets/mobile/Chapter_5/entry049_pal2.png 197
+mc50_1 164 imode_chips/mc50_1.png 163
+mc50_1 165 imode_chips/mc50_1.png 163
+mc50_1 166 imode_chips/mc26_0.png 36
+mc50_1 167 imode_chips/mc26_0.png 36
+mc50_1 168 imode_chips/mc26_0.png 36
+mc50_1 170 imode_chips/redone/mc50_1.png 169
+mc50_1 171 imode_chips/redone/mc50_1.png 169
+mc50_1 173 imode_chips/redone/mc50_1.png 172
+mc50_1 174 imode_chips/redone/mc50_1.png 172
+mc50_1 180 imode_chips/redone/mc50_1.png 179
+mc50_1 181 imode_chips/redone/mc50_1.png 179
+mc50_1 182 imode_chips/redone/mc50_1.png 184
+mc50_1 186 imode_chips/redone/mc50_1.png 187
+mc50_1 189 imode_chips/redone/mc50_1.png 188
+mc50_1 190 imode_chips/redone/mc50_1.png 188
+mc50_1 196 imode_chips/redone/mc50_1.png 195
+mc50_1 197 imode_chips/redone/mc50_1.png 195
+mc50_1 202 imode_chips/redone/mc50_1.png 201
+mc50_1 203 imode_chips/redone/mc50_1.png 201
+mc50_1 211 imode_chips/redone/mc50_1.png 212
+mc50_1 215 imode_chips/redone/mc50_1.png 214
+mc50_1 216 imode_chips/redone/mc50_1.png 214
+mc50_1 217 imode_chips/redone/mc50_1.png 218
+mc50_1 220 imode_chips/redone/mc50_1.png 222
+mc50_2 164 imode_chips/mc50_2.png 163
+mc50_2 165 imode_chips/mc50_2.png 163
+mc50_2 167 imode_chips/redone/mc50_2.png 166
+mc50_2 168 imode_chips/redone/mc50_2.png 166
+mc50_2 170 imode_chips/redone/mc50_2.png 169
+mc50_2 171 imode_chips/redone/mc50_2.png 169
+mc50_2 173 imode_chips/mc50_2.png 172
+mc50_2 174 imode_chips/mc50_2.png 172
+mc50_2 180 imode_chips/mc50_2.png 179
+mc50_2 181 imode_chips/mc50_2.png 179
+mc50_2 183 imode_chips/redone/mc50_2.png 182
+mc50_2 184 imode_chips/redone/mc50_2.png 182
+mc50_2 186 imode_chips/redone/mc50_2.png 187
+mc50_2 189 imode_chips/redone/mc50_2.png 188
+mc50_2 190 imode_chips/redone/mc50_2.png 188
+mc50_2 196 imode_chips/mc50_2.png 195
+mc50_2 197 imode_chips/mc50_2.png 195
+mc50_2 202 imode_chips/mc50_2.png 201
+mc50_2 203 imode_chips/mc50_2.png 201
+mc50_2 205 imode_chips/mc50_2.png 204
+mc50_2 206 imode_chips/mc50_2.png 204
+mc50_2 212 imode_chips/mc50_2.png 211
+mc50_2 213 imode_chips/mc50_2.png 211
+mc50_2 215 imode_chips/mc50_2.png 214
+mc50_2 216 imode_chips/mc50_2.png 214
+mc50_2 218 imode_chips/mc50_2.png 217
+mc50_2 219 imode_chips/mc50_2.png 217
+mc50_2 221 imode_chips/mc50_2.png 220
+mc50_2 222 imode_chips/mc50_2.png 220
+mc51_0 28 imode_extract/tilesets/mobile/Postgame/entry051_pal0.png 28
+mc51_0 114 imode_extract/tilesets/mobile/Postgame/entry051_pal0.png 114
+mc51_2 156 imode_chips/mc15_1.png 162
+mc51_2 218 imode_chips/mc51_2.png 215
+mc52_0 28 imode_chips/mc52_0.png 28
+mc52_0 29 imode_chips/mc52_0.png 28
+mc52_0 30 imode_chips/mc52_0.png 28
+mc52_0 124 imode_extract/tilesets/mobile/Postgame/entry052_pal0.png 124
+mc52_0 125 imode_extract/tilesets/mobile/Postgame/entry052_pal0.png 125
+mc52_0 126 imode_extract/tilesets/mobile/Postgame/entry052_pal0.png 126
+mc52_2 7 imode_chips/mc52_2.png 6
+mc52_2 8 imode_chips/mc52_2.png 6
+mc52_2 10 imode_chips/mc52_2.png 9
+mc52_2 11 imode_chips/mc52_2.png 9
+mc53_0 207 imode_chips/mc53_0.png 255
+mc54_1 205 imode_chips/mc48_0.png 221
+mc54_2 111 imode_chips/mc78_1.png 111
+mc55_0 58 imode_chips/mc65_0.png 91
+mc55_0 102 imode_chips/mc65_0.png 102
+mc55_0 216 imode_chips/mc65_0.png 216
+mc55_1 56 imode_chips/mc55_1.png 111
+mc55_1 58 imode_chips/mc55_1.png 91
+mc55_1 60 imode_chips/mc65_1.png 61
+mc55_1 61 imode_chips/mc65_1.png 61
+mc55_1 62 imode_chips/mc65_1.png 189
+mc55_1 63 imode_chips/mc65_1.png 189
+mc55_1 84 imode_extract/tilesets/mobile/Postgame/entry055_pal1.png 84
+mc55_1 138 imode_extract/tilesets/mobile/Postgame/entry055_pal1.png 138
+mc55_1 189 imode_chips/mc65_1.png 189
+mc55_1 219 imode_extract/tilesets/mobile/Postgame/entry055_pal1.png 219
+mc55_1 237 imode_chips/mc65_1.png 237
+mc56_0 51 imode_chips/mc56_0.png 51
+mc56_0 52 imode_chips/mc56_0.png 51
+mc56_0 53 imode_chips/mc56_0.png 51
+mc58_0 66 imode_chips/redone/mc58_0.png 83
+mc58_1 51 imode_chips/mc28_1.png 51
+mc58_1 65 imode_chips/mc28_1.png 65
+mc58_1 81 imode_chips/mc28_1.png 81
+mc58_1 108 imode_chips/mc29_1.png 117
+mc58_1 189 imode_chips/mc28_1.png 189
+mc58_1 223 imode_chips/mc28_1.png 223
+mc59_0 222 imode_chips/mc54_0.png 222
+mc61_0 9 imode_chips/mc77_0.png 41
+mc61_0 234 imode_chips/mc61_0.png 233
+mc61_0 235 imode_chips/mc61_0.png 233
+mc61_1 9 imode_chips/mc77_1.png 41
+mc61_1 169 imode_chips/mc61_1.png 168
+mc61_1 170 imode_chips/mc61_1.png 168
+mc61_1 225 imode_chips/mc61_1.png 224
+mc61_1 226 imode_chips/mc61_1.png 224
+mc61_3 9 imode_chips/mc77_3.png 41
+mc63_0 5 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 5
+mc63_0 23 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 23
+mc63_0 24 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 24
+mc63_0 26 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 26
+mc63_0 29 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 29
+mc63_0 30 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 30
+mc63_0 34 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 34
+mc63_0 36 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 36
+mc63_0 44 imode_chips/mc75_0.png 206
+mc63_0 60 imode_chips/mc75_0.png 222
+mc63_0 61 imode_chips/mc75_0.png 223
+mc63_0 75 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 75
+mc63_0 77 imode_chips/mc75_0.png 239
+mc63_0 106 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 106
+mc63_0 109 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 109
+mc63_0 111 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 111
+mc63_0 118 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 118
+mc63_0 123 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 123
+mc63_0 134 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 134
+mc63_0 136 imode_extract/tilesets/mobile/Postgame/entry063_pal7.png 136
+mc63_0 140 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 140
+mc63_0 141 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 141
+mc63_0 142 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 142
+mc63_0 151 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 151
+mc63_0 153 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 153
+mc63_0 167 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 167
+mc63_0 169 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 169
+mc63_0 183 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 183
+mc63_0 184 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 184
+mc63_0 185 imode_extract/tilesets/mobile/Postgame/entry063_pal0.png 185
+mc63_1 76 imode_chips/mc75_2.png 238
+mc64_0 222 imode_chips/mc54_0.png 222
+mc64_1 59 imode_chips/mc78_1.png 59
+mc66_0 51 imode_chips/mc66_0.png 51
+mc66_0 52 imode_chips/mc66_0.png 51
+mc66_0 53 imode_chips/mc66_0.png 51
+mc67_0 91 imode_chips/mc28_1.png 51
+mc67_0 105 imode_chips/mc28_1.png 65
+mc67_0 121 imode_chips/mc28_1.png 81
+mc67_0 247 imode_chips/mc28_1.png 189
+mc68_0 59 imode_chips/mc30_0.png 59
+mc69_0 116 imode_chips/mc69_0.png 115
+mc69_0 117 imode_chips/mc69_0.png 115
+mc70_0 51 imode_chips/mc28_1.png 51
+mc70_0 65 imode_chips/mc28_1.png 65
+mc70_0 81 imode_chips/mc28_1.png 81
+mc70_0 189 imode_chips/mc28_1.png 189
+mc71_0 1 imode_chips/redone/mc71_0.png 0
+mc71_0 2 imode_chips/redone/mc71_0.png 0
+mc71_0 4 imode_chips/redone/mc71_0.png 3
+mc71_0 5 imode_chips/redone/mc71_0.png 3
+mc71_0 7 imode_chips/redone/mc71_0.png 6
+mc71_0 8 imode_chips/redone/mc71_0.png 6
+mc71_0 10 imode_chips/mc71_0.png 9
+mc71_0 11 imode_chips/mc71_0.png 9
+mc71_0 13 imode_chips/redone/mc71_0.png 12
+mc71_0 14 imode_chips/redone/mc71_0.png 12
+mc71_0 17 imode_chips/redone/mc71_0.png 16
+mc71_0 18 imode_chips/redone/mc71_0.png 16
+mc71_0 20 imode_chips/mc71_0.png 19
+mc71_0 21 imode_chips/mc71_0.png 19
+mc71_0 23 imode_chips/redone/mc71_0.png 22
+mc71_0 24 imode_chips/redone/mc71_0.png 22
+mc71_0 25 imode_chips/redone/mc71_0.png 27
+mc71_0 29 imode_chips/redone/mc71_0.png 28
+mc71_0 30 imode_chips/redone/mc71_0.png 28
+mc71_0 36 imode_chips/mc71_0.png 35
+mc71_0 37 imode_chips/mc71_0.png 35
+mc71_0 42 imode_chips/redone/mc71_0.png 41
+mc71_0 43 imode_chips/redone/mc71_0.png 41
+mc71_0 45 imode_chips/redone/mc71_0.png 44
+mc71_0 46 imode_chips/redone/mc71_0.png 44
+mc71_0 52 imode_chips/redone/mc71_0.png 51
+mc71_0 53 imode_chips/redone/mc71_0.png 51
+mc71_0 55 imode_chips/redone/mc71_0.png 54
+mc71_0 56 imode_chips/redone/mc71_0.png 54
+mc71_0 58 imode_chips/mc71_0.png 57
+mc71_0 59 imode_chips/mc71_0.png 57
+mc71_0 61 imode_chips/mc71_0.png 60
+mc71_0 62 imode_chips/mc71_0.png 60
+mc71_0 87 imode_chips/mc71_0.png 86
+mc71_0 88 imode_chips/mc71_0.png 86
+mc71_0 90 imode_chips/redone/mc71_0.png 89
+mc71_0 91 imode_chips/redone/mc71_0.png 89
+mc71_0 93 imode_chips/redone/mc71_0.png 92
+mc71_0 94 imode_chips/redone/mc71_0.png 92
+mc71_0 106 imode_chips/mc71_0.png 105
+mc71_0 107 imode_chips/mc71_0.png 105
+mc71_0 109 imode_chips/redone/mc71_0.png 108
+mc71_0 110 imode_chips/redone/mc71_0.png 108
+mc71_0 125 imode_chips/redone/mc71_0.png 124
+mc71_0 126 imode_chips/redone/mc71_0.png 124
+mc74_0 12 imode_chips/mc70_0.png 12
+mc74_0 51 imode_chips/mc28_1.png 51
+mc74_0 65 imode_chips/mc28_1.png 65
+mc74_0 81 imode_chips/mc28_1.png 81
+mc74_0 90 imode_chips/mc70_0.png 56
+mc74_0 108 imode_chips/mc29_1.png 117
+mc74_0 189 imode_chips/mc28_1.png 189
+mc76_0 116 imode_chips/mc76_0.png 117
+mc76_0 185 imode_chips/mc76_0.png 186
+mc76_0 211 imode_chips/mc76_0.png 212
+mc76_0 236 imode_chips/mc76_0.png 237
+mc76_0 238 imode_chips/mc76_0.png 237
+mc76_1 179 imode_chips/mc76_1.png 181
+mc76_1 180 imode_chips/mc76_1.png 181
+mc76_1 188 imode_chips/mc76_1.png 190
+mc76_1 204 imode_chips/mc76_1.png 205
+mc77_0 234 imode_chips/mc77_0.png 233
+mc77_0 235 imode_chips/mc77_0.png 233
+mc77_1 169 imode_chips/mc77_1.png 168
+mc77_1 170 imode_chips/mc77_1.png 168
+mc77_1 224 imode_chips/mc77_1.png 225
+mc77_2 41 imode_chips/mc79_0.png 41
+mc77_2 73 imode_chips/mc79_0.png 73
+mc77_2 234 imode_chips/mc77_2.png 233
+mc77_2 235 imode_chips/mc77_2.png 233
+mc78_1 97 imode_chips/mc54_2.png 97
+mc0_2 * imode_chips/redone/mc0_2.png
+mc1_0 * imode_chips/redone/mc1_0.png
+mc1_2 * imode_chips/redone/mc1_2.png
+mc2_0 * imode_chips/redone/mc2_0.png
+mc2_1 * imode_chips/redone/mc2_1.png
+mc2_2 * imode_chips/redone/mc2_2.png
+mc5_0 * imode_chips/redone/mc5_0.png
+mc5_1 * imode_chips/redone/mc5_1.png
+mc5_2 * imode_chips/redone/mc5_2.png
+mc6_0 * imode_chips/redone/mc6_0.png
+mc9_1 * imode_chips/redone/mc9_1.png
+mc9_2 * imode_chips/redone/mc9_2.png
+mc10_0 * imode_chips/redone/mc10_0.png
+mc12_2 * imode_chips/redone/mc12_2.png
+mc13_0 * imode_chips/redone/mc13_0.png
+mc13_1 * imode_chips/redone/mc13_1.png
+mc13_1@0_2900 * imode_chips/redone/mc13_1@0_2900.png
+mc13_2 * imode_chips/redone/mc13_2.png
+mc13_3 * imode_chips/redone/mc13_3.png
+mc14_0 * imode_chips/redone/mc14_0.png
+mc15_0 * imode_chips/redone/mc15_0.png
+mc15_1 * imode_chips/redone/mc15_1.png
+mc16_1 * imode_chips/redone/mc16_1.png
+mc17_1 * imode_chips/redone/mc17_1.png
+mc21_0 * imode_chips/redone/mc21_0.png
+mc23_0 * imode_chips/redone/mc23_0.png
+mc23_1 * imode_chips/redone/mc23_1.png
+mc23_2 * imode_chips/redone/mc23_2.png
+mc24_1 * imode_chips/redone/mc24_1.png
+mc25_0 * imode_chips/redone/mc25_0.png
+mc25_1 * imode_chips/redone/mc25_1.png
+mc25_2 * imode_chips/redone/mc25_2.png
+mc25_3 * imode_chips/redone/mc25_3.png
+mc26_0 * imode_chips/redone/mc26_0.png
+mc26_1 * imode_chips/redone/mc26_1.png
+mc27_0 * imode_chips/redone/mc27_0.png
+mc27_0@3_500+3_505 * imode_chips/redone/mc27_0@3_500+3_505.png
+mc27_1 * imode_chips/redone/mc27_1.png
+mc28_1 * imode_chips/redone/mc28_1.png
+mc29_0 * imode_chips/redone/mc29_0.png
+mc29_1 * imode_chips/redone/mc29_1.png
+mc30_0 * imode_chips/redone/mc30_0.png
+mc30_1 * imode_chips/redone/mc30_1.png
+mc31_0 * imode_chips/redone/mc31_0.png
+mc33_3 * imode_chips/redone/mc33_3.png
+mc35_0 * imode_chips/redone/mc35_0.png
+mc38_1 * imode_chips/redone/mc38_1.png
+mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511 * imode_chips/redone/mc38_1@7_500+7_501+7_502+7_503+7_504+7_509+7_510+7_511.png
+mc38_2 * imode_chips/redone/mc38_2.png
+mc38_3 * imode_chips/redone/mc38_3.png
+mc39_0 * imode_chips/redone/mc39_0.png
+mc40_0 * imode_chips/redone/mc40_0.png
+mc42_0 * imode_chips/redone/mc42_0.png
+mc44_1 * imode_chips/redone/mc44_1.png
+mc44_2 * imode_chips/redone/mc44_2.png
+mc48_0 * imode_chips/redone/mc48_0.png
+mc50_1 * imode_chips/redone/mc50_1.png
+mc50_2 * imode_chips/redone/mc50_2.png
+mc51_1 * imode_chips/redone/mc51_1.png
+mc51_2 * imode_chips/redone/mc51_2.png
+mc52_1 * imode_chips/redone/mc52_1.png
+mc52_2 * imode_chips/redone/mc52_2.png
+mc53_0 * imode_chips/redone/mc53_0.png
+mc54_0 * imode_chips/redone/mc54_0.png
+mc54_1 * imode_chips/redone/mc54_1.png
+mc54_2 * imode_chips/redone/mc54_2.png
+mc55_0 * imode_chips/redone/mc55_0.png
+mc55_1 * imode_chips/redone/mc55_1.png
+mc55_2 * imode_chips/redone/mc55_2.png
+mc57_0 * imode_chips/redone/mc57_0.png
+mc58_0 * imode_chips/redone/mc58_0.png
+mc58_1 * imode_chips/redone/mc58_1.png
+mc59_0 * imode_chips/redone/mc59_0.png
+mc61_0 * imode_chips/redone/mc61_0.png
+mc61_1 * imode_chips/redone/mc61_1.png
+mc61_2 * imode_chips/redone/mc61_2.png
+mc61_3 * imode_chips/redone/mc61_3.png
+mc62_0 * imode_chips/redone/mc62_0.png
+mc63_0 * imode_chips/redone/mc63_0.png
+mc63_1 * imode_chips/redone/mc63_1.png
+mc64_0 * imode_chips/redone/mc64_0.png
+mc64_1 * imode_chips/redone/mc64_1.png
+mc65_1 * imode_chips/redone/mc65_1.png
+mc65_2 * imode_chips/redone/mc65_2.png
+mc67_0 * imode_chips/redone/mc67_0.png
+mc68_0 * imode_chips/redone/mc68_0.png
+mc69_0 * imode_chips/redone/mc69_0.png
+mc70_0 * imode_chips/redone/mc70_0.png
+mc70_1 * imode_chips/redone/mc70_1.png
+mc71_0 * imode_chips/redone/mc71_0.png
+mc72_0 * imode_chips/redone/mc72_0.png
+mc73_0 * imode_chips/redone/mc73_0.png
+mc74_0 * imode_chips/redone/mc74_0.png
+mc75_0 * imode_chips/redone/mc75_0.png
+mc75_1 * imode_chips/redone/mc75_1.png
+mc75_2 * imode_chips/redone/mc75_2.png
+mc76_0 * imode_chips/redone/mc76_0.png
+mc76_1 * imode_chips/redone/mc76_1.png
+mc77_0 * imode_chips/redone/mc77_0.png
+mc77_2 * imode_chips/redone/mc77_2.png
+mc78_1 * imode_chips/redone/mc78_1.png
+mc79_0 * imode_chips/redone/mc79_0.png
+cell mc27_0 3 500 11 23 16 15
+cell mc27_0 3 500 12 23 48 51
+cell mc27_0 3 505 13 34 0 28
+cell mc27_0 3 505 16 6 16 15
+cell mc27_0 3 505 16 7 16 15
+cell mc27_0 3 505 16 8 16 15
+cell mc27_0 3 505 14 32 16 15
+cell mc27_0 3 505 9 40 16 28
+cell mc27_0 3 505 13 35 29 51
+cell mc27_0 3 505 17 6 48 51
+cell mc27_0 3 505 17 7 48 51
+cell mc27_0 3 505 17 8 48 51
+cell mc27_0 3 505 15 32 48 51
+cell mc27_0 3 505 10 40 48 121
+cell mc27_0 3 505 14 34 51 121
+cell mc27_0 3 505 14 35 121 76

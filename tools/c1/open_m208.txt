@@ -1,0 +1,39 @@
+# C1 after M208 (summary 208): the whole T118 plan through tools/c1/sweep.py (3,343 start states on 1,473 maps, shots at ticks
+# 10 / 45 / 90 / 150, emu_fieldtick 0 mismatches everywhere): 2,848 pass; 495 states fail (tools/c1/open_m208_states.txt, by family).
+# M207's three (open_m207.txt) are closed: the sky band + the lake = approved (known), 0:2300 tick 30 = the tool's tick alignment.
+# VISUAL CHANGES NEED THE USER'S APPROVAL (PHASE2.md, user 2026-12-20): where the PORT draws differently it is NOT fixed by the loop:
+# (1), (3a), (5), (6), (7) are PHASE2.md section 2b's V1 / V5 / V2 / V3 / V4 (pictures in the summary folder); tool faults are fixed.
+# Order for M209 (biggest / clearest first). Rerun: tools/c1/sweep.py build/test/t118/plan.txt OUT --sample <rows> --bin <ffd>.
+#
+# (1) CLOSED -- NOT A FAULT, NEVER FIX (user 2026-12-20): this is T70, the user's decision -- every field effect at its own place,
+#     never stacked on the player (fixed M182, block t70). C1 counts it as KNOWN on every map. The analysis below is only a record.
+# (was) (1) EFFECT SHAPES AT THE SCREEN ORIGIN -- "centre" (79 states: 0:700-702, 3:13xx, 4:100x, 5:700-701, 7:1003, ...) and part of
+#     "local" (0:702's wall lamps, 12:1630's orb). PORT'S FAULT (draw side). FieldClass::DrawMapAll @ 0x3bef70..0x3bef84 passes
+#     FieldClass+0xdbd0 (a matrix44) to MtxEfcCtrl::Draw always (2D too); MtxEfcData::Draw then has position (0,0,0) + that matrix
+#     (C1_EFCPOS=1) and places each layer by SetTransposeMatrix, which never reaches GL; MtxGraphics3D::FillCircle / DrawCircle /
+#     FillRect / DrawRect draw with the CURRENT GL modelview (Translate / Scale / PopMatrix load it with glLoadMatrixf; at 5:701's
+#     circles t = (0, 0), scale 1.2): the original draws every effect's circles / rects at the 2D projection's origin = the screen
+#     centre (the lamps' glows stack on the player), images at their place. The port (FieldEffects::DrawOne: billboard = mode3d only
+#     -> the Translate path) draws the shapes at the effect's place (off screen / on the lamps). Fix in the adapter / EffectGfx
+#     (never the verified EfcDataDraw): pass DrawMapAll's matrix in 2D as the original does, keep a separate "GL" matrix in
+#     EffectGfx that Translate / Scale / Rotate / Push / Pop update as the original's GL calls do and SetTransposeMatrix does not,
+#     shapes drawn with it; images unchanged (T118 / t70 must stay 0 off); canary (shapes at the effect's place) must fail C1.
+#     A visible change (lights move onto the player): section 2b V1 -- only after the user approves it.
+# (2) ANDROID WINDOWS NOT MASKED -- "local" 5:2002 / 5:2004 / 5:2005 / 5:2006 (13 states each), 7:390 (the coin window), ...: the
+#     original draws windows through functions other than GameClass::DrawWindow (the bottom message band, the coin window), the
+#     port its i-mode boxes elsewhere (approved, MENUS = I-MODE): TOOL. Mask every primitive drawn inside the original's window
+#     functions (hook entry / return of every GameClass / FieldClass *Window* draw: depth counter -> glrec marks the primitives),
+#     not only DrawWindow's rectangle.
+# (3) 3D / OBLIQUE VIEWS -- "3d" (164 states on 41 maps: the world maps 0:2, 0:101, 0:3100, 1:1, 2:1, 3:1, 3:10, 6:1, 6:101, 10:1-3,
+#     7:800 ...): (a) 1:1's ruin drawn bigger by the port (IsStructureImage -> map_scale: a port rule, field_scene.cpp:4221; the
+#     original's chara billboard scale?) = T135's open rows; (b) 0:2's cloud shadows placed differently; (c) slivers at the plane
+#     edges (0:101). Trace each with C1_PROBE.
+# (4) PARTICLES -- 4:910 (Glacial Cave B6F): the sparkles' places differ (the effect's random stream? emu_fieldtick agrees on the
+#     state: MtxParticle's draw-side rand?).
+# (5) 9:450 -- tick 60: the original draws the arriving chara as a BLACK silhouette, the port a dimmed sprite; ticks 70-90: the
+#     leaves effect follows the jumping chara up in the port, falls in the original (the anchor kind / SetViewParam's object).
+# (6) 12:1800 -- the original draws a closed door chara (texture 1005) at x 112..144, y 320..368 and the doorway at x 592 open; the
+#     port draws the closed door at x ~592 and nothing at 112 (a looping map's x? the door's hidden / image state).
+# (7) 12:1698 ("big", 4 states) -- the original's view stands on the orb (the player off screen below), the port's on the player:
+#     the tilted view's camera (the scripted look / the oblique camera), 37-65 % of the frame.
+# (8) "thin" -- 3:1603 (6 states): a 1-px column on a palm trunk; 8:1200 (1).

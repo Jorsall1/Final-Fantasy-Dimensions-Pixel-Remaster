@@ -1,0 +1,17 @@
+# CLOSED in M208 (summary 208): the sky band + the lake = user-approved (counted as known: the port's c1_<t>.known "sky", known.txt
+# "lake"); 0:2300 tick 30 = the tool's tick alignment (the shot now drawn at alpha 1: 0 px). The next list: open_m208.txt.
+# C1 (tools/c1/field_frame.py) after M207: the open findings of its first frames, FIRST in M208 (summary 207). Each: trace with
+# FFD_FIELD_TRACE + FFD_C1_SHOTS, field_frame.py --port; C1_PROBE="x,y;..." names the original's draw that owns a pixel.
+USER-APPROVED, NOT A FINDING (user, chat 2026-12-20: "The sky picture should be fine. That's intended.") = T2 (M125: the sky drawn down to FogClearY, blocks sky_*): keep the port's sky, fix nothing;
+  C1 treats this band as a known difference, every other pixel still compared.
+1:1203 (3D world map, no encounters) ticks 20 / 40: the SKY BAND -- the original covers the sky below y 16 with fully fogged far
+  geometry (draw 87: texture 1006 at y 16..42 with fog; draw 120: the ground plane's far triangles from y 35, fog colour); the port
+  shows the sky picture down to y ~48 (its fully fogged far chips / layer not drawn?). ~6 % of the frame.
+USER-APPROVED, NOT A FINDING (user, chat 2026-12-20: "Both are fine."): fix nothing, C1 treats it as known.
+1:1203 ticks 20 / 40: the LAKE's moving highlights (the blue cloud shapes on the water) differ in place / shape (~1-4 %): the
+  animated layer's phase or sampling (perspective, nearest vs the port's filter) -- trace which draw (C1_PROBE) and its uv.
+USER-APPROVED, NOT A FINDING (user, chat 2026-12-20: "Both are fine."): fix nothing, C1 treats it as known.
+0:2300 tick 30: the purple-haired NPC (rec 3, moving in) -- the original draws a side pose (arm out), the port her back view; no
+  neighbouring original tick (28..32) matches the port's picture (49 px).
+Not modelled yet (counted by glrec, never silent): the Android window frames (glDrawElements of MtxElementPrimitive: masked by
+  GameClass::DrawWindow's rectangle, the port's i-mode boxes), text (MtxFont glyphs: inside the windows).

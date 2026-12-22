@@ -1,0 +1,50 @@
+# The main story's words for the auto-player (tools/playthrough.py, src/game/auto_play.cpp Guide): what to look for first, read out of the
+# scenarios' own scripts. <scenario> <stage> <0 flag / 1 variable> <type> <group * 100000 + index> <value>; a stage's words in any order, the
+# next stage when all are there. Nothing here is ever set, only aimed at.
+# Scenario 11: the last three of the eight crystals (variable 1:33 counts them); the meeting; the last dungeon.
+# Scenario 12: the first hall; the four ways; the middle; the last tower; its lord.
+11 0 0 1 400160 1
+11 0 0 1 400162 1
+11 0 0 1 400166 1
+11 1 0 1 400062 1
+11 2 0 1 400105 1
+11 2 0 1 400107 1
+11 2 0 1 400110 1
+11 2 0 1 400106 1
+11 2 0 1 400108 1
+11 2 0 1 400111 1
+11 3 0 1 400109 1
+11 4 0 1 400170 1
+11 4 0 1 400114 1
+11 5 0 1 400115 1
+11 6 0 1 400116 1
+11 7 0 1 400118 1
+12 0 0 1 400075 1
+12 1 0 1 400356 1
+12 1 0 1 400357 1
+12 1 0 1 400358 1
+12 1 0 1 400372 1
+12 1 0 1 400373 1
+12 1 0 1 400370 1
+12 1 0 1 400360 1
+12 1 0 1 400079 1
+12 1 0 1 400076 1
+12 1 0 1 400077 1
+12 1 0 1 400365 1
+12 1 0 1 400080 1
+12 1 0 1 400371 1
+12 1 0 1 400081 1
+12 1 0 1 400140 1
+12 1 0 1 400144 1
+12 1 0 1 400143 1
+12 1 0 1 400142 1
+12 2 0 1 400352 1
+12 3 0 1 400380 1
+12 3 0 1 400387 1
+12 3 0 1 400091 1
+12 3 0 1 400097 1
+12 3 0 1 400089 1
+12 3 0 1 400090 1
+12 3 0 1 400146 1
+12 4 0 1 400083 1
+12 5 0 1 400084 1

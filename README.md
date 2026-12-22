@@ -39,6 +39,21 @@ The builder works offline and never changes your files. Windows may warn about a
 - Saves on the phone are not moved over.
 - The story has been played from New Game to the credits by an automatic test player. Some optional areas and bosses have not been tested yet.
 
+## How it was made
+
+The game's logic was decompiled from the Android library into C++17 and checked function by function against the original machine code: **2,276 functions verified, none guessed, none left in scope**. The PC parts (graphics, sound, input, menus) are new.
+
+- [How it was made and the decompilation status](docs/HOW_IT_WAS_MADE.md)
+- [Building from source](docs/BUILDING.md)
+- [Map of every function](docs/FUNCTION_MAP.md)
+
+| Folder | What |
+|---|---|
+| `src/` | the game: decompiled logic and the PC layer |
+| `builder/` | the PC builder |
+| `tools/parity/` | the checks against the original code |
+| `tools/` | tests, art and build tools |
+
 ## Legal
 
-Unofficial fan project, not connected with or endorsed by Square Enix. Final Fantasy Dimensions, its characters, art and music belong to Square Enix. The Android game's data is not included; you need your own copy. SDL2 is used under the zlib licence.
+Unofficial fan project, not connected with or endorsed by Square Enix. Final Fantasy Dimensions, its characters, art and music belong to Square Enix. The Android game's data is not included; you need your own copy. The release download does contain the i-mode art, which belongs to Square Enix too. The licence in this repository covers only the authors' own code. SDL2 is used under the zlib licence.

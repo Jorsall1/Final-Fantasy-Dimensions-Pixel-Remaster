@@ -1,0 +1,219 @@
+place: 0.0 frame 1 106 48
+place: 0.0 win 0 0 384 334
+place: 0.0 pic 13 36 36 1
+place: 0.0 text 76 14 FFFFFF s Sol @ 76 14 34 2
+place: 0.0 text 208 14 FFFFFF s Jobless @ 208 14 82 2
+place: 0.0 text 76 36 FFFFFF s LV @ 76 36 22 2
+place: 0.0 text 146 36 FFFFFF s 3 @ 146 36 10 2
+place: 0.0 text 208 36 FFFFFF s HP @ 208 36 22 2
+place: 0.0 text 280 36 FFFFFF s 71 @ 280 36 22 2
+place: 0.0 text 304 36 FFFFFF s / @ 304 36 10 2
+place: 0.0 text 316 36 FFFFFF s 71 @ 316 36 22 2
+place: 0.0 text 208 54 FFFFFF s MP @ 208 54 22 2
+place: 0.0 text 280 54 FFFFFF s 21 @ 280 54 22 2
+place: 0.0 text 304 54 FFFFFF s / @ 304 54 10 2
+place: 0.0 text 316 54 FFFFFF s 21 @ 316 54 22 2
+place: 0.0 win 388 0 252 262
+place: 0.0 text 428 14 FFFFFF s Job @ 428 14 34 2
+place: 0.0 text 428 38 FFFFFF s Ability @ 428 38 82 2
+place: 0.0 text 428 62 000000 p Item @ 428 62 46 2
+place: 0.0 text 426 60 F8F800 p Item @ 426 60 46 2
+place: 0.0 hand 394 52
+place: 0.0 text 428 86 FFFFFF s Magic/Skills @ 428 86 142 2
+place: 0.0 text 428 110 FFFFFF s Equipment @ 428 110 106 2
+place: 0.0 text 428 134 FFFFFF s Status @ 428 134 70 2
+place: 0.0 text 428 158 FFFFFF s Row @ 428 158 34 2
+place: 0.0 text 428 182 FFFFFF s Config @ 428 182 70 2
+place: 0.0 text 428 206 FFFFFF s Quick Save @ 428 206 118 2
+place: 0.0 text 428 230 FFFFFF s Save @ 428 230 46 2
+place: 0.0 win 388 266 252 118
+place: 0.0 text 406 302 FFFFFF s Time @ 406 302 46 2
+place: 0.0 text 574 302 FFFFFF s 0 00 @ 574 302 46 2
+place: 0.0 text 406 324 FFFFFF s Gil @ 406 324 34 2
+place: 0.0 text 610 324 FFFFFF s 0 @ 610 324 10 2
+place: 0.0 win 0 338 190 46
+place: 0.0 text 60 352 FFFFFF s Change @ 60 352 70 2
+place: 0.0 win 194 338 190 46
+place: 0.0 text 266 352 FFFFFF s Back @ 266 352 46 2
+place: 0.0 frame 2 106 48
+place: 0.0 win 0 0 384 334
+place: 0.0 pic 13 36 36 1
+place: 0.0 text 76 14 FFFFFF s Sol @ 76 14 34 2
+place: 0.0 text 208 14 FFFFFF s Jobless @ 208 14 82 2
+place: 0.0 text 76 36 FFFFFF s LV @ 76 36 22 2
+place: 0.0 text 146 36 FFFFFF s 3 @ 146 36 10 2
+place: 0.0 text 208 36 FFFFFF s HP @ 208 36 22 2
+place: 0.0 text 280 36 FFFFFF s 71 @ 280 36 22 2
+place: 0.0 text 304 36 FFFFFF s / @ 304 36 10 2
+place: 0.0 text 316 36 FFFFFF s 71 @ 316 36 22 2
+place: 0.0 text 208 54 FFFFFF s MP @ 208 54 22 2
+place: 0.0 text 280 54 FFFFFF s 21 @ 280 54 22 2
+place: 0.0 text 304 54 FFFFFF s / @ 304 54 10 2
+place: 0.0 text 316 54 FFFFFF s 21 @ 316 54 22 2
+place: 0.0 win 388 0 252 262
+place: 0.0 text 428 14 FFFFFF s Job @ 428 14 34 2
+place: 0.0 text 428 38 FFFFFF s Ability @ 428 38 82 2
+place: 0.0 text 428 62 000000 p Item @ 428 62 46 2
+place: 0.0 text 426 60 F8F800 p Item @ 426 60 46 2
+place: 0.0 hand 394 52
+place: 0.0 text 428 86 FFFFFF s Magic/Skills @ 428 86 142 2
+place: 0.0 text 428 110 FFFFFF s Equipment @ 428 110 106 2
+place: 0.0 text 428 134 FFFFFF s Status @ 428 134 70 2
+place: 0.0 text 428 158 FFFFFF s Row @ 428 158 34 2
+place: 0.0 text 428 182 FFFFFF s Config @ 428 182 70 2
+place: 0.0 text 428 206 FFFFFF s Quick Save @ 428 206 118 2
+place: 0.0 text 428 230 FFFFFF s Save @ 428 230 46 2
+place: 0.0 win 388 266 252 118
+place: 0.0 text 406 302 FFFFFF s Time @ 406 302 46 2
+place: 0.0 text 574 302 FFFFFF s 0:00 @ 574 302 46 2
+place: 0.0 text 406 324 FFFFFF s Gil @ 406 324 34 2
+place: 0.0 text 610 324 FFFFFF s 0 @ 610 324 10 2
+place: 0.0 win 0 338 190 46
+place: 0.0 text 60 352 FFFFFF s Change @ 60 352 70 2
+place: 0.0 win 194 338 190 46
+place: 0.0 text 266 352 FFFFFF s Back @ 266 352 46 2
+place: 3.0 frame 3 106 48
+place: 3.0 win 0 0 180 94
+place: 3.0 text 50 14 FFFFFF s Use @ 50 14 34 2
+place: 3.0 text 50 38 808080 s Discard @ 50 38 82 2
+place: 3.0 text 50 62 FFFFFF s Organize @ 50 62 94 2
+place: 3.0 win 184 0 456 94
+place: 3.0 text 202 12 FFFFFF s Small memory increasing stats by 3 @ 202 12 406 2
+place: 3.0 text 202 34 FFFFFF s when the Recollect ability is set. @ 202 34 406 2
+place: 3.0 win 0 98 640 286
+place: 3.0 text 290 112 FFFFFF s 3 @ 290 112 10 2
+place: 3.0 text 68 112 000000 p Small Memory @ 68 112 142 2
+place: 3.0 text 66 110 F8F800 p Small Memory @ 66 110 142 2
+place: 3.0 hand 16 102
+place: 3.0 frame 4 106 48
+place: 3.0 win 0 0 180 94
+place: 3.0 text 50 14 000000 p Use @ 50 14 34 2
+place: 3.0 text 48 12 F8F800 p Use @ 48 12 34 2
+place: 3.0 hand 16 4
+place: 3.0 text 50 38 FFFFFF s Discard @ 50 38 82 2
+place: 3.0 text 50 62 FFFFFF s Organize @ 50 62 94 2
+place: 3.0 win 184 0 456 94
+place: 3.0 text 202 12 FFFFFF s Uses an item. @ 202 12 154 2
+place: 3.0 win 0 98 640 286
+place: 3.0 text 290 112 FFFFFF s 3 @ 290 112 10 2
+place: 3.0 text 68 112 FFFFFF s Small Memory @ 68 112 142 2
+place: 3.6 frame 6 106 48
+place: 3.6 win 0 0 180 110
+place: 3.6 text 50 62 FFFFFF s Organize @ 50 62 94 2
+place: 3.6 win 184 0 456 110
+place: 3.6 text 202 12 FFFFFF s Small Memory  x 3 @ 202 12 202 2
+place: 3.6 text 202 34 FFFFFF s Small memory increasing stats by 3 @ 202 34 406 2
+place: 3.6 text 202 56 FFFFFF s when the Recollect ability is set. @ 202 56 406 2
+place: 3.6 win 0 114 640 270
+place: 3.6 text 50 128 000000 p STR @ 50 128 34 2
+place: 3.6 text 48 126 F8F800 p STR @ 48 126 34 2
+place: 3.6 hand 16 118
+place: 3.6 text 138 128 FFFFFF s 10 @ 138 128 22 2
+place: 3.6 text 278 128 FFFFFF s +0 @ 278 128 22 2
+place: 3.6 text 50 152 FFFFFF s SPD @ 50 152 34 2
+place: 3.6 text 138 152 FFFFFF s 10 @ 138 152 22 2
+place: 3.6 text 278 152 FFFFFF s +0 @ 278 152 22 2
+place: 3.6 text 50 176 FFFFFF s VIT @ 50 176 34 2
+place: 3.6 text 138 176 FFFFFF s 10 @ 138 176 22 2
+place: 3.6 text 278 176 FFFFFF s +0 @ 278 176 22 2
+place: 3.6 text 50 200 FFFFFF s INT @ 50 200 34 2
+place: 3.6 text 138 200 FFFFFF s 10 @ 138 200 22 2
+place: 3.6 text 278 200 FFFFFF s +0 @ 278 200 22 2
+place: 3.6 text 50 224 FFFFFF s MND @ 50 224 34 2
+place: 3.6 text 138 224 FFFFFF s 10 @ 138 224 22 2
+place: 3.6 text 278 224 FFFFFF s +0 @ 278 224 22 2
+place: 3.6 text 50 248 808080 s OK @ 50 248 22 2
+place: 3.6 frame 7 106 48
+place: 3.6 win 0 0 180 110
+place: 3.6 text 50 62 FFFFFF s Organize @ 50 62 94 2
+place: 3.6 win 184 0 456 110
+place: 3.6 text 202 12 FFFFFF s Small Memory  x 2 @ 202 12 202 2
+place: 3.6 text 202 34 FFFFFF s Small memory increasing stats by 3 @ 202 34 406 2
+place: 3.6 text 202 56 FFFFFF s when the Recollect ability is set. @ 202 56 406 2
+place: 3.6 win 0 114 640 270
+place: 3.6 text 50 128 000000 p STR @ 50 128 34 2
+place: 3.6 text 48 126 F8F800 p STR @ 48 126 34 2
+place: 3.6 hand 16 118
+place: 3.6 text 138 128 FFFFFF s 10 @ 138 128 22 2
+place: 3.6 text 208 128 00FF00 s 13 @ 208 128 22 2
+place: 3.6 text 278 128 FFFFFF s +3 @ 278 128 22 2
+place: 3.6 text 50 152 FFFFFF s SPD @ 50 152 34 2
+place: 3.6 text 138 152 FFFFFF s 10 @ 138 152 22 2
+place: 3.6 text 278 152 FFFFFF s +0 @ 278 152 22 2
+place: 3.6 text 50 176 FFFFFF s VIT @ 50 176 34 2
+place: 3.6 text 138 176 FFFFFF s 10 @ 138 176 22 2
+place: 3.6 text 278 176 FFFFFF s +0 @ 278 176 22 2
+place: 3.6 text 50 200 FFFFFF s INT @ 50 200 34 2
+place: 3.6 text 138 200 FFFFFF s 10 @ 138 200 22 2
+place: 3.6 text 278 200 FFFFFF s +0 @ 278 200 22 2
+place: 3.6 text 50 224 FFFFFF s MND @ 50 224 34 2
+place: 3.6 text 138 224 FFFFFF s 10 @ 138 224 22 2
+place: 3.6 text 278 224 FFFFFF s +0 @ 278 224 22 2
+place: 3.6 text 50 248 FFFFFF s OK @ 50 248 22 2
+place: 3.6 frame 8 106 48
+place: 3.6 win 0 0 180 110
+place: 3.6 text 50 62 FFFFFF s Organize @ 50 62 94 2
+place: 3.6 win 184 0 456 110
+place: 3.6 text 202 12 FFFFFF s Small Memory  x 1 @ 202 12 202 2
+place: 3.6 text 202 34 FFFFFF s Small memory increasing stats by 3 @ 202 34 406 2
+place: 3.6 text 202 56 FFFFFF s when the Recollect ability is set. @ 202 56 406 2
+place: 3.6 win 0 114 640 270
+place: 3.6 text 50 128 000000 p STR @ 50 128 34 2
+place: 3.6 text 48 126 F8F800 p STR @ 48 126 34 2
+place: 3.6 hand 16 118
+place: 3.6 text 138 128 FFFFFF s 10 @ 138 128 22 2
+place: 3.6 text 208 128 00FF00 s 16 @ 208 128 22 2
+place: 3.6 text 278 128 FFFFFF s +6 @ 278 128 22 2
+place: 3.6 text 50 152 FFFFFF s SPD @ 50 152 34 2
+place: 3.6 text 138 152 FFFFFF s 10 @ 138 152 22 2
+place: 3.6 text 278 152 FFFFFF s +0 @ 278 152 22 2
+place: 3.6 text 50 176 FFFFFF s VIT @ 50 176 34 2
+place: 3.6 text 138 176 FFFFFF s 10 @ 138 176 22 2
+place: 3.6 text 278 176 FFFFFF s +0 @ 278 176 22 2
+place: 3.6 text 50 200 FFFFFF s INT @ 50 200 34 2
+place: 3.6 text 138 200 FFFFFF s 10 @ 138 200 22 2
+place: 3.6 text 278 200 FFFFFF s +0 @ 278 200 22 2
+place: 3.6 text 50 224 FFFFFF s MND @ 50 224 34 2
+place: 3.6 text 138 224 FFFFFF s 10 @ 138 224 22 2
+place: 3.6 text 278 224 FFFFFF s +0 @ 278 224 22 2
+place: 3.6 text 50 248 FFFFFF s OK @ 50 248 22 2
+place: 3.6 frame 9 106 48
+place: 3.6 win 0 0 180 110
+place: 3.6 text 50 62 FFFFFF s Organize @ 50 62 94 2
+place: 3.6 win 184 0 456 110
+place: 3.6 text 202 12 FFFFFF s Small Memory  x 1 @ 202 12 202 2
+place: 3.6 text 202 34 FFFFFF s Small memory increasing stats by 3 @ 202 34 406 2
+place: 3.6 text 202 56 FFFFFF s when the Recollect ability is set. @ 202 56 406 2
+place: 3.6 win 0 114 640 270
+place: 3.6 text 50 128 FFFFFF s STR @ 50 128 34 2
+place: 3.6 text 138 128 FFFFFF s 10 @ 138 128 22 2
+place: 3.6 text 208 128 00FF00 s 16 @ 208 128 22 2
+place: 3.6 text 278 128 FFFFFF s +6 @ 278 128 22 2
+place: 3.6 text 50 152 FFFFFF s SPD @ 50 152 34 2
+place: 3.6 text 138 152 FFFFFF s 10 @ 138 152 22 2
+place: 3.6 text 278 152 FFFFFF s +0 @ 278 152 22 2
+place: 3.6 text 50 176 FFFFFF s VIT @ 50 176 34 2
+place: 3.6 text 138 176 FFFFFF s 10 @ 138 176 22 2
+place: 3.6 text 278 176 FFFFFF s +0 @ 278 176 22 2
+place: 3.6 text 50 200 FFFFFF s INT @ 50 200 34 2
+place: 3.6 text 138 200 FFFFFF s 10 @ 138 200 22 2
+place: 3.6 text 278 200 FFFFFF s +0 @ 278 200 22 2
+place: 3.6 text 50 224 FFFFFF s MND @ 50 224 34 2
+place: 3.6 text 138 224 FFFFFF s 10 @ 138 224 22 2
+place: 3.6 text 278 224 FFFFFF s +0 @ 278 224 22 2
+place: 3.6 text 50 248 000000 p OK @ 50 248 22 2
+place: 3.6 text 48 246 F8F800 p OK @ 48 246 22 2
+place: 3.6 hand 16 238
+place: 3.0 frame 10 106 48
+place: 3.0 win 0 0 180 94
+place: 3.0 text 50 14 FFFFFF s Use @ 50 14 34 2
+place: 3.0 text 50 38 808080 s Discard @ 50 38 82 2
+place: 3.0 text 50 62 FFFFFF s Organize @ 50 62 94 2
+place: 3.0 win 184 0 456 94
+place: 3.0 text 202 12 FFFFFF s Small memory increasing stats by 3 @ 202 12 406 2
+place: 3.0 text 202 34 FFFFFF s when the Recollect ability is set. @ 202 34 406 2
+place: 3.0 win 0 98 640 286
+place: 3.0 text 290 112 FFFFFF s 1 @ 290 112 10 2
+place: 3.0 text 68 112 000000 p Small Memory @ 68 112 142 2
+place: 3.0 text 66 110 F8F800 p Small Memory @ 66 110 142 2
+place: 3.0 hand 16 102

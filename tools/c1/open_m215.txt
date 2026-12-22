@@ -1,0 +1,30 @@
+# CUT (user 2026-12-20, chat: "Yeah, let's cut out M216"): NOTHING BELOW IS PLANNED -- PHASE2.md's ORDER line. Kept as a record only.
+# C1 after M215 (summary 215): C1 over the REPLAYS' field frames (tools/c1/real_play.py: 24 of run_tests.sh's field-trace replays, the
+# same start options and scripts, a shot every 50 ticks + a sentinel after the quit; emu_fieldtick 0 mismatches in all 24).
+# 14 replays pixel-exact in every field frame (block c1real keeps them so; canary move): tick_town, tick_scene, tick_stairs, tick_inn,
+#   tick_fog_sunset, tick_wmap, tick_help, tick_party, tick_shop, tick_rest, shake_list, shake_three, shake_drift, t89_60.
+# VISUAL CHANGES NEED THE USER'S APPROVAL; ONLY REAL PLAY GOES TO THE USER; THE USER'S DECISIONS WIN (PHASE2.md): re-check first.
+#
+# THE 10 OTHERS, BY CAUSE:
+#  - PHASE2.md 2b V8 (the airship's shadow): tick_harbour 3750 / 4450 / 4500, tick_t53_fly 250 / 450, shake_tilted_charas (0:3100) 100-250.
+#  - 2b V9 (the tilted view's camera in flight): shake_all (0:300 event 4) 400 / 450 / 500.
+#  - 2b V10 (NEW: the 3D view's effects ~3x too large: effect_view.h SetTransposeMatrix drops the effect's own axes; the experiment
+#    k * m.a ... = the original's size): shake_tilted (14:1 event 11) every frame.
+#  - 2b V11 (NEW: the forest's cut row one row low on the tilted world map): tick_world 50 / 100 ..., tick_encount 1300, tick_menu 100.
+#
+# LEFT, in this order for M216 (none goes to the user before its cause is traced):
+# (1) SKIP -- V8 / V9 / V10 / V11 DECLINED by the user (chat 2026-12-20, PHASE2.md 2b: not planned, never re-raised; count them known).
+#     (was) V10's PLACE: with the scale kept the glow still sits ~20 px left of the original's (14:1 tick 50); the castle's box is masked
+#     (V5's "structure" known) so C1 cannot see it there -- trace the billboard's anchor (SetTransposeMatrix's origin_x / the look point;
+#     is it V9's +0x34?) and tick 100's dome (the port draws parts of the castle over the effect: no depth test in the port's order).
+# (2) SKIP -- DECLINED by the user (chat 2026-12-20, PHASE2.md 2b V12: not traced, not fixed, counted known).
+#     (was) THE SEE-THROUGH LAYER UNDER THE PLANE: tick_fog_night (3:1, every frame, 2.5-12 %) and shake_charas (8:1140) 1500 -- the
+#     original's tex-1006 rows (fog on, three quads a band, y 2..546) under the plane's see-through sea / void cells sit elsewhere than
+#     the port's; both move at the same speed; not one shift (perspective). = open_m211's "12:1's dark-void layer". Trace which
+#     port path draws it (DrawFar3D's DrawFarOfFore or a layer) and its origin.
+# (3) small, unclassified: shake_charas 1550 / 1600 (14 / 49 px), shake_all 1100 (317 scattered px on the last frame before the run's
+#     field part ends: a fade's first step?), tick_t53_fly 400 (5 px).
+# (4) open_m211's rest: chara 125's clamp family -- not met in these 24 replays (no replay reaches 5:2000 / 7:1100 / 3:1603); the
+#     artificial-state suspects; 0:2's cloud shadows (probably (2)'s kind).
+# THEN: (2)'s battle C1 (BattleClass::BattleSceneDraw the same way), C4 (c)-(e), T118 (4).
+# Rerun: python3 tools/c1/real_play.py build/test OUT [--only name,..] --jobs 12

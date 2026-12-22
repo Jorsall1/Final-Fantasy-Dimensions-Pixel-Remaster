@@ -1,0 +1,37 @@
+# chip_meet.py (PHASE2.md P13, Milestone 134): the outlines that are not where Android has them and stay, each with its reason. A line only leaves this list
+# (chip_meet.py --check fails on a line that is no finding any more, and on a finding without a line). Looked at at 3x beside Android: summary/m134-meet/.
+# PROVEN: i-mode's own map pictures show this tile in most of its places (chip_proof.py; another tile loses cells there). It stays.
+40_0:222 PROVEN the rock in the sea with its shadow to the right (entry040 tile 100; 5:502, 5:813)
+9_1:222 PROVEN the same rock (entry009 tile 100; 3:704)
+46_0:208 PROVEN the pillar's lit side (entry046 tile 224; 3:1316, 3:1325..1327)
+46_0:209 PROVEN the pillar's lit side (entry046 tile 224)
+# I-MODE: i-mode's own tile at Android's chip (never edited): the line between the two kinds is i-mode's drawing, no other i-mode tile of the sheet shows the same thing nearer.
+63_0:110 I-MODE the dry ground of 12:401: i-mode draws its darker patches at other places of the tile (a pattern inside one ground, no outline)
+63_0:111 I-MODE the dry ground of 12:401 (as 63_0:110)
+63_0:123 I-MODE the dry ground of 12:401 (as 63_0:110)
+63_0:125 I-MODE the dry ground of 12:401 (as 63_0:110)
+63_0:126 I-MODE the dry ground of 12:401 (as 63_0:110)
+63_0:127 I-MODE the dry ground of 12:401 (as 63_0:110)
+63_0:140 I-MODE the dry ground of 12:401 (as 63_0:110)
+27_0@3_500+3_505:16 I-MODE the shore's second animation frame: i-mode's own frame lies a few pixels further out (3:500 @12,4; frames 1 and 3 meet)
+27_0@3_500+3_505:89 I-MODE the shore's second animation frame (as 27_0:16)
+24_2:168 I-MODE the river's second animation frame under the trees (5:200)
+25_2:57 I-MODE the stream's second animation frame beside the bridge (5:202)
+24_2:223 I-MODE the bushes beside the stream at 5:202 @26,21: i-mode's tree foot covers the left of the cell
+30_0:88 I-MODE the edge of the stair well at 8:1100: i-mode's wall is one pixel column wider
+30_0:92 I-MODE the stair well's edge at 8:1100 (as 30_0:88)
+31_0:155 I-MODE the tower's shadow at 8:1100 @45,34: i-mode's is narrower
+3_0:89 I-MODE the bed's foot in 6:805: i-mode's bed stands lower in the cell
+59_0:49 I-MODE the mast's side at 10:100: i-mode's is lit, Android's in shadow
+5_0:88 I-MODE the statue's base at 6:1605: i-mode's stands a few pixels to the left
+# LEFT (Milestone 141, P13 closed; OPEN since 134): recoloured chips whose i-mode drawing puts the line elsewhere (another picture of the thing, i-mode's dither or its
+# animation frame); no i-mode tile of the sheets shows it nearer. Looked at at 3x beside Android (summary/m141-tiles/outlines_left.png) and listed for the user.
+28_1:12 LEFT 5:310's ridge: i-mode's tile is another picture (a straight ridge with dark specks where Android has a winding bank and a soft shadow)
+28_1:46 LEFT 5:310's ridge (as 28_1:12)
+51_1:46 LEFT the snow edge at 7:300 @36,35
+51_1:221 LEFT the stairs' third animation frame at 6:1200
+5_1:60 LEFT the inside of the arch at 9:720: the floor shows lighter below the dark
+5_2:60 LEFT the inside of the door at 2:1053 (as 5_1:60)
+5_2:91 LEFT the statue's base at 6:1615
+9_2:178 LEFT the evening sky of 0:1852: the clouds' band ends in straight lines at the cells' edges
+cell@3:505@13,35 LEFT the shore's second animation frame in a cell i-mode's picture gives another chip

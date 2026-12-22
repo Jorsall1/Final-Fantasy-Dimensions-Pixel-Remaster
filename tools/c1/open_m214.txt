@@ -1,0 +1,9 @@
+# C1 after M214 (summary 214): open_m211.txt stays the list; M214 closed its (1)'s flight frames.
+# (1) REAL PLAY, the opening, ticks 1800 / 1900 / 2400 (the tilted world map while the airship flies): ONE cause -- the original's plane
+#     is placed by the verified scroll record (GetScrollPosX @ 0x3c8af0 = the look chara's cell +0x54 PLUS its draw offset +0x34: 16
+#     for the airship), the port's 3D view looks at the cell alone (field_map_live.cpp DrawMapFieldLive: prev_px / px + 16). The plane
+#     16 map px apart (21-35 screen px). emu_fieldtick 0 mismatches. -> PHASE2.md section 2b V9 (a visual change: the user's answer).
+#     Tick 1700 (on foot, +0x34 = 0) pixel-exact. Note: sweep.py's LAST shot is never reached (the run quits at it): add a later one.
+# LEFT (open_m211.txt's order): (2) chara 125's clamp family in real play, (3) the artificial-state suspects each in real play,
+#     (4) the 3D glows' 1.125 lead / 0:2's cloud shadows, then more real-play C1 (every replay's field frames), battle C1, C4 (c)-(e),
+#     T118 (4).

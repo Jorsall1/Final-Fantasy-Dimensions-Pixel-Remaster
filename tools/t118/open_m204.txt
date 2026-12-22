@@ -1,0 +1,47 @@
+# T118's open findings after M204 (the camera + draw_check's 3D-view line; release build, re-run of open_m203.txt's 48 states + 240 Hz).
+# 12:1698 x4, 1:1:6, 14:7:1 closed in M204 (tilted-view frames whose sprite zoom was 1: draw_check counted them flat). FIRST in M205.
+5_801_0 place: tick 4 rec 3: a quad's bottom centre 224.0,16.0 is +0.0,+0.0 from the state's feet 224.0,16.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+5_801_1 place: tick 4 rec 3: a quad's bottom centre 224.0,16.0 is +0.0,+0.0 from the state's feet 224.0,16.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+5_801_2 place: tick 4 rec 3: a quad's bottom centre 224.0,16.0 is +0.0,+0.0 from the state's feet 224.0,16.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+5_814_0 place: tick 267 rec 4: a quad's bottom centre 320.0,184.0 is -32.0,-56.0 from the state's feet 352.0,240.0 (alpha 0.00); the anime's parts: [(-8.0, 0), (0.0, 0), (8.0, 0)]
+5_905_0 place: tick 4 rec 2: a quad's bottom centre 96.0,272.0 is +0.0,+0.0 from the state's feet 96.0,272.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+5_905_1 place: tick 4 rec 2: a quad's bottom centre 96.0,272.0 is +0.0,+0.0 from the state's feet 96.0,272.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+5_905_2 place: tick 4 rec 2: a quad's bottom centre 96.0,272.0 is +0.0,+0.0 from the state's feet 96.0,272.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+5_906_0 place: tick 4 rec 3: a quad's bottom centre 128.0,304.0 is +0.0,+0.0 from the state's feet 128.0,304.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+5_906_1 place: tick 4 rec 3: a quad's bottom centre 128.0,304.0 is +0.0,+0.0 from the state's feet 128.0,304.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+5_906_2 place: tick 4 rec 3: a quad's bottom centre 128.0,304.0 is +0.0,+0.0 from the state's feet 128.0,304.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+6_1001_1 look: tick 2 rec 2: the same picture fldchr101_0 as rec 3 at (320, -48)
+6_1005_3 look: tick 2 rec 14: the same picture fldchr101_0 as rec 15 at (192, 80)
+7_100_0 place: tick 296 rec 5: a quad's bottom centre 288.0,208.0 is -32.0,+0.0 from the state's feet 320.0,208.0 (alpha 0.00); the anime's parts: [(0.0, -4), (0.0, 0), (0.0, 4), (-8.0, 0)]
+7_308_6 look: tick 2 rec 5: the same picture fldchr69_1 as rec 27 at (672, 336)
+7_360_1 look: tick 2 rec 1: the same picture fldchr11_5 as rec 24 at (992, 80)
+7_360_2 look: tick 2 rec 2: the same picture fldchr11_3 as rec 29 at (992, 144)
+7_360_3 look: tick 2 rec 3: the same picture fldchr11_0 as rec 30 at (992, 208)
+7_360_4 look: tick 2 rec 4: the same picture fldchr11_4 as rec 31 at (992, 272)
+7_395_1 look: tick 2 rec 1: the same picture fldchr11_5 as rec 24 at (992, 80)
+7_395_2 look: tick 2 rec 2: the same picture fldchr11_3 as rec 29 at (992, 144)
+7_395_3 look: tick 2 rec 3: the same picture fldchr11_0 as rec 30 at (992, 208)
+7_395_4 look: tick 2 rec 4: the same picture fldchr11_4 as rec 31 at (992, 272)
+8_1110_0 place: tick 82 rec 4: a quad's bottom centre 320.0,21.0 is +0.0,+5.0 from the state's feet 320.0,16.0 (alpha 0.00); the anime's parts: [(-8.0, 0), (0.0, 0), (8.0, 0)]
+8_1110_1 place: tick 82 rec 4: a quad's bottom centre 320.0,21.0 is +0.0,+5.0 from the state's feet 320.0,16.0 (alpha 0.00); the anime's parts: [(-8.0, 0), (0.0, 0), (8.0, 0)]
+9_100_2 look: tick 2 rec 3: the same picture fldchr17_0 as rec 8 at (320, 18)
+9_450_0 place: tick 74 rec 3: a quad's bottom centre 336.0,122.0 is +0.0,-28.0 from the state's feet 336.0,150.0 (alpha 0.00); the anime's parts: [(-8.0, 0), (-2.0, 0), (0.0, 0), (8.0, 0)]
+9_1211_4 look: tick 2 rec 24: the same picture fldchr133_0 as rec 30 at (352, 898)
+10_309_3 look: tick 2 rec 5: the same picture fldchr3_0 as rec 7 at (320, -368)
+11_2113_0 pose: tick -1 rec 9: steps in place (action 6) but drawn only in columns [1]
+11_2113_1 pose: tick -1 rec 9: steps in place (action 6) but drawn only in columns [1]
+11_2113_2 pose: tick -1 rec 9: steps in place (action 6) but drawn only in columns [1]
+11_2642_2 place: tick 4 rec 20: a quad's bottom centre 452.0,338.0 is +8.0,+2.0 from the state's feet 444.0,336.0 (alpha 0.00); the anime's parts: [(-27.0, -14), (-26.0, -12), (-24.0, -8), (-23.0, -22)]
+11_2642_4 place: tick 4 rec 18: a quad's bottom centre 164.0,338.0 is +8.0,+2.0 from the state's feet 156.0,336.0 (alpha 0.00); the anime's parts: [(-27.0, -14), (-26.0, -12), (-24.0, -8), (-23.0, -22)]
+11_2642_6 place: tick 4 rec 19: a quad's bottom centre 452.0,18.0 is +8.0,+2.0 from the state's feet 444.0,16.0 (alpha 0.00); the anime's parts: [(-27.0, -14), (-26.0, -12), (-24.0, -8), (-23.0, -22)]
+11_2642_8 place: tick 4 rec 17: a quad's bottom centre 164.0,18.0 is +8.0,+2.0 from the state's feet 156.0,16.0 (alpha 0.00); the anime's parts: [(-27.0, -14), (-26.0, -12), (-24.0, -8), (-23.0, -22)]
+12_1310_1 look: tick 2 rec 1: the same picture fldchr97_0 as rec 2 at (384, -112)
+12_1440_3 look: tick 2 rec 18: the same picture fldchr200_0 as rec 19 at (672, 416)
+12_1699_3 look: tick 2 rec 19: the same picture fldchr85_0 as rec 18 at (270, 218)
+14_1101_0 place: tick 4 rec 11: a quad's bottom centre 319.5,116.1 is -0.5,+164.1 from the state's feet 320.0,-48.0 (alpha 0.00); the anime's parts: [(-53.0, 256), (-52.0, 240), (-52.0, 241), (-52.0, 271)]
+14_1101_1 place: tick 4 rec 11: a quad's bottom centre 319.5,116.1 is -0.5,+164.1 from the state's feet 320.0,-48.0 (alpha 0.00); the anime's parts: [(-53.0, 256), (-52.0, 240), (-52.0, 241), (-52.0, 271)]
+14_1101_2 place: tick 4 rec 11: a quad's bottom centre 319.5,116.1 is -0.5,+164.1 from the state's feet 320.0,-48.0 (alpha 0.00); the anime's parts: [(-53.0, 256), (-52.0, 240), (-52.0, 241), (-52.0, 271)]
+14_1101_3 place: tick 4 rec 11: a quad's bottom centre 319.5,116.1 is -0.5,+164.1 from the state's feet 320.0,-48.0 (alpha 0.00); the anime's parts: [(-53.0, 256), (-52.0, 240), (-52.0, 241), (-52.0, 271)]
+5_906_2_240 place: tick 4 rec 3: a quad's bottom centre 128.0,304.0 is +0.0,+0.0 from the state's feet 128.0,304.0 (alpha 0.00); the anime's parts: [(1.0, 4)]
+7_395_2_240 look: tick 2 rec 2: the same picture fldchr11_3 as rec 29 at (992, 144)
+11_2113_1_240 pose: tick -1 rec 9: steps in place (action 6) but drawn only in columns [1]

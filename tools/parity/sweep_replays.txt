@@ -1,0 +1,47 @@
+# Battles kept for bugs the sweep found (battle_sweep.py, group replay). "# <key>: <the bug>", then the plan block.
+# long: 512 model changes (mini, frog, transformed) emptied the image lists' heap: the monsters lost their pictures (Milestone 115)
+battle 0 0 437 10700 @TRACE@
+party 10 11 12 13 14
+member 10 28 10 8 0
+member 11 32 3 7 1
+member 12 32 5 18 0
+member 13 28 3 8 1
+member 14 27 4 11 0
+php 9000
+floor 0 99999 400
+cmds 0 1 5
+cmds 1 1 5
+cmds 2 1 5
+cmds 3 1 5
+cmds 4 1 5
+job 0 5 1 1 254 4 -1 0 0
+job 1 5 1 1 254 0 -1 0 0
+job 2 5 1 1 255 0 -1 0 0
+job 3 5 1 1 256 0 -1 0 0
+job 4 5 1 1 257 0 -1 0 0
+job 0 5 1 1 258 0 -1 0 0
+job 1 5 1 1 259 0 -1 0 0
+job 2 5 1 1 260 0 -1 0 0
+job 3 5 1 1 261 0 -1 0 0
+job 4 5 1 1 262 0 -1 0 0
+job 0 5 1 1 263 0 -1 0 0
+job 1 5 1 1 264 0 -1 0 0
+job 2 5 1 1 265 8 -1 0 0
+job 3 5 1 1 266 8 -1 0 0
+job 4 5 1 1 267 8 -1 0 0
+job 0 5 1 1 268 0 -1 0 0
+job 1 5 1 1 269 0 -1 0 0
+job 2 5 1 1 269 1 -1 0 0
+job 3 5 1 1 269 4 -1 0 0
+job 4 5 1 1 269 5 -1 0 0
+job 0 5 1 1 270 0 -1 0 0
+job 1 5 1 1 270 1 -1 0 0
+job 2 5 1 1 270 4 -1 0 0
+job 3 5 1 1 270 5 -1 0 0
+job 4 5 1 1 271 0 -1 0 0
+job 0 5 1 1 271 1 -1 0 0
+job 1 5 1 1 271 4 -1 0 0
+job 2 5 1 1 271 5 -1 0 0
+job 3 5 1 1 272 4 -1 0 0
+job 4 5 1 1 272 0 -1 0 0
+end
