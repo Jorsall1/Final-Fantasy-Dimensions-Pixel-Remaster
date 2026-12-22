@@ -1,0 +1,44 @@
+# Final Fantasy Dimensions Pixel Remaster
+
+An unofficial native Windows version of **Final Fantasy Dimensions** with the pixel art of the original Japanese mobile (i-mode) release. You build it on your own PC from your own copy of the Android game (version 1.2.0).
+
+![The PC builder](builder.png)
+
+## What it does
+
+- Runs natively on Windows, no emulator
+- i-mode pixel art for characters, monsters, maps and menus
+- Gamepad and keyboard controls, widescreen, high frame rates
+- Battle rules, story and items as in the Android game 1.2.0
+
+## What you need
+
+- Windows 10 (version 1903 or newer) or Windows 11, about 500 MB of free space
+- Final Fantasy Dimensions **1.2.0** installed on your Android phone or tablet
+
+## How to get it running
+
+**1. Save the game from your phone**
+
+1. Install [Vadhod APK Extractor](https://play.google.com/store/apps/details?id=com.vadhod.apkextractor) from the Google Play Store. It is free and needs no subscription.
+2. Find **Final Fantasy Dimensions** in it and choose the **bundle** option (base + splits).
+3. You get one file of about **191 MB**. If it is only about 4 MB, you saved the base part alone: do it again with the bundle option.
+4. Copy that file to your PC. Do not unzip it.
+
+**2. Build the game**
+
+1. Download the zip from **Releases** and unzip all of it.
+2. Start `FFD-PC-Builder.exe` and drop your file into the window. Two green ticks appear.
+3. Choose where the game should go, press **Build the game**, then **Play**.
+
+The builder works offline and never changes your files. Windows may warn about an unknown program, because it is not signed.
+
+## Good to know
+
+- To update later, choose your existing game folder in a newer builder. Your saves are kept.
+- Saves on the phone are not moved over.
+- The story has been played from New Game to the credits by an automatic test player. Some optional areas and bosses have not been tested yet.
+
+## Legal
+
+Unofficial fan project, not connected with or endorsed by Square Enix. Final Fantasy Dimensions, its characters, art and music belong to Square Enix. The Android game's data is not included; you need your own copy. SDL2 is used under the zlib licence.
