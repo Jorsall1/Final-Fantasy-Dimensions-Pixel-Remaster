@@ -77,4 +77,4 @@ Please [open an issue](../../issues/new/choose). A screenshot and the place in t
 
 ## Legal
 
-Unofficial fan project, not connected with or endorsed by Square Enix. Final Fantasy Dimensions, its characters, art and music belong to Square Enix. The Android game's data is not included; you need your own copy. The release download does contain the i-mode art, which belongs to Square Enix too. The licence in this repository covers only the authors' own code. SDL2 is used under the zlib licence.
+Unofficial fan project, not connected with or endorsed by Square Enix. Final Fantasy Dimensions, its characters, art and music belong to Square Enix. The Android game's data is not included; you need your own copy. The licence in this repository covers only the authors' own code. SDL2 is used under the zlib licence.
