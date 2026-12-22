@@ -5,6 +5,7 @@
 // PARITY-FILE: ENHANCEMENT the port's menu widgets in i-mode's look (windows = i-mode's box, THE T26 STYLE; CLAUDE.md UI: the layout is the port's)
 
 #include "game/menu_draw.h"
+#include "game/lang.h"
 
 #include "game/hand_cursor.h"
 #include "game/imode_window.h"
@@ -129,6 +130,11 @@ void BackButton(GameCore &game, bool chosen, int age) { Button(game, kRightButto
 
 // PARITY: ENHANCEMENT (T72 / T111) a bottom-row button at `x`, its label centred, with the hand when chosen
 void Button(GameCore &game, float x, const std::string &t, bool chosen, int age) {
+    if (!lang::English() && TextW(t) + 54.f > kButtonW) {  // (Milestone 222: "Supprimer": as wide as the hand, the word and its room)
+        const float w = std::ceil((TextW(t) + 54.f) * 0.5f) * 2.f, ty = std::floor((kButtonY + kButtonH * 0.5f - static_cast<float>(render::BitmapFont::kCellH * kFont) * 0.5f) * 0.5f) * 2.f;
+        Box(game, x, kButtonY, w, kButtonH);
+        return chosen ? Chosen(game, t, x + 34.f, ty + 2.f, age, kFont, true) : Text(game, t, x + 34.f, ty, kWhite);
+    }
     Box(game, x, kButtonY, kButtonW, kButtonH);
     if (!chosen) return TextCentre(game, t, x + kButtonW * 0.5f, kButtonY + kButtonH * 0.5f, kButtonW - 24.f);
     const float h = static_cast<float>(render::BitmapFont::kCellH * kFont);
@@ -151,6 +157,7 @@ std::string Msg(GameCore &game, int id, const char *fallback) {
 // A text in lines of at most `w` (pixel font), at its own breaks and at spaces.
 // PARITY: ENHANCEMENT font helper
 std::vector<std::string> WrapText(const std::string &s, float w) {
+    if (lang::BreakAnywhere()) return lang::Wrap(s, w);
     std::vector<std::string> out{""};
     std::string word;
     const auto put = [&] {
@@ -160,7 +167,7 @@ std::vector<std::string> WrapText(const std::string &s, float w) {
         else out.back() = line;
         word.clear();
     };
-    for (const char c : s) {
+    for (const char c : lang::Glue(s)) {
         if (c == ' ' || c == '\n') put();
         if (c == '\n') out.emplace_back();
         else if (c != ' ') word += c;

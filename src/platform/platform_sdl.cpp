@@ -362,8 +362,13 @@ void Translate(const SDL_Event &ev) {
         case SDL_TEXTINPUT:
             if (!g_text_input) break;
             for (const char *c = ev.text.text; *c; ++c) {
-                const unsigned char u = static_cast<unsigned char>(*c);
-                if (u < 0x20 || u > 0x7e) continue;  // ASCII only (the font's range)
+                uint32_t u = static_cast<unsigned char>(*c);
+                if (u >= 0xc2 && u <= 0xdf && (static_cast<unsigned char>(c[1]) & 0xc0) == 0x80)
+                    u = (u & 0x1f) << 6 | (static_cast<unsigned char>(*++c) & 0x3f);  // (a two-byte letter: French's accents, Milestone 222)
+                else if (u >= 0xe0 && u <= 0xef && (static_cast<unsigned char>(c[1]) & 0xc0) == 0x80 && (static_cast<unsigned char>(c[2]) & 0xc0) == 0x80) {
+                    u = (u & 0xf) << 12 | (static_cast<unsigned char>(c[1]) & 0x3fu) << 6 | (static_cast<unsigned char>(c[2]) & 0x3fu);  // (three bytes: Milestone 223)
+                    c += 2;
+                } else if (u < 0x20 || u > 0x7e) continue;  // else ASCII only (the English font's range)
                 out.type = EventType::Text;
                 out.ch = u;
                 g_queue.push_back(out);

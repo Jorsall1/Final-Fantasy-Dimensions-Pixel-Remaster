@@ -38,6 +38,7 @@ public:
     MainLive(GameCore &game, gmain::State &state) : game_(game), s_(state) {}
     // One call of GameClass::run (VERIFIED gmain::RunStep): a step of the keys, MainFunc, ChangeMainFunc and the clocks.
     void Step();
+    void LanguageChanged();  // Milestone 221: the title's logo in the language
     // GameClass::draw.
     void Draw(float alpha);
     // --scene field: the field without the boot and the title.

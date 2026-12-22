@@ -8,6 +8,7 @@
 #include "game/pad_layout.h"
 #include "game/config_screen.h"
 #include "game/cheats.h"
+#include "game/lang.h"
 
 #include <algorithm>
 #include <cmath>
@@ -80,9 +81,14 @@ const char *RemapRole(Key k) {
     }
 }
 
+// PARITY: ENHANCEMENT a tab's name as drawn
+std::string TabText(int tab) { return lang::Tr(ConfigScreen::TabName(tab)); }
+
 // Lines of at most `w` layout pixels (the font's widths), broken at spaces.
 // PARITY: ENHANCEMENT the help window's lines
-std::vector<std::string> Wrap(const std::string &text, float w) {
+std::vector<std::string> Wrap(const std::string &whole, float w) {
+    if (lang::BreakAnywhere()) return lang::Wrap(whole, w);
+    const std::string text = lang::Glue(whole);
     std::vector<std::string> out;
     size_t pos = 0;
     while (pos <= text.size()) {
@@ -188,7 +194,7 @@ const char *ConfigScreen::TabName(int tab) {
 // PARITY: ENHANCEMENT (Milestone 161, T50) the tab bar
 float ConfigScreen::TabGap() {
     float names = 0.f;
-    for (int t = 0; t < kTabs; ++t) names += static_cast<float>(render::BitmapFont::TextWidth(TabName(t), kScale));
+    for (int t = 0; t < kTabs; ++t) names += static_cast<float>(render::BitmapFont::TextWidth(TabText(t), kScale));
     const std::string turn = pad::PadLabel(pad::Of(pad::Act::MenuPage), platform::CurrentPad());
     const float room = kBoxW - 2.f * kSide - static_cast<float>(render::BitmapFont::TextWidth(turn, kScale)) - 16.f - names;
     return std::clamp(std::floor(room / static_cast<float>(kTabs - 1)), 8.f, 24.f);
@@ -217,7 +223,7 @@ std::vector<ConfigScreen::Row> ConfigScreen::TabRows(int tab) {
         case 1: r = {Row::AlwaysDash, Row::MessageText, Row::Minimap}; break;  // (T45, M158: Autosave in Load always on, its row gone; T92, M179: Save Anywhere / Quick Save always on, their rows gone)
         case 2: r = {Row::Bgm, Row::Se, Row::BgmMode}; break;
         case 3:
-            r = {Row::Screen, Row::WindowSize, Row::FpsCap, Row::Vsync};
+            r = {Row::Screen, Row::WindowSize, Row::FpsCap, Row::Vsync, Row::Language};  // (Language: Milestone 221, PHASE3.md THE SETTING)
             if (t107_canary) r.push_back(Row::PartyPosition);
             break;
         // (T35, Milestone 170: the touch d-pad's "Control" row (506, Default / Slide / Fix) is gone -- the PC has no touch screen; the
@@ -228,6 +234,14 @@ std::vector<ConfigScreen::Row> ConfigScreen::TabRows(int tab) {
     }
     r.insert(r.end(), {Row::Help, Row::Defaults, Row::Quit});
     return r;
+}
+
+// PARITY: GLUE-ADAPTER the help pages' rows (the VERIFIED LoadHelp) in the language's texts
+void ConfigScreen::LoadHelp(GameCore &game) {
+    s_->help = LoadHelpLive(game);
+    s_->menu.help_columns = static_cast<int32_t>(s_->help.size());
+    for (size_t i = 0; i < s_->help.size() && i < s_->menu.help_lines.size(); ++i)
+        s_->menu.help_lines[i] = static_cast<int32_t>(s_->help[i].size());
 }
 
 // PARITY: ENHANCEMENT the pad UI of the config page: every value changes through the VERIFIED ConfigFunc / HelpFunc
@@ -241,10 +255,7 @@ void ConfigScreen::Open(GameCore &game, bool can_quit) {
     for (auto &x : s_->menu.choice) x.on = 1;
     s_->menu.choice[0x1d1 - 0x1b4].wa8 = game.assets().settings.bgm_volume;
     s_->menu.choice[0x1d2 - 0x1b4].wa8 = game.assets().settings.se_volume;
-    s_->help = LoadHelpLive(game);
-    s_->menu.help_columns = static_cast<int32_t>(s_->help.size());
-    for (size_t i = 0; i < s_->help.size() && i < s_->menu.help_lines.size(); ++i)
-        s_->menu.help_lines[i] = static_cast<int32_t>(s_->help[i].size());
+    LoadHelp(game);
     pc_keys_ = false;
     active_ = true;
     can_quit_ = can_quit;
@@ -337,6 +348,19 @@ bool ConfigScreen::StepPort(GameCore &game, Row row, int d) {
                         cheats::kMultName[m]);
             break;
         }
+        case Row::Language: {  // (Milestone 221, PHASE3.md: at once; the page's help rows are the language's)
+            const auto &all = lang::List();
+            int at = 0;
+            while (at + 1 < static_cast<int>(all.size()) && all[static_cast<size_t>(at)].id != game.assets().language) ++at;
+            const int next = std::clamp(at + d, 0, static_cast<int>(all.size()) - 1);
+            if (next == at) break;
+            game.SetLanguage(all[static_cast<size_t>(next)].id);
+            st.language = lang::KeyOf(game.assets().language);
+            LoadHelp(game);
+            changed = true;
+            std::printf("config: language %s\n", st.language.c_str());
+            break;
+        }
         case Row::Screen: changed = display = flag(st.windowed, d > 0, "screen", "windowed", "borderless"); break;
         case Row::Vsync: changed = display = flag(st.vsync, d < 0, "vsync", "on", "off"); break;
         case Row::FpsCap: {
@@ -413,19 +437,19 @@ ConfigScreen::Result ConfigScreen::TickRemap(GameCore &game) {
                 ReadBindings(&st);
                 st.port_rows_changed = true;
                 dirty_ = true;
-                remap_note_ = had != Key::Count && had != k ? std::string(RemapRole(k)) + " and " + RemapRole(had) + " swapped" : "";
+                remap_note_ = had != Key::Count && had != k ? lang::Tr("{} and {} swapped", {lang::Tr(RemapRole(k)), lang::Tr(RemapRole(had))}) : "";
                 std::printf("config: %s %s = %s%s%s\n", page, platform::KeyName(k), name.c_str(), had != Key::Count && had != k ? " (swapped with " : "",
                             had != Key::Count && had != k ? (std::string(platform::KeyName(had)) + ")").c_str() : "");
                 game.PlayUi(audio::UiSound::Ok);
             } else {
-                remap_note_ = "That one stays with the menus.";
+                remap_note_ = lang::Tr("That one stays with the menus.");
                 std::printf("config: %s %s refused (%s)\n", page, platform::KeyName(k), name.c_str());
                 game.PlayUi(audio::UiSound::Failed);
             }
             mode_ = Mode::Remap;
         } else if (--capture_left_ <= 0) {
             platform::EndCapture();
-            remap_note_ = "No button came: nothing changed.";
+            remap_note_ = lang::Tr("No button came: nothing changed.");
             std::printf("config: %s remap cancelled\n", page);
             mode_ = Mode::Remap;
         }
@@ -455,7 +479,7 @@ ConfigScreen::Result ConfigScreen::TickRemap(GameCore &game) {
             ReadBindings(&st);
             st.port_rows_changed = true;
             dirty_ = true;
-            remap_note_ = "Every button back to its first place.";
+            remap_note_ = lang::Tr("Every button back to its first place.");
             std::printf("config: %s buttons back to defaults\n", page);
         }
     }
@@ -556,7 +580,7 @@ ConfigScreen::Result ConfigScreen::Tick(GameCore &game) {
             float x = kBoxX + kSide;
             const float gap = TabGap();
             for (int t = 0; t < kTabs; ++t) {
-                const float w = static_cast<float>(render::BitmapFont::TextWidth(TabName(t), kScale));
+                const float w = static_cast<float>(render::BitmapFont::TextWidth(TabText(t), kScale));
                 if (tx >= x - gap / 2.f && tx < x + w + gap / 2.f && t != tab_) tab_step = t - tab_;
                 x += w + gap;
             }
@@ -634,27 +658,28 @@ std::string ConfigScreen::Description(GameCore &game, Row row) const {
     const GameSettings &st = game.assets().settings;
     switch (row) {
         case Row::None: return {};
-        case Row::PartyPosition: return "Where the party stands. New: further right. Original: Android's places.";
-        case Row::Transition: return "How battles begin. New: a ring or lightning. Classic: a zoom and a white flash.";
-        case Row::AlwaysDash: return "On: walk at dash speed in towns and dungeons; holding " + pad::Label(pad::Act::Dash) + " then walks.";
-        case Row::MessageText: return "Fast: the dialogue appears letter by letter (a key shows the rest). Instant: the whole page at once.";
-        case Row::Screen: return "Borderless: the whole monitor at its own resolution. Windowed: a window of the size below. Esc switches too.";
-        case Row::WindowSize: return st.windowed ? "The window's size: the sizes that fit this monitor." : "The window's size (with Screen: Windowed).";
-        case Row::FpsCap: return "Pictures drawn a second. The game itself always runs 30 steps a second.";
+        case Row::PartyPosition: return lang::Tr("Where the party stands. New: further right. Original: Android's places.");
+        case Row::Transition: return lang::Tr("How battles begin. New: a ring or lightning. Classic: a zoom and a white flash.");
+        case Row::AlwaysDash: return lang::Tr("On: walk at dash speed in towns and dungeons; holding {} then walks.", {pad::Label(pad::Act::Dash)});
+        case Row::MessageText: return lang::Tr("Fast: the dialogue appears letter by letter (a key shows the rest). Instant: the whole page at once.");
+        case Row::Screen: return lang::Tr("Borderless: the whole monitor at its own resolution. Windowed: a window of the size below. Esc switches too.");
+        case Row::WindowSize: return lang::Tr(st.windowed ? "The window's size: the sizes that fit this monitor." : "The window's size (with Screen: Windowed).");
+        case Row::FpsCap: return lang::Tr("Pictures drawn a second. The game itself always runs 30 steps a second.");
         case Row::Vsync: {
-            std::string t = "On: each picture waits for the monitor (no tearing). Off: no waiting.";
-            if (!st.vsync && platform::GetSwapInterval() != 0) t += " Your graphics driver keeps it on.";
+            std::string t = lang::Tr("On: each picture waits for the monitor (no tearing). Off: no waiting.");
+            if (!st.vsync && platform::GetSwapInterval() != 0) t += lang::Tr(" Your graphics driver keeps it on.");
             return t;
         }
-        case Row::PadButtons: return "Give the controller's actions other buttons.";
-        case Row::KeyButtons: return "Give the keyboard's actions other keys.";
-        case Row::Defaults: return "Every setting back to its first value (the language stays).";
-        case Row::RandomEncounters: return "Off: no random battles while walking. Story and boss battles still happen.";
-        case Row::ExpMult: return "The EXP a won battle gives, times this. 1x: the game's own.";
-        case Row::ApMult: return "The AP (job points) a won battle gives, times this. 1x: the game's own.";
-        case Row::JpMult: return "The JP the story gives (to raise a job's highest level), times this. 1x: the game's own.";
-        case Row::GilMult: return "The gil a won battle gives, times this (not shops, chests or events). 1x: the game's own.";
-        case Row::AllJobs: return "On: every main character may also take the other side's jobs. Off: anyone in one becomes Jobless.";
+        case Row::Language: return lang::Tr("The language of every text. It changes at once.");
+        case Row::PadButtons: return lang::Tr("Give the controller's actions other buttons.");
+        case Row::KeyButtons: return lang::Tr("Give the keyboard's actions other keys.");
+        case Row::Defaults: return lang::Tr("Every setting back to its first value (the language stays).");
+        case Row::RandomEncounters: return lang::Tr("Off: no random battles while walking. Story and boss battles still happen.");
+        case Row::ExpMult: return lang::Tr("The EXP a won battle gives, times this. 1x: the game's own.");
+        case Row::ApMult: return lang::Tr("The AP (job points) a won battle gives, times this. 1x: the game's own.");
+        case Row::JpMult: return lang::Tr("The JP the story gives (to raise a job's highest level), times this. 1x: the game's own.");
+        case Row::GilMult: return lang::Tr("The gil a won battle gives, times this (not shops, chests or events). 1x: the game's own.");
+        case Row::AllJobs: return lang::Tr("On: every main character may also take the other side's jobs. Off: anyone in one becomes Jobless.");
         default: break;
     }
     menucls::Menu menu = s_->menu;
@@ -692,15 +717,19 @@ std::string ConfigScreen::Value(GameCore &game, Row row, std::vector<std::string
             *chosen = (row == Row::Speed ? st.battle_speed : st.message_speed) - 1;
             return {};
         case Row::BgmMode: return two(m(kMsgOriginal, "Original"), m(kMsgArrange, "Arrange"), !st.bgm_original);
-        case Row::Transition: return two("New", "Classic", st.battle_classic);
-        case Row::PartyPosition: return two("New", "Original", st.party_original);
+        case Row::Transition: return two(lang::Tr("New"), lang::Tr("Classic"), st.battle_classic);
+        case Row::PartyPosition: return two(lang::Tr("New"), lang::Tr("Original"), st.party_original);
         case Row::AlwaysDash: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.always_dash);
-        case Row::MessageText: return two("Fast", "Instant", !st.message_typing);
-        case Row::Screen: return two("Borderless", "Windowed", st.windowed);
+        case Row::MessageText: return two(lang::Tr("Fast"), lang::Tr("Instant"), !st.message_typing);
+        case Row::Screen: return two(lang::Tr("Borderless"), lang::Tr("Windowed"), st.windowed);
         case Row::WindowSize: return std::to_string(st.window_w) + " x " + std::to_string(st.window_h);
         case Row::FpsCap:
-            *choices = {"60", "120", "Uncapped"};
+            *choices = {"60", "120", lang::Tr("Uncapped")};
             *chosen = st.fps_cap == 60 ? 0 : st.fps_cap == 120 ? 1 : 2;
+            return {};
+        case Row::Language:  // (each in its own name; Milestone 223: the six do not fit beside each other -- the current one alone, as Window size)
+            for (const lang::Offered &o : lang::List())
+                if (o.id == game.assets().language) return o.name;
             return {};
         case Row::Vsync: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.vsync);
         case Row::RandomEncounters: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.random_encounters);  // (T50)
@@ -728,23 +757,24 @@ std::string ConfigScreen::Label(GameCore &game, Row row) {
         case Row::BgmMode: return menu::Msg(game, kMsgBgmMode, "BGM Mode");
         case Row::Help: return menu::Msg(game, kMsgHelp, "Help");
         case Row::Quit: return menu::Msg(game, kMsgReturnTitle, "Return to title");
-        case Row::Transition: return "Battle Transition";
-        case Row::PartyPosition: return "Party Position";
-        case Row::AlwaysDash: return "Always Dash";
-        case Row::MessageText: return "Message Text";
-        case Row::Screen: return "Screen";
-        case Row::WindowSize: return "Window size";
-        case Row::FpsCap: return "FPS Cap";
-        case Row::Vsync: return "VSync";
-        case Row::PadButtons: return "Controller buttons";
-        case Row::KeyButtons: return "Keyboard keys";
-        case Row::Defaults: return "Back to defaults";
-        case Row::RandomEncounters: return "Random Encounters";  // (T50)
-        case Row::ExpMult: return "EXP Multiplier";
-        case Row::ApMult: return "AP Multiplier";
-        case Row::JpMult: return "JP Multiplier";
-        case Row::GilMult: return "Gil Multiplier";
-        case Row::AllJobs: return "Characters Can Use All Jobs";  // (T150: the user's words)
+        case Row::Transition: return lang::Tr("Battle Transition");
+        case Row::PartyPosition: return lang::Tr("Party Position");
+        case Row::AlwaysDash: return lang::Tr("Always Dash");
+        case Row::MessageText: return lang::Tr("Message Text");
+        case Row::Screen: return lang::Tr("Screen");
+        case Row::WindowSize: return lang::Tr("Window size");
+        case Row::FpsCap: return lang::Tr("FPS Cap");
+        case Row::Vsync: return lang::Tr("VSync");
+        case Row::Language: return lang::Tr("Language");
+        case Row::PadButtons: return lang::Tr("Controller buttons");
+        case Row::KeyButtons: return lang::Tr("Keyboard keys");
+        case Row::Defaults: return lang::Tr("Back to defaults");
+        case Row::RandomEncounters: return lang::Tr("Random Encounters");  // (T50)
+        case Row::ExpMult: return lang::Tr("EXP Multiplier");
+        case Row::ApMult: return lang::Tr("AP Multiplier");
+        case Row::JpMult: return lang::Tr("JP Multiplier");
+        case Row::GilMult: return lang::Tr("Gil Multiplier");
+        case Row::AllJobs: return lang::Tr("Characters Can Use All Jobs");  // (T150: the user's words)
         case Row::None: break;
     }
     return {};
@@ -768,12 +798,12 @@ void ConfigScreen::DrawRows(GameCore &game) const {
     float x = kBoxX + kSide;
     for (int t = 0; t < kTabs; ++t) {
         if (t == tab_) {
-            font.Draw(TabName(t), ox + x, oy + kTabText, kScale, kBlack, menu::kShadow);
-            font.Draw(TabName(t), ox + x - 1.f, oy + kTabText - 1.f, kScale, kChosen, menu::kShadow);
+            font.Draw(TabText(t), ox + x, oy + kTabText, kScale, kBlack, menu::kShadow);
+            font.Draw(TabText(t), ox + x - 1.f, oy + kTabText - 1.f, kScale, kChosen, menu::kShadow);
         } else {
-            text(TabName(t), x, kTabText, kImodeGrey);
+            text(TabText(t), x, kTabText, kImodeGrey);
         }
-        x += width(TabName(t)) + TabGap();
+        x += width(TabText(t)) + TabGap();
     }
     // (T106, Milestone 181: no key hint at the bar's right -- the keys are the Controls page's)
     // Rows.
@@ -813,9 +843,9 @@ void ConfigScreen::DrawRows(GameCore &game) const {
     }
     if (mode_ == Mode::ConfirmDefaults) {
         imode::DrawBox(game, ox + kAskX, oy + kAskY, kAskW, kAskH);
-        text("Set every setting back to its first value?", kAskX + kSide, kAskY + kRoom + 2.f, kImodeWhite);
+        text(lang::Tr("Set every setting back to its first value?"), kAskX + kSide, kAskY + kRoom + 2.f, kImodeWhite);
         const float qy = kAskY + kRoom + 2.f + 34.f;
-        const char *yn[2] = {"Yes", "No"};
+        const std::string yn[2] = {lang::Tr("Yes"), lang::Tr("No")};
         float qx = kAskX + kSide + kHandRoom;
         for (int i = 0; i < 2; ++i) {
             if (i == yes_) chosen(yn[i], qx, qy);
@@ -834,12 +864,12 @@ void ConfigScreen::DrawRemap(GameCore &game) const {
     const auto text = [&](const std::string &t, float x, float y, const render::Color &c) { font.Draw(t, ox + x, oy + y, kScale, c, menu::kShadow); };
     imode::DrawBox(game, ox + kBoxX, oy + kTabY, kBoxW, kRemapTabH);
     const char *pad_name = kind == platform::PadKind::PlayStation ? "PlayStation" : kind == platform::PadKind::Switch ? "Switch" : "Controller";
-    text(remap_pad_ ? std::string(pad_name) + " buttons" : std::string("Keyboard keys"), kBoxX + kSide, kTabY + kRoom, kImodeWhite);
+    text(remap_pad_ ? lang::Tr("{} buttons", {pad_name == std::string("Controller") ? lang::Tr(pad_name) : std::string(pad_name)}) : lang::Tr("Keyboard keys"), kBoxX + kSide, kTabY + kRoom, kImodeWhite);
     // (T106, Milestone 181: no "B: back" hint at the bar's right -- the keys are the Controls page's)
     imode::DrawBox(game, ox + kBoxX, oy + kRemapRowsY, kBoxW, kRemapRowsH);
     for (int r = 0; r <= kRemapRows; ++r) {
         const float y = kRemapRow0 + kRemapStep * static_cast<float>(r);
-        const std::string label = r < kRemapRows ? RemapRole(kRemapKeys[r]) : "Back to defaults";
+        const std::string label = lang::Tr(r < kRemapRows ? RemapRole(kRemapKeys[r]) : "Back to defaults");
         if (r == remap_row_) {
             cursor::DrawListHand(game, ox + kLabelX - kHandRoom, oy + y - 8.f, age_);
             font.Draw(label, ox + kLabelX, oy + y, kScale, kBlack, menu::kShadow);
@@ -856,15 +886,15 @@ void ConfigScreen::DrawRemap(GameCore &game) const {
     imode::DrawBox(game, ox + kBoxX, oy + kRemapHelpY, kBoxW, kRemapHelpH);
     std::string line;
     if (mode_ == Mode::Capture) {
-        line = std::string("Press the new ") + (remap_pad_ ? "button" : "key") + " (" + std::to_string((capture_left_ + 29) / 30) + ")";
+        line = lang::Tr(remap_pad_ ? "Press the new button ({})" : "Press the new key ({})", {std::to_string((capture_left_ + 29) / 30)});
     } else if (!remap_note_.empty()) {
         line = remap_note_;
     } else if (remap_row_ < kRemapRows) {
         const Key k = kRemapKeys[remap_row_];
         for (const pad::Row &r : pad::Rows())
-            if (r.key == k || r.key2 == k) line += (line.empty() ? "" : ", ") + std::string(r.what);
+            if (r.key == k || r.key2 == k) line += (line.empty() ? "" : lang::BreakAnywhere() ? "、" : ", ") + lang::Tr(r.what);
     } else {
-        line = "Every button of this page back to its first place.";
+        line = lang::Tr("Every button of this page back to its first place.");
     }
     const auto ls = Wrap(line, kBoxW - 2.f * kSide);
     if (!ls.empty()) text(ls[0], kBoxX + kSide, kRemapHelpY + kRoom, kImodeWhite);
@@ -898,7 +928,7 @@ std::vector<ConfigScreen::ControlsLine> ConfigScreen::ControlsLines(int group, i
     std::vector<ControlsLine> out;
     for (const pad::Row &r : pad::Rows()) {
         if (r.group != grp) continue;
-        const std::vector<std::string> col[3] = {menu::WrapText(r.what, kControlsW[0]), menu::WrapText(pad::PadLabel(r, kind), kControlsW[1]),
+        const std::vector<std::string> col[3] = {menu::WrapText(lang::Tr(r.what), kControlsW[0]), menu::WrapText(pad::PadLabel(r, kind), kControlsW[1]),
                                                  menu::WrapText(pad::KeyboardLabel(r), kControlsW[2])};
         const size_t n = std::max({col[0].size(), col[1].size(), col[2].size()});
         for (size_t i = 0; i < n; ++i) {
@@ -960,15 +990,15 @@ void ConfigScreen::DrawControls(GameCore &game) const {
     menu::Clear(game);
     menu::Box(game, 0.f, 0.f, 640.f, 384.f);  // (T106: to the bottom margin, no navigation lines under it)
     const std::string page = " (" + std::to_string(keys_page_ + 1) + "/" + std::to_string(kKeyPages) + ")";
-    menu::Header(game, keys_page_ == 3 ? std::string("Settings: ") + TabName(tab_) + page : std::string("Controls: ") + pad::GroupName(grp) + page, false);
+    menu::Header(game, keys_page_ == 3 ? lang::Tr("Settings: ") + TabText(tab_) + page : lang::Tr("Controls: ") + lang::Tr(pad::GroupName(grp)) + page, false);
     // (M155, TEXT ROOM AND ONE FONT: the one font size; each column wraps in its width, the rows split by grey lines; the page scrolls
     //  with Up / Down when its lines do not fit)
     float y = menu::kBodyY - 30.f;
     if (keys_page_ == 3) {
-        menu::Text(game, "What it does", kControlsX[1], y, menu::kYellow);
+        menu::Text(game, lang::Tr("What it does"), kControlsX[1], y, menu::kYellow);
     } else {
-        menu::Text(game, pad_name, kControlsX[1], y, menu::kYellow);
-        menu::Text(game, "Keyboard", kControlsX[2], y, menu::kYellow);
+        menu::Text(game, pad_name == std::string("Controller") ? lang::Tr(pad_name) : std::string(pad_name), kControlsX[1], y, menu::kYellow);
+        menu::Text(game, lang::Tr("Keyboard"), kControlsX[2], y, menu::kYellow);
     }
     y += 26.f;
     // (FFD_HELP_DUMP=1, tests: each group's lines once, as drawn -- T11's labels after a remap)

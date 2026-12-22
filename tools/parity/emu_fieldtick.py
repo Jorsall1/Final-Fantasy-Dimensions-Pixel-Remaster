@@ -72,6 +72,15 @@ def s32(v):
     return v - (1 << 32) if v >> 31 else v
 
 
+LANG_FONT = {0: "ja", 2: "fr", 3: "zhs", 4: "zht", 5: "ko"}  # the languages with a font of their own (src/render/lang_font_<name>.inc)
+
+
+def font_widths(name):
+    """{character: advance} of the port's font: both sides break their lines at the same places"""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/render/lang_font_%s.inc" % name)
+    return {chr(int(a, 16)): int(b) for a, b in re.findall(r"^\{(0x[0-9a-f]+),(\d+),", open(path, encoding="utf-8").read(), re.M)}
+
+
 class Original(emu_ticks.Original):
     pick = button = None
 
@@ -120,13 +129,22 @@ class Field:
         app = e.r64(e.r64(0x45CA58))
         fnt = e.alloc(0x800, bytes(0x800))
         e.uc.mem_write(fnt + 0xE8, struct.pack("<f", 1.0))
-        e.w32(fnt + 0xA0, 1)
+        # (Milestone 221: FFD_LANGUAGE, as the port's run: GameClass+0xc, SetLanguageType's font language, the language's glyph widths)
+        lang = int(os.environ.get("EMU_LANGUAGE") or os.environ.get("FFD_LANGUAGE") or 1)  # (EMU_LANGUAGE: a canary)
+        e.w32(fnt + 0xA0, (0, 1, 2, 6, 7, 8)[lang])
         e.w64(app + 8, fnt)
         e.w64(app + 0x18, o.gfx)
-        e.w32(G + 0xC, 1)
+        e.w32(G + 0xC, lang)
         glyph = e.alloc(0x40, struct.pack("<3i", 0, 0, 12).ljust(0x40, b"\0"))
         e.hook(0x36EFE8, lambda u: 0 if s32(u.arg(1)) == -1 else glyph)
         e.hook(S["_ZN13MtxGraphics3D14GetStringWidthEPKc"], lambda u: 12 * len(e.cstr(u.arg(1))) if u.arg(1) else 0)
+        if lang in LANG_FONT:
+            adv = font_widths(LANG_FONT[lang])
+            cells = {w: e.alloc(0x40, struct.pack("<3i", 0, 0, 2 * w).ljust(0x40, b"\0")) for w in set(adv.values())}
+            char = lambda v: struct.pack("<I", v & 0xFFFFFFFF).rstrip(b"\0").decode("utf-8", "replace")
+            e.hook(0x36EFE8, lambda u: 0 if s32(u.arg(1)) == -1 else cells.get(adv.get(char(u.arg(1))), glyph))
+            e.hook(S["_ZN13MtxGraphics3D14GetStringWidthEPKc"],
+                   lambda u: 2 * sum(adv.get(x, 6) for x in e.cstr(u.arg(1)).encode("latin-1").decode("utf-8", "replace")) if u.arg(1) else 0)
 
         def strchr(u):
             p, c = u.arg(0), u.arg(1) & 0xFF

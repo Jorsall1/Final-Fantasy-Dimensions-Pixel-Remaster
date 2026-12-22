@@ -6165,6 +6165,7 @@ Justified:
 | `Null::DrawCircle`, `Null::DrawRect`, `Null::FillCircle`, `Null::FillRect`, `Null::ResetEnvColorMode`, `Null::SetBlendMode`, `Null::SetColor`, `Null::SetEnvColor`, `Null::SetTransposeMatrix` | the field's state pass: draws nothing on purpose | ignored on purpose |
 | `SprMem::FreeReferenceWork` | FreeReferenceWork: the battle's store frees it with the effect | handled elsewhere |
 | `FieldLayerGfx::SetDepthTest` | the GL depth state: the renderer sets its own | no effect |
+| `TableOf`, `HelpLine` | game/lang.cpp, English: its texts are the keys themselves and its help lines pad_layout.cpp's own; every other language has a case | same answer |
 | `Scene::ViewScale` | 1 is right for every scene without a world view | same answer |
 | `BattleSystem::AndroidImageSize` | an image that is neither ICP nor INP: no size (0 x 0), and the picture itself reports it | log at the loader |
 | `BringupScene::OnEvent`, `PadInput::OnEvent` | input events the port has no use for | platform |
@@ -10157,3 +10158,54 @@ i-mode art coverage: the 40 all-jobs recolours (Job / Pose layouts, the same cel
   experiment (not kept: a visual change): 14:1's glow the original's size; its place ~20 px off, traced next -- NEW V11: the forest cut
   row on the tilted world map (field_chara_draw.cpp SetScissor's rows through the chara's anchor, most likely unsnapped: one row low; to be measured). Open:
   tools/c1/open_m215.txt (the see-through layer under the plane: 3:1 at night, 8:1140).
+
+### Milestone 221 -- PHASE 3: the Language setting and Japanese
+
+- **No verified function changed** (2,276 locked). The original's language branches are fed: GameClass+0xc, variable 5:4, SetLanguageType's font language, the notice, the
+  title's effect 0x47. In Japanese and Korean SetMessage's width is -1: a message breaks at its own line ends only (written for 20-px characters: 19 a line, the font's size here).
+- **render/lang_font**: Fusion Pixel Font 10px (proportional ja), 1,812 characters, 0 missing, none from Unifont; ASCII, (c), Omega and the note are the English font's own
+  glyphs (make_font.py reads bitmap_font.cpp). Full-height characters cover 9 rows, as the English capitals with their descenders, so the line pitch of 10 rows holds.
+- **Japanese's own pictures** (block ja_art, tools/lang/art_check.py, FFD_CARD_LOG): efcimg3 0 / 1 / 36 (title) and the 13 cards by the verified code; btl_system's words by
+  the row PlayMissEfc / PlayStanEfc pick (sys_table.py 1:7, 1:8); icon_all (96 40 62 8) / (96 48 40 8) over the ability lists, where i-mode's o.a(m, int, int, int) draws them
+  (t26::Paint::AbilityHead). efcimg3 27..30: no effect of btlefc_sp.dat of any kind names them (`ffd --effect-play` over all): never shown. 35: every language's ending.
+- **bitmap_font.cpp**: NextStep before the glyph table; an English text takes the old path. A character English lacks (a name typed in kana, 日本語 in Settings) comes from lang_font.
+- **GameCore::SetLanguage**: the names (SettingMessageData), table 13's help rows (read after the language is known now), the default member names in the records, the
+  open menu, the title's logo. res/raw/language.dat is no longer read: the setting decides (default English).
+- **Layout branches for full-height characters** (render::langfont::Active()): the Equipment page's stats 11 a line, HP / MP under LV on the Status page, the choice window as with
+  a descender, the file page's names and pictures 6 i-mode px further left, the help list and the name page's commands 2 px lower, the world map's second tab, the title's labels right of the hand.
+- **Name entry**: katakana / hiragana / ABC pages (system_message 213..222's kana), six characters as StartInput asks.
+- **Checks**: english_lock (163 runs, 213,935 frames of b954a43: identical; 180 frames of the Settings tab with the new row differ), lang_ja (the same runs: 0 outside),
+  check_texts.py (137 texts of the port, 45,702 lines of the data in their windows), lang_events (the 43 events with an IF on variable 5:4: 99,509 ticks, 0 differences to the
+  original in Japanese; emu_fieldtick.py reads FFD_LANGUAGE and the font's widths), lang_switch.
+
+### Milestone 222 -- PHASE 3: French
+
+- **No verified function changed** (2,276 locked). Language 2: SetMessage wraps at 0x18c as in English, with the glyphs' real widths; the title is effect 0x4b, the cards by SetEffect's kLang.
+- **render/lang_font**: the French font (144 characters) = the English font's own glyphs at the English cell + tools/lang/latin.py: a small letter with its accent in the two free rows above,
+  accented capitals five rows high under the accent, cedilla in the descender rows, œ Œ Æ 7 wide. g_fonts: French first, then Japanese (Find any). langfont::Tall(): the 9-row fonts only.
+- **bitmap_font NextStep in English**: an accented letter that no English text has (a typed name, "Français") comes from the French font; ë á è (Aulë, Valaskjálf, Geneviève) stay plain: locked.
+- **French's own layouts** (lang::French()): Equipment (name, job under the portrait; columns at 83 / 188; Japanese's window heights), Status (11 a line, PV / PM left; the commands one a line),
+  formation and the file page ("Niv.99" as one word), the head window's level at 211, Buy at 122, a wider "Supprimer" button, the title's "Charger" (its text's first word); T105's clip / scroll for
+  longer names in the sell list, Status and the ability rows.
+- **Pictures**: cards 6 11 16 21 26 48 53 58 63 68 73 78 83, FIN 34, MISS / STUN row 208, HP+ 0xb4 (sysimg0 144 64). efcimg3 42 / 43 ("A Dragon's Love", "Light") are English only.
+- **Checks**: lang_fr (163 runs), check_texts.py fr, lang_events_fr (43 events, 100,260 ticks, 0 differences to the original in French), lang_switch_fr, lang_battle_fr, fr_art, english_lock.
+
+### Milestone 223 -- PHASE 3: Simplified Chinese, Traditional Chinese, Korean
+
+- **No verified function changed** (2,276 locked). Languages 3 / 4: SetMessage wraps at 0x18c after any character (CalcWordEnd: languages 6 / 7 of the font), 5: width -1, the data's own line ends.
+  Korean's variable 5:4 is English's 1 (field_var.cpp), so the original's scripts show its English cards 42 / 43 there too.
+- **render/lang_font**: Fusion Pixel 10px zh_hans 2,452 characters, zh_hant 2,568, ko 2,635 (KS X 1001's 2,350 syllables and the steps to them, for names). Missing in it: U+6006, U+80EB, U+68A3; Unifont's
+  16 px do not fit the cell: make_font.py PARTS puts them together from the font's own halves. Korean's "," and ";" (the English glyphs) one row higher: the tail off the next line.
+- **Korean messages wider than the window** (the data's lines, 13 messages by check_texts.py, up to 54 px): the box grows to the right (WinGfx::Window; the text and the verified places stay).
+- **Clear save in Korean**: the data has no text 419: text 249 ("would you like to save?") asks (save_screen.cpp). The item page's help 128..130 is empty in the Korean data: left empty.
+- **The Language row** shows the current name alone (six do not fit). **Names**: 180 characters of the game's own names in Chinese; Korean letters joined to syllables (AddJamo); an input method's
+  three-byte characters where the font has them (platform_sdl.cpp, pad_input.cpp).
+- **Checks**: lang_<zhs|zht|ko>_0..3 (163 runs each), lang_texts_*, lang_events_* (43 events each: 99,068 / 99,068 / 99,509 ticks, 0 differences), lang_switch_*, zhs_art / zht_art / ko_art, lang_name_ko.
+
+### Milestone 224 -- PHASE 3: the final check of all six languages
+
+- **No file under src/ changed.** (2,276 VERIFIED, all locked.)
+- **tools/lang/tour.py, block lang_tour**: the Language row through all six languages and back to English, in the open menu, before a talk and on the title: 3,513 frames after
+  it, 0 differ from the runs that never left English; canary (the way back one step short) fails in all three.
+- The full run_tests.sh (the first since M210): 591 of 593 passed; t153g_0 / t153g_5 hit the pool's 30-minute guard under the full load, passed alone (326 s, 388 s). For the next
+  full run: POOL_LIMIT=3600 in its environment (a suite's 2 hours become 1 with it).

@@ -5,6 +5,8 @@
 // PARITY-FILE: GLUE the battle's host and presentation layer (the flow is the VERIFIED btl::BattleScene / BattleSceneDraw)
 
 #include "game/battle_system.h"
+#include "game/lang.h"
+#include "render/lang_font.h"
 #include "game/job_looks.h"
 #include "game/cheats.h"
 #include "game/pad_layout.h"
@@ -263,6 +265,14 @@ bool BattleSystem::NewGameRecords(GameCore &game, const start::StartWords &w, co
     std::printf("battle: new game records: %d members (chara_set.dat %s), job levels up to %d\n", g.member_count,
                 ok ? "read" : "missing", w.job_level_cap);
     return ok;
+}
+
+// PARITY: ENHANCEMENT (Milestone 221) a member's default name after a change of the language, as ReadStartData writes it (0x2f bytes)
+void BattleSystem::SetRecordName(int member, const std::string &name) {
+    if (!live_g_ || member < 0 || member >= ability::kRosterSize) return;
+    uint8_t *m = live_g_->roster[static_cast<size_t>(member)].data();
+    std::memset(m, 0, 0x30);
+    std::memcpy(m, name.data(), std::min<size_t>(name.size(), 0x2f));
 }
 
 // PARITY: GLUE-ADAPTER forwarder to the VERIFIED start::AddJp (GameClass::AddJp @ 0x3e7024, emu_start)
@@ -2322,6 +2332,9 @@ bool BattleSystem::CommandOpen() const {
 namespace {
 constexpr float kRoom = 12.f;      // ROOM BETWEEN THE TEXTS: 6 i-mode pixels (one i-mode pixel = 2 x 2)
 constexpr float kRowStep = 21.f;   // the bottom windows' own line step (DrawEnemyParamWindow's 0x15; the party's 0x69 / 5)
+// (a letter of a cut name: the English font's cell; Milestone 221: the other fonts' full-width one)
+// PARITY: ENHANCEMENT font helper
+float LetterW() { return render::langfont::Tall() ? 20.f : 12.f; }
 constexpr float kHandRoom = 34.f;  // the list hand's place left of its text (17 i-mode px: THE T26 STYLE's x - 17)
 constexpr float kTriW = 16.f;      // icon_all's 8 x 8 arrows at 2 x 2 (the bar lists' up / down arrows' column)
 constexpr float kTriTurnedW = 12.f, kTriTurnedH = 16.f;  // T27: icon_all's 8 x 6 triangle turned a quarter, at 2 x 2
@@ -2631,12 +2644,15 @@ void BattleSystem::DrawBarList(GameCore &game, int k, float x, float top, float 
     const auto draw_help = [&](float help_right) {  // the help line
         std::vector<std::string> lines;
         std::string line;
-        for (size_t at = 0; at < bar_help_.size();) {
-            const size_t end = std::min(bar_help_.find_first_of(" \n", at), bar_help_.size());
-            const std::string word = bar_help_.substr(at, end - at);
+        const bool anywhere = lang::BreakAnywhere();
+        if (anywhere) lines = lang::Wrap(bar_help_, help_right - help_x);
+        const std::string help = lang::Glue(bar_help_);
+        for (size_t at = 0; at < help.size() && !anywhere;) {
+            const size_t end = std::min(help.find_first_of(" \n", at), help.size());
+            const std::string word = help.substr(at, end - at);
             if (!line.empty() && tw(line + " " + word) > help_right - help_x) lines.push_back(line), line.clear();
             if (!word.empty()) line += (line.empty() ? "" : " ") + word;
-            if (end < bar_help_.size() && bar_help_[end] == '\n' && !line.empty()) lines.push_back(line), line.clear();
+            if (end < help.size() && help[end] == '\n' && !line.empty()) lines.push_back(line), line.clear();
             at = end + 1;
         }
         if (!line.empty()) lines.push_back(line);
@@ -2801,7 +2817,7 @@ void BattleSystem::DrawBarList(GameCore &game, int k, float x, float top, float 
             std::string shown = cell.name;
             int off = 0;
             if (tw(cell.name) > room && !uncut) {
-                const int all = textroom::Glyphs(cell.name), fitn = std::max(1, static_cast<int>((room + 2.f) / 12.f));
+                const int all = textroom::Glyphs(cell.name), fitn = std::max(1, static_cast<int>((room + 2.f) / LetterW()));
                 off = chosen || allscroll ? textroom::LetterShift(all - fitn, textroom::Since(cell.name, cx, ry, allscroll ? static_cast<double>(game.ticks()) / 30.0 : hover_s)) * 12 : 0;  // (T138)
                 shown = textroom::Letters(cell.name, off / 12, fitn);
                 if (log) std::printf("rowcut S %.0f %.0f %.0f %d %d %s|%s\n", cx + kHandRoom, ry - oy, room, off, chosen ? 1 : 0, cell.name.c_str(), shown.c_str());
@@ -3483,7 +3499,7 @@ struct BattleGfx : btl::Gfx {
             if (RowLogOn()) std::printf("rowtext E %.0f %.0f %.0f %s\n", px, py - oy, tw, s.c_str());
             return game->assets().font.Draw(s, px, py, kScale, Rgba(text_color), kShadow);
         }
-        const int n = textroom::Glyphs(s), fit = std::max(1, static_cast<int>((row.ename_room + 2.f) / 12.f));
+        const int n = textroom::Glyphs(s), fit = std::max(1, static_cast<int>((row.ename_room + 2.f) / LetterW()));
         const double secs = (static_cast<double>(game->ticks()) + game->clock().fraction()) / 30.0;
         int off = row.merged ? 0 : textroom::LetterShift(n - fit, textroom::Since(s, px, py, secs)) * 12;  // (T138)
         std::string shown = textroom::Letters(s, off / 12, fit);
@@ -4146,7 +4162,7 @@ BattleSystem::Actor BattleSystem::PartyActor(GameCore &game, int member, int slo
     p.id = member;
     p.slot = slot;
     p.name = !name.empty() ? name : std::string(a.messages.Get(4, member, a.language));
-    if (p.name.empty()) p.name = "Member " + std::to_string(member);
+    if (p.name.empty()) p.name = lang::Tr("Member ") + std::to_string(member);
     p.hp = s.hp;
     p.max_hp = s.max_hp;
     p.attack = s.attack;

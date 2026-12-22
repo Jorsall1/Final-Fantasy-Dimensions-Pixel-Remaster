@@ -226,6 +226,7 @@ struct EffectGfx final : mtx::EfcGfx {
             Shift(xy, 4);
             sdx = xy[0] - was;
         }
+        if (t->name.compare(0, 8, "efcimg3_") == 0 && (color & 0xffu) != 0) syspic::CardLog(t->name);  // (tests: the card seen)
         std::vector<iart::Quad> qs;
         const bool art = iart::Knows(*t);
         if (art) {

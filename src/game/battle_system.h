@@ -237,6 +237,7 @@ public:
     }
     // GameClass::InitGameData's member part + GameClass::ReadStartData (VERIFIED, game/start_data.cpp) on
     // chara_set.dat; `names` = the default member names (the Java side's table). False without the data.
+    void SetRecordName(int member, const std::string &name);  // MEMBER_STATUS +0 (Milestone 221: a default name in the new language)
     bool NewGameRecords(GameCore &game, const start::StartWords &w, const std::vector<std::string> &names);
     // GameClass::AddJp(member, jp) @ 0x3e7024 (VERIFIED).
     void AddJp(int member, int jp);

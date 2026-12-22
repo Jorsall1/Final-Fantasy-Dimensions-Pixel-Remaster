@@ -9,7 +9,7 @@ one state:
   recr    a labelled "ffd-recreation" of an i-mode picture drawn by its own code (M191, T117: 0:136 the ATB frame, sys_atb_frame.png)
   code    reason            a window / gauge piece: i-mode draws it by code (PHASE2.md STEP 3's recipe replaces it)
   none    reason            i-mode has no such picture (said why)
-  lang    reason            another language's word: the port is English only, never drawn
+  lang    reason            another language's word: Android's own picture, drawn in that language only (blocks fr_art, lang_battle_fr)
 The i-mode rectangle is tightened to the drawing in it, and its drawing is centred on the Android drawing (the Android cell's opaque box).
 
   sys_table.py           write src/game/imode_sys_table.inc and tools/imode_art/sys_cells.txt (and build/scratch/syscells/review.png)
@@ -76,7 +76,7 @@ def table():
     # block 1: the battle's icons (the digits' first column, the marker, the words, the status marks)
     for r in range(4): t[(1, r)] = ("imode", B, 0, 16 + 8 * r, 8, 8)
     for k in (4, 5, 6): t[(1, k)] = ("imode", I, 24, 48, 16, 8)  # the acting member's marker (game/hand_cursor: its own table)
-    t[(1, 7)], t[(1, 8)] = ("lang", "Japanese MISS (i-mode's own: btl_system 0 48 16 8)"), ("lang", "Japanese STUN (i-mode's own: btl_system 48 64 32 8)")
+    t[(1, 7)], t[(1, 8)] = ("imode", B, 0, 48, 16, 8), ("imode", B, 48, 64, 32, 8)  # (Milestone 221: the Japanese words, drawn in Japanese; block ja_art)
     for k in (9, 10, 11): t[(1, k)] = ("imode", B, 64, 56, 16, 8)
     t[(1, 12)], t[(1, 13)] = ("imode", B, 0, 8, 16, 8), ("imode", B, 0, 0, 16, 8)
     t[(1, 14)], t[(1, 15)], t[(1, 16)] = ("imode", B, 48, 56, 8, 8), ("imode", B, 56, 56, 8, 8), ("imode", B, 72, 64, 8, 8)
@@ -101,6 +101,8 @@ def fx():
     for row, lang in enumerate(words):
         if lang == "English":
             out += [("MISS English", (8, 176 + 16 * row, 56, 16), ("ours", S, 0, 0, 28, 8)), ("STUN English", (80, 176 + 16 * row, 72, 16), ("ours", S, 0, 8, 36, 8))]
+        elif lang == "Japanese":
+            out += [("MISS Japanese", (8, 176, 56, 16), ("imode", B, 0, 48, 16, 8)), ("STUN Japanese", (80, 176, 72, 16), ("imode", B, 48, 64, 32, 8))]
         else:
             out += [("MISS " + lang, (8, 176 + 16 * row, 56, 16), ("lang", lang + " MISS")), ("STUN " + lang, (80, 176 + 16 * row, 72, 16), ("lang", lang + " STUN"))]
     out.append(("MISS Korean", (8, 160, 56, 16), ("lang", "Korean MISS")))

@@ -10,7 +10,7 @@
 //   Field:    Always Dash (T3), Message Text (T17), Display minimap (158), Save Anywhere (T18), Autosave in Load (T6)
 //   Sound:    BGM (504), SE (505), BGM Mode (508)
 //   Display:  Screen (Borderless / Windowed), Window size (only Windowed; sizes that fit the monitor), FPS Cap (60 / 120 /
-//             Uncapped), VSync (On / Off)
+//             Uncapped), VSync (On / Off), Language (Milestone 221)
 //   Controls: Controller buttons, Keyboard keys (T11: their own pages), Control (506: Default / Slide / Fix)
 //   Cheat:    Random Encounters (On / Off), EXP / AP / JP / Gil Multiplier (0x / 0.5x / 1x / 2x / 4x) (T50, Milestone 161; game/cheats.h)
 // The original's rows still change through the VERIFIED MenuClass::ConfigFunc / HelpFunc (game/menu_page.h, Milestone 109): the
@@ -47,6 +47,7 @@ public:
         PartyPosition, AlwaysDash, MessageText, Screen, WindowSize, FpsCap, Vsync, PadButtons, KeyButtons, Defaults,
         RandomEncounters, ExpMult, ApMult, JpMult, GilMult,  // (T50, Milestone 161: the Cheat tab)
         AllJobs,  // (T150, Milestone 212)
+        Language,  // (Milestone 221, PHASE3.md)
         None
     };
     static constexpr int kTabs = 6;
@@ -80,6 +81,7 @@ private:
     bool Step(GameCore &game, Row row, int d);
     bool StepPort(GameCore &game, Row row, int d);
     void Defaults(GameCore &game);
+    void LoadHelp(GameCore &game);
     std::string Description(GameCore &game, Row row) const;
     static std::string Label(GameCore &game, Row row);
     void LogRows(GameCore &game) const;

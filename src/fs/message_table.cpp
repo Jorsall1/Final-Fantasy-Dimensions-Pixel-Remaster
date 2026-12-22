@@ -98,10 +98,4 @@ std::string_view MessageTables::GetField(size_t table, int message, Language lan
     return idx < r.size() ? std::string_view(r[idx]) : std::string_view();
 }
 
-// PARITY: PLATFORM language selection (Android: Java locale)
-Language LanguageFromDat(const std::vector<uint8_t> &data) {
-    if (data.empty() || data[0] >= kLanguages) return Language::English;
-    return static_cast<Language>(data[0]);
-}
-
 }  // namespace ffd::fs

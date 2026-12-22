@@ -42,6 +42,10 @@ std::array<float, 4> LastBox();
 // The i-mode sheet itself (0 icon_all, 1 btl_system, 2 the stand-in), null when its file is missing.
 const render::Texture *SheetArt(const GameAssets &a, int art);
 
+// FFD_CARD_LOG=<file> (tests, Milestone 221, block ja_art): each picture that belongs to one language, once a run, as it is drawn: the effects'
+// efcimg3 sheets (the title, the chapter cards), the headings of icon_all, the MISS / STUN words. Lines are appended (many runs, one file).
+void CardLog(const std::string &what);
+
 // For a picture drawn by its own table (the hand, the marker: game/hand_cursor): only the log line.
 // drawn: the i-mode drawing (x y w h; logged with it), null for a picture drawn by its own table.
 void Note(int sheet, const render::Rect &src, bool imode, const float *drawn = nullptr);

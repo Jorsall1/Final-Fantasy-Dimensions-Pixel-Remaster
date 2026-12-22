@@ -8,6 +8,7 @@
 #include "game/original_fixes.h"
 #include "game/pad_crawl.h"
 #include "game/game_core.h"
+#include "game/lang.h"
 #include "game/frame_prof.h"
 #include "game/cheats.h"
 
@@ -65,7 +66,7 @@ GameCore::~GameCore() = default;
 
 // PARITY: PLATFORM the pictures, the messages and the options the program starts with (what BootSceneInit, VERIFIED in
 // game/game_main.cpp, asks for is loaded here)
-bool GameCore::Init(const fs::ObbArchive &obb, const fs::DataRoot &root, const Options &opt, std::string *error) {
+bool GameCore::Init(const fs::ObbArchive &obb, const fs::DataRoot &, const Options &opt, std::string *error) {
     GameAssets &a = assets_;
     a.obb = &obb;
     a.imode_dir = opt.imode_dir;
@@ -102,19 +103,16 @@ bool GameCore::Init(const fs::ObbArchive &obb, const fs::DataRoot &root, const O
         if (error && error->empty()) *error = "main.obb: system_message.dat";
         return false;
     }
-    if (fs::SystemMessages sm; fs::LoadMessageData(bytes.data(), bytes.size(), static_cast<int32_t>(a.language), &sm))
-        a.help_rows = sm.help;
-    // res/raw/language.dat (ffd-vita config.h reads the same byte).
-    std::vector<uint8_t> lang;
-    fs::ReadWholeFile(root.raw_dir + "language.dat", &lang);
-    a.language = fs::LanguageFromDat(lang);
-    if (const char *t = std::getenv("FFD_LANGUAGE"))  // PARITY: ENHANCEMENT tests (game/text_probe.cpp): the texts of language 0..5
-        if (*t >= '0' && *t <= '5' && !t[1]) a.language = static_cast<fs::Language>(*t - '0');
     a.has_save = false;  // the title checks the save files
     LoadBoot();
     a.settings.port_rows = opt.port_rows;
     if (std::getenv("FFD_DEFAULT_SETTINGS") == nullptr && LoadSettings(&a.settings))
         std::printf("game: config.ini loaded\n");
+    // Milestone 221 (PHASE3.md THE SETTING): the language is the player's (config.ini, default English), not the phone's res/raw/language.dat.
+    fs::Language language = lang::FromKey(a.settings.language);
+    if (const char *t = std::getenv("FFD_LANGUAGE"))  // PARITY: ENHANCEMENT tests (game/text_probe.cpp): the texts of language 0..5
+        if (*t >= '0' && *t <= '5' && !t[1]) language = static_cast<fs::Language>(*t - '0');
+    SetLanguage(language);
     if (a.settings.port_rows) ApplyBindings(&a.settings);  // (T11; a replay's run keeps the default buttons)
     if (const char *o = std::getenv("FFD_ORIGINAL"); o && *o) {  // PARITY: ENHANCEMENT switch: the original's behaviour (tests, sweeps)
         a.settings.autosave_entry = a.settings.save_anywhere = a.settings.dash = a.settings.always_dash = a.settings.message_typing = a.settings.pad_looks = a.settings.talk_walking = a.settings.quick_save_keep = a.settings.keep_settings_on_load = a.settings.ride_speed_fix = a.settings.status_cycle = a.settings.float_shown = a.settings.vehicle_keys = a.settings.deck_hand = a.settings.encounter_sound_once = a.settings.imode_encounter_sound = a.settings.declick = false;

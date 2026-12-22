@@ -6,6 +6,8 @@
 
 #include "game/unhandled.h"
 #include "game/field_scene.h"
+#include "game/lang.h"
+#include "render/lang_font.h"
 #include "game/event_sweep.h"
 #include "game/original_fixes.h"
 #include "game/cheats.h"
@@ -82,6 +84,11 @@ const char *DirName(Dir d) {
 std::string ToFontText(std::string_view in) {
     std::string out;
     out.reserve(in.size());
+    if (!lang::English()) {  // (Milestone 221: the other languages' fonts have the text's own characters)
+        for (const char c : in)
+            if (c != '\r') out += c;
+        return out;
+    }
     for (size_t i = 0; i < in.size();) {
         const auto c = static_cast<unsigned char>(in[i]);
         uint32_t cp = c;
@@ -140,6 +147,12 @@ std::string FieldScene::DefaultName(int member) const {
     if (!game_) return "Sol";
     const std::string_view name = game_->assets().messages.Get(4, member, game_->assets().language);
     return name.empty() ? std::string("Sol") : std::string(name);
+}
+
+// A save keeps the member's name as text: one made in another language has that language's default name, which is no typed one.
+// PARITY: ENHANCEMENT (Milestone 221) the languages
+bool FieldScene::IsDefaultName(int member, const std::string &name) const {
+    return name == DefaultName(member) || (game_ && game_->assets().IsDefaultName(member, name));
 }
 
 // PARITY: GLUE-ADAPTER accessor
@@ -2405,7 +2418,13 @@ struct FieldScene::MsgHost : game::fieldmsg::Host {
     game::fieldmsg::Touch touch;
     struct LiveFont : font::Font {
         int32_t w = render::BitmapFont::kCellW * kMsgScale;
-        const int32_t *Glyph(int32_t) override { return &w; }
+        int32_t other = 0;
+        const int32_t *Glyph(int32_t c) override {  // (c: the character's UTF-8 bytes, the first one lowest)
+            if (!render::langfont::Active()) return &w;
+            char s[5] = {static_cast<char>(c), static_cast<char>(c >> 8), static_cast<char>(c >> 16), static_cast<char>(c >> 24), 0};
+            other = render::BitmapFont::TextWidth(s, 1) * kMsgScale;
+            return other = other > 0 ? other + kMsgScale : 0, &other;
+        }
     } fnt;
     MsgHost(FieldScene &scene, GameCore *game) : f(scene), g(game) {
         // GameClass::SetLanguageType @ 0x3d6758: language 0..5 -> MtxFont +0xa0 locale 0 / 1 / 2 / 6 / 7 / 8.
@@ -4316,7 +4335,7 @@ void FieldScene::DrawChoice(GameCore &game) {
     static const bool desc_canary = [] { const char *e = std::getenv("FFD_C3_CANARY"); return e && !std::strcmp(e, "descender"); }();
     bool desc = false;
     for (const std::string &s : choice_labels_) desc = desc || s.find_first_of("gjpqy,;") != std::string::npos;
-    desc = desc && !old && !desc_canary;
+    desc = (desc || render::langfont::Active()) && !old && !desc_canary;  // (Milestone 221: a full-width character is as low as a descender)
     const float row = old ? 48.f : 24.f, wh = old ? l.h : row * static_cast<float>(visible) + 20.f + (desc ? 2.f : 0.f);
     const float wy = old ? l.y : msg_.pos == 1 ? 286.f - 4.f - wh : msg_.pos == 0 ? l.y + 4.f : l.y;
     MsgWindow(game, l.x - 20.f, wy, l.w + 20.f, wh);
@@ -4424,7 +4443,13 @@ struct FieldScene::WinGfx final : fieldwin::Gfx {
         if (canary) lift = 0.f;
         else if (w == 0x1e0 && h == 0x5c) fy -= 6.f, fh += 6.f;
         else if (h == 0x24 && lift > 0.f) fy -= lift + 4.f, fh += 8.f, name_box_y = fy, name_box_h = fh;
-        MsgWindow(g, static_cast<float>(x), fy, static_cast<float>(w), fh);
+        // PARITY: ENHANCEMENT (Milestone 223, TEXT ROOM; Korean only in effect) the original does not wrap Korean, and 13 of its messages have a line
+        // longer than the window's 420 px in the port's font: the window grows to the right by what the message's longest line needs
+        float more = 0.f;
+        if (w == 0x1e0 && h == 0x5c && render::langfont::Tall())
+            for (const fieldmsg::Line &t : f.msg_.lines)
+                if (t) more = std::max(more, std::ceil(static_cast<float>(render::BitmapFont::TextWidth(t->substr(0, t->find_last_not_of(' ') + 1), kMsgScale) - 420) * 0.5f) * 2.f);
+        MsgWindow(g, static_cast<float>(x), fy, static_cast<float>(w) + more, fh);
     }
     bool name_level = false;                    // T109 (M194): the speaker's name centred by its ink in its box
     float name_box_y = 0.f, name_box_h = 0.f;   // (the name box as drawn)
@@ -4904,6 +4929,18 @@ void FieldScene::DrawEncountEffectAndroid(GameCore &game, float alpha) {
         const float a0 = prev.filled ? static_cast<float>(static_cast<uint32_t>(prev.fill) & 0xff) / 255.f : 0.f;
         render::FillRect(0.f, 0.f, vw, vh, {1.f, 1.f, 1.f, a0 + (a1 - a0) * lerp});
     }
+}
+
+// The language changed in the game's Settings (Milestone 221): the words the field, its effects, the open menu and the default names hold.
+// A name the player typed stays (events_vm_ has it); a message window is never open under the menu.
+// PARITY: ENHANCEMENT the languages (PHASE3.md)
+void FieldScene::LanguageChanged(GameCore &game) {
+    events_vm_.set_language(static_cast<int>(game.assets().language));
+    if (efx_) efx_->language = static_cast<int32_t>(game.assets().language);
+    for (int k = 0; k < ability::kRosterSize; ++k)
+        if (events_vm_.MemberName(k).empty()) battle_.SetRecordName(k, DefaultName(k));
+    menu_.set_map_name(map_.name_id < 1 ? std::string() : std::string(game.assets().messages.Get(10, map_.name_id, game.assets().language)));
+    menu_.Rename([this](int member) { return MemberDisplayName(member); });
 }
 
 // The party for the menu's pages.

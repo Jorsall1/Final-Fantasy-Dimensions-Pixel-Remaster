@@ -44,6 +44,8 @@ add_executable(ffd
     src/fs/map_data.cpp
     src/fs/rom_loaders.cpp
     src/render/bitmap_font.cpp
+    src/render/lang_font.cpp
+    src/game/lang.cpp
     src/game/field_drawchara.cpp
     src/game/field_chara_draw.cpp
     src/game/field_scene.cpp

@@ -119,6 +119,10 @@ public:
     // One 30 Hz tick; false once the menu has closed.
     bool Tick(GameCore &game);
     void Draw(GameCore &game, float alpha) const;
+    void Rename(const std::function<std::string(int)> &name) {  // (Milestone 221: the language changed while the menu is open)
+        for (FieldMenuMember &m : members_) m.name = name(m.member);
+        top_.reset();
+    }
     void set_map_name(std::string s) { map_name_ = std::move(s); }  // GameClass::GetMapName(FieldClass+0x5b4)
     void set_play_seconds(int s) { play_seconds_ = s; }
 

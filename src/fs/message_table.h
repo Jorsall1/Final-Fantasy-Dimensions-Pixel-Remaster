@@ -67,8 +67,4 @@ private:
     std::vector<Table> tables_;
 };
 
-// res/raw/language.dat: one byte, the language index. Out-of-range or empty
-// input yields English, the language the Play dump ships with.
-Language LanguageFromDat(const std::vector<uint8_t> &data);
-
 }  // namespace ffd::fs

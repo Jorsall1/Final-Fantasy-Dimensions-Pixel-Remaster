@@ -5,6 +5,7 @@
 // PARITY-FILE: PLATFORM text rendering (Android: MtxFont over Java Paint)
 
 #include "render/bitmap_font.h"
+#include "render/lang_font.h"
 
 #include <cstdint>
 #include <cstdio>
@@ -184,6 +185,39 @@ int NextGlyph(std::string_view s, size_t &i) {
     }
 }
 
+// One step through a text (Milestone 221, PHASE3.md): the next character is the English font's glyph `g`, or -- while another language is on,
+// or when the English font has no such character -- the glyph `other` of game text's own font (render/lang_font). An English text takes the
+// first branch only.
+struct Step {
+    int g = 0;
+    const langfont::Glyph *other = nullptr;
+    int advance = BitmapFont::kCellW;
+};
+// PARITY: PLATFORM the PC font
+Step NextStep(std::string_view s, size_t &i) {
+    Step st;
+    const size_t at = i;
+    st.g = NextGlyph(s, i);
+    const bool active = langfont::Active();
+    if (!active && static_cast<unsigned char>(s[at]) < 0x80) return st;
+    uint32_t cp = static_cast<unsigned char>(s[at]);
+    if (cp >= 0x80) {
+        cp &= i - at == 4 ? 7u : i - at == 3 ? 15u : 31u;
+        for (size_t k = at + 1; k < i && k < s.size(); ++k) cp = cp << 6 | (static_cast<unsigned char>(s[k]) & 0x3fu);
+    }
+    // (English's own texts have three accented letters -- Aulë, Valaskjálf, Geneviève -- and show the plain one: locked. Any other is a
+    //  name typed in French or "Français" in Settings: Milestone 222)
+    if (!active && (cp == 0xeb || cp == 0xe1 || cp == 0xe8 || cp == 0xa9 || cp == 0x3a9 || cp == 0x266a)) return st;
+    if (active && i > s.size()) return st.g = 0, st.advance = 0, st;  // (a text cut inside a character: the verified letter-by-letter message counts bytes)
+    if (active && cp == '\r') return st.g = 0, st.advance = 0, st;  // (the data's line ends; nothing to draw)
+    if (const langfont::Glyph *o = langfont::Find(cp, true)) return st.other = o, st.advance = o->advance, st;
+    if (active) {  // (tests: run_tests.sh's run() fails on this line)
+        static std::set<uint32_t> said;
+        if (said.insert(cp).second) std::printf("text check: no glyph U+%04X in '%.*s'\n", cp, static_cast<int>(s.size()), s.data());
+    }
+    return st;
+}
+
 }  // namespace
 
 bool BitmapFont::Init() {
@@ -209,18 +243,36 @@ bool BitmapFont::Init() {
             }
         }
     }
+    // (FFD_ENGLISH_CANARY, tests: one pixel of the "e"'s bar gone -> block english_lock must fail)
+    if (std::getenv("FFD_ENGLISH_CANARY")) rgba[(static_cast<size_t>(('e' - kFirst) / kAtlasCols * kStrideH + 4) * w + ('e' - kFirst) % kAtlasCols * kStrideW + 2) * 4 + 3] = 0;
     return UploadRgba(rgba.data(), w, h, &atlas_);
 }
 
-void BitmapFont::Shutdown() { DestroyTexture(&atlas_); }
+void BitmapFont::Shutdown() {
+    DestroyTexture(&atlas_);
+    langfont::Shutdown();
+}
 
 // The box the letters of one line cover (Milestone 153: the place-name banner centred on its letters), in font pixels from the text's
 // top left (0 = the cell's top row / the first glyph's first column; inclusive); false for a text without ink.
 bool BitmapFont::InkBox(std::string_view text, int *left, int *top, int *right, int *bottom) {
     int l = 1 << 20, t = kCellH, rr = -1, b = -1, pen = 0;
+    // (the callers' "Ag" asks for a line's cell, capital top .. descender bottom: in another language's font a full-height character's rows)
+    const bool cell = text == "Ag" && langfont::Tall();
     for (size_t i = 0; i < text.size();) {
         if (text[i] == '\n') return false;  // (one line only)
-        const int g = NextGlyph(text, i);
+        const Step st = NextStep(text, i);
+        const int g = st.g;
+        if (st.other || st.advance == 0) {
+            for (int r = 0; st.other && r < kCellH; ++r)
+                for (int c = 0; c < 10; ++c)
+                    if (st.other->rows[r] >> c & 1) {
+                        t = r < t ? r : t, b = r > b ? r : b;
+                        l = pen + c < l ? pen + c : l, rr = pen + c > rr ? pen + c : rr;
+                    }
+            pen += st.advance;
+            continue;
+        }
         const char *rows = kGlyphRows[g];
         int nrows = kRows;
         for (const Descender &d : kDescenders)
@@ -234,6 +286,7 @@ bool BitmapFont::InkBox(std::string_view text, int *left, int *top, int *right, 
         pen += kCellW;
     }
     if (b < 0) return false;
+    if (cell) t = 0, b = kDescRows - 1;
     *left = l, *top = t, *right = rr, *bottom = b;
     return true;
 }
@@ -246,8 +299,7 @@ int BitmapFont::TextWidth(std::string_view text, int scale) {
             cur = 0;
             ++i;
         } else {
-            NextGlyph(text, i);
-            cur += kCellW;
+            cur += NextStep(text, i).advance;
         }
     }
     best = cur > best ? cur : best;
@@ -263,7 +315,13 @@ void BitmapFont::DrawRun(std::string_view text, float x, float y, int scale, con
             ++i;
             continue;
         }
-        const int g = NextGlyph(text, i);
+        const Step st = NextStep(text, i);
+        if (st.other || st.advance == 0) {
+            if (st.other) langfont::Draw(*st.other, pen_x, pen_y, scale, color);
+            pen_x += static_cast<float>(st.advance * scale);
+            continue;
+        }
+        const int g = st.g;
         const Rect src{(g % kAtlasCols) * kStrideW, (g / kAtlasCols) * kStrideH, kCellW, kCellH};
         DrawSpriteRegion(atlas_, src, pen_x, pen_y, static_cast<float>(scale), false, color);
         pen_x += static_cast<float>(kCellW * scale);

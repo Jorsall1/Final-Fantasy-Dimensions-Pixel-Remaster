@@ -99,7 +99,7 @@ bool FieldScene::LoadFrom(GameCore &game, int slot) {
     }
     const GameSettings before = game.assets().settings;  // (T54: the player's rows before the save's words come in)
     ApplySave(l, events_vm_, battle_, game.assets().settings,
-              [this](int k, const std::string &n) { return n == DefaultName(k) ? std::string() : n; });
+              [this](int k, const std::string &n) { return IsDefaultName(k, n) ? std::string() : n; });
     PutTitleRowsOnTop(&game.assets().settings);  // PARITY: ENHANCEMENT (T10) the rows changed on the title's Settings in this run
     KeepRowsOverSave(&game.assets().settings, before);  // PARITY: ENHANCEMENT (T54) the player's own rows stay
     game.ApplySettings(false);

@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "game/cheats.h"
+#include "game/lang.h"
 #include "game/game_core.h"
 #include "platform/platform.h"
 
@@ -159,6 +160,10 @@ bool LoadSettings(GameSettings *out) {
         const size_t eq = line.find('=');
         if (eq == std::string::npos) continue;
         const std::string key = Trim(line.substr(0, eq)), value = Trim(line.substr(eq + 1));
+        if (key == "language") {  // (Milestone 221; an unknown word: English)
+            out->language = lang::KeyOf(lang::FromKey(value));
+            continue;
+        }
         if (PortRow(key)) {
             if (out->port_rows) ReadPortRow(out, key, value);
             else out->port_rows_text += line + "\n";
@@ -191,6 +196,7 @@ bool SaveSettings(const GameSettings &s) {
         else text += std::to_string(f.i ? s.*(f.i) : (s.*(f.b) ? 1 : 0));
         text += '\n';
     }
+    text += "language = " + s.language + "\n";  // (Milestone 221)
     text += std::string("random_encounters = ") + (s.random_encounters ? "on" : "off") + "\n";  // (T50)
     text += std::string("all_jobs = ") + (s.all_jobs ? "on" : "off") + "\n";  // (T150)
     for (const auto &[key, m] : {std::pair<const char *, int>{"exp_multiplier", s.exp_mult}, {"ap_multiplier", s.ap_mult},

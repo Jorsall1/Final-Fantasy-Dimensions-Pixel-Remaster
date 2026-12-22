@@ -391,7 +391,7 @@ class Sweep:
             with open(base + ".log", "w") as log:
                 try:
                     rc = childproc.run([self.a.ffd, "--scene", "field", "--mute", "--chapter", str(first.c), "--map",
-                                         str(self.maps[first.c][0]), "--auto-quit", "1000000000"], cwd=ROOT, env=env,
+                                         str(self.maps[first.c][0]), "--auto-quit", "1000000000"] + getattr(self.a, "ffd_args", []), cwd=ROOT, env=env,
                                         stdout=log, stderr=subprocess.STDOUT, timeout=self.a.port_timeout).returncode
                 except subprocess.TimeoutExpired:
                     rc = "timeout"

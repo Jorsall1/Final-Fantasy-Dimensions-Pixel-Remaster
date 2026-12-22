@@ -77,7 +77,8 @@ struct LiveTexts final : mc::ViewTexts {
             Names(LiveTexts &x, int32_t i) : t(x), id(i) {}
             const uint8_t *record = nullptr;
             std::string Name() override {
-                if (t.src.own_names && record) return std::string(reinterpret_cast<const char *>(record), strnlen(reinterpret_cast<const char *>(record), 0x2f));
+                if (t.src.own_names && record)
+                    return t.game.assets().SavedName(id, {reinterpret_cast<const char *>(record), strnlen(reinterpret_cast<const char *>(record), 0x2f)});
                 return t.RosterName(id);
             }
             std::string JobName(int32_t job) override { return t.Record(kJob, job, false); }

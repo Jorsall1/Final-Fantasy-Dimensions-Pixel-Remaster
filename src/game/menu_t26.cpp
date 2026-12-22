@@ -18,7 +18,9 @@
 #include <string>
 
 #include "game/hand_cursor.h"
+#include "game/imode_sys.h"
 #include "game/imode_window.h"
+#include "game/lang.h"
 #include "game/menu_place_log.h"
 #include "game/menu_view_live.h"
 
@@ -68,7 +70,7 @@ void Paint::Right(const std::string &t, float ixr, float iy, const render::Color
 void Paint::Chosen(const std::string &t, float ix, float iy, float hand_ix) const {
     const render::BitmapFont &font = game_.assets().font;
     font.Draw(t, X(ix), Y(iy), kScale, kBlack, kNone);
-    if (!Canary("yellow")) font.Draw(t, X(ix) - 2.f, Y(iy) - 2.f, kScale, kYellow, kNone);
+    if (!Canary("yellow")) font.Draw(t, X(ix) - 2.f, Y(iy) - (flat ? 0.f : 2.f), kScale, kYellow, kNone);
     Hand(hand_ix >= 0.f ? hand_ix : ix, iy);
 }
 
@@ -103,7 +105,7 @@ void Paint::RowFit(const std::string &t, float ix, float iy, float iw, const ren
     if (cursor == 1) {
         const render::BitmapFont &font = game_.assets().font;
         font.Draw(t, X(ix - off), Y(iy), kScale, kBlack, kNone);
-        if (!Canary("yellow")) font.Draw(t, X(ix - off) - 2.f, Y(iy) - 2.f, kScale, kYellow, kNone);
+        if (!Canary("yellow")) font.Draw(t, X(ix - off) - 2.f, Y(iy) - (flat ? 0.f : 2.f), kScale, kYellow, kNone);
     } else {
         Text(t, ix, iy, c);
     }
@@ -115,6 +117,18 @@ void Paint::RowFit(const std::string &t, float ix, float iy, float iw, const ren
 void Paint::Line(float ix0, float iy, float ix1) const {
     placelog::Line(X(ix0), Y(iy), X(ix1), Y(iy));
     render::FillRect(X(ix0), Y(iy), 2.f * (ix1 - ix0 + 1.f), 2.f, Grey());
+}
+
+// PARITY: ENHANCEMENT i-mode's picture of a Japanese heading (FFD_JA_ART_CANARY=1, tests: shown in the other languages instead -> block ja_art)
+void Paint::AbilityHead(const std::string &t, float ix, float iy, const render::Color &c) const {
+    static const bool canary = std::getenv("FFD_JA_ART_CANARY") != nullptr, log = std::getenv("FFD_CARD_LOG") != nullptr;
+    const GameAssets &a = game_.assets();
+    const render::Texture *art = a.imode_art && (a.language == fs::Language::Japanese) != canary ? syspic::SheetArt(a, 0) : nullptr;
+    const bool job = t == a.messages.Get(0, 466, a.language), set = t == a.messages.Get(0, 24, a.language);
+    if (!art || (!job && !set)) return Text(t, ix, iy, c);
+    render::DrawSpriteRegion(*art, job ? render::Rect{96, 40, 62, 8} : render::Rect{96, 48, 40, 8}, X(ix), Y(iy), 2.f);
+    textroom::Icon(X(ix), Y(iy), job ? 124.f : 80.f, 16.f);
+    if (log) syspic::CardLog(job ? "icon_all job" : "icon_all ability");
 }
 
 // PARITY: ENHANCEMENT
@@ -131,6 +145,7 @@ float Paint::Step(const std::string &t) {
 
 // PARITY: ENHANCEMENT the port's line breaking of a long help text (no text is cut or shrunk)
 std::vector<std::string> Paint::Wrap(const std::string &t, float width) {
+    if (lang::BreakAnywhere()) return t.empty() ? std::vector<std::string>{} : lang::Wrap(t, 2.f * width);
     std::vector<std::string> out;
     std::string line, word;
     const auto flush_word = [&] {
@@ -140,7 +155,7 @@ std::vector<std::string> Paint::Wrap(const std::string &t, float width) {
         else line = joined;
         word.clear();
     };
-    for (const char ch : t) {
+    for (const char ch : lang::Glue(t)) {
         if (ch == ' ' || ch == '\n') {
             flush_word();
             if (ch == '\n' && !line.empty()) out.push_back(line), line.clear();

@@ -24,6 +24,7 @@ bool Canary(const char *name);  // FFD_T26_CANARY == name
 class Paint {
 public:
     Paint(GameCore &game, float ox, float oy, int32_t age) : game_(game), ox_(ox), oy_(oy), age_(age) {}
+    mutable bool flat = false;  // the chosen copy one px left only, not up (Milestone 221: rows without a free line; T57 (a))
     float X(float ix) const { return ox_ + 2.f * ix; }
     float Y(float iy) const { return oy_ + 2.f * iy; }
     GameCore &game() const { return game_; }
@@ -31,6 +32,9 @@ public:
     void Text(const std::string &t, float ix, float iy, const render::Color &c) const;
     // T105 (Milestone 181): one line in `iw` i-mode px of room -- as it is when it fits, else clipped and scrolled (game/text_room FitLine)
     void Fit(const std::string &t, float ix, float iy, float iw, const render::Color &c) const;
+    // Milestone 221 (PHASE3.md JAPANESE'S OWN PICTURES): the heading of the job's abilities / the set ones: in Japanese i-mode's own picture of
+    // the word (icon_all; its menu code o.a(m, int, int, int) draws them over these two lists), else the text.
+    void AbilityHead(const std::string &t, float ix, float iy, const render::Color &c) const;
     void Right(const std::string &t, float ixr, float iy, const render::Color &c) const;  // right-aligned at ixr
     // Black + yellow + the hand; hand_ix: the row's start when an icon stands before the text (the hand at hand_ix - 17).
     void Chosen(const std::string &t, float ix, float iy, float hand_ix = -1.f) const;

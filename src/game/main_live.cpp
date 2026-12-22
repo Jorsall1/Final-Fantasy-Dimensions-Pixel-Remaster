@@ -5,6 +5,7 @@
 // PARITY-FILE: GLUE-ADAPTER the verified scene machine's calls -> the port's scenes, sound, files, pad and renderer
 
 #include "game/main_live.h"
+#include "game/lang.h"
 
 #include <algorithm>
 #include <cmath>
@@ -34,7 +35,7 @@ namespace {
 using platform::Key;
 namespace gm = gmain;
 
-// The minors' notice (0x319ad6, Japanese only); the pixel font has no Japanese, so in English.
+// The minors' notice (0x319ad6: shown by the original in Japanese only): the key of its text, lang_ja.inc has the original's words.
 constexpr const char *kNotice = "To minors:\nPlease obtain a guardian's consent\nbefore using this game.\n\n"
                                 "Decide how to use the game (play time\netc.) together with your guardian.";
 constexpr float kButtonX = 448.f, kButtonW = 144.f, kButtonH = 40.f;
@@ -92,6 +93,18 @@ void DrawSprites(GameCore &game, sprites::List &list, float ox, float oy) {
         void TextBreak(const std::string &s, int32_t x, int32_t y, int32_t a) override { Text(s, x, y, a); }
     } g(game, ox, oy);
     list.Draw(g);
+}
+
+// The title's Settings changed the language: the logo's effect again, the language's own one (TitleSceneInit's 0x47 / 0x4b), at its end as
+// after the first key (kEffectSkip); its place stays the slide's.
+// PARITY: ENHANCEMENT (Milestone 221, PHASE3.md JAPANESE'S TITLE)
+void MainLive::LanguageChanged() {
+    s_.language = static_cast<int32_t>(game_.assets().language);
+    if (s_.mode != gm::kTitle || !logo_) return;
+    Call(gm::kReleaseEffectWork, {});
+    Call(gm::kInitEffectWork, {0x23});
+    s_.has_effect = Call(gm::kEffectPlay, {7, s_.language == 0 ? 0x47 : 0x4b}) != 0;
+    if (s_.has_effect) Call(gm::kEffectSkip, {});
 }
 
 void MainLive::StartAt(int32_t mode) {
@@ -383,7 +396,7 @@ int32_t MainLive::Call(gm::Fn fn, std::initializer_list<int32_t> args) {
         case gm::kSaveSystem: savebin::FlushSystemSave(store.file, store.slots.sys); return 1;
         case gm::kTerminate: std::printf("title: quit\n"); return 0;
         case gm::kErrorFill: sprites_.BoxFSet(a[0], a[1], a[2], a[3], a[4], a[5]); return 0;
-        case gm::kErrorText: sprites_.StrBreakSet(a[0] ? "The game could not start.\n\nCancel: quit" : "", a[1], a[2], a[3], a[4]); return 0;
+        case gm::kErrorText: sprites_.StrBreakSet(a[0] ? lang::Tr("The game could not start.\n\nCancel: quit") : std::string(), a[1], a[2], a[3], a[4]); return 0;
         default: return DrawCall(fn, a);
     }
 }
@@ -443,7 +456,7 @@ int32_t MainLive::DrawCall(gm::Fn fn, const int32_t *a) {
     const auto f = [](int32_t x) { return static_cast<float>(x); };
     const int scale = small_ ? 1 : 2;
     const auto message = [&](int32_t n) {
-        std::string t(n == gm::kReadFailed ? "Could not read the data." : std::string(as.Msg(n)));
+        std::string t(n == gm::kReadFailed ? lang::Tr("Could not read the data.") : std::string(as.Msg(n)));
         if (n == 38 && (t.empty() || t.find("TOUCH") != std::string::npos || t.find("Touch") != std::string::npos)) t = "PRESS START";
         while (!t.empty() && t.front() == ' ') t.erase(t.begin());
         return t;
@@ -528,18 +541,23 @@ int32_t MainLive::DrawCall(gm::Fn fn, const int32_t *a) {
         case gm::kTextGfxW: return render::BitmapFont::TextWidth(message(a[0]), 1);  // (the copyright line)
         case gm::kText: as.font.Draw(message(a[0]), ox + f(a[1]), oy + f(a[2]), scale, Rgba(color_)); return 0;
         case gm::kTextBox: {
-            const int w = render::BitmapFont::TextWidth(kNotice, 2);
-            as.font.Draw(kNotice, std::floor(ox + f(a[1]) - f(w) * 0.5f), std::floor(oy + f(a[2] - 6 * render::BitmapFont::kCellH)), 2, Rgba(color_));
+            const std::string notice = lang::Tr(kNotice);
+            const int w = render::BitmapFont::TextWidth(notice, 2);
+            as.font.Draw(notice, std::floor(ox + f(a[1]) - f(w) * 0.5f), std::floor(oy + f(a[2] - 6 * render::BitmapFont::kCellH)), 2, Rgba(color_));
             return 0;
         }
         case gm::kWidgetDraw: {
             if (a[0] != 0) return 0;  // (the web question: not on PC)
             const float in = std::min(1.f, (f(s_.menu_ticks) - 1.f + alpha_) / 20.f);
             for (const Button &b : buttons_) {  // the label over a rule that fades out at both ends
-                const std::string t = b.message < 0 ? std::string("Settings") : message(b.message);
+                const std::string t = b.message < 0 ? lang::Tr("Settings") : lang::French() && b.message == 376 ? std::string("Charger") : message(b.message);
+                // (Milestone 222: "Charger une partie" runs off the screen right of the logo: its first word)
                 const int w = render::BitmapFont::TextWidth(t, 2);
                 const float cx = ox + kButtonX + kButtonW * 0.5f, cy = oy + f(b.y) + kButtonH * 0.5f;
-                as.font.Draw(t, std::floor(cx - f(w) * 0.5f), std::floor(cy - f(render::BitmapFont::kCellH) + 2.f), 2, {0.25f, 0.25f, 0.25f, in});
+                float tx = std::floor(cx - f(w) * 0.5f);
+                if (!lang::English()) tx = std::max(tx, ox + kButtonX + 24.f);  // (Milestone 221: a longer word starts right of the hand)
+                if (lang::French()) tx = std::min(tx, 640.f + 2.f * ox - 6.f - f(w));  // ("Nouvelle partie" on a 640-wide view)
+                as.font.Draw(t, tx, std::floor(cy - f(render::BitmapFont::kCellH) + 2.f), 2, {0.25f, 0.25f, 0.25f, in});
                 const render::Color edge{0.82f, 0.82f, 0.82f, 0.f}, mid{0.82f, 0.82f, 0.82f, in};
                 const render::GradientTag tag("android");  // (the title's own rule: an Android screen)
                 render::FillGradientH(ox + kButtonX, std::floor(cy + kButtonH * 0.5f) - 2.f, kButtonW * 0.5f, 1.f, edge, mid);

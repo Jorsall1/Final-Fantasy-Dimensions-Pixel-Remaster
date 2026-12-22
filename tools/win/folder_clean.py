@@ -23,7 +23,7 @@ same runs with only the listed files give the same pictures and logs).
       DEST/assets/override/ (the player's own pictures), ffd.exe, SDL2.dll. --dry-run prints what would be copied / moved.
   folder_clean.py --tree OUT [--drop PATH]...  OUT/assets/ as symlinks to the listed files (the removal test; each --drop leaves one out: canary)
 """
-import datetime, os, re, shutil, subprocess, sys
+import datetime, glob, os, re, shutil, subprocess, sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 LIST = os.path.join(ROOT, "tools/win/pc_files.txt")
@@ -35,6 +35,7 @@ def source(rel):
     """The repo file a folder path comes from (build_windows.sh's mapping)."""
     if rel == "assets/main.obb": return os.path.join(ROOT, "orig/android/assets/main.obb")
     if rel.startswith("assets/res/raw/"): return os.path.join(ROOT, "orig/android/res/raw", rel[len("assets/res/raw/"):])
+    if rel.startswith("assets/licenses/"): return os.path.join(ROOT, "tools/lang/licenses", rel[len("assets/licenses/"):])  # (the fonts', M221)
     return os.path.join(ROOT, rel)
 
 
@@ -53,6 +54,8 @@ def candidates():
     for top in ("assets/imode", "assets/imode_chips", "assets/imode_extract", "assets/imode_effects", "assets/imode_battle", "assets/en"):
         for d, _, fs in os.walk(os.path.join(ROOT, top)):
             out += [os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, "/") for f in fs]
+    out += ["assets/licenses/" + os.path.relpath(f, os.path.join(ROOT, "tools/lang/licenses")).replace(os.sep, "/")
+            for f in sorted(glob.glob(os.path.join(ROOT, "tools/lang/licenses/*/*.txt")))]
     return out
 
 
@@ -95,7 +98,7 @@ def write_list(logs):
     keep, why = [], {"opened": 0, "named": 0, "chips": 0, "art": 0, "root": 0}
     for rel in candidates():
         base = os.path.basename(rel)
-        if rel == "assets/main.obb" or rel.startswith("assets/res/raw/") or rel == "assets/en/TitleLogo.png": why["root"] += 1
+        if rel == "assets/main.obb" or rel.startswith("assets/res/raw/") or rel.startswith("assets/licenses/") or rel == "assets/en/TitleLogo.png": why["root"] += 1
         elif rel in opened: why["opened"] += 1
         elif rel in chips: why["chips"] += 1
         elif rel in art or base in ("STAND-INS.txt", "RECREATIONS.txt"): why["art"] += 1

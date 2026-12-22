@@ -5,7 +5,11 @@
 // This software may be modified and distributed under the terms of the MIT license.
 #include <cstdio>
 
+#include "game/field_scene.h"
 #include "game/game_core.h"
+#include "game/lang.h"
+#include "game/main_live.h"
+#include "fs/rom_loaders.h"
 #include "game/scenario_data.h"
 
 namespace ffd::game {
@@ -81,6 +85,19 @@ void GameCore::LoadBoot() {
     } boot(a);
     const bool ok = gmain::LoadBootData(boot, boot_, true);
     a.tables = boot.t;
+    scenario_count_ = boot.scen.count();
+    SettingNames();
+    std::printf("boot: %s, %d spells, %d jobs, %d monsters, %d scenarios\n", ok ? "data loaded" : "DATA MISSING", a.tables->magic_count, a.tables->job_count,
+                a.tables->monster_count, scenario_count_);
+}
+
+// PARITY: GLUE-ADAPTER GameClass::LoadMessageData's table 13 and the VERIFIED SettingMessageData in the language's texts
+void GameCore::SettingNames() {
+    GameAssets &a = assets_;
+    std::vector<uint8_t> bytes;
+    if (fs::SystemMessages sm; a.obb->Read("system_message.dat", &bytes) &&
+                               fs::LoadMessageData(bytes.data(), bytes.size(), static_cast<int32_t>(a.language), &sm))
+        a.help_rows = sm.help;
     // PARITY: GLUE-ADAPTER the records' name pointers -> the texts
     struct Names final : gmain::NameHost {
         GameAssets &a;
@@ -99,9 +116,19 @@ void GameCore::LoadBoot() {
         void LoadHelp() override {}  // (GameAssets::help_rows)
     } names(a);
     const ability::Tables &t = *a.tables;
-    gmain::SettingMessageData(names, {t.magic_count, t.job_count, t.command_count, t.passive_count, t.monster_count, boot.scen.count(), 0});
-    std::printf("boot: %s, %d spells, %d jobs, %d monsters, %d scenarios\n", ok ? "data loaded" : "DATA MISSING", t.magic_count, t.job_count,
-                t.monster_count, boot.scen.count());
+    gmain::SettingMessageData(names, {t.magic_count, t.job_count, t.command_count, t.passive_count, t.monster_count, scenario_count_, 0});
+}
+
+// PARITY: ENHANCEMENT (Milestone 221, PHASE3.md) the language of every text, changed while the game runs
+void GameCore::SetLanguage(fs::Language l) {
+    const fs::Language before = assets_.language;
+    assets_.language = l;
+    lang::Use(l);
+    if (l == before) return;
+    if (assets_.tables) SettingNames();
+    if (field_) field_->LanguageChanged(*this);
+    if (main_live_) main_live_->LanguageChanged();
+    std::printf("game: language %d -> %d\n", static_cast<int>(before), static_cast<int>(l));
 }
 
 }  // namespace ffd::game

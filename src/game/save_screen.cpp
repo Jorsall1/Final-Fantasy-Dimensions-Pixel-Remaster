@@ -3,6 +3,9 @@
 // This software may be modified and distributed under the terms of the MIT license.
 
 #include "game/save_screen.h"
+#include "game/lang.h"
+#include "game/text_room.h"
+#include "render/lang_font.h"
 #include "game/pad_list.h"
 #include "game/pad_reach.h"
 #include "game/job_looks.h"
@@ -115,7 +118,9 @@ struct SaveScreen::Host final : sf::Host {
                     LiveTextHost h;
                     h.game = &game;
                     h.user_message = [this](int32_t i) { return i == 0 ? text::CStr(s.story_) : text::CStr(); };
-                    const std::string raw = menu::Msg(game, a[1], "");
+                    std::string raw = menu::Msg(game, a[1], "");
+                    // (Milestone 223: the Korean data has no text 419, "Cleared ...: would you like to save?": its own shorter question, 249)
+                    if (raw.empty() && a[1] == 0x1a3) raw = menu::Msg(game, 0xf9, "");
                     s.text_ = FileSpaced(a[2] ? text::StrParseMessageOneLine(h, raw) : raw);  // (T79)
                     std::printf("save screen: %s\n", s.text_.c_str());
                 }
@@ -453,7 +458,7 @@ void SaveScreen::DrawRow(GameCore &game, const MenuView &v, int slot, float y, b
     for (size_t i = 0; i < r->text.size(); ++i)
         if (r->record[i] == 0x120)
             label_end = static_cast<float>(LayoutParam(game, 0x120, 2)) + 20.f +
-                        menu::TextW(slot == savebin::kSuspendSlot ? std::string("Autosave") : FileSpaced(r->text[i])) + 16.f;  // (T67: 6 i-mode px free; T79)
+                        menu::TextW(slot == savebin::kSuspendSlot ? lang::Tr("Autosave") : FileSpaced(r->text[i])) + 16.f;  // (T67: 6 i-mode px free; T79)
     float mark_left = kBarX - 12.f;  // (0x137, the file's place: right-aligned at the line's end, the chapter before it: M155)
     for (size_t i = 0; i < r->text.size(); ++i)
         if (r->record[i] == 0x137 && !r->text[i].empty()) mark_left = kBarX - 12.f - menu::TextW(r->text[i]) - 16.f;
@@ -461,7 +466,7 @@ void SaveScreen::DrawRow(GameCore &game, const MenuView &v, int slot, float y, b
     // ('Ch. 2: The Dragoon' + 'End of "The Dragoon"') -- the place goes to the second line's end, the faces 8 px lower under it.
     bool place_low = false;
     {
-        const int32_t lang = static_cast<int32_t>(game.assets().language), shift = lang == 1 ? -24 : lang == 2 ? -12 : 0;
+        const int32_t lang = static_cast<int32_t>(game.assets().language), shift = lang == 1 ? -24 : lang == 2 ? -12 : lang > 2 ? 2 : 0;
         for (size_t i = 0; i < r->text.size(); ++i)
             if (r->record[i] == 0x123 && mark_left < kBarX - 12.f &&
                 std::max(static_cast<float>(LayoutParam(game, 0x123, 2) + shift), label_end) + menu::TextW(r->text[i]) > mark_left)
@@ -499,6 +504,12 @@ void SaveScreen::DrawRow(GameCore &game, const MenuView &v, int slot, float y, b
             else menu::Text(game, r->text[i], k == 1 ? at : at + slash_w + 2.f, ty, c);
             continue;
         }
+        if (lang::French() && (id == 0x126 || id == 0x12c)) {  // (Milestone 222: "Niv.99", one word: the job follows)
+            if (id == 0x126)
+                for (size_t j = 0; j < r->text.size(); ++j)
+                    if (r->record[j] == 0x12c) menu::Text(game, lang::Level(r->text[i], r->text[j]), static_cast<float>(LayoutParam(game, id, 2)), line_y(LayoutParam(game, id, 3)), ViewColor(r->color[i]));
+            continue;
+        }
         if (!t67_canary && id == 0x134 && (LayoutParam(game, id, 8) & 4)) {  // (T67: the job level 6 i-mode px after "JLV", 0x133)
             float at = static_cast<float>(LayoutParam(game, id, 2));
             for (size_t j = 0; j < r->text.size(); ++j)
@@ -520,14 +531,15 @@ void SaveScreen::DrawRow(GameCore &game, const MenuView &v, int slot, float y, b
         const render::Color c = ViewColor(r->color[i]);
         if (id == 0x120) {  // (the file's name; T6's entry: the port's text "Autosave", PARITY: ENHANCEMENT)
             const float x = static_cast<float>(LayoutParam(game, id, 2)) + 20.f;  // (M155: the hand inside the window's frame)
-            const std::string name = slot == savebin::kSuspendSlot ? std::string("Autosave") : FileSpaced(r->text[i]);  // (T79)
+            const std::string name = slot == savebin::kSuspendSlot ? lang::Tr("Autosave") : FileSpaced(r->text[i]);  // (T79)
             if (lit) menu::Chosen(game, name, x, ty, age_, menu::kFont, hand);
             else menu::Text(game, name, x, ty, c);
             named = true;
             continue;
         }
-        if (id == 0x123) {  // (the chapter, moved left in English and French, ends before the place's name)
-            const int32_t lang = static_cast<int32_t>(game.assets().language), shift = lang == 1 ? -24 : lang == 2 ? -12 : 0;
+        if (id == 0x123) {  // (the chapter, moved left in English and French, ends before the place's name; Milestone 223: after the short Chinese and
+                            //  Korean words for "File" at its record's place, 1 i-mode px right of the job's column)
+            const int32_t lang = static_cast<int32_t>(game.assets().language), shift = lang == 1 ? -24 : lang == 2 ? -12 : lang > 2 ? 2 : 0;
             const float left = std::max(x + static_cast<float>(shift), label_end), w = mark_left - left;  // (M155: the line is its own)
             PutText(game, r->text[i], std::floor(game.view().safe_x) + left, std::floor(game.view().safe_y) + ty + 8.f, w, c);
             continue;
@@ -603,6 +615,7 @@ void SaveScreen::DrawMembers(GameCore &game, const MenuView &v) const {
         const char *c = std::getenv("FFD_T67_CANARY");
         return c && std::string(c) == "slash";
     }();
+    const bool french = lang::French(), wide = render::langfont::Tall() || french;  // (Milestone 221: five-character names and jobs are wider: they and the picture 6 i-mode px further left)
     const int32_t count = std::min(p.count, 8), first = rows_canary ? 0 : std::clamp(members_top_, 0, std::max(0, count - kParty));
     const int32_t last = rows_canary ? count : std::min(count, first + kParty);
     if (count > kParty && !rows_canary && T78Canary()) {  // (T78: no bar; the canary draws T66 (b)'s)
@@ -628,6 +641,16 @@ void SaveScreen::DrawMembers(GameCore &game, const MenuView &v) const {
             const int32_t col = lx == 168 ? 74 : lx == 280 ? 172 : lx == 340 ? 220 : lx == 360 ? 236 : lx == 444 ? 316 : lx == 448 ? 318 : lx == 508 ? 378 : lx - 130;
             float x = static_cast<float>(p.x + col);
             const float ty = y + (LayoutParam(game, id, 3) > 20 ? 34.f : 12.f);
+            if (wide && lx == 168) {  // (the name, the job: up to LV's place, a longer one clipped and scrolled -- T105)
+                const render::Viewport &vp = game.view();
+                x -= 12.f;
+                // (Milestone 222: French: "Niv.99" is one word; the job, on the second line, has the room up to "PM")
+                const float level = french ? (ty > y + 20.f ? 0.f : menu::TextW("Niv.99") + 14.f) : 0.f;
+                const float room = french ? static_cast<float>(p.x) + 378.f - 2.f * menu::TextW("9999") - 4.f - menu::TextW("/") - 14.f - menu::TextW("PV") - 14.f - level - x : static_cast<float>(p.x) + 378.f - 2.f * menu::TextW("9999") - 4.f - menu::TextW("/") - 42.f - menu::TextW("HP") - menu::TextW("99") - menu::TextW("LV") - 12.f - x;
+                textroom::FitLine(game.assets().font, game.window_height(), vp, t, ox + x, oy + ty, room, menu::kFont, ViewColor(e.color), menu::kShadow,
+                                  (static_cast<double>(age_) + game.clock().fraction()) / 30.0);
+                continue;
+            }
             // T67 (Milestone 175; TEXT ROOM, T60's rule): from the row's right end -- the maximum ends where it did (378), the "/" one free
             // i-mode px before it and after the current value (the longest: 9999), HP / MP 7 i-mode px before that, the level and LV likewise
             // (DrawMemberInfoSub2's records 0x19 LV, 0x1a the level, 0x1b / 0x1f HP / MP, 0x1c..0x1e / 0x20..0x22 the values and "/";
@@ -636,6 +659,11 @@ void SaveScreen::DrawMembers(GameCore &game, const MenuView &v) const {
                 const float sw = menu::TextW("/"), d4 = menu::TextW("9999"), gap = 14.f;
                 const float slash = static_cast<float>(p.x) + 378.f - d4 - 2.f - sw, cur_r = slash - 2.f;
                 const float label = cur_r - d4 - gap - menu::TextW("HP"), lv_r = label - gap, lv = lv_r - menu::TextW("99") - gap - menu::TextW("LV");
+                if (french && id <= 0x1a) {
+                    const MenuView::Entry *n = r.Find(0x1a);
+                    if (id == 0x19 && n && !n->text.empty()) menu::TextRight(game, lang::Level(t, n->text[0]), lv_r, ty, ViewColor(e.color));
+                    continue;
+                }
                 const int32_t k = id == 0x19 ? 0 : id == 0x1a ? 1 : id == 0x1b || id == 0x1f ? 2 : (id - 0x1c) % 4 == 0 ? 3 : id == 0x1d || id == 0x21 ? 4 : 5;
                 const float at[6] = {lv, lv_r, label, cur_r, slash, slash + sw + 2.f};
                 const render::Color c = ViewColor(e.color);
@@ -652,7 +680,7 @@ void SaveScreen::DrawMembers(GameCore &game, const MenuView &v) const {
         if (const int32_t tex = pictures_.at[place]; portrait_ && tex >= 0) {
             const auto &lk = look_[static_cast<size_t>(tex)];
             const looks::Pic pic = PageLook(game, flow_.slot, row.member, {lk.first, lk.second}, "save_file");
-            portrait_(pic.image, ox + static_cast<float>(p.x) + 42.f, oy + y + h * 0.5f, 1.f, pic.palette);  // (T77: the i-mode size)
+            portrait_(pic.image, ox + static_cast<float>(p.x) + (wide ? 30.f : 42.f), oy + y + h * 0.5f, 1.f, pic.palette);  // (T77: the i-mode size)
         }
     }
 }
@@ -699,7 +727,9 @@ void SaveScreen::Draw(GameCore &game, bool held) const {
         menu::Box(game, 0.f, 0.f, kMembersW, 336.f);
         DrawMembers(game, v);
         menu::Box(game, kAskX, 0.f, 640.f - kAskX, 48.f);
-        menu::TextCentre(game, FileSpaced(v.Text(0x13f)), kAskX + (640.f - kAskX) * 0.5f, 24.f, 640.f - kAskX - 40.f);  // (T79)
+        std::string file = FileSpaced(v.Text(0x13f));
+        if (lang::French() && menu::TextW(file) > 640.f - kAskX - 40.f) file = menu::Msg(game, 31, "");  // (Milestone 222: the game's short word: "Sauv. rapide")
+        menu::TextCentre(game, file, kAskX + (640.f - kAskX) * 0.5f, 24.f, 640.f - kAskX - 40.f);  // (T79)
         menu::Box(game, kAskX, 50.f, 640.f - kAskX, 150.f);
         std::string ask = v.Text(0x141);
         std::replace(ask.begin(), ask.end(), '\n', ' ');

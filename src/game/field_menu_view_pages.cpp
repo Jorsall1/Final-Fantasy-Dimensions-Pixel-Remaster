@@ -19,11 +19,13 @@
 #include "game/field_menu_session.h"
 #include "game/hand_cursor.h"
 #include "game/imode_window.h"
+#include "game/lang.h"
 #include "game/menu_draw.h"
 #include "game/menu_place_log.h"
 #include "game/menu_t26.h"
 #include "game/text_room.h"
 #include "render/gles1_renderer.h"
+#include "render/lang_font.h"
 
 namespace ffd::game {
 
@@ -68,7 +70,7 @@ void FieldMenu::DrawShop(GameCore &game, float ox, float oy) const {
         const Line *r = v.FindRow(mc::kRowButton, i);
         if (!r || r->text.empty()) continue;
         if (i == 1) sell = r->cursor != 0;
-        P.Row(r->text[0], i ? 185.f : 130.f, 6.f, ViewColor(r->color[0]), r->cursor);
+        P.Row(r->text[0], i ? 185.f : lang::French() ? 122.f : 130.f, 6.f, ViewColor(r->color[0]), r->cursor);
     }
     if (const Line *r = v.FindRow(mc::kRowTitle, 1); r && r->text.size() >= 2) {
         P.Text(r->text[0], 230.f, 6.f, t26::White());
@@ -145,7 +147,10 @@ void FieldMenu::DrawShop(GameCore &game, float ox, float oy) const {
         const float y = by + 7.f + 12.f * static_cast<float>(sell ? k / 2 : k);
         if (!r.icon.empty()) P.Icon(r.icon[0], cx + 22.f, y);
         if (r.text.size() > 1) P.Right(r.text.back(), cx + cw - 10.f, y, ViewColor(r.color.back()));
-        P.Row(r.text[0], cx + 32.f, y, ViewColor(r.color[0]), r.cursor, cx + 22.f);
+        if (lang::English()) return P.Row(r.text[0], cx + 32.f, y, ViewColor(r.color[0]), r.cursor, cx + 22.f);
+        // (Milestone 222: a name longer than its room before the count: T105's one rule)
+        const float room = cw - 42.f - (r.text.size() > 1 ? t26::Paint::W(r.text.back()) + 7.f : 0.f);
+        P.RowFit(r.text[0], cx + 32.f, y, room, ViewColor(r.color[0]), r.cursor, cx + 22.f);
     };
     std::string shown;  // (T152's log: the cells as drawn)
     int32_t hand = -1;
@@ -289,7 +294,8 @@ void DrawHelpView(GameCore &game, const mc::Menu &image, ability::GameState &g, 
         } else {
             // (C2 "rows", Milestone 190: 36 = 18 i-mode px a row -- 37 drew the rows 18 / 19 apart on the i-mode grid; FFD_C2_CANARY=help: 37)
             static const bool help_canary = [] { const char *c = std::getenv("FFD_C2_CANARY"); return c && std::string(c) == "help"; }();
-            const float cy = oy + 48.f + (help_canary ? 37.f : 36.f) * static_cast<float>(r.index - top);
+            // (Milestone 221: 2 i-mode px lower in a font with full-height characters: the first row's hand off the title's letters)
+            const float cy = oy + 48.f + (render::langfont::Tall() ? 4.f : 0.f) + (help_canary ? 37.f : 36.f) * static_cast<float>(r.index - top);
             if (r.cursor) menu::ChosenAt(game, r.text[0], ox + 60.f, std::floor(cy - 8.f), age);  // (THE T26 STYLE's chosen row)
             else PutText(game, r.text[0], ox + 60.f, cy, 540.f, ViewColor(r.color[0]));
         }
@@ -371,7 +377,8 @@ void FieldMenu::DrawWorldMap(GameCore &game, float ox, float oy) const {
     menu::Box(game, 388.f, 0.f, 252.f, 46.f);
     for (int i = 0; i < 2; ++i) {
         const std::string t = menu::Msg(game, 0x1ea + i, i ? "Other" : "Towns");
-        const float x = std::floor((452.f + 126.f * static_cast<float>(i) - menu::TextW(t) * 0.5f) * 0.5f) * 2.f;
+        float x = std::floor((452.f + 126.f * static_cast<float>(i) - menu::TextW(t) * 0.5f) * 0.5f) * 2.f;
+        if (!lang::English()) x = std::min(x, 618.f - menu::TextW(t));  // (Milestone 221: a longer word ends 6 free i-mode px before the frame)
         if (w.tab == i) menu::Chosen(game, t, x, 14.f, age_, menu::kFont, false);
         else menu::Text(game, t, x, 14.f, menu::kWhite);
     }

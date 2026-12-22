@@ -134,6 +134,8 @@ struct GameSettings {
     // "Always Dash" (config.ini always_dash, default Off): he dashes without B, holding B walks.
     bool dash = true;
     bool always_dash = false;
+    // The language of the texts (Milestone 221, PHASE3.md): lang::Offered's word; English whatever Windows' language is.
+    std::string language = "english";
     // T47 (Milestone 158) A while a direction is held: the press is kept to the cell's end and fed there as "A, no direction" (the
     // pad adapter; no config.ini row; FFD_ORIGINAL=1 clears it).
     bool talk_walking = true;
@@ -262,6 +264,18 @@ struct GameAssets {
         return RecordName(table >= 5 && table <= 9 ? kOf[table - 5] : gmain::kOfPurchase, table >= 5 && table <= 9 ? id : -1, field);
     }
 
+    // (Milestone 221) Is `name` the member's default name (message table 4) in any language? A save keeps names as text: one made in another
+    // language has that language's default there, which nobody typed.
+    bool IsDefaultName(int member, std::string_view name) const {
+        for (int l = 0; l < fs::kLanguages; ++l)
+            if (const std::string_view n = messages.Get(4, member, static_cast<fs::Language>(l)).substr(0, 0x2f); !n.empty() && n == name) return true;
+        return false;
+    }
+    // A save's name of a member as the file pages show it: a default name in the language in use, a typed one as it is.
+    std::string SavedName(int member, std::string_view name) const {
+        return std::string(IsDefaultName(member, name) ? messages.Get(4, member, language).substr(0, 0x2f) : name);
+    }
+
     std::string_view Msg(int id) const {
         const std::string_view s = messages.Get(0, id, language);
         return id == fs::kMsgResumeAsk ? fs::ResumeQuestion(s) : s;
@@ -295,6 +309,7 @@ public:
     // the default 640x384-based view (render::ComputeView).
     virtual bool paused() const { return false; }  // the port's own pause: the play time stands still
     virtual std::string CoverState() const { return {}; }  // (tests: FFD_COVER_LOG, what the scene shows this tick)
+    virtual void LanguageChanged(GameCore &) {}  // GameCore::SetLanguage: the texts the scene holds
     virtual void Restart() {}  // ChangeMainFunc forced to the running scene: EndScene's EndSaveScene / MenuEnd, the scene itself stays
     virtual float ViewScale(int width, int height) const { (void)width; (void)height; return 0.f; }
 };
@@ -396,6 +411,8 @@ public:
     // Push the Config settings into the subsystems that read them live
     // (volumes, BGM mode); `persist` also writes config.ini.
     void ApplySettings(bool persist);
+    // Milestone 221: every text in language `l` from the next frame on -- the tables' names, the help rows, an open field's and the title's.
+    void SetLanguage(fs::Language l);
 
     // FieldMapStart(map id): the map the next Field scene opens.
     void set_field_start_map(int map_id) { field_start_map_ = map_id; }
@@ -435,6 +452,8 @@ private:
     }
     void Tick();
     void LoadBoot();
+    int32_t scenario_count_ = 0;
+    void SettingNames();  // the records' names and the help's rows in the language
 
     GameAssets assets_;
     std::unique_ptr<SaveStore> saves_;

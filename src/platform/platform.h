@@ -78,7 +78,7 @@ enum class EventType : uint8_t {
     TouchMove,
     TouchUp,
     ToggleFullscreen,  // Esc (keyboard); handled by the host loop, not the game
-    Text,              // one typed printable ASCII character (SetTextInput on)
+    Text,              // one typed character (SetTextInput on)
 };
 
 struct Event {
@@ -87,7 +87,7 @@ struct Event {
     int touch_index = 0;   // Touch*
     int x = 0;             // Touch*, drawable pixels
     int y = 0;
-    int ch = 0;            // Text: the character (0x20..0x7e)
+    int ch = 0;            // Text: the character (0x20..0x7e, a two-byte letter 0x80..0x7ff)
 };
 
 // Pop one pending OS event. Returns false when the queue is empty.

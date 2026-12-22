@@ -172,6 +172,10 @@ export FFD_FAST=$FAST
 # Milestone 215 (reset): none (G4b (2): tools/c1/real_play.py, C1 over the replays' field frames, block c1real; no game code, ported code or hook changed).
 # Milestone 216: "t153" (T153: blocks t153s_* / t153g_*, new; battle_sweep.py's --check compares what a battle leaves; no ported code or hook changed).
 # Milestone 217: "t155 t154 t96" (new blocks; no ported code or hook changed; suite_* as before).
+# Milestone 221 (reset): suite_fieldtick (emu_fieldtick.py: FFD_LANGUAGE, the language's glyph widths; the field's live hosts: the other
+# languages' texts; LanguageChanged). Its blocks: english_lock_*, lang_ja_*, lang_texts, lang_switch, lang_events, ja_art. FAST_FULL=suite_fieldtick.
+# Milestone 223 (reset): emu_fieldtick.py knows the Chinese and Korean glyph widths (no ported code or hook changed; blocks lang_events_* compare). FAST_FULL empty.
+# Milestone 222 (reset): emu_fieldtick.py knows French's glyph widths (no ported code or hook changed; blocks lang_events_fr / lang_events compare). FAST_FULL empty.
 # Milestone 218: none (T157: game/all_jobs' starter skills, blocks t157*; T158: the menu host's answer for a refused discard, block t158; no
 # ported code changed; the common events and the auto-player are test drivers).
 FAST_FULL="${FAST_FULL-}"
@@ -183,6 +187,8 @@ if [[ $SKIP_BUILD -eq 0 ]]; then
     cmake -S . -B "$BUILD" -G Ninja -DCMAKE_BUILD_TYPE=Debug >/dev/null
     cmake --build "$BUILD"
 fi
+# (Milestone 221: the optimised build of tools/lang/lang_run.py, made here once; its blocks use it as it is)
+if [[ $SKIP_BUILD -eq 0 || ! -x build/lang/ffd ]]; then python3 tools/lang/lang_run.py build x; fi
 mkdir -p "$OUT"
 # Every run starts without the last one's results: a block that reads a file nobody wrote in this run fails.
 find "$OUT" -maxdepth 1 -type f \( -name '*.log' -o -name '*.txt' -o -name '*.btl' -o -name '*.ft' -o -name '*.shake' -o -name '*.aud' -o -name '*.anm' \
@@ -3516,6 +3522,286 @@ env -u LD_PRELOAD python3 tools/parity/check_audio_trace.py "$OUT/inn.aud" --jin
 #  dungeon, the world map, a battle in i-mode art and in --android-art, the Classic transition, scenario 10's first map -- from a folder
 #  of only the listed files (symlinks, folder_clean.py --tree) give the same pictures and the same game log lines as from the repo;
 #  canary: the same folder without one needed picture (the Goblin's battle sprite imode_battle/mon0_0.png) -> a picture differs.)
+# ---- Milestone 221 (PHASE3.md): THE LANGUAGES ------------------------------------------------------------------------------------------
+# ENGLISH IS LOCKED: the pad crawler's routes, title, story, credits, Settings, battles on this build and on the read-only export of commit
+# b954a43 (tools/lang/lang_run.py; its frames are kept in build/scratch/english_base/build/hashes): every English frame the same pixels, only
+# the Settings tab with the Language row may differ. Canary: one pixel of one glyph.
+for _i in 0 1 2 3; do
+    block english_lock_$_i
+    eval "t_english_lock_$_i() {
+    env -u LD_PRELOAD python3 tools/lang/lang_run.py lock \"\$OUT/english_$_i\" --built --shard $_i/4 --jobs 3 >\"\$OUT/english_lock_$_i.check\" 2>&1 ||
+        { echo 'FAIL english lock ($_i)'; step_failed english_lock_$_i; }
+    cat \"\$OUT/english_lock_$_i.check\"
+    }"
+done
+block english_lock
+t_english_lock() {
+if env -u LD_PRELOAD python3 tools/lang/lang_run.py lock "$OUT/english_canary" --built --only l_title,menu_0_1,battle_cmd --jobs 3 --canary >"$OUT/english_lock_canary.check" 2>&1; then
+    echo "FAIL english lock: the canary (one pixel of one glyph) passed"; step_failed $LINENO
+else
+    [[ $(grep -c "^english lock: FAIL .*exit 0 / 0, [1-9]" "$OUT/english_lock_canary.check") -eq 3 ]] && echo "ok   english lock canary (one pixel of one glyph) found in 3 of 3 runs" ||
+        { echo "FAIL english lock canary"; cat "$OUT/english_lock_canary.check"; step_failed $LINENO; }
+fi
+}
+# A language's pages: TEXT ROOM, a glyph for every character, every text of the port translated, over the same runs (0 = Japanese).
+for _i in 0 1 2 3; do
+    block lang_ja_$_i
+    eval "t_lang_ja_$_i() {
+    env -u LD_PRELOAD python3 tools/lang/lang_run.py fit 0 \"\$OUT/lang_ja_$_i\" --built --shard $_i/4 --jobs 3 >\"\$OUT/lang_ja_$_i.check\" 2>&1 ||
+        { echo 'FAIL lang_ja ($_i)'; step_failed lang_ja_$_i; }
+    cat \"\$OUT/lang_ja_$_i.check\"
+    }"
+done
+# (French, Milestone 222)
+for _i in 0 1 2 3; do
+    block lang_fr_$_i
+    eval "t_lang_fr_$_i() {
+    env -u LD_PRELOAD python3 tools/lang/lang_run.py fit 2 \"\$OUT/lang_fr_$_i\" --built --shard $_i/4 --jobs 3 >\"\$OUT/lang_fr_$_i.check\" 2>&1 ||
+        { echo 'FAIL lang_fr ($_i)'; step_failed lang_fr_$_i; }
+    cat \"\$OUT/lang_fr_$_i.check\"
+    }"
+done
+block lang_texts_fr
+t_lang_texts_fr() {
+local c n
+env -u LD_PRELOAD python3 tools/lang/check_texts.py fr || step_failed "lang_texts fr"
+env -u LD_PRELOAD python3 tools/lang/check_texts.py fr --canary >"$OUT/lang_texts_fr_canary.log" && { echo "FAIL lang_texts fr: the canary passed"; step_failed $LINENO; }
+env -u LD_PRELOAD python3 tools/lang/make_font.py fr --check || step_failed "lang_texts_fr make_font"
+for c in glyph wide; do  # (the e acute taken out; widened)
+    env -u LD_PRELOAD python3 tools/lang/lang_run.py fit 2 "$OUT/lang_fr_canary_$c" --built --only menu_0_1,shop,battle_cmd_1,l_set_field,menu_3_0 --jobs 2 --canary $c >"$OUT/lang_fr_canary_$c.check" 2>&1 &&
+        { echo "FAIL lang_fr: the canary $c passed"; step_failed $LINENO; continue; }
+    [[ $c == glyph ]] && n=$(grep -c "text check: no glyph U+00E9" "$OUT/lang_fr_canary_$c.check") || n=$(grep -cE "FAIL [a-z]+ (room|touch|gap)" "$OUT/lang_fr_canary_$c.check")
+    [[ $n -ge 1 ]] && echo "ok   lang_fr canary $c found" || { echo "FAIL lang_fr canary $c"; cat "$OUT/lang_fr_canary_$c.check"; step_failed $LINENO; }
+done
+:
+}
+block lang_texts
+t_lang_texts() {
+local c n
+env -u LD_PRELOAD python3 tools/lang/check_texts.py ja || step_failed "lang_texts ja"
+env -u LD_PRELOAD python3 tools/lang/check_texts.py ja --canary >"$OUT/lang_texts_canary.log" && { echo "FAIL lang_texts: the canary passed"; step_failed $LINENO; }
+if [[ -d build/scratch/fonts/fusion/10 ]]; then env -u LD_PRELOAD python3 tools/lang/make_font.py ja --check || step_failed "lang_texts make_font"; fi
+for c in glyph wide; do  # (a glyph taken out; a character widened)
+    env -u LD_PRELOAD python3 tools/lang/lang_run.py fit 0 "$OUT/lang_canary_$c" --built --only menu_0_1,shop,battle_cmd_1,l_talk --jobs 2 --canary $c >"$OUT/lang_canary_$c.check" 2>&1 &&
+        { echo "FAIL lang_ja: the canary $c passed"; step_failed $LINENO; continue; }
+    [[ $c == glyph ]] && n=$(grep -c "text check: no glyph U+306E" "$OUT/lang_canary_$c.check") || n=$(grep -cE "FAIL [a-z]+ (room|touch|gap)" "$OUT/lang_canary_$c.check")
+    [[ $n -ge 1 ]] && echo "ok   lang_ja canary $c found" || { echo "FAIL lang_ja canary $c"; cat "$OUT/lang_canary_$c.check"; step_failed $LINENO; }
+done
+:
+}
+# The Language row in the game: English -> Japanese in the middle of a game (every open text at once, a typed name stays), a save, the load from
+# the title in Japanese, back to English and a load of the Japanese save (the default names are the language's again); config.ini; the title's
+# Settings (the logo's effect 0x47 / 0x4b at once); a broken word in config.ini = English.
+LANG_TAB='110 press down
+120 press down
+130 press down
+140 press down
+150 press down
+165 press confirm
+200 press r
+210 press r
+220 press r
+240 press down
+250 press down
+260 press down
+270 press down'
+{ printf '40 press menu\n%s\n' "$LANG_TAB"; printf '%s\n' '290 press right' '310 screenshot build/test/lang_settings_ja.png' '330 press cancel' '370 screenshot build/test/lang_menu_ja.png' '380 press down' \
+    '390 press down' '400 press confirm' '430 press confirm' '460 press confirm' '490 press confirm' '520 press cancel' '560 press cancel' '620 quit'; } >"$OUT/lang_switch.txt"
+printf '%s\n' '520 press start' '580 press down' '610 press confirm' '680 press confirm' '750 press confirm' '800 press confirm' '1040 press menu' '1110 screenshot build/test/lang_load_ja.png' '1150 quit' >"$OUT/lang_load_ja.txt"
+printf '%s\n' '340 press start' '400 press down' '430 press confirm' '500 press confirm' '570 press confirm' '620 press confirm' '860 press menu' '930 screenshot build/test/lang_load_en.png' '970 quit' >"$OUT/lang_load_en.txt"
+printf '%s\n' '340 press start' '420 press up' '450 press confirm' '480 press r' '490 press r' '500 press r' '510 press down' '520 press down' '530 press down' '540 press down' '560 press right' \
+    '600 press left' '620 press right' '640 press cancel' '680 screenshot build/test/lang_title_ja.png' '700 quit' >"$OUT/lang_title.txt"
+# (French, Milestone 222: two steps right; the page of accents of the name entry is lang_fr_*'s)
+sed -e 's/^290 press right/290 press right\n298 press right/' -e 's/_ja\.png/_fr.png/' "$OUT/lang_switch.txt" >"$OUT/lang_switch_fr.txt"
+sed 's/_en\.png/_fr.png/' "$OUT/lang_load_en.txt" >"$OUT/lang_load_fr.txt"
+block lang_switch_fr
+t_lang_switch_fr() {
+local d="$OUT/lang_switch_fr_save" w
+drawn() { local l=$1; shift; for w in "$@"; do grep -qxF "drawn: $w" "$l" || { echo "FAIL lang_switch_fr: '$w' not drawn in $(basename "$l")"; step_failed lang_switch_fr; }; done; }
+rm -rf "$d"; mkdir -p "$d"
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_switch_fr 0 --scene field --no-encounters --mute --party 0,6,1,7 --name 1:Rex --replay "$OUT/lang_switch_fr.txt"
+drawn "$OUT/lang_switch_fr.log" Sol Rex Language Langue "Français" "Réglages" "Sauvegarde réussie."
+grep -qxF "language = french" "$d/config.ini" || { echo "FAIL lang_switch_fr: config.ini"; step_failed $LINENO; }
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_load_fr 0 --no-encounters --mute --replay "$OUT/lang_load_fr.txt"
+drawn "$OUT/lang_load_fr.log" "Nouvelle partie" "Charger" "Continuer" Rex Formation "Équipement"
+grep -q "logo effect 75: made" "$OUT/lang_load_fr.log" || { echo "FAIL lang_switch_fr: not effect 0x4b"; step_failed $LINENO; }
+grep -qxE "drawn: (Load Game|Row|Equipment)" "$OUT/lang_load_fr.log" && { echo "FAIL lang_switch_fr: English texts in French"; step_failed $LINENO; }
+:
+}
+block lang_switch
+t_lang_switch() {
+local d="$OUT/lang_switch_save" w
+drawn() { local l=$1; shift; for w in "$@"; do grep -qxF "drawn: $w" "$l" || { echo "FAIL lang_switch: '$w' not drawn in $(basename "$l")"; step_failed lang_switch; }; done; }
+rm -rf "$d" "$d"_*; mkdir -p "$d" "$d"_broken "$d"_title
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_switch 0 --scene field --no-encounters --mute --party 0,6,1,7 --name 1:Rex --replay "$OUT/lang_switch.txt"
+drawn "$OUT/lang_switch.log" Sol Rex Language "ソール" "ディアナ" "コンフィグ" "言語" "セーブが完了しました"
+grep -qxF "language = japanese" "$d/config.ini" || { echo "FAIL lang_switch: config.ini"; step_failed $LINENO; }
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_load_ja 0 --no-encounters --mute --replay "$OUT/lang_load_ja.txt"
+drawn "$OUT/lang_load_ja.log" "ロードゲーム" "ソール" Rex "グレイブ" "隊列"
+grep -q "logo effect 71: made" "$OUT/lang_load_ja.log" || { echo "FAIL lang_switch: not the Japanese title"; step_failed $LINENO; }
+grep -qxE "drawn: (Sol|Glaive|Load Game|Row)" "$OUT/lang_load_ja.log" && { echo "FAIL lang_switch: English texts in Japanese"; step_failed $LINENO; }
+sed -i 's/^language = .*/language = english/' "$d/config.ini"
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_load_en 0 --no-encounters --mute --replay "$OUT/lang_load_en.txt"
+drawn "$OUT/lang_load_en.log" "Load Game" Sol Rex Glaive Row
+grep -qxE "drawn: (ソール|グレイブ|ディアナ)" "$OUT/lang_load_en.log" && { echo "FAIL lang_switch: Japanese default names in English"; step_failed $LINENO; }
+printf 'language = klingon\n' >"$d"_broken/config.ini
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/${d}_broken" run lang_broken 0 --mute --auto-quit 400
+grep -q "system messages, language 1$" "$OUT/lang_broken.log" || { echo "FAIL lang_switch: a broken word is not English"; step_failed $LINENO; }
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/${d}_title" run lang_title 0 --mute --replay "$OUT/lang_title.txt"
+drawn "$OUT/lang_title.log" "New Game" "ニューゲーム" "設定"
+[[ "$(grep -oE "logo effect [0-9]+" "$OUT/lang_title.log" | tr '\n' ' ')" == "logo effect 75 logo effect 71 logo effect 75 logo effect 71 " ]] ||
+    { echo "FAIL lang_switch: the title's logo"; grep "logo effect" "$OUT/lang_title.log"; step_failed $LINENO; }
+:
+}
+# ENGLISH AFTER THE OTHER LANGUAGES (Milestone 224, tools/lang/tour.py): through all six languages and back, in an open game and on the title: every
+# frame after it is that of the run that never left English. Canary: the way back one step short.
+block lang_tour
+t_lang_tour() {
+env -u LD_PRELOAD python3 tools/lang/tour.py "$OUT/lang_tour" --built || step_failed $LINENO
+if env -u LD_PRELOAD python3 tools/lang/tour.py "$OUT/lang_tour_canary" --built --canary >"$OUT/lang_tour_canary.log" 2>&1; then echo "FAIL lang_tour: the canary passed"; step_failed $LINENO
+else [[ $(grep -cE "^FAIL: tour .* [1-9][0-9]* differ .*exit 0 / 0" "$OUT/lang_tour_canary.log") -eq 3 ]] && echo "ok   lang_tour canary found" ||
+    { echo "FAIL lang_tour canary"; cat "$OUT/lang_tour_canary.log"; step_failed $LINENO; }; fi
+:
+}
+# JAPANESE'S OWN PICTURES (tools/lang/art_check.py): the title, the 13 chapter cards, i-mode's miss / stun words and the headings of the ability lists,
+# each drawn in a Japanese run and in no English one; English's own in the English run only. Canary: the headings' language swapped.
+block ja_art
+t_ja_art() {
+local py=(env -u LD_PRELOAD PYTHONPATH="$PYLIB:tools/parity" python3 tools/lang/art_check.py) l
+for l in 0 1; do "${py[@]}" $l "$OUT/ja_art_$l" --jobs 4 2>&1 || step_failed "ja_art $l"; done
+if "${py[@]}" 1 "$OUT/ja_art_canary" --jobs 4 --canary >"$OUT/ja_art_canary.log" 2>&1; then echo "FAIL ja_art: the canary passed"; step_failed $LINENO
+else grep -q "another language's picture drawn: icon_all" "$OUT/ja_art_canary.log" && echo "ok   ja_art canary found" || { echo "FAIL ja_art canary"; tail -3 "$OUT/ja_art_canary.log"; step_failed $LINENO; }; fi
+}
+# FRENCH'S HP+ ICON (0xb4 = sysimg0 144 64, Regen's mark instead of 0x7a): t141's directed marks in French. Canary: the same run in English.
+block lang_battle_fr
+t_lang_battle_fr() {
+local l
+echo '1000 quit' >"$OUT/lang_battle.txt"
+for l in 2 1; do
+    FFD_LANGUAGE=$l FFD_ORIGINAL= FFD_BTL_ACTWORD="$T141_A" FFD_SYSCELL_LOG=1 FFD_ROW_LOG=1 FFD_BATTLE_AT=30 run lang_battle_$l 0 $T141_ARGS --replay "$OUT/lang_battle.txt" >/dev/null
+done
+# shellcheck disable=SC2086
+env -u LD_PRELOAD python3 tools/check_t141.py "$OUT/lang_battle_2.log" ${T141_ROWS_A/b122/b180} || { echo "FAIL lang_battle_fr"; step_failed $LINENO; }
+grep -q "syscell: sysimg0 144 64 15 15 android" "$OUT/lang_battle_2.log" || { echo "FAIL lang_battle_fr: HP+ not drawn"; step_failed $LINENO; }
+# shellcheck disable=SC2086
+if grep -q "syscell: sysimg0 144 64" "$OUT/lang_battle_1.log" || env -u LD_PRELOAD python3 tools/check_t141.py "$OUT/lang_battle_1.log" ${T141_ROWS_A/b122/b180} >/dev/null; then
+    echo "FAIL lang_battle_fr: the canary (English) passed"; step_failed $LINENO; else echo "ok   lang_battle_fr canary (English) found"; fi
+}
+# FRENCH'S OWN PICTURES (Milestone 222): its 13 cards, FIN, the MISS / STUN words; the title is English's. The HP+ icon 0xb4: block lang_battle_fr.
+block fr_art
+t_fr_art() {
+local py=(env -u LD_PRELOAD PYTHONPATH="$PYLIB:tools/parity" python3 tools/lang/art_check.py)
+"${py[@]}" 2 "$OUT/fr_art" --jobs 4 2>&1 || step_failed "fr_art"
+if "${py[@]}" 2 "$OUT/fr_art_canary" --jobs 4 --canary >"$OUT/fr_art_canary.log" 2>&1; then echo "FAIL fr_art: the canary passed"; step_failed $LINENO
+else grep -q "another language's picture drawn: icon_all" "$OUT/fr_art_canary.log" && echo "ok   fr_art canary found" || { echo "FAIL fr_art canary"; tail -3 "$OUT/fr_art_canary.log"; step_failed $LINENO; }; fi
+}
+# Simplified Chinese, Traditional Chinese, Korean (Milestone 223): as French's blocks. A language: <name> <index> <the character of the canaries> <its config.ini word>.
+lang_texts_block() {  # <name> <index> <U+....>: the texts, the font, the canaries glyph (that character taken out) and wide (widened)
+    local l=$1 i=$2 u=$3 c n
+    env -u LD_PRELOAD python3 tools/lang/check_texts.py $l || step_failed "lang_texts $l"
+    env -u LD_PRELOAD python3 tools/lang/check_texts.py $l --canary >"$OUT/lang_texts_${l}_canary.log" && { echo "FAIL lang_texts $l: the canary passed"; step_failed $LINENO; }
+    if [[ -d build/scratch/fonts/fusion/10 ]]; then env -u LD_PRELOAD python3 tools/lang/make_font.py $l --check || step_failed "lang_texts_$l make_font"; fi
+    for c in glyph wide; do
+        env -u LD_PRELOAD python3 tools/lang/lang_run.py fit $i "$OUT/lang_${l}_canary_$c" --built --only menu_0_1,shop,battle_cmd_1,l_talk,l_set_help --jobs 2 --canary $c >"$OUT/lang_${l}_canary_$c.check" 2>&1 &&
+            { echo "FAIL lang_$l: the canary $c passed"; step_failed $LINENO; continue; }
+        [[ $c == glyph ]] && n=$(grep -c "text check: no glyph $u" "$OUT/lang_${l}_canary_$c.check") || n=$(grep -cE "FAIL [a-z]+ (room|touch|gap)" "$OUT/lang_${l}_canary_$c.check")
+        [[ $n -ge 1 ]] && echo "ok   lang_$l canary $c found" || { echo "FAIL lang_$l canary $c"; cat "$OUT/lang_${l}_canary_$c.check"; step_failed $LINENO; }
+    done
+}
+lang_events_block() {  # <name> <index>
+    local l=$1 i=$2 k=() x
+    while read -r x; do [[ $x == \#* || -z $x ]] || k+=(--key "$x"); done <tools/lang/lang_events.txt
+    local py=(env -u LD_PRELOAD PYTHONPATH="$PYLIB:tools/parity" FFD_LANGUAGE=$i python3 tools/parity/event_sweep.py trace --ffd build/lang/ffd --jobs 4 --chunk 4)
+    "${py[@]}" --out "$OUT/lang_events_$l" "${k[@]}" >"$OUT/lang_events_$l.log" 2>&1 || { echo "FAIL lang_events_$l"; awk '$3 > 0' "$OUT/lang_events_$l/report.txt" | cut -c1-300 | head -5; tail -3 "$OUT/lang_events_$l.log"; step_failed $LINENO; }
+    env -u LD_PRELOAD tail -1 "$OUT/lang_events_$l.log"
+    [[ $(grep -oE "[0-9]+ items," "$OUT/lang_events_$l.log" | tail -1) == "$((${#k[@]} / 2)) items," ]] || { echo "FAIL lang_events_$l: not every event ran"; step_failed $LINENO; }
+    if EMU_LANGUAGE=0 "${py[@]}" --out "$OUT/lang_events_${l}_canary" --key 0:1603:2 >"$OUT/lang_events_${l}_canary.log" 2>&1; then echo "FAIL lang_events_$l: the canary passed"; step_failed $LINENO
+    else echo "ok   lang_events_$l canary (the original in Japanese) found"; fi
+}
+lang_art_block() {  # <name> <index>
+    local l=$1 py=(env -u LD_PRELOAD PYTHONPATH="$PYLIB:tools/parity" python3 tools/lang/art_check.py $2)
+    "${py[@]}" "$OUT/${l}_art" --jobs 4 2>&1 || step_failed "${l}_art"
+    if "${py[@]}" "$OUT/${l}_art_canary" --jobs 4 --canary >"$OUT/${l}_art_canary.log" 2>&1; then echo "FAIL ${l}_art: the canary passed"; step_failed $LINENO
+    else grep -q "another language's picture drawn: icon_all" "$OUT/${l}_art_canary.log" && echo "ok   ${l}_art canary found" || { echo "FAIL ${l}_art canary"; tail -3 "$OUT/${l}_art_canary.log"; step_failed $LINENO; }; fi
+}
+lang_switch_block() {  # <name> <config.ini's word> <words drawn after the switch> -- <words drawn after the load>: the change in the middle of a game, a save, the load
+    local l=$1 word=$2 w; shift 2
+    local d="$OUT/lang_switch_${l}_save" log="$OUT/lang_switch_$l.log"
+    rm -rf "$d"; mkdir -p "$d"
+    FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_switch_$l 0 --scene field --no-encounters --mute --party 0,6,1,7 --name 1:Rex --replay "$OUT/lang_switch_$l.txt"
+    FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_load_$l 0 --no-encounters --mute --replay "$OUT/lang_load_$l.txt"
+    for w in Sol Rex Language "$@"; do
+        [[ $w == -- ]] && { log="$OUT/lang_load_$l.log"; continue; }
+        grep -qxF "drawn: $w" "$log" || { echo "FAIL lang_switch_$l: '$w' not drawn in $(basename "$log")"; step_failed lang_switch_$l; }
+    done
+    grep -qxF "language = $word" "$d/config.ini" || { echo "FAIL lang_switch_$l: config.ini"; step_failed $LINENO; }
+    grep -q "logo effect 75: made" "$OUT/lang_load_$l.log" || { echo "FAIL lang_switch_$l: not effect 0x4b"; step_failed $LINENO; }
+    if grep -qxE "drawn: (Sol|Glaive|Load Game|Row|Equipment)" "$OUT/lang_load_$l.log"; then echo "FAIL lang_switch_$l: English texts"; step_failed $LINENO; fi
+}
+for _l in "zhs 3 U+7684" "zht 4 U+7684" "ko 5 U+C774"; do
+    read -r _n _i _u <<<"$_l"
+    for _s in 0 1 2 3; do
+        block lang_${_n}_$_s
+        eval "t_lang_${_n}_$_s() {
+        env -u LD_PRELOAD python3 tools/lang/lang_run.py fit $_i \"\$OUT/lang_${_n}_$_s\" --built --shard $_s/4 --jobs 3 >\"\$OUT/lang_${_n}_$_s.check\" 2>&1 ||
+            { echo 'FAIL lang_$_n ($_s)'; step_failed lang_${_n}_$_s; }
+        cat \"\$OUT/lang_${_n}_$_s.check\"
+        }"
+    done
+    # (the Language row: English, Japanese, French, Simplified, Traditional, Korean: $_i steps to the right)
+    awk -v n=$_i '/^290 press right/ {for (k = 0; k < n; ++k) print 290 + 4 * k " press right"; next} {print}' "$OUT/lang_switch.txt" | sed "s/_ja\.png/_$_n.png/" >"$OUT/lang_switch_$_n.txt"
+    sed "s/_en\.png/_$_n.png/" "$OUT/lang_load_en.txt" >"$OUT/lang_load_$_n.txt"
+    block lang_texts_$_n
+    eval "t_lang_texts_$_n() { lang_texts_block $_n $_i $_u; :; }"
+    block lang_events_$_n
+    eval "t_lang_events_$_n() { lang_events_block $_n $_i; :; }"
+    block ${_n}_art
+    eval "t_${_n}_art() { lang_art_block $_n $_i; :; }"
+done
+block lang_switch_zhs
+t_lang_switch_zhs() { lang_switch_block zhs simplified_chinese 语言 简体中文 设定 索尔 存档完成 -- 新游戏 读取存档 索尔 Rex 队列; :; }
+block lang_switch_zht
+t_lang_switch_zht() { lang_switch_block zht traditional_chinese 語言 繁體中文 設定 索爾 存檔完成 -- 新遊戲 讀取存檔 索爾 Rex 隊列; :; }
+block lang_switch_ko
+t_lang_switch_ko() { lang_switch_block ko korean 언어 한국어 설정 솔 "저장을 완료했습니다" -- "새 게임" 불러오기 솔 Rex 대열; :; }
+# Korean's letters on the name page (Milestone 223): behind the name 솔: a new syllable, a last consonant, one that stays a letter of its own (읷 is no word's), a vowel
+# taking a last consonant along, a double one and its second half taken along. Canary: the last vowel left out.
+block lang_name_ko
+t_lang_name_ko() {
+env -u LD_PRELOAD python3 tools/lang/name_ko.py ㅇㅣㄱㅅㅜㄱㅏㅂㅅㅣ --shot build/test/lang_name_ko.png >"$OUT/lang_name_ko.txt"
+env -u LD_PRELOAD python3 tools/lang/name_ko.py ㅇㅣㄱㅅㅜㄱㅏㅂㅅ >"$OUT/lang_name_ko_canary.txt"
+FFD_LANGUAGE=5 FFD_ORIGINAL= run lang_name_ko 0 --scene game --mute --replay "$OUT/lang_name_ko.txt" &
+FFD_LANGUAGE=5 FFD_ORIGINAL= run lang_name_ko_canary 0 --scene game --mute --replay "$OUT/lang_name_ko_canary.txt"
+wait
+grep -qxF "name entry: '솔익수갑시'" "$OUT/lang_name_ko.log" || { echo "FAIL lang_name_ko"; grep "name entry" "$OUT/lang_name_ko.log"; step_failed $LINENO; }
+grep -qxF "name entry: '솔익수값'" "$OUT/lang_name_ko_canary.log" && echo "ok   lang_name_ko canary (without the last vowel: another name) found" || { echo "FAIL lang_name_ko canary"; step_failed $LINENO; }
+:
+}
+# The script lines behind variable 5:4 (the language) in Japanese: every event with such an IF (tools/lang/lang_events.txt), each tick's state,
+# records and calls against the original's with the same language and glyph widths. Canary: the original left in English.
+block lang_events
+t_lang_events() {
+local k=() x
+while read -r x; do [[ $x == \#* || -z $x ]] || k+=(--key "$x"); done <tools/lang/lang_events.txt
+local py=(env -u LD_PRELOAD PYTHONPATH="$PYLIB:tools/parity" FFD_LANGUAGE=0 python3 tools/parity/event_sweep.py trace --ffd build/lang/ffd --jobs 4 --chunk 4)
+"${py[@]}" --out "$OUT/lang_events" "${k[@]}" >"$OUT/lang_events.log" 2>&1 || { echo "FAIL lang_events"; awk '$3 > 0' "$OUT/lang_events/report.txt" | cut -c1-300 | head -5; tail -3 "$OUT/lang_events.log"; step_failed $LINENO; }
+env -u LD_PRELOAD tail -1 "$OUT/lang_events.log"
+[[ $(grep -oE "[0-9]+ items," "$OUT/lang_events.log" | tail -1) == "$((${#k[@]} / 2)) items," ]] || { echo "FAIL lang_events: not every event ran"; step_failed $LINENO; }
+if EMU_LANGUAGE=1 "${py[@]}" --out "$OUT/lang_events_canary" --key 0:1603:2 >"$OUT/lang_events_canary.log" 2>&1; then echo "FAIL lang_events: the canary passed"; step_failed $LINENO
+else echo "ok   lang_events canary (the original in English) found"; fi
+}
+# (French, Milestone 222)
+block lang_events_fr
+t_lang_events_fr() {
+local k=() x
+while read -r x; do [[ $x == \#* || -z $x ]] || k+=(--key "$x"); done <tools/lang/lang_events.txt
+local py=(env -u LD_PRELOAD PYTHONPATH="$PYLIB:tools/parity" FFD_LANGUAGE=2 python3 tools/parity/event_sweep.py trace --ffd build/lang/ffd --jobs 4 --chunk 4)
+"${py[@]}" --out "$OUT/lang_events_fr" "${k[@]}" >"$OUT/lang_events_fr.log" 2>&1 || { echo "FAIL lang_events_fr"; awk '$3 > 0' "$OUT/lang_events_fr/report.txt" | cut -c1-300 | head -5; tail -3 "$OUT/lang_events_fr.log"; step_failed $LINENO; }
+env -u LD_PRELOAD tail -1 "$OUT/lang_events_fr.log"
+[[ $(grep -oE "[0-9]+ items," "$OUT/lang_events_fr.log" | tail -1) == "$((${#k[@]} / 2)) items," ]] || { echo "FAIL lang_events_fr: not every event ran"; step_failed $LINENO; }
+if EMU_LANGUAGE=1 "${py[@]}" --out "$OUT/lang_events_fr_canary" --key 0:1603:2 >"$OUT/lang_events_fr_canary.log" 2>&1; then echo "FAIL lang_events_fr: the canary passed"; step_failed $LINENO
+else echo "ok   lang_events_fr canary (the original in English) found"; fi
+}
 block pc_folder
 t_pc_folder() {
 local t="$PWD/$OUT/pc" r
@@ -4593,7 +4879,7 @@ env -u LD_PRELOAD python3 tools/imode_menu/check_textroom.py "$OUT/t106_640x384.
     { env -u LD_PRELOAD grep -E '^FAIL|OPEN' "$OUT/t106.check" | head -6; echo "FAIL t106"; step_failed $LINENO; }
 t106_rows() {  # the Battle tab ends with Party Position, Display has none
     grep -qF "config: rows Battle: Battle mode | Battle speed | Battle messages | Cursor location | Battle Transition | Party Position | Help" "$1" &&
-        grep -qE "^config: rows Display: Screen \| Window size \| FPS Cap \| VSync \| Help" "$1"
+        grep -qE "^config: rows Display: Screen \| Window size \| FPS Cap \| VSync \| Language \| Help" "$1"
 }
 t106_rows "$OUT/t106_640x384.log" && grep -qF "config: controls Settings" "$OUT/t106_640x384.log" ||
     { echo "FAIL t106: Party Position not the Battle tab's last row, or no Settings page"; grep "config: rows\|config: controls" "$OUT/t106_640x384.log" | head; step_failed $LINENO; }
@@ -7519,11 +7805,20 @@ env -u LD_PRELOAD grep -q "^FAIL job 15, member 4: never carried out" "$OUT/t154
 # four have them, by the story's own event, by a load; not before the story, not with the option off; every skill used by all five in battle
 # (emu_ticks). Canary FFD_T157_CANARY=nostarter. t157e: the events, live.
 env -u LD_PRELOAD python3 tools/t157_starters.py --write "$OUT" >"$OUT/t157.args.txt"
+# (Milestone 222: one after another they passed the 30-minute limit beside a full pool (M221, M222): three lanes by the job's number, the same
+#  cases -- a job's save (t157s_) and its two loads (t157l_ / t157o_) stay in one lane, in their order)
 t157_cases() {  # t157_cases <folder> <the kinds> [<canary>]
-local d=$1 kinds=$2 can=${3-} n e a
+local k
+for k in 0 1 2; do t157_lane "$k" "$@" & done
+wait
+:
+}
+t157_lane() {  # t157_lane <0..2> <folder> <the kinds> [<canary>]
+local lane=$1 d=$2 kinds=$3 can=${4-} n e a
 mkdir -p "$OUT/$d"
 while IFS='|' read -r n e a; do
     [[ $n == t157["$kinds"]_* ]] || continue
+    ((${n##*_} % 3 == lane)) || continue
     local sd="$PWD/$OUT/$d/${n}_save"
     [[ $n == t157[lo]_* ]] && sd="$PWD/$OUT/$d/t157s_${n#t157?_}_save"
     [[ $n == t157[lo]_* ]] || rm -rf "${sd:?}"
@@ -10954,7 +11249,9 @@ run_pool "${BLOCKS[@]}" "${SUITES[@]}"
 # 2026-12-16 (user: "all menu icons and status use i-mode"): every system picture (menu icons, status marks, digits, MISS / STUN) any run
 # drew -- tools/imode_art/sys_cells.txt names its state; imode / ours pictures drawn from i-mode only (game/imode_sys.h). Canary runs left out.
 syscells_check() {  # syscells_check <out>: the pictures of every log of this run, checked; at least one of each kind the table must show
-    find "$OUT" -maxdepth 1 -name '*.log' ! -name '*canary*' -print0 | xargs -0 grep -h '^syscell: ' | sort -u >"$1" || true
+    # (Milestone 222: block lang_battle_fr's French run draws French's own HP+ -- that one picture in that one log; anywhere else it fails)
+    { find "$OUT" -maxdepth 1 -name '*.log' ! -name '*canary*' ! -name lang_battle_2.log -print0 | xargs -0 grep -h '^syscell: '
+      grep -h '^syscell: ' "$OUT/lang_battle_2.log" 2>/dev/null | grep -vxF 'syscell: sysimg0 144 64 15 15 android'; } | sort -u >"$1" || true
     env -u LD_PRELOAD python3 tools/imode_art/sys_table.py --check "$1" >"$1.check" 2>&1 || { echo "FAIL syscells"; grep FAIL "$1.check" | head; step_failed syscells; }
     env -u LD_PRELOAD tail -1 "$1.check"
 }

@@ -5,6 +5,7 @@
 // PARITY-FILE: ENHANCEMENT the pad / keyboard layout (PHASE2.md T5 / T7)
 
 #include "game/pad_layout.h"
+#include "game/lang.h"
 
 #include <cstdlib>
 #include <string>
@@ -84,10 +85,10 @@ static bool LabelCanary() {
 // PARITY: ENHANCEMENT a pad source's name by place (the bottom button is A on Xbox, Cross on PlayStation, B on Switch)
 std::string SourceName(const std::string &src, PadKind kind) {
     const bool ps = kind == PadKind::PlayStation, sw = kind == PadKind::Switch;
-    if (src == "a") return ps ? "Cross" : sw ? "B" : "A";
-    if (src == "b") return ps ? "Circle" : sw ? "A" : "B";
-    if (src == "y") return ps ? "Triangle" : sw ? "X" : "Y";
-    if (src == "x") return ps ? "Square" : sw ? "Y" : "X";
+    if (src == "a") return ps ? lang::Tr("Cross") : sw ? "B" : "A";
+    if (src == "b") return ps ? lang::Tr("Circle") : sw ? "A" : "B";
+    if (src == "y") return ps ? lang::Tr("Triangle") : sw ? "X" : "Y";
+    if (src == "x") return ps ? lang::Tr("Square") : sw ? "Y" : "X";
     if (src == "start") return ps ? "Options" : sw ? "+" : "Start";
     if (src == "back") return ps ? "Share" : sw ? "-" : "Back";
     if (src == "guide") return ps ? "PS" : sw ? "Home" : "Guide";
@@ -98,7 +99,7 @@ std::string SourceName(const std::string &src, PadKind kind) {
     if (src == "leftstick") return ps ? "L3" : "LS";
     if (src == "rightstick") return ps ? "R3" : "RS";
     if (src == "misc1") return sw ? "Capture" : "Share";
-    if (src == "touchpad") return "Touchpad";
+    if (src == "touchpad") return lang::Tr("Touchpad");
     if (src.rfind("paddle", 0) == 0) return "P" + src.substr(6);
     return src;
 }
@@ -106,10 +107,10 @@ std::string SourceName(const std::string &src, PadKind kind) {
 // PARITY: ENHANCEMENT the names: the button's present pad source (T11), by place
 std::string PadName(Key k, PadKind kind) {
     switch (k) {
-        case Key::Up: return "Up";
-        case Key::Down: return "Down";
-        case Key::Left: return "Left";
-        case Key::Right: return "Right";
+        case Key::Up: return lang::Tr("Up");
+        case Key::Down: return lang::Tr("Down");
+        case Key::Left: return lang::Tr("Left");
+        case Key::Right: return lang::Tr("Right");
         case Key::Count: return "";
         default: break;
     }
@@ -119,10 +120,10 @@ std::string PadName(Key k, PadKind kind) {
 // PARITY: ENHANCEMENT the keyboard's names: the button's present key (T11; platform_sdl.cpp MapKeycode)
 std::string KeyboardName(Key k) {
     switch (k) {
-        case Key::Up: return "Up";
-        case Key::Down: return "Down";
-        case Key::Left: return "Left";
-        case Key::Right: return "Right";
+        case Key::Up: return lang::Tr("Up");
+        case Key::Down: return lang::Tr("Down");
+        case Key::Left: return lang::Tr("Left");
+        case Key::Right: return lang::Tr("Right");
         case Key::Count: return "";
         default: break;
     }
@@ -131,7 +132,7 @@ std::string KeyboardName(Key k) {
 
 // PARITY: ENHANCEMENT a row's buttons as words
 std::string PadLabel(const Row &r, PadKind kind) {
-    if (r.act == Act::Move || r.act == Act::MenuMove) return "D-pad / left stick";
+    if (r.act == Act::Move || r.act == Act::MenuMove) return lang::Tr("D-pad / left stick");
     if (r.key == kNone) return "";
     std::string s = PadName(r.key, kind);
     if (r.key2 != kNone) s += (r.both ? " + " : " / ") + PadName(r.key2, kind);
@@ -140,7 +141,7 @@ std::string PadLabel(const Row &r, PadKind kind) {
 
 // PARITY: ENHANCEMENT a row's keys as words
 std::string KeyboardLabel(const Row &r) {
-    if (r.act == Act::Move || r.act == Act::MenuMove) return "Arrows";
+    if (r.act == Act::Move || r.act == Act::MenuMove) return lang::Tr("Arrows");
     if (r.act == Act::FullScreen) return "Esc";
     std::string s = KeyboardName(r.key);
     if (r.key == Key::Confirm) s += " / Enter";
@@ -169,6 +170,16 @@ bool HelpPadLine(int line, std::string *out) {
     const std::string one_all = PadLabel(Of(Act::OneAll), platform::CurrentPad()) + " / " + KeyboardLabel(Of(Act::OneAll));
     const std::string dash = Label(Act::Dash);
     const std::string map = PadLabel(Of(Act::MiniMap), platform::CurrentPad()) + " / " + KeyboardLabel(Of(Act::MiniMap));
+    if (!lang::English()) {  // (Milestone 221, PHASE3.md: the language's own lines; one it does not replace is the data's)
+        const char *t = lang::HelpLine(line);
+        if (!t) return false;
+        *out = t;
+        const std::pair<const char *, const std::string *> kName[] = {{"{talk}", &ok}, {"{menu}", &menu}, {"{save}", &save}, {"{world}", &btn},
+                                                                      {"{next}", &next}, {"{run}", &run}, {"{oneall}", &one_all}, {"{dash}", &dash}, {"{map}", &map}};
+        for (const auto &[name, value] : kName)
+            if (const size_t at = out->find(name); at != std::string::npos) out->replace(at, std::string(name).size(), *value);
+        return true;
+    }
     switch (line) {
         // (T35, Milestone 170: no touch words and no Control row any more: the movement page names the pad / keyboard and the mouse)
         case 2: *out = "There are two ways to make your character move."; return true;
@@ -215,7 +226,7 @@ bool HelpPadLine(int line, std::string *out) {
 // The other languages' ids for T12: the same ids (35) in each language's table 0.
 bool SystemPadLine(int id, std::string *out) {
     switch (id) {
-        case 35: *out = "Another place: swap. The same place: change rows."; return true;  // (the page's key line names the keys)
+        case 35: *out = lang::Tr("Another place: swap. The same place: change rows."); return true;  // (the page's key line names the keys)
         default: return false;  // (every other message: the original's own text)
     }
 }

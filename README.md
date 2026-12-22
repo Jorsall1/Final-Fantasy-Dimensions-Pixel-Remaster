@@ -20,6 +20,14 @@ i-mode was a mobile internet service for Japanese flip phones, started in 1999, 
 
 *Left: the Android version's sprites. Right: the i-mode sprites this project uses.* [All jobs, and how original the art is](docs/ART.md)
 
+## New in 1.0.1: six languages
+
+English, Japanese, French, Simplified Chinese, Traditional Chinese and Korean. Change it in the game under **Settings > Display > Language**, at any time. English is the default.
+
+![The same talk in all six languages](docs/images/languages.png)
+
+Story, items and names are the original game's own texts, and each language has its own chapter cards; Japanese also has its own title. The texts this project added (settings, controls, some help lines) were translated by AI and not yet read by native speakers. If something sounds wrong, please [open an issue](../../issues/new/choose).
+
 ## New: every job for every hero
 
 In the original, the two parties each have five jobs of their own, and nobody can use the other side's:
@@ -40,6 +48,7 @@ Turn it on in the game under **Config > Cheat > Characters Can Use All Jobs**. I
 - Runs natively on Windows, no emulator
 - i-mode pixel art for characters, monsters, maps and menus
 - Gamepad and keyboard controls, widescreen, high frame rates
+- Six languages, changed in the settings
 - Battle rules, story and items as in the Android game 1.2.0
 
 ## What you need
@@ -112,7 +121,7 @@ Unofficial fan project, not connected with or endorsed by Square Enix. Final Fan
 
 **Software**
 
-- [SDL2](https://www.libsdl.org/), [stb](https://github.com/nothings/stb) by Sean Barrett, and [Unicorn](https://www.unicorn-engine.org/) and [Capstone](https://www.capstone-engine.org/) for checking against the original code
+- [SDL2](https://www.libsdl.org/), [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) (SIL Open Font License) for Japanese, Chinese and Korean, [stb](https://github.com/nothings/stb) by Sean Barrett, and [Unicorn](https://www.unicorn-engine.org/) and [Capstone](https://www.capstone-engine.org/) for checking against the original code
 
 ## Special thanks
 

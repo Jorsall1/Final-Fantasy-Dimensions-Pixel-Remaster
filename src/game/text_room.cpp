@@ -440,9 +440,11 @@ static void Layout() {
             const Ink &a = g_texts[k];
             if (a.win < 0 || !meet(h.l, h.t, h.r, h.b, a.l, a.t, a.r, a.b) || text_hidden(k)) continue;
             bool hit = false;
-            for (size_t c = 0; c < a.text.size() && !hit; ++c) {
+            for (size_t c = 0, n = 1; c < a.text.size() && !hit; c += n) {
+                n = 1;
+                while (c + n < a.text.size() && (static_cast<unsigned char>(a.text[c + n]) & 0xc0) == 0x80) ++n;  // (one character)
                 int l = 0, t = 0, r = 0, b = 0;
-                if (!render::BitmapFont::InkBox(std::string_view(a.text).substr(c, 1), &l, &t, &r, &b)) continue;
+                if (!render::BitmapFont::InkBox(std::string_view(a.text).substr(c, n), &l, &t, &r, &b)) continue;
                 const int x0 = a.pen + render::BitmapFont::TextWidth(std::string_view(a.text).substr(0, c), 1);
                 hit = under(x0 + l, a.pen_y + t, x0 + r + (a.shadow ? 1 : 0), a.pen_y + b + (a.shadow ? 1 : 0));
             }

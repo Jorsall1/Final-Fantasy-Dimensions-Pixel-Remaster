@@ -190,8 +190,8 @@ sysimg1   0  48  15  15  1:3            imode btl_system 0 40 8 8
 sysimg1 164   1  24  14  1:4            imode icon_all 26 49 12 7
 sysimg1 196   1  24  14  1:5            imode icon_all 26 49 12 7
 sysimg1 228   1  24  14  1:6            imode icon_all 26 49 12 7
-sysimg1   8 176  56  16  1:7            lang  Japanese MISS (i-mode's own: btl_system 0 48 16 8)
-sysimg1  80 176  72  16  1:8            lang  Japanese STUN (i-mode's own: btl_system 48 64 32 8)
+sysimg1   8 176  56  16  1:7            imode btl_system 0 48 14 7
+sysimg1  80 176  72  16  1:8            imode btl_system 48 64 32 8
 sysimg1 160  16  32  16  1:9            imode btl_system 64 56 15 8
 sysimg1 192  16  32  16  1:10           imode btl_system 64 56 15 8
 sysimg1 224  16  32  16  1:11           imode btl_system 64 56 15 8

@@ -74,6 +74,14 @@ const render::Texture *SheetArt(const GameAssets &a, int art) { return Art(a, ar
 // PARITY: GLUE-ADAPTER the picture's name
 int SheetOf(const LoadedTexture &t) { return t.name == "sysimg0_0" ? 0 : t.name == "sysimg1_0" ? 1 : -1; }
 
+// PARITY: ENHANCEMENT test log
+void CardLog(const std::string &what) {
+    static const char *path = std::getenv("FFD_CARD_LOG");
+    static std::set<std::string> seen;
+    if (!path || !seen.insert(what).second) return;
+    if (std::FILE *f = std::fopen(path, "a")) std::fprintf(f, "%s\n", what.c_str()), std::fclose(f);
+}
+
 // PARITY: GLUE-ADAPTER the log line (FFD_SYSCELL_LOG), once per picture and sheet
 void Note(int sheet, const render::Rect &src, bool imode, const float *drawn) {
     static const bool log = EnvInt("FFD_SYSCELL_LOG") != 0;
@@ -95,6 +103,8 @@ bool Find(const GameAssets &a, int sheet, float u, float v, float w, float h, Hi
     if (static_cast<float>(src.x) == u && static_cast<float>(src.y) == v && static_cast<float>(src.w) == w && static_cast<float>(src.h) == h)
         for (const Entry &t : kTable)
             if (t.sheet == sheet && t.x == src.x && t.y == src.y && t.w == src.w && t.h == src.h) e = &t;
+    if (sheet == 1 && src.y >= 160 && (src.x == 8 || src.x == 80) && src.h == 16)  // (the words' rows: by language, PlayMissEfc / PlayStanEfc)
+        CardLog((src.x == 8 ? "miss row " : "stun row ") + std::to_string((src.y - 160) / 16) + (e && a.imode_art ? " imode" : " android"));
     static const int canary = EnvInt("FFD_SYSCELL_CANARY");
     const render::Texture *tex = e && a.imode_art && canary != 1 ? Art(a, e->art) : nullptr;
     if (!tex) {

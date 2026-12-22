@@ -35,6 +35,8 @@
 #include <string>
 #include <tuple>
 
+#include "game/lang.h"
+#include "render/lang_font.h"
 #include "game/field_menu.h"
 #include "game/field_menu_session.h"
 #include "game/field_party.h"
@@ -139,7 +141,7 @@ void FieldMenu::T26Help(const Paint &P, int lines, const std::vector<std::pair<s
 // FFD_TEXTROOM_CANARY=t60: the old places (job / labels 94, the current value at 149: "/" one px after a four-digit value).
 // PARITY: ENHANCEMENT the port's placing (THE T26 STYLE)
 FieldMenu::RowCols FieldMenu::EvenCols(float right, bool narrow) {
-    const float name_end = 38.f + Paint::W("D. Knight") + 1.f, label = Paint::W("HP"), digits = Paint::W("8888"), slash = Paint::W("/") + 1.f;
+    const float name_end = 38.f + Paint::W("D. Knight") + 1.f, label = Paint::W("HP"), digits = std::max(Paint::W("8888"), Paint::W("----")), slash = Paint::W("/") + 1.f;
     RowCols c;
     c.slash = right - digits - slash;              // (the maximum's cell starts one "/" cell after it)
     const float nums = c.slash - digits - 1.f;     // the current value's first cell
@@ -152,6 +154,7 @@ FieldMenu::RowCols FieldMenu::EvenCols(float right, bool narrow) {
     const float lv_end = 38.f + Paint::W("LV") + 1.f, gap = std::floor((nums - lv_end - 2.f * (label + 1.f)) / 3.f);
     c.lv_r = lv_end + gap + label;
     c.label = c.lv_r + 1.f + gap;
+    if (lang::French()) c.label = nums - 7.f - label;  // (Milestone 222: after "Niv.99", 6 free px on both sides)
     c.job = right;
     c.job_right = true;
     return c;
@@ -171,12 +174,18 @@ void FieldMenu::T26Member(const Paint &P, const MenuView &v, const std::array<in
     if (portrait_) portrait_(look.image, P.X(px + 8.f), P.Y(y0 + 16.f), scale, look.palette);  // (the 16 x 24 cell's centre)
     if (pic_only) return;
     const render::Color w = t26::White();
-    if (picked) P.Chosen(v.Text(ids[0]), 38.f, y0 + 5.f);
-    else P.Text(v.Text(ids[0]), 38.f, y0 + 5.f, w);
+    const bool one_word = c.job_right && lang::French();  // (Milestone 222: "Niv.99" in the narrow window, 3 px further left with its name)
+    const float nx = one_word ? 35.f : 38.f;
+    if (picked) P.Chosen(v.Text(ids[0]), nx, y0 + 5.f, one_word ? nx - 1.f : -1.f);
+    else P.Text(v.Text(ids[0]), nx, y0 + 5.f, w);
     if (c.job_right) P.Right(v.Text(ids[1]), c.job, y0 + 5.f, w);
     else P.Text(v.Text(ids[1]), c.job, y0 + 5.f, w);
-    P.Text(v.Text(ids[2]), 38.f, y0 + 16.f, w);
-    P.Right(v.Text(ids[2] + 1), c.lv_r, y0 + 16.f, w);
+    if (one_word) {
+        P.Text(lang::Level(v.Text(ids[2]), v.Text(ids[2] + 1)), nx, y0 + 16.f, w);
+    } else {
+        P.Text(v.Text(ids[2]), 38.f, y0 + 16.f, w);
+        P.Right(v.Text(ids[2] + 1), c.lv_r, y0 + 16.f, w);
+    }
     const auto stat = [&](int32_t record, float iy) {  // its label, now, "/", the maximum
         P.Text(v.Text(record), c.label, iy, w);
         P.Right(v.Text(record + 1), c.slash - 1.f, iy, C(v.Color(record + 1)));
@@ -196,7 +205,7 @@ void FieldMenu::T26Member(const Paint &P, const MenuView &v, const std::array<in
         stat(ids[3], y0 + 16.f);
         stat(ids[4], y0 + 25.f);
     }
-    float ix = 38.f;  // (the status marks under LV, as the top page)
+    float ix = nx;  // (the status marks under LV, as the top page)
     for (const int32_t icon : v.loose_icons()) DrawMenuIcon(P.game(), icon, P.X(ix), P.Y(y0 + 25.f)), ix += 9.f;
 }
 
@@ -205,7 +214,7 @@ void FieldMenu::T26Member(const Paint &P, const MenuView &v, const std::array<in
 // PARITY: ENHANCEMENT the port's placing (T26's party window)
 void FieldMenu::T26Party(const Paint &P, const std::vector<MenuView> &views, const std::function<bool(const FieldMenuMember &)> &picked) const {
     P.Box(0.f, 0.f, 192.f, 167.f);
-    static const RowCols cols = EvenCols(181.f, false);
+    const RowCols cols = EvenCols(181.f, false);
     // T120 (5) (Milestone 186): more than five members -- the window shows five of them and scrolls with the hand (THE SCROLL RULE,
     // PHASE2.md C3 (a): moving Up keeps the row above the hand in view, Down has no margin, the ends wrap to the other end's view); a
     // blinking arrow at the window's top / bottom while members are hidden above / below (i-mode has no up / down arrow picture -- its
@@ -271,7 +280,7 @@ void FieldMenu::T26Head(const Paint &P, const MenuView &v, const std::array<int3
         P.Text(v.Text(ids[0]), 38.f, 6.f, w);
         P.Text(v.Text(ids[1]), old ? 94.f : 104.f, 6.f, w);
         P.Text(v.Text(ids[2]), old ? 160.f : 170.f, 6.f, w);
-        P.Right(v.Text(ids[2] + 1), old ? 196.f : 200.f, 6.f, w);
+        P.Right(v.Text(ids[2] + 1), old ? 196.f : lang::French() ? 211.f : 200.f, 6.f, w);  // (Milestone 222: after "Niv.")
         const auto stat = [&](int32_t record, float lx, float sx) {
             P.Text(v.Text(record), lx, 17.f, w);
             P.Right(v.Text(record + 1), sx - 1.f, 17.f, C(v.Color(record + 1)));
@@ -387,7 +396,7 @@ void FieldMenu::DrawAbilityPage(GameCore &game, const MenuView &v, float ox, flo
         // (C2 "handover", Milestone 190: a title starts at its rows' marker column -- at the left room the hand of the row under it, 5
         //  i-mode px above that row's text, lay over the title's letters ("Ability"); FFD_C2_CANARY=title: at the left room again)
         static const bool title_canary = [] { const char *c = std::getenv("FFD_C2_CANARY"); return c && !std::strcmp(c, "title"); }();
-        if (r.kind == mc::kRowTitle) P.Text(r.text[0], (title_canary ? 9.f : 25.f) + dx, y, RowC(r, 0));
+        if (r.kind == mc::kRowTitle) P.AbilityHead(r.text[0], (title_canary ? 9.f : 25.f) + dx, y, RowC(r, 0));
         else ListRow(P, r, 25.f + dx, y, (i >= 8 || left.size() <= 8) ? 148.f : 73.f, r.cursor);
     }
     const bool list = sub == 1 || sub == 0x15;
@@ -547,7 +556,8 @@ void FieldMenu::DrawStatus(GameCore &game, const MenuView &v, float ox, float oy
     const auto row = [&](const Line &r, float lx, float y) {
         float tx = lx;
         for (const int32_t icon : r.icon) P.Icon(icon, tx, y), tx += 9.f;
-        P.Text(r.text[0], tx, y, RowC(r, 0));
+        if (lang::English()) P.Text(r.text[0], tx, y, RowC(r, 0));
+        else P.RowFit(r.text[0], tx, y, (lx < 160.f ? 149.f : 310.f) - tx, RowC(r, 0), 0);  // (Milestone 222: T105's rule: "Magie blanche niv. 1")
     };
     if (v.FindRow(mc::kRowEquip, 0)) {
         float y = 41.f;
@@ -556,21 +566,23 @@ void FieldMenu::DrawStatus(GameCore &game, const MenuView &v, float ox, float oy
             if (!r || r->text.empty()) continue;
             P.Text(r->text[0], 9.f, y, RowC(*r, 0));
             if (!r->icon.empty()) P.Icon(r->icon[0], 54.f, y);
-            if (r->text.size() > 1) P.Text(r->text[1], 63.f, y, RowC(*r, 1));
+            if (r->text.size() > 1 && lang::English()) P.Text(r->text[1], 63.f, y, RowC(*r, 1));
+            else if (r->text.size() > 1) P.RowFit(r->text[1], 63.f, y, 149.f - 63.f, RowC(*r, 1), 0);  // (Milestone 222: a longer name clipped, T105)
             y += std::max(Paint::Step(r->text[0]), r->text.size() > 1 ? Paint::Step(r->text[1]) : 0.f);
         }
         y += 4.f;
         P.Text(v.RowText(mc::kRowTitle, 2), 9.f, y, row_color(mc::kRowTitle, 2));
         y += Paint::Step(v.RowText(mc::kRowTitle, 2));
         for (int32_t i = 0; const Line *r = v.FindRow(mc::kRowCommand, i); ++i) {  // two in a line
-            row(*r, 9.f + 70.f * static_cast<float>(i % 2), y);
-            if (i % 2 == 1 || !v.FindRow(mc::kRowCommand, i + 1)) y += kStep;
+            const bool one = lang::French() && !v.FindRow(mc::kRowCommand, 6);  // (Milestone 222: "Magie blanche": one in a line, six fit)
+            row(*r, one ? 9.f : 9.f + 70.f * static_cast<float>(i % 2), y);
+            if (one || i % 2 == 1 || !v.FindRow(mc::kRowCommand, i + 1)) y += kStep;
         }
         y = 41.f;
         for (const auto &[title, kind] : {std::pair{0, mc::kRowAbility}, std::pair{1, mc::kRowSlot}}) {
             const std::string t = v.RowText(mc::kRowTitle, title);
             if (t.empty()) continue;
-            P.Text(t, 169.f, y, row_color(mc::kRowTitle, title));
+            P.AbilityHead(t, 169.f, y, row_color(mc::kRowTitle, title));
             y += Paint::Step(t);
             for (const Line &r : v.rows())
                 if (r.kind == kind && !r.text.empty()) row(r, 175.f, y), y += Paint::Step(r.text[0]);
@@ -588,6 +600,21 @@ void FieldMenu::DrawStatus(GameCore &game, const MenuView &v, float ox, float oy
     std::sort(items.begin(), items.end(), [](const Item &a, const Item &b) {
         return std::tie(a.side, a.y, a.x, a.id) < std::tie(b.side, b.y, b.x, b.id);
     });
+    // (Milestone 221: in a font with full-height characters the right window's twelve lines of 11 do not fit above the Equip OK box: HP and MP
+    //  stand under LV in the left one. Milestone 222: French, whose words mix letters with and without a descender, takes the same 11 a line)
+    if (render::langfont::Tall() || lang::French()) {
+        std::vector<int32_t> ys;
+        int32_t first = -1;
+        for (const Item &i : items) {
+            if (!i.side && first < 0) first = i.y;
+            if (i.side && (ys.empty() || ys.back() != i.y)) ys.push_back(i.y);
+        }
+        for (Item &i : items) {
+            if (!i.side) i.y = i.y == first ? 0 : i.y + 10;
+            else if (ys.size() > 1 && (i.y == ys[0] || i.y == ys[1])) i.y = i.y == ys[0] ? 1 : 2, i.side = 0;
+        }
+        std::sort(items.begin(), items.end(), [](const Item &a, const Item &b) { return std::tie(a.side, a.y, a.x, a.id) < std::tie(b.side, b.y, b.x, b.id); });
+    }
     float cy[2] = {41.f, 41.f};
     for (size_t i = 0; i < items.size();) {
         size_t end = i + 1;
@@ -601,7 +628,7 @@ void FieldMenu::DrawStatus(GameCore &game, const MenuView &v, float ox, float oy
             i = end;
             continue;
         }
-        float step = Paint::Step(v.Text(items[i].id));
+        float step = lang::French() ? 11.f : Paint::Step(v.Text(items[i].id));
         P.Text(v.Text(items[i].id), lx, cy[side], C(v.Color(items[i].id)));
         float right = rx;
         for (size_t k = end; k-- > i + 1;) {
@@ -778,25 +805,39 @@ void FieldMenu::DrawEquip(GameCore &game, float ox, float oy) const {
     const MenuView v = EquipView(game, &sub);
     const Paint P(game, ox, oy, age_);
     const render::Color w = t26::White();
-    P.Box(0.f, 0.f, 320.f, 56.f);
+    // (Milestone 221: a font with full-height characters needs 11 a line: the ten stats' window 10 taller, the lists' rows 11 apart in windows
+    //  10 lower, their chosen row's yellow copy one px to the left only -- T57 (a)'s rule for rows without a free line)
+    // (Milestone 222: French takes the same windows: its stats' words have descenders, and "Rapidité" / "Déf. magique" need the room the name
+    //  has in English: the name, the job and the two-hands word stand under the portrait, the columns begin at 83 and 188)
+    const bool long_words = lang::French(), tall = render::langfont::Tall() || long_words;
+    const float line = tall ? 11.f : 9.f, down = tall ? 10.f : 0.f, step = tall ? 11.f : 12.f, first = tall ? 74.f : 65.f;
+    P.flat = tall;
+    P.Box(0.f, 0.f, 320.f, 56.f + down);
     for (const FieldMenuMember &f : members_)
-        if (f.slot == Word(0x38)) T26Member(P, MenuView{}, {}, f, 2.f, RowCols{}, false, true);
-    P.Text(v.Text(0xaf), 38.f, 6.f, w);  // (TEXT ROOM, M156: 11 apart)
-    P.Text(v.Text(0xb0), 38.f, 17.f, w);
-    P.Text(v.Text(0xbc) + v.Text(0xbd), 38.f, 28.f, t26::Grey());
+        if (f.slot == Word(0x38)) T26Member(P, MenuView{}, {}, f, long_words ? 0.f : 2.f, RowCols{}, false, true);
+    if (long_words) {
+        P.Text(v.Text(0xaf), 9.f, 30.f, w);
+        P.Text(v.Text(0xb0), 9.f, 41.f, w);
+        P.Fit(v.Text(0xbc) + v.Text(0xbd), 9.f, 52.f, 68.f, t26::Grey());
+    } else {
+        P.Text(v.Text(0xaf), 38.f, 6.f, w);  // (TEXT ROOM, M156: 11 apart)
+        P.Text(v.Text(0xb0), 38.f, 17.f, w);
+        P.Text(v.Text(0xbc) + v.Text(0xbd), 38.f, 28.f, t26::Grey());
+    }
     for (int32_t i = 0; i < 10; ++i) {  // two columns: the stat now, the arrow and the stat with the item under the hand
-        const float sx = 112.f + 104.f * static_cast<float>(i / 5), sy = 6.f + 9.f * static_cast<float>(i % 5);
+        const float sx = long_words ? (i < 5 ? 83.f : 188.f) : 112.f + 104.f * static_cast<float>(i / 5), sy = 6.f + line * static_cast<float>(i % 5);
+        const float now = long_words ? (i < 5 ? 70.f : 94.f) : tall ? 62.f : 50.f;  // (the stat now, right of the column's longest label)
         P.Text(v.Text(0xb2 + i), sx, sy, w);
-        P.Right(v.Text(0xbf + i), sx + 50.f, sy, w);
+        P.Right(v.Text(0xbf + i), sx + now, sy, w);
         if (const Line *r = v.FindRow(mc::kRowStat, i); r && !r->text.empty()) {
-            if (!r->icon.empty()) P.Icon(r->icon[0], sx + 53.f, sy);
-            P.Right(r->text[0], sx + 92.f, sy, RowC(*r, 0));
+            if (!r->icon.empty()) P.Icon(r->icon[0], sx + now + (long_words ? 2.f : 3.f), sy);
+            P.Right(r->text[0], sx + (long_words ? now + 28.f : 92.f), sy, RowC(*r, 0));
         }
     }
-    P.Box(0.f, 58.f, 170.f, 110.f);
+    P.Box(0.f, 58.f + down, 170.f, 110.f - down);
     for (const Line &r : v.rows()) {
         if (r.kind != mc::kRowEquip || r.text.empty()) continue;
-        const float y = 65.f + 12.f * static_cast<float>(r.index);
+        const float y = first + step * static_cast<float>(r.index);
         P.Row(r.text[0], 25.f, y, RowC(r, 0), r.cursor);  // (12 apart, the first 7 under the top: TEXT ROOM)
         // (Milestone 180: the icon and the name 4 i-mode px further left -- "Knight's Armlet", reached on slot 5's page since T93, ended
         //  inside the 6 px room; place_moved.txt. Longer names: T105's scroll.)
@@ -805,11 +846,11 @@ void FieldMenu::DrawEquip(GameCore &game, float ox, float oy) const {
     }
     (void)sub;
     textroom::MayBeEmptyNext();  // (C2: the part's candidates -- empty while no part is open or the bag holds none: the verified list)
-    P.Box(172.f, 58.f, 148.f, 110.f);
+    P.Box(172.f, 58.f + down, 148.f, 110.f - down);
     int32_t k = 0;
     for (const Line &r : v.rows()) {  // the count stands first in the original's order
         if (r.kind != mc::kRowItem || r.text.empty() || k >= 8) continue;
-        const float y = 65.f + 12.f * static_cast<float>(k++);
+        const float y = first + step * static_cast<float>(k++);
         float tx = 197.f;
         for (const int32_t icon : r.icon) P.Icon(icon, tx, y), tx += 9.f;
         // (T105, Milestone 184: a name longer than its room before the count -- "Burning Knuckles 99" -- clipped there with 6 free px, the chosen one
@@ -835,7 +876,7 @@ void FieldMenu::DrawFormation(GameCore &game, float ox, float oy) const {
     }();
     const TopViews &top = Top(game);
     const int32_t at = Word(0x24), first = Word(0x28);
-    static const RowCols cols = EvenCols(149.f, true);  // (T60, Milestone 169)
+    const RowCols cols = EvenCols(149.f, true);  // (T60, Milestone 169)
     constexpr float kPitch = 37.f;
     for (int32_t col = 0; col < 2; ++col) {
         const float wx = 161.f * static_cast<float>(col);
@@ -853,8 +894,9 @@ void FieldMenu::DrawFormation(GameCore &game, float ox, float oy) const {
                     T26Member(Q, top.member[k], {1, 2, 3, 5, 9}, members_[k], y0 + 2.f, cols, i == at, false);
                     someone = true;
                 }
-            if (!someone && i == at) Q.Hand(38.f, y0 + 7.f);
-            if (i == first && i != at) Q.Hand(38.f, y0 + 7.f, 0x80);
+            const float hx = lang::French() ? 34.f : 38.f;  // (Milestone 222: the names stand 3 px further left)
+            if (!someone && i == at) Q.Hand(hx, y0 + 7.f);
+            if (i == first && i != at) Q.Hand(hx, y0 + 7.f, 0x80);
         }
     }
     if (!t106_canary) return;

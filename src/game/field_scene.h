@@ -174,6 +174,7 @@ public:
     void Enter(GameCore &game) override;
     SceneId Tick(GameCore &game) override;
     void Restart() override { menu_.CloseSave(); }
+    void LanguageChanged(GameCore &game) override;  // Milestone 221
     bool paused() const override { return paused_; }
     void Draw(GameCore &game, float alpha) override;
     SceneId id() const override { return SceneId::Field; }
@@ -316,6 +317,7 @@ private:
     void DrawMapAndCharas(float alpha, const CharaProject &project, const std::function<void(size_t)> &draw_layer);
     void DrawChoice(GameCore &game);
     std::string DefaultName(int member) const;
+    bool IsDefaultName(int member, const std::string &name) const;  // in any language
     std::string MemberDisplayName(int member) const;
     void BuildCharas();
     Chara &hero() { return charas_.front(); }

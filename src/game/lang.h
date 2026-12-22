@@ -1,0 +1,57 @@
+// lang.h -- the port's own texts in the other languages (PHASE3.md, Milestone 221): the Settings, the controls page, the help lines the
+// port replaces, notices. The original's texts come from the data (fs/message_table.h). English is the key and is given back unchanged.
+//
+// This software may be modified and distributed under the terms of the MIT license.
+//
+// PARITY-FILE: ENHANCEMENT the languages of the port's own texts
+
+#pragma once
+
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "fs/message_table.h"
+
+namespace ffd::game::lang {
+
+// The languages offered in Settings, in the user's order (PHASE3.md THE SETTING); each once its milestone is finished.
+struct Offered {
+    fs::Language id;
+    const char *key;   // config.ini's word
+    const char *name;  // in its own language
+};
+const std::vector<Offered> &List();
+// config.ini's word -> the language; an unknown or not offered one: English.
+fs::Language FromKey(const std::string &key);
+const char *KeyOf(fs::Language l);
+
+// The language the texts are drawn in from here on (the font too: render/lang_font.h). GameCore::SetLanguage calls it.
+void Use(fs::Language l);
+fs::Language Current();
+inline bool English() { return Current() == fs::Language::English; }
+
+inline bool French() { return Current() == fs::Language::French; }
+// A level's label and value as one word where French's "Niv. " has no room beside it: "Niv.99".
+std::string Level(std::string_view label, std::string_view value);
+
+// The port's text `en` in the current language. One without a translation: English, and "text check: no translation" (a test run fails on it).
+std::string Tr(std::string_view en);
+// The same with each "{}" replaced by the next argument.
+std::string Tr(std::string_view en, std::initializer_list<std::string> args);
+
+// Lines break between any two characters (Japanese, Chinese), not only at spaces.
+bool BreakAnywhere();
+// `s` in lines of at most `w` layout pixels at the menus' font size, for a BreakAnywhere language: no line begins with a closing mark or a
+// small kana, none ends with an opening one.
+std::vector<std::string> Wrap(std::string_view s, float w);
+
+// `s` for the port's wrapping at spaces: in French the space before "?", "!", ":", ";", a closing quote and after an opening one is a no-break one
+// (U+00A0), so no line begins with the mark. Any other language: as it is.
+std::string Glue(std::string_view s);
+
+// The game's help pages (message table 2) in the current language where a line speaks of the touch screen: the pad's / keyboard's way
+// ("{talk}", "{menu}", ... = the buttons, game/pad_layout.cpp). nullptr: the data's own line. Not for English (pad::HelpPadLine).
+const char *HelpLine(int line);
+
+}  // namespace ffd::game::lang

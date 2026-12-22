@@ -6,6 +6,8 @@
 
 #include "game/pad_crawl.h"
 #include "game/pad_input.h"
+#include "game/lang.h"
+#include "render/lang_font.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -31,6 +33,12 @@ void PadInput::OnEvent(const platform::Event &ev) {
     switch (ev.type) {
         case EventType::Text:
             if (ev.ch >= 0x20 && ev.ch <= 0x7e && typed_latch_.size() < 64) typed_latch_ += static_cast<char>(ev.ch);
+            // (Milestone 222: a French keyboard's accented letters, as UTF-8)
+            if (ev.ch >= 0xc0 && ev.ch < 0x800 && typed_latch_.size() < 64 && lang::Current() == fs::Language::French && render::langfont::Find(static_cast<uint32_t>(ev.ch), false))
+                typed_latch_ += {static_cast<char>(0xc0 | ev.ch >> 6), static_cast<char>(0x80 | (ev.ch & 0x3f))};
+            // (Milestone 223: what an input method writes -- kana, Chinese characters, Hangul --, where the language's font has the character)
+            if (ev.ch >= 0x3041 && ev.ch < 0x10000 && typed_latch_.size() < 64 && render::langfont::Tall() && render::langfont::Find(static_cast<uint32_t>(ev.ch), false))
+                typed_latch_ += {static_cast<char>(0xe0 | ev.ch >> 12), static_cast<char>(0x80 | (ev.ch >> 6 & 0x3f)), static_cast<char>(0x80 | (ev.ch & 0x3f))};
             break;
         case EventType::KeyDown:
             if (ev.key < Key::Count) {

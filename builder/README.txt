@@ -1,4 +1,4 @@
-FINAL FANTASY DIMENSIONS PIXEL REMASTER 1.0.0 - PC BUILDER
+FINAL FANTASY DIMENSIONS PIXEL REMASTER 1.0.1 - PC BUILDER
 
 Makes the PC version from your own copy of the Android game, version 1.2.0.
 
@@ -19,6 +19,8 @@ WHAT YOU NEED
   - Choose where the game should go, press "Build the game", then "Play".
 
 GOOD TO KNOW
+  - Six languages: English, Japanese, French, Simplified Chinese, Traditional Chinese
+    and Korean. In the game: Settings, Display tab, Language.
   - The two files base.apk and split_asset_pack.apk work as well, and so do .xapk and .apkm.
   - It works without internet and only reads your files; it never changes them.
   - A newer builder can update a game folder: choose that folder. Your saves are kept.

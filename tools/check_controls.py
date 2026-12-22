@@ -56,6 +56,8 @@ for f in ('field_menu_pages.cpp', 'field_menu_more.cpp', 'field_menu_name.cpp', 
                     ('Confirm', ['MenuChoose']), ('Cancel', ['MenuBack'])):
         SITES.setdefault((f, k), ('Menus', acts))
 EXEMPT = {
+    # (Milestone 221: the kana / ABC pages of the Japanese name entry -- the Menus row "Pages / tabs" lists LB / RB for every page)
+    ('field_menu_name.cpp', 'L'): 'Pages / tabs', ('field_menu_name.cpp', 'R'): 'Pages / tabs',
     ('main_live.cpp', 'Menu'): "the title's key word 0x200000: the verified title (game_main.cpp) reads only 0x20 / 0x400000 -- Y does nothing there",
     ('config_screen.cpp', 'X'): 'the remap list of the Settings page (kRemapKeys): the keys being bound, not a page action',
     ('config_screen.cpp', 'Start'): 'the remap list (kRemapKeys)', ('config_screen.cpp', 'LT'): 'the remap list (kRemapKeys)',

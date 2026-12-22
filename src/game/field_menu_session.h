@@ -63,6 +63,7 @@ struct PageSession {
     struct Letters {          // the name's text field (MtxTextInputControl's stand-in: a letter grid, and the keyboard)
         std::string text;
         int row = 0, col = 0, age = 0;
+        int page = 0;         // the letters shown (Milestone 221: katakana, hiragana, ABC in Japanese)
         bool end = false;     // IsEndInput
         int32_t pick = 0;     // the button picked with it: 0x163 OK, 0x162 Default
     } letters;

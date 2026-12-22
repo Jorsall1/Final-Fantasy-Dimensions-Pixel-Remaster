@@ -2676,8 +2676,11 @@ assets/imode_extract/tilesets/mobile/Postgame/entry052_pal0.png
 assets/imode_extract/tilesets/mobile/Postgame/entry055_pal1.png
 assets/imode_extract/tilesets/mobile/Postgame/entry063_pal0.png
 assets/imode_extract/tilesets/mobile/Postgame/entry063_pal7.png
+assets/licenses/fusion-pixel-font/OFL.txt
+assets/licenses/fusion-pixel-font/ark-pixel-OFL.txt
+assets/licenses/fusion-pixel-font/boutique-bitmap-9x9-OFL.txt
+assets/licenses/fusion-pixel-font/galmuri-LICENSE.txt
 assets/main.obb
-assets/override/README.txt
 assets/res/raw/cancel.ogg
 assets/res/raw/failed.ogg
 assets/res/raw/language.dat
@@ -2686,3 +2689,4 @@ assets/res/raw/ok.ogg
 assets/res/raw/person.anmb2
 assets/res/raw/r_chocobo.png
 assets/res/raw/select.ogg
+assets/override/README.txt
