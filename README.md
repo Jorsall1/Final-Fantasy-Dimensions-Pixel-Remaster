@@ -2,7 +2,17 @@
 
 An unofficial native Windows version of **Final Fantasy Dimensions** with the pixel art of the original Japanese mobile (i-mode) release. You build it on your own PC from your own copy of the Android game (version 1.2.0).
 
-![The PC builder](builder.png)
+[![Watch the first 30 minutes on YouTube](https://img.youtube.com/vi/FGkd3dp_STo/hqdefault.jpg)](https://www.youtube.com/watch?v=FGkd3dp_STo)
+
+**[Watch the first 30 minutes on YouTube](https://www.youtube.com/watch?v=FGkd3dp_STo)**
+
+| Battle | World map |
+|---|---|
+| ![A battle against a Red Cap](docs/images/battle.png) | ![Sol on the world map](docs/images/world_map.png) |
+
+## What is i-mode?
+
+i-mode was a mobile internet service for Japanese flip phones, started in 1999, long before smartphones. Final Fantasy Dimensions first came out there in 2010, as *Final Fantasy Legends*, drawn in classic pixel art. The later iPhone and Android version replaced that art. This project brings it back. [More about i-mode](docs/I-MODE.md)
 
 ## What it does
 
@@ -27,6 +37,8 @@ An unofficial native Windows version of **Final Fantasy Dimensions** with the pi
 
 **2. Build the game**
 
+![The PC builder](builder.png)
+
 1. Download the zip from **Releases** and unzip all of it.
 2. Start `FFD-PC-Builder.exe` and drop your file into the window. Two green ticks appear.
 3. Choose where the game should go, press **Build the game**, then **Play**.
@@ -44,6 +56,7 @@ The builder works offline and never changes your files. Windows may warn about a
 The game's logic was decompiled from the Android library into C++17 and checked function by function against the original machine code: **2,276 functions verified, none guessed, none left in scope**. The PC parts (graphics, sound, input, menus) are new.
 
 - [How it was made and the decompilation status](docs/HOW_IT_WAS_MADE.md)
+- [The pixel art and how original it is](docs/ART.md)
 - [Building from source](docs/BUILDING.md)
 - [Map of every function](docs/FUNCTION_MAP.md)
 
@@ -53,6 +66,10 @@ The game's logic was decompiled from the Android library into C++17 and checked 
 | `builder/` | the PC builder |
 | `tools/parity/` | the checks against the original code |
 | `tools/` | tests, art and build tools |
+
+## Found a problem?
+
+Please [open an issue](../../issues/new/choose). A screenshot and the place in the game help most.
 
 ## Legal
 

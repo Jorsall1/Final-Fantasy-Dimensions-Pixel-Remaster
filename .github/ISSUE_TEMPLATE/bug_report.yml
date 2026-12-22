@@ -1,0 +1,27 @@
+name: Something is wrong in the game or the builder
+description: A bug, a wrong picture, a crash, or a problem while building
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect? A screenshot or photo helps a lot. Please do not attach game files or APKs.
+    validations: { required: true }
+  - type: textarea
+    id: where
+    attributes:
+      label: Where in the game, or at which step of the builder?
+      description: Chapter, place, battle or menu. For the builder, the message it showed.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, placeholder: "1.0.0" }
+    validations: { required: true }
+  - type: dropdown
+    id: control
+    attributes: { label: Controls, options: [Gamepad, Keyboard, "Does not matter"] }
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: The text of ffd.log, next to ffd.exe. It can contain your Windows user name; remove it if you like.
