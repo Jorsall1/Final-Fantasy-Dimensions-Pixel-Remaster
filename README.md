@@ -72,7 +72,7 @@ The builder works offline and never changes your files. Windows may warn about a
 
 - To update later, choose your existing game folder in a newer builder. Your saves are kept.
 - Saves on the phone are not moved over.
-- The story has been played from New Game to the credits by an automatic test player. Some optional areas and bosses have not been tested yet.
+- The story has been played from New Game to the credits by an automatic test player.
 
 ## How it was made
 
