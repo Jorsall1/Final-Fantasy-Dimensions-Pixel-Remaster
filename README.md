@@ -20,6 +20,8 @@ i-mode was a mobile internet service for Japanese flip phones, started in 1999, 
 
 *Left: the Android version's sprites. Right: the i-mode sprites this project uses.* [All jobs, and how original the art is](docs/ART.md)
 
+**[Join our Final Fantasy Dimensions Discord](https://discord.gg/6HrKvaS52U)** to talk about this project.
+
 ## New: every job for every hero
 
 In the original, the two parties each have five jobs of their own, and nobody can use the other side's:
