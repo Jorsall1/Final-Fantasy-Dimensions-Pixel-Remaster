@@ -7923,24 +7923,35 @@ for c in flag item; do
 done
 :
 }
-# T152 (Milestone 213, the user's request): the shop's sell list shows SEVEN WHOLE rows (the view words 7 rows while selling; the seventh row's
-# right cell from the verified DrawShopItemSeal one row on, field_menu_items.cpp ShopSellNextView), never a lone left cell, nothing below;
-# scrolling to the end every item shown once in order and the hand on the last (tools/check_t152.py over FFD_T152_LOG). Canary
-# FFD_T152_CANARY=lone (6 rows, the lone cell) -> FAIL. Screenshots build/test/t152_rest.png / t152_end.png.
+# T152 (Milestone 213; the user 2026-12-22: "make it use the whole thing, like item menu"): the shop's lists show whole rows down to the
+# window's bottom, 10 buying / 9 selling (ShopRows: the view words and the drawing; the rows below the sixth from the verified functions six
+# rows on, field_menu_items.cpp ShopNextView), nothing below; scrolling to the end every item shown in order and the hand on the last
+# (tools/check_t152.py over FFD_T152_LOG). Buying: the 15 spells of 10:305 event 3. Canaries FFD_T152_CANARY=lone (6 rows, a lone cell) and
+# =old (6 / 7 rows) -> FAIL. Screenshots build/test/t152_{sell,buy}_{rest,end}.png.
 block t152
 t_t152() {
-local c items
-items=$(for c in $(seq 2 25); do printf -- '--item %d ' "$c"; done)
-for c in "" lone; do
-    { echo '40 press r'; echo "60 screenshot build/test/t152_rest${c:+_$c}.png"; for k in $(seq 0 10); do echo "$((70 + k * 8)) press down"; done
-      echo '170 press right'; echo "190 screenshot build/test/t152_end${c:+_$c}.png"; echo '200 quit'; } >"$OUT/t152${c:+_$c}.txt"
-    # shellcheck disable=SC2086
-    FFD_T152_LOG=1 FFD_T152_CANARY=$c run "t152${c:+_$c}" 0 --scene field --map 507 --start-event 2 --gil 500 --no-encounters $items --party 0 \
-        --replay "$OUT/t152${c:+_$c}.txt"
+local c s n k items
+items=$(for c in $(seq 2 28); do printf -- '--item %d ' "$c"; done)
+for c in "" lone old; do
+    for s in sell buy; do
+        n=t152_$s${c:+_$c}
+        k=$([[ $s == buy ]] && echo 13 || echo 11)  # (Down to the last row: 15 rows of one, 13 rows of two; one more wraps)
+        { [[ $s == buy ]] || echo '40 press r'; echo "60 screenshot build/test/${n}_rest.png"; for k in $(seq 0 $k); do echo "$((70 + k * 8)) press down"; done
+          [[ $s == buy ]] || echo '190 press right'; echo "210 screenshot build/test/${n}_end.png"; echo '220 quit'; } >"$OUT/$n.txt"
+        # shellcheck disable=SC2086
+        if [[ $s == sell ]]; then
+            FFD_T152_LOG=1 FFD_T152_CANARY=$c run "$n" 0 --scene field --map 507 --start-event 2 --gil 500 --no-encounters $items --party 0 --mute --replay "$OUT/$n.txt"
+        else
+            FFD_T152_LOG=1 FFD_T152_CANARY=$c run "$n" 0 --scene field --chapter 10 --map 305 --start-event 3 --gil 500 --no-encounters --party 0 --mute --replay "$OUT/$n.txt"
+        fi
+        if [[ -z $c ]]; then
+            env -u LD_PRELOAD python3 tools/check_t152.py "$OUT/$n.log" >"$OUT/$n.check" && env -u LD_PRELOAD tail -1 "$OUT/$n.check" ||
+                { env -u LD_PRELOAD head -6 "$OUT/$n.check"; echo "FAIL $n"; step_failed $LINENO; }
+        else
+            env -u LD_PRELOAD python3 tools/check_t152.py "$OUT/$n.log" --expect-fail >"$OUT/$n.check" || { echo "FAIL t152 canary $c ($s) passed"; step_failed $LINENO; }
+        fi
+    done
 done
-env -u LD_PRELOAD python3 tools/check_t152.py "$OUT/t152.log" >"$OUT/t152.check" && env -u LD_PRELOAD tail -1 "$OUT/t152.check" ||
-    { env -u LD_PRELOAD head -6 "$OUT/t152.check"; echo "FAIL t152"; step_failed $LINENO; }
-env -u LD_PRELOAD python3 tools/check_t152.py "$OUT/t152_lone.log" --expect-fail >"$OUT/t152_lone.check" || { echo "FAIL t152 canary lone passed"; step_failed $LINENO; }
 :
 }
 # M202, T142 (URGENT, the user's own route): A pressed while walking onto the airship took the party onto its deck (map 500): T47's kept A

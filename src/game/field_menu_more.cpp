@@ -252,14 +252,13 @@ void FieldMenu::PadTopKeys(GameCore &game) {
 //   column at the same row (the right's last place below its third row).
 // - T120 (Milestone 186, the user's rules; T116's bench limit DELETED: every move FormationFunc allows is allowed, the original's):
 //   ONE PAGE, TWO DOORS -- the top page's Row with more than five members opens the same two-column page (TwoColumnForm; the count read at
-//   each opening); the airship deck's PARTY_EDIT opens it with the hand on the hero talked to (form_member_, the first tick: the page's
-//   hover touch). (T127, Milestone 192: T120 (8)'s bench row lock DELETED -- a second A on the same bench member is the verified row
+//   each opening); the airship deck's PARTY_EDIT opens it with the hand on the hero talked to (form_member_, set by StartMenu before
+//   the page's first picture: user 2026-12-22). (T127, Milestone 192: T120 (8)'s bench row lock DELETED -- a second A on the same bench member is the verified row
 //   change, as the original's.) FFD_T116_CANARY=skip (Left / Right ignored); FFD_T120_CANARY=hand (the deck's hand left on place 0);
 //   FFD_T127_CANARY=lock (the old lock put back: the bench's row refused -> block t127 must fail).
 // PARITY: ENHANCEMENT the pad UI: the keys as the page's own touch picks (the VERIFIED FormationFunc decides)
 void FieldMenu::PadFormKeys(GameCore &game) {
     static const std::string canary = [] { const char *c = std::getenv("FFD_T116_CANARY"); return std::string(c ? c : ""); }();
-    static const std::string t120 = [] { const char *c = std::getenv("FFD_T120_CANARY"); return std::string(c ? c : ""); }();
     static const bool t127_lock = [] { const char *c = std::getenv("FFD_T127_CANARY"); return c && !std::strcmp(c, "lock"); }();
     PageSession &s = *pages_;
     PadInput &in = game.input();
@@ -269,16 +268,6 @@ void FieldMenu::PadFormKeys(GameCore &game) {
         else
             for (size_t i = 0; i < members_.size(); ++i)
                 if (members_[i].slot == at) reach::List("form", static_cast<int32_t>(i), static_cast<int32_t>(members_.size()));
-    }
-    if (form_member_ >= 0) {  // (door B: the hand on the hero talked to)
-        const int32_t member = std::exchange(form_member_, -1);
-        for (const FieldMenuMember &x : members_)
-            if (x.member == member && x.slot != at && t120 != "hand") {
-                menucls::SetI32(s.menu.m, 0xbac, 0x4e20 + x.slot);
-                s.list_pick = true;
-                std::printf("menu: formation hand on %s (place %d)\n", x.name.c_str(), x.slot);
-                return;
-            }
     }
     if (in.Pressed(Key::Confirm)) {
         const int32_t first = Word(0x28);

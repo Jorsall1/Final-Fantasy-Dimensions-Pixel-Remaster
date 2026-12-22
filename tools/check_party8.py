@@ -120,6 +120,8 @@ def deck(path):
         bad.append("the deck's party page not opened")
     if "menu: formation hand on Glaive (place 7)" not in ls:
         bad.append("the page's hand not on the hero talked to (Glaive, place 7)")
+    if "menu: formation first drawn with the hand on place 7" not in ls:  # (user 2026-12-22: never on the first member, then a jump)
+        bad.append("the page's first picture without the hand on the hero talked to (place 7)")
     if not any(re.match(r"^menu: change \S+ <-> Glaive$", l) or re.match(r"^menu: change Glaive <-> \S+$", l) for l in ls):
         bad.append("the hero talked to not swapped in")
     return bad

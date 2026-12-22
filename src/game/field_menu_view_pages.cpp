@@ -163,25 +163,28 @@ void FieldMenu::DrawShop(GameCore &game, float ox, float oy) const {
         shown += " " + std::to_string(r.index) + ":" + r.text[0];
         if (r.cursor == 1) hand = r.index;
     }
-    // T152 (Milestone 213, the user's request): selling, the seventh row WHOLE -- the verified page emits its left cell only (six rows and one
-    // cell); its right cell from the same function one row on (ShopSellNextView), no more rows below. At the list's end nothing (the
-    // verified view has no text there). FFD_T152_CANARY=lone: the lone left cell as before.
+    // T152: the rows below the sixth, from the same verified function six rows on (ShopNextView), down to the window's bottom (ShopRows);
+    // at the list's end nothing (the verified view has no text past it; the buy list's end is the shop's count).
     // PARITY: ENHANCEMENT (T152) drawing only
-    if (sell && first >= 0 && !T152Canary())
-        if (const Line *left = v.FindRow(mc::kRowItem, first + 12); left && !left->text.empty() && !left->text[0].empty()) {
-            const MenuView next = ShopSellNextView(game);
-            if (const Line *r = next.FindRow(mc::kRowItem, first + 13); r && !r->text.empty() && !r->text[0].empty()) {
-                cell(*r, 13);
-                shown += " " + std::to_string(r->index) + ":" + r->text[0];
-                if (r->cursor == 1) hand = r->index;
-                if (reach::On()) reach::View("13." + std::to_string(Word(0x40)), r->kind, r->index, r->cursor == 1);  // (T121's gate sees it)
+    const int32_t in_list = sell ? ability::S32(pages_->g->list.data() + 4) : pages_->g->shop[1];
+    if (first >= 0 && !T152Canary("lone")) {
+        const int32_t cols = sell ? 2 : 1, from = first + 6 * cols + (sell ? 1 : 0), end = std::min(in_list, first + ShopRows(sell) * cols);
+        if (from < end) {
+            const MenuView next = ShopNextView(game);
+            for (const Line &r : next.rows()) {
+                if (r.kind != mc::kRowItem || r.index < from || r.index >= end || r.text.empty() || r.text[0].empty()) continue;
+                cell(r, r.index - first);
+                shown += " " + std::to_string(r.index) + ":" + r.text[0];
+                if (r.cursor == 1) hand = r.index;
+                if (reach::On()) reach::View("13." + std::to_string(Word(0x40)), r.kind, r.index, r.cursor == 1);  // (T121's gate sees it)
             }
         }
-    // (FFD_T152_LOG=1, tests: tools/check_t152.py) the sell list's cells as drawn, once per change
-    if (static const bool log = std::getenv("FFD_T152_LOG") != nullptr; log && sell) {
+    }
+    // (FFD_T152_LOG=1, tests: tools/check_t152.py) the list's cells as drawn, once per change
+    if (static const bool log = std::getenv("FFD_T152_LOG") != nullptr; log) {
         static std::string last;
-        const std::string line = "t152: sell first " + std::to_string(first) + " hand " + std::to_string(hand) + " of " +
-                                 std::to_string(pages_->g->list.size() > 8 ? ability::S32(pages_->g->list.data() + 4) : -1) + " cells" + shown;
+        const std::string line = std::string("t152: ") + (sell ? "sell" : "buy") + " first " + std::to_string(first) + " hand " + std::to_string(hand) +
+                                 " of " + std::to_string(in_list) + " cells" + shown;
         if (line != last) std::printf("%s\n", line.c_str()), last = line;
     }
     // How many, for how much.

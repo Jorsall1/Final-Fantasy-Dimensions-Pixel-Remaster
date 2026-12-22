@@ -114,10 +114,17 @@ bool MenuPad(PadInput &in, int32_t mask, bool repeat) {
            ((mask & 0x208) == 0x208 && k(Key::R));
 }
 
-// PARITY: ENHANCEMENT test switch (T152, Milestone 213) FFD_T152_CANARY=lone: the sell list's 6 rows and its lone seventh cell again (block t152)
-bool T152Canary() {
-    static const bool on = [] { const char *e = std::getenv("FFD_T152_CANARY"); return e && std::string(e) == "lone"; }();
-    return on;
+// PARITY: ENHANCEMENT test switch (T152, Milestone 213; block t152)
+bool T152Canary(const char *what) {
+    static const char *const c = std::getenv("FFD_T152_CANARY");
+    return c && !std::strcmp(c, what);
+}
+
+// PARITY: ENHANCEMENT the port's list sizes (field_menu.h)
+int32_t ShopRows(bool selling) {
+    if (T152Canary("lone")) return 6;
+    if (T152Canary("old")) return selling ? 7 : 6;
+    return selling ? 9 : 10;
 }
 
 namespace {
@@ -134,10 +141,9 @@ void LayoutWords(menucls::Image &m, int32_t list_cols) {
     // (T76, Milestone 181: the Equipment list's view 8 rows -- the rows DrawEquip draws since THE T26 STYLE; at 9 the hand on the ninth
     //  row, reached by a held Down, was not drawn. FFD_T76_CANARY=1: 9 again -> block t76 fails)
     static const bool t76_canary = [] { const char *c = std::getenv("FFD_T76_CANARY"); return c && *c == '1'; }();
-    // (T152, Milestone 213: the shop's sell list (sub mode 6..8, set before its ResetWidget) 7 rows -- the box's room, the seventh row whole
-    //  (field_menu_view_pages.cpp); buying keeps 6, the rows DrawShopItemBuy draws. FFD_T152_CANARY=lone: 6 rows and the lone cell again)
-    const bool selling = page == 13 && menucls::I32(m, 0x40) >= 6 && menucls::I32(m, 0x40) <= 8 && !T152Canary();
-    menucls::SetI32(m, 0xbf8, static_cast<int32_t>(kRowH) * (page == 5 ? (t76_canary ? 9 : 8) : page == 13 ? (selling ? 7 : 6) : page == 3 ? kItemListRows : kListRows));
+    // (T152: the shop's lists fill their box, field_menu_view_pages.cpp; selling = sub mode 6..8, set before its ResetWidget)
+    const bool selling = page == 13 && menucls::I32(m, 0x40) >= 6 && menucls::I32(m, 0x40) <= 8;
+    menucls::SetI32(m, 0xbf8, static_cast<int32_t>(kRowH) * (page == 5 ? (t76_canary ? 9 : 8) : page == 13 ? ShopRows(selling) : page == 3 ? kItemListRows : kListRows));
     // (T103, Milestone 181: the Item page's bag 11 rows -- its window down to the bottom margin, no Back button)
     menucls::SetI32(m, 0xbfc, page == 4 && padlist::Canary() != 1 ? list_cols : page == 3 || page == 4 || page == 13 ? 2 : 1);
 }
@@ -554,6 +560,16 @@ void FieldMenu::StartMenu(GameCore &game, int32_t page) {
     host.c = &c;
     menucls::MenuInit(c, page, true);
     if (page == 11) menucls::SetHelpDialog(c, help_column_, help_page_, help_list_);  // (the script's HELP)
+    // T120 (2), door B: the hand on the hero talked to, before the page's first picture (user 2026-12-22: it stood on the first member while
+    // the page faded in, then jumped -- the page's keys run only after the fade). FFD_T120_CANARY=hand: left on place 0.
+    if (const int32_t member = std::exchange(form_member_, -1); page == 7 && member >= 0 && !T120Canary("hand"))
+        for (const FieldMenuMember &x : members_)
+            if (x.member == member) {
+                menucls::SetI32(m, 0x24, x.slot);
+                std::printf("menu: formation hand on %s (place %d)\n", x.name.c_str(), x.slot);
+                break;
+            }
+    form_drawn_ = false;
     s->sort_ab = menucls::I32(m, 0x2d0), s->sort_eq = menucls::I32(m, 0x2d4), s->models = menucls::I32(m, 0x5f0);
     pages_ = std::move(s);
     LogPage();

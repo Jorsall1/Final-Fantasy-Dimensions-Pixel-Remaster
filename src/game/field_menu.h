@@ -63,8 +63,10 @@ public:
     virtual void PlayerCell(int32_t *x, int32_t *y) = 0;
 };
 
-// (T152) FFD_T152_CANARY=lone (tests): the shop's sell list without its seventh row's right cell, 6 rows (field_menu_pages.cpp).
-bool T152Canary();
+// The shop's lists: the rows they show (their view words, LayoutWords, and the drawing, DrawShop) -- down to the window's bottom like the Item
+// page (user 2026-12-22): 10 buying, 9 selling. Tests: FFD_T152_CANARY=lone: 6 and the lone cell of a seventh; =old: 6 and 7 (until then).
+bool T152Canary(const char *what);
+int32_t ShopRows(bool selling);
 
 class FieldMenu {
 public:
@@ -207,9 +209,9 @@ private:
     void DrawShop(GameCore &game, float ox, float oy) const;
     MenuView EquipView(GameCore &game, int32_t *sub) const;  // (field_menu_items.cpp: the sessions' images)
     MenuView ShopView(GameCore &game) const;
-    // (T152) the sell list's view one row further on (the verified DrawShopItemSeal on a copy of the menu image, its scroll + one row): the
-    // seventh row's right cell, which the verified page (six rows and one cell) does not emit.
-    MenuView ShopSellNextView(GameCore &game) const;
+    // The shop list's view six rows further on (the verified DrawShopItemBuy / Seal on a copy of the menu image): the rows below the sixth,
+    // which the verified page does not emit.
+    MenuView ShopNextView(GameCore &game) const;
     std::string ItemName(GameCore &game, int id) const;
     EventSystem *vm_ = nullptr;
     bool teleport_enabled_ = false;
@@ -232,6 +234,7 @@ private:
     bool save_only_ = false;  // opened by a save point: close after the save window
     int32_t open_page_ = 0;   // the page MenuInit opened (7: an event's PARTY_EDIT)
     int32_t form_member_ = -1;  // T120 (2): the hero talked to (the deck's PARTY_EDIT: the hand starts on them), -1 none
+    mutable bool form_drawn_ = true;  // (the event's party page: its first picture's hand is in the log -- tools/check_party8.py)
     SaveScreen save_screen_;      // Save: the file list
     ConfigScreen config_screen_;  // Config 1..3
     // T108 (M182): the tick Config closes the verified page is still Config's (ConfigFunc's back is read by the next MenuFunc): Config's

@@ -27,6 +27,7 @@
 // PARITY-FILE: ENHANCEMENT the port's placing of the verified view model (game/menu_view.cpp, emu_view), THE T26 STYLE
 
 #include <algorithm>
+#include <utility>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -876,6 +877,7 @@ void FieldMenu::DrawFormation(GameCore &game, float ox, float oy) const {
     }();
     const TopViews &top = Top(game);
     const int32_t at = Word(0x24), first = Word(0x28);
+    if (EventForm() && !std::exchange(form_drawn_, true)) std::printf("menu: formation first drawn with the hand on place %d\n", at);
     const RowCols cols = EvenCols(149.f, true);  // (T60, Milestone 169)
     constexpr float kPitch = 37.f;
     for (int32_t col = 0; col < 2; ++col) {

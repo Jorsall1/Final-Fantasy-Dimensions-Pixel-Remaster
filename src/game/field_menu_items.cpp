@@ -38,15 +38,14 @@ MenuView FieldMenu::ShopView(GameCore &game) const {
     return v;
 }
 
-// T152 (Milestone 213, the user's request): the sell list shows SEVEN whole rows (its view words, LayoutWords: 7 rows while selling), but the
-// verified DrawShopItemSeal emits six rows and the next row's first cell (cols * 6 + 1, Android's scissor cuts the rest). The seventh row's
-// right cell comes from the same verified function on a COPY of the menu image whose scroll (+0xbe4) is one row (+0xbf4) further on: its
-// cell at index first + 13 is drawn exactly as the page draws a cell (name, count, white / grey, kind icon, the hand). Nothing is written to
-// the session.
+// T152 (Milestone 213) and the user's request of 2026-12-22 ("make it use the whole thing, like item menu"): the shop's lists show ShopRows()
+// rows (their view words, LayoutWords), but the verified DrawShopItemBuy emits six and DrawShopItemSeal six and one cell. The rows below come
+// from the same verified functions on a COPY of the menu image whose scroll (+0xbe4) is six rows (+0xbf4) further on: each cell drawn exactly
+// as the page draws one (name, price / count, white / grey, icon, the hand). Nothing is written to the session.
 // PARITY: ENHANCEMENT (T152) drawing only
-MenuView FieldMenu::ShopSellNextView(GameCore &game) const {
+MenuView FieldMenu::ShopNextView(GameCore &game) const {
     menucls::Menu copy = pages_->menu;
-    menucls::SetI32(copy.m, 0xbe4, menucls::I32(copy.m, 0xbe4) + menucls::I32(copy.m, 0xbf4));
+    menucls::SetI32(copy.m, 0xbe4, menucls::I32(copy.m, 0xbe4) + 6 * menucls::I32(copy.m, 0xbf4));
     return RecordShop(game, copy, *pages_->g, ViewSource(0));
 }
 
