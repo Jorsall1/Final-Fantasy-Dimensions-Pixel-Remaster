@@ -60,4 +60,29 @@ The title, chapter logos, intro, ending and credits, the world map picture in th
 
 ## Do you have more i-mode files?
 
-Chapters or versions that are missing here would let us replace recreations and stand-ins with the real thing. Please open an issue.
+**Eight of the fourteen parts of the original game are still missing.** Each one that turns up would let us replace recreations and stand-ins with the real pictures.
+
+| Part | Name | i-mode release | Preserved |
+|---|---|---|---|
+| Prologue | Prologue | September 6, 2010 | Yes |
+| Chapter 1 | Tome of Dawn | September 6, 2010 | Yes |
+| **Chapter 2** | The Dragoon's Tale: The Last of the Dragoons | October 4, 2010 | **Missing** |
+| Chapter 3 | The Ranger's Tale: The Ranger Whose Light was Stolen | November 1, 2010 | Yes |
+| Chapter 4 | The Bard's Tale: A Bard's Love | December 6, 2010 | Yes |
+| Chapter 5 | The Dark Knight's Tale: The Knight Wandering in Darkness | January 4, 2011 | Yes |
+| **Chapter 6** | The Memorist's Tale: The Memorist's Sorrow | February 7, 2011 | **Missing** |
+| **Chapter 7** | The Dancer's Tale: Dancer of the Battlefield | March 7, 2011 | **Missing** |
+| **Chapter 8** | The Knight's Tale: Revival of a Knight | April 11, 2011 | **Missing** |
+| **Chapter 9** | The Ninja's Tale: A Shinobi's Fate | May 9, 2011 | **Missing** |
+| **Chapter 10** | Tome of Twilight | June 13, 2011 | **Missing** |
+| **Finale, part 1** | Decisive Battle! The Avalon Empire | July 11, 2011 | **Missing** |
+| **Finale, part 2** | Fate of the World | August 8, 2011 | **Missing** |
+| Postgame | Gladiator's Dungeon | Unknown | Yes |
+
+Source: [Keitai Wiki, Final Fantasy Legends: Warriors of Light and Darkness](https://keitaiwiki.com/wiki/Final_Fantasy_Legends:_Warriors_of_Light_and_Darkness) (CC BY-SA 4.0), as of December 2026.
+See there for the current status. "Missing" means the wiki does not list it as preserved.
+
+The game also came out for au phones (EZweb) a few months after each i-mode release, so a copy from an au phone may help too.
+
+**If you still have an old Japanese phone with this game on it,** please keep it, do not reset it, and get in touch with the people at [Keitai Wiki](https://keitaiwiki.com/), who
+preserve these games. You can also open an issue here to tell us about it. Please do not attach game files to an issue.

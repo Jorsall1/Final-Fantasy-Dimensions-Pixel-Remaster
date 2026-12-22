@@ -12,7 +12,7 @@ Fantasy games. In 2012 it came to iPhone and Android worldwide as **Final Fantas
 
 ## Why it matters here
 
-The phones are gone and the service has closed, so the original cannot be bought or downloaded any more. What survives are copies people saved from their old phones, and not every chapter
-has turned up. This project brings that first pixel art together with the complete Android game.
+The phones are gone and the service has closed, so the original cannot be bought or downloaded any more. What survives are copies people saved from their old phones, and eight of
+the fourteen parts have not turned up ([the list](ART.md#do-you-have-more-i-mode-files)). This project brings that first pixel art together with the complete Android game.
 
 Which pictures are real i-mode art and which had to be recreated is listed in [ART.md](ART.md).
