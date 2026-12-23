@@ -135,18 +135,6 @@ Unofficial fan project, not connected with or endorsed by Square Enix. Final Fan
 
 ## Sources and references
 
-**The i-mode version**
-
-- [Keitai Archive](https://keitaiarchive.org/) and the [Keitai World Discord](https://discord.com/invite/tWUYbF3N9F): preserving Japanese mobile phone games
-- [Keitai Wiki](https://keitaiwiki.com/wiki/Final_Fantasy_Legends:_Warriors_of_Light_and_Darkness): the game's chapters and their preservation status
-- [The Spriters Resource](https://www.spriters-resource.com/): i-mode sprites
-
-**The Android version**
-
-- [FFDimensions-Decomp](https://github.com/ogdanimal/FFDimensions-Decomp) by ogdanimal: notes on the game's code and data
-- [FFDimensions-Recomp](https://github.com/ogdanimal/FFDimensions-Recomp) by ogdanimal: a native port by static recompilation
-- [ffd_nx](https://github.com/NaGaa95/ffd_nx) by NaGaa95 and [ffd-vita](https://github.com/Rinnegatamante/ffd-vita) by Rinnegatamante: the Switch and PS Vita ports
-
 **Software**
 
 - [SDL2](https://www.libsdl.org/), [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) (SIL Open Font License) for Japanese, Chinese and Korean, [stb](https://github.com/nothings/stb) by Sean Barrett, and [Unicorn](https://www.unicorn-engine.org/) and [Capstone](https://www.capstone-engine.org/) for checking against the original code
