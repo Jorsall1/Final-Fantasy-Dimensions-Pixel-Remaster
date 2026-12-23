@@ -10,7 +10,7 @@ NEW IN 1.0.1
     the character who asked to join.
   - Wide screens: no black corners in the prologue, forests reach the sides, no box in
     Barbara's flashback. New setting "Screen Shape": Full screen or 16:9.
-  - Black squares on about 20 maps are filled (the original has them too).
+  - Black squares on about 30 maps are filled (the original has them too).
 
 WHAT YOU NEED
   - Windows 10 (version 1903 or newer) or Windows 11, about 500 MB of free space
