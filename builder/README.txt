@@ -62,7 +62,8 @@ GOOD TO KNOW
   - It works without internet and only reads your files; it never changes them.
   - A newer builder can update a game folder: choose that folder. Your saves are kept.
   - Windows may warn about an unknown program, because it is not signed.
-  - Saves of the original Android game cannot be moved over; that app keeps them private.
+  - Saves of the original Android game use the same save.bin format and can be moved over,
+    but not easily: that app keeps them in private storage.
 
 The Android game's data is not part of this builder; it comes from your files.
 SDL2 (zlib licence, libsdl.org) is included.

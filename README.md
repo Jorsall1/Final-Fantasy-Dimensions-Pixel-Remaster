@@ -102,7 +102,7 @@ Updating keeps your saves, but make a copy first, just in case.
 - **Allow the file access** the app asks for at the first start. Without it, your saves are only inside the app and are lost if you delete it.
 - **Played without file access?** [How to update and keep your save](docs/ANDROID_SAVES.md)
 - **PC and Android use the same `save.bin`**, so you can move your progress between them.
-- Saves from the original Android game cannot be moved over.
+- Saves from the original Android game use the same `save.bin` format, so they can be moved over, but it is not easy: the original app keeps its save in private storage that Android does not normally let you open.
 
 ## Good to know
 
