@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- versionCode / versionName and debuggable are put in by build.sh. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ffd.pixelremaster">
+    <uses-feature android:glEsVersion="0x00010001" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <!-- (vibrate: SDL's rumble; no internet permission: the game never goes online) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- the saves' folder Documents/FFD Pixel Remaster, which outlives the app (SaveAccess.java): Android 11 and newer; 10 and older -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Game"
+        android:hasCode="true"
+        android:isGame="true"
+        android:appCategory="game"
+        android:extractNativeLibs="false"
+        android:hasFragileUserData="true"
+        android:requestLegacyExternalStorage="true"
+        android:allowBackup="true">
+        <!-- every configuration change is the game's own to handle: the activity is never made anew in play -->
+        <activity
+            android:name=".GameActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:alwaysRetainTaskState="true"
+            android:screenOrientation="sensorLandscape"
+            android:resizeableActivity="true"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density|layoutDirection|colorMode|fontScale|fontWeightAdjustment|grammaticalGender">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <meta-data android:name="android.game_mode_config" android:resource="@xml/game_mode_config" />
+        <meta-data android:name="android.max_aspect" android:value="4.0" />
+    </application>
+</manifest>

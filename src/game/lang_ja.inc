@@ -2,6 +2,7 @@
 // (system_message.dat: コンフィグ, 隊列, 飛空艇, ジョブ, 経験値, ギル, ...). tools/lang/check_texts.py: every Tr() key has its row, no row unused.
 {"Settings", "設定"},
 {"Autosave", "オートセーブ"},
+{"This will save over the current auto save data. Continue anyway?", "現在のオートセーブデータに\n上書きしてもいいですか？"},
 {"Member ", "メンバー"},
 {"The game could not start.\n\nCancel: quit", "ゲームを開始できませんでした。\n\nキャンセル：終了"},
 {"Could not read the data.", "データの読み込みに失敗しました"},
@@ -21,6 +22,9 @@
 {"Message Text", "メッセージ表示"},
 {"Screen", "画面モード"},
 {"Window size", "ウィンドウサイズ"},
+{"Screen Shape", "画面の形"},
+{"Full screen", "全画面"},
+{"Full screen: the picture fills the screen. 16:9: a 16:9 picture in the middle, black around it.", "全画面：画面いっぱいに表示します。１６：９：１６：９の画面を真ん中に表示し、残りは黒になります。"},
 {"FPS Cap", "ＦＰＳ上限"},
 {"VSync", "垂直同期"},
 {"Language", "言語"},

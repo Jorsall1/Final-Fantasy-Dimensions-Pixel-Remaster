@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the page of SaveAccess.java -->
+<resources>
+    <string name="access_title">L\'emplacement de vos sauvegardes</string>
+    <string name="access_title_again">Sans cet accès, vos sauvegardes seront supprimées avec l\'application</string>
+    <string name="access_why">Quand une application est supprimée, Android efface aussi ses fichiers. Le jeu garde donc aussi vos sauvegardes dans un dossier qui reste : Documents/FFD Pixel Remaster. Après une mise à jour ou une réinstallation, vous les retrouvez automatiquement.</string>
+    <string name="access_switch">Sur la page suivante, touchez l\'interrupteur de l\'accès à tous les fichiers. Le jeu reprend ensuite tout seul. Il n\'ouvre que son propre dossier.</string>
+    <string name="access_ask">Pour cela, Android demande si le jeu peut utiliser les fichiers de cet appareil. Le jeu n\'ouvre que son propre dossier.</string>
+    <string name="access_without">Vous pouvez aussi jouer sans cet accès. Vos sauvegardes seront alors supprimées avec l\'application.</string>
+    <string name="access_open">Ouvrir le réglage</string>
+    <string name="access_continue">Continuer</string>
+    <string name="access_play">Jouer sans</string>
+</resources>

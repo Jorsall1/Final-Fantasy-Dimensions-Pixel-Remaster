@@ -1,0 +1,723 @@
+# Cells of the maps with nothing drawn, each looked at on 2026-12-22 (T167): the sea and its coast (mc0, mc1: water moves behind), the void and the sky
+# behind castles, doorways, a chasm. tools/empty_chips.py fails on any other line.
+map 0:2 mc0_0 chip 16: 1487 cells, first 44,46
+map 0:2 mc1_0 chip 160: 28 cells, first 67,54
+map 0:2 mc1_0 chip 163: 30 cells, first 68,54
+map 0:2 mc1_0 chip 166: 28 cells, first 67,55
+map 0:2 mc1_0 chip 169: 28 cells, first 69,56
+map 0:2 mc1_0 chip 172: 3 cells, first 15,58
+map 0:2 mc1_0 chip 176: 15 cells, first 14,59
+map 0:2 mc1_0 chip 179: 13 cells, first 16,59
+map 0:2 mc1_0 chip 182: 5 cells, first 15,60
+map 0:2 mc1_0 chip 185: 7 cells, first 15,59
+map 0:2 mc1_0 chip 188: 23 cells, first 19,53
+map 0:2 mc1_0 chip 192: 4 cells, first 68,55
+map 0:2 mc1_0 chip 195: 1 cells, first 40,94
+map 0:2 mc1_0 chip 198: 3 cells, first 42,94
+map 0:2 mc1_0 chip 201: 17 cells, first 77,56
+map 0:2 mc1_0 chip 208: 4 cells, first 77,61
+map 0:2 mc1_0 chip 213: 1 cells, first 39,106
+map 0:2 mc1_0 chip 214: 1 cells, first 42,96
+map 0:2501 gap: 1 cells, first 24,13
+map 0:2512 gap: 1 cells, first 13,2
+map 0:2516 gap: 1 cells, first 12,2
+map 0:2516 gap: 1 cells, first 21,14
+map 0:2516 gap: 1 cells, first 3,14
+map 0:2518 gap: 1 cells, first 19,2
+map 0:2604 gap: 1 cells, first 8,1
+map 0:2605 gap: 1 cells, first 2,6
+map 0:2605 gap: 1 cells, first 8,1
+map 0:2606 gap: 1 cells, first 13,11
+map 0:2606 gap: 1 cells, first 3,11
+map 0:2606 gap: 1 cells, first 8,1
+map 0:2610 mc0_0 chip 16: 18 cells, first 4,20
+map 0:2610 mc1_0 chip 163: 1 cells, first 5,25
+map 0:2610 mc1_0 chip 172: 1 cells, first 4,25
+map 0:2611 gap: 1 cells, first 4,15
+map 0:2613 gap: 1 cells, first 3,1
+map 0:2616 gap: 1 cells, first 3,1
+map 0:2630 gap: 1 cells, first 14,3
+map 0:2630 gap: 1 cells, first 2,3
+map 0:2632 gap: 1 cells, first 14,1
+map 0:2632 gap: 1 cells, first 2,1
+map 0:3100 mc0_0 chip 16: 4712 cells, first 56,24
+map 0:3100 mc1_0 chip 160: 32 cells, first 53,31
+map 0:3100 mc1_0 chip 163: 24 cells, first 54,31
+map 0:3100 mc1_0 chip 166: 26 cells, first 53,32
+map 0:3100 mc1_0 chip 169: 34 cells, first 54,32
+map 0:3100 mc1_0 chip 172: 22 cells, first 66,32
+map 0:3100 mc1_0 chip 176: 9 cells, first 67,34
+map 0:3100 mc1_0 chip 179: 9 cells, first 113,39
+map 0:3100 mc1_0 chip 182: 18 cells, first 66,33
+map 0:3100 mc1_0 chip 185: 19 cells, first 68,34
+map 0:3100 mc1_0 chip 188: 10 cells, first 115,36
+map 0:3100 mc1_0 chip 195: 11 cells, first 111,39
+map 0:3100 mc1_0 chip 198: 4 cells, first 68,33
+map 0:3100 mc1_0 chip 201: 16 cells, first 124,37
+map 0:3100 mc1_0 chip 208: 1 cells, first 71,74
+map 0:3100 mc1_0 chip 211: 6 cells, first 67,33
+map 0:3100 mc1_0 chip 214: 13 cells, first 69,34
+map 0:601 gap: 1 cells, first 10,8
+map 0:601 gap: 1 cells, first 17,2
+map 0:601 gap: 1 cells, first 3,2
+map 10:1 mc0_1 chip 16: 9728 cells, first 0,0
+map 10:1 mc1_1 chip 160: 82 cells, first 6,2
+map 10:1 mc1_1 chip 163: 77 cells, first 1,1
+map 10:1 mc1_1 chip 166: 72 cells, first 66,46
+map 10:1 mc1_1 chip 169: 72 cells, first 67,46
+map 10:1 mc1_1 chip 172: 57 cells, first 0,1
+map 10:1 mc1_1 chip 176: 31 cells, first 6,3
+map 10:1 mc1_1 chip 179: 45 cells, first 2,3
+map 10:1 mc1_1 chip 182: 60 cells, first 45,47
+map 10:1 mc1_1 chip 185: 104 cells, first 0,2
+map 10:1 mc1_1 chip 188: 19 cells, first 38,46
+map 10:1 mc1_1 chip 195: 32 cells, first 45,46
+map 10:1 mc1_1 chip 198: 27 cells, first 1,2
+map 10:1 mc1_1 chip 201: 23 cells, first 21,3
+map 10:1 mc1_1 chip 211: 28 cells, first 46,47
+map 10:1 mc1_1 chip 214: 25 cells, first 104,47
+map 10:101 mc0_0 chip 16: 38 cells, first 1,0
+map 10:101 mc1_0 chip 160: 5 cells, first 19,0
+map 10:101 mc1_0 chip 163: 3 cells, first 0,0
+map 10:101 mc1_0 chip 166: 3 cells, first 19,1
+map 10:101 mc1_0 chip 169: 4 cells, first 0,1
+map 10:101 mc1_0 chip 176: 1 cells, first 11,28
+map 10:101 mc1_0 chip 179: 2 cells, first 14,26
+map 10:101 mc1_0 chip 182: 1 cells, first 13,27
+map 10:101 mc1_0 chip 188: 4 cells, first 33,30
+map 10:101 mc1_0 chip 195: 1 cells, first 13,26
+map 10:101 mc1_0 chip 201: 4 cells, first 30,31
+map 10:101 mc1_0 chip 208: 1 cells, first 12,27
+map 10:1016 gap: 3 cells, first 71,8
+map 10:1016 gap: 6 cells, first 71,16
+map 10:1018 gap: 2 cells, first 14,18
+map 10:1020 gap: 1 cells, first 15,16
+map 10:1020 gap: 1 cells, first 16,17
+map 10:1020 gap: 1 cells, first 22,17
+map 10:1020 gap: 1 cells, first 23,16
+map 10:1020 gap: 3 cells, first 18,18
+map 10:1024 gap: 1 cells, first 14,26
+map 10:1024 gap: 1 cells, first 8,26
+map 10:2 mc0_0 chip 16: 1939 cells, first 54,45
+map 10:3 mc0_1 chip 16: 48 cells, first 34,1
+map 10:3 mc1_1 chip 160: 6 cells, first 18,4
+map 10:3 mc1_1 chip 163: 6 cells, first 19,4
+map 10:3 mc1_1 chip 166: 6 cells, first 18,5
+map 10:3 mc1_1 chip 169: 6 cells, first 19,5
+map 10:3 mc1_1 chip 172: 1 cells, first 16,5
+map 10:3 mc1_1 chip 176: 1 cells, first 21,34
+map 10:3 mc1_1 chip 179: 1 cells, first 22,34
+map 10:3 mc1_1 chip 182: 1 cells, first 16,6
+map 10:3 mc1_1 chip 188: 5 cells, first 33,1
+map 10:3 mc1_1 chip 195: 1 cells, first 27,30
+map 10:3 mc1_1 chip 198: 1 cells, first 28,30
+map 10:3 mc1_1 chip 201: 7 cells, first 38,3
+map 10:3 mc1_1 chip 211: 1 cells, first 27,31
+map 10:3 mc1_1 chip 214: 1 cells, first 28,31
+map 10:307 gap: 1 cells, first 14,2
+map 10:413 gap: 3 cells, first 5,1
+map 10:423 gap: 3 cells, first 5,1
+map 10:432 gap: 3 cells, first 5,1
+map 10:707 gap: 1 cells, first 21,2
+map 10:709 gap: 1 cells, first 4,2
+map 10:710 gap: 1 cells, first 4,2
+map 10:711 gap: 1 cells, first 4,2
+map 11:2000 mc9_2 chip 0: 112 cells, first 26,26
+map 11:401 gap: 1 cells, first 14,2
+map 11:9998 mc62_0 chip 126: 1 cells, first 14,11
+map 11:9998 mc62_0 chip 142: 1 cells, first 14,12
+map 11:9998 mc62_0 chip 145: 1 cells, first 1,13
+map 11:9998 mc62_0 chip 160: 1 cells, first 0,14
+map 11:9998 mc62_0 chip 161: 1 cells, first 1,14
+map 11:9998 mc62_0 chip 174: 1 cells, first 14,14
+map 11:9998 mc62_0 chip 176: 1 cells, first 0,15
+map 11:9998 mc62_0 chip 177: 1 cells, first 1,15
+map 11:9998 mc62_0 chip 17: 1 cells, first 1,5
+map 11:9998 mc62_0 chip 190: 1 cells, first 14,15
+map 11:9998 mc62_0 chip 1: 43 cells, first 14,3
+map 11:9998 mc62_0 chip 30: 1 cells, first 14,5
+map 11:9998 mc62_0 chip 32: 1 cells, first 0,6
+map 11:9998 mc62_0 chip 46: 1 cells, first 14,6
+map 11:9998 mc62_0 chip 48: 1 cells, first 0,7
+map 11:9998 mc62_0 chip 49: 1 cells, first 1,7
+map 11:9998 mc62_0 chip 62: 1 cells, first 14,7
+map 11:9998 mc62_0 chip 64: 1 cells, first 0,8
+map 11:9998 mc62_0 chip 65: 1 cells, first 1,8
+map 11:9998 mc62_0 chip 78: 1 cells, first 14,8
+map 11:9998 mc62_0 chip 94: 1 cells, first 14,9
+map 11:9998 mc62_0 chip 96: 1 cells, first 0,10
+map 11:9998 mc62_0 chip 97: 1 cells, first 1,10
+map 12:1 mc63_1 chip 101: 3 cells, first 9,5
+map 12:1 mc63_1 chip 128: 7 cells, first 1,8
+map 12:1 mc63_1 chip 133: 5 cells, first 31,8
+map 12:1 mc63_1 chip 5: 579 cells, first 0,0
+map 12:1 mc63_1 chip 67: 5 cells, first 2,9
+map 12:1 mc63_1 chip 68: 6 cells, first 5,13
+map 12:1 mc63_1 chip 96: 4 cells, first 1,4
+map 12:1306 gap: 1 cells, first 12,4
+map 12:1398 gap: 1 cells, first 27,2
+map 12:1411 mc23_0 chip 124: 1 cells, first 6,0
+map 12:1411 mc23_0 chip 125: 1 cells, first 8,0
+map 12:1411 mc23_0 chip 140: 1 cells, first 6,1
+map 12:1411 mc23_0 chip 141: 1 cells, first 8,1
+map 12:1430 mc23_0 chip 124: 1 cells, first 13,0
+map 12:1430 mc23_0 chip 125: 1 cells, first 15,0
+map 12:1430 mc23_0 chip 140: 1 cells, first 13,1
+map 12:1430 mc23_0 chip 141: 1 cells, first 15,1
+map 12:1600 mc63_1 chip 5: 604 cells, first 0,0
+map 12:1601 mc63_1 chip 5: 829 cells, first 0,0
+map 12:1602 mc63_1 chip 101: 4 cells, first 25,6
+map 12:1602 mc63_1 chip 128: 10 cells, first 0,8
+map 12:1602 mc63_1 chip 133: 8 cells, first 27,17
+map 12:1602 mc63_1 chip 5: 398 cells, first 0,0
+map 12:1602 mc63_1 chip 67: 6 cells, first 1,9
+map 12:1602 mc63_1 chip 68: 8 cells, first 4,14
+map 12:1602 mc63_1 chip 80: 4 cells, first 12,7
+map 12:1602 mc63_1 chip 96: 11 cells, first 0,4
+map 12:1610 mc63_1 chip 5: 249 cells, first 53,0
+map 12:1611 mc63_1 chip 155: 1 cells, first 47,3
+map 12:1611 mc63_1 chip 156: 1 cells, first 42,3
+map 12:1611 mc63_1 chip 16: 3 cells, first 50,0
+map 12:1615 mc63_1 chip 5: 1010 cells, first 0,0
+map 12:1620 mc63_1 chip 5: 419 cells, first 0,0
+map 12:1621 mc63_1 chip 5: 787 cells, first 0,0
+map 12:1622 mc63_1 chip 5: 838 cells, first 0,0
+map 12:1630 gap: 1 cells, first 23,1
+map 12:1630 gap: 1 cells, first 6,19
+map 12:1630 gap: 2 cells, first 23,3
+map 12:1630 mc63_1 chip 156: 1 cells, first 27,6
+map 12:1630 mc63_1 chip 16: 3 cells, first 7,5
+map 12:1630 mc63_1 chip 171: 1 cells, first 24,11
+map 12:1630 mc63_1 chip 172: 3 cells, first 11,10
+map 12:1630 mc63_1 chip 21: 4 cells, first 27,5
+map 12:1630 mc63_1 chip 48: 2 cells, first 23,10
+map 12:1630 mc63_1 chip 53: 4 cells, first 30,13
+map 12:1630 mc63_1 chip 5: 1568 cells, first 0,0
+map 12:1630 mc63_1 chip 65: 2 cells, first 22,10
+map 12:1651 mc63_1 chip 5: 347 cells, first 0,0
+map 12:1698 mc63_1 chip 5: 642 cells, first 0,0
+map 12:1699 mc63_1 chip 5: 545 cells, first 0,0
+map 12:2 mc63_1 chip 101: 6 cells, first 7,1
+map 12:2 mc63_1 chip 128: 5 cells, first 2,3
+map 12:2 mc63_1 chip 133: 6 cells, first 24,4
+map 12:2 mc63_1 chip 5: 586 cells, first 0,0
+map 12:2 mc63_1 chip 67: 4 cells, first 24,9
+map 12:2 mc63_1 chip 68: 6 cells, first 22,5
+map 12:2 mc63_1 chip 96: 6 cells, first 2,1
+map 12:3 mc63_1 chip 101: 10 cells, first 8,1
+map 12:3 mc63_1 chip 128: 7 cells, first 4,3
+map 12:3 mc63_1 chip 133: 9 cells, first 9,3
+map 12:3 mc63_1 chip 5: 344 cells, first 0,0
+map 12:3 mc63_1 chip 67: 7 cells, first 41,12
+map 12:3 mc63_1 chip 68: 5 cells, first 42,12
+map 12:3 mc63_1 chip 96: 8 cells, first 5,1
+map 12:4 mc63_1 chip 101: 3 cells, first 36,18
+map 12:4 mc63_1 chip 128: 3 cells, first 29,21
+map 12:4 mc63_1 chip 133: 5 cells, first 36,20
+map 12:4 mc63_1 chip 5: 386 cells, first 0,0
+map 12:4 mc63_1 chip 67: 2 cells, first 30,33
+map 12:4 mc63_1 chip 68: 3 cells, first 31,33
+map 12:4 mc63_1 chip 96: 5 cells, first 17,2
+map 12:801 gap: 1 cells, first 10,8
+map 12:801 gap: 1 cells, first 17,2
+map 12:801 gap: 1 cells, first 3,2
+map 12:810 mc63_1 chip 5: 280 cells, first 0,0
+map 14:1100 mc63_1 chip 5: 379 cells, first 0,0
+map 14:1101 gap: 1 cells, first 23,1
+map 14:1101 gap: 1 cells, first 26,22
+map 14:1101 gap: 1 cells, first 28,21
+map 14:1101 gap: 1 cells, first 6,19
+map 14:1101 gap: 2 cells, first 11,3
+map 14:1101 gap: 2 cells, first 22,11
+map 14:1101 gap: 2 cells, first 23,3
+map 14:1101 gap: 3 cells, first 12,10
+map 14:1101 gap: 3 cells, first 8,20
+map 14:1101 gap: 5 cells, first 28,18
+map 14:1101 mc30_0 chip 45: 1 cells, first 18,36
+map 14:1101 mc63_1 chip 156: 1 cells, first 27,6
+map 14:1101 mc63_1 chip 16: 3 cells, first 7,5
+map 14:1101 mc63_1 chip 171: 1 cells, first 24,11
+map 14:1101 mc63_1 chip 172: 3 cells, first 11,10
+map 14:1101 mc63_1 chip 21: 4 cells, first 27,5
+map 14:1101 mc63_1 chip 48: 2 cells, first 23,10
+map 14:1101 mc63_1 chip 53: 4 cells, first 30,13
+map 14:1101 mc63_1 chip 5: 580 cells, first 8,33
+map 14:1101 mc63_1 chip 65: 2 cells, first 22,10
+map 14:1421 mc46_0 chip 246: 6 cells, first 24,18
+map 14:1421 mc46_0 chip 247: 2 cells, first 28,19
+map 1:1 mc0_0 chip 16: 4712 cells, first 56,24
+map 1:1 mc1_0 chip 160: 32 cells, first 53,31
+map 1:1 mc1_0 chip 163: 24 cells, first 54,31
+map 1:1 mc1_0 chip 166: 26 cells, first 53,32
+map 1:1 mc1_0 chip 169: 34 cells, first 54,32
+map 1:1 mc1_0 chip 172: 22 cells, first 66,32
+map 1:1 mc1_0 chip 176: 9 cells, first 67,34
+map 1:1 mc1_0 chip 179: 9 cells, first 113,39
+map 1:1 mc1_0 chip 182: 18 cells, first 66,33
+map 1:1 mc1_0 chip 185: 19 cells, first 68,34
+map 1:1 mc1_0 chip 188: 10 cells, first 115,36
+map 1:1 mc1_0 chip 195: 11 cells, first 111,39
+map 1:1 mc1_0 chip 198: 4 cells, first 68,33
+map 1:1 mc1_0 chip 201: 16 cells, first 124,37
+map 1:1 mc1_0 chip 208: 1 cells, first 71,74
+map 1:1 mc1_0 chip 211: 6 cells, first 67,33
+map 1:1 mc1_0 chip 214: 13 cells, first 69,34
+map 1:1203 mc0_1 chip 16: 87 cells, first 21,0
+map 1:1203 mc1_1 chip 160: 6 cells, first 23,4
+map 1:1203 mc1_1 chip 163: 4 cells, first 25,4
+map 1:1203 mc1_1 chip 166: 3 cells, first 22,9
+map 1:1203 mc1_1 chip 169: 4 cells, first 26,9
+map 1:1203 mc1_1 chip 172: 2 cells, first 24,4
+map 1:1203 mc1_1 chip 176: 4 cells, first 22,6
+map 1:1203 mc1_1 chip 179: 3 cells, first 23,7
+map 1:1203 mc1_1 chip 182: 5 cells, first 24,6
+map 1:1203 mc1_1 chip 185: 1 cells, first 24,5
+map 1:1203 mc1_1 chip 188: 6 cells, first 23,10
+map 1:1203 mc1_1 chip 195: 3 cells, first 23,5
+map 1:1203 mc1_1 chip 198: 3 cells, first 25,5
+map 1:1203 mc1_1 chip 201: 4 cells, first 21,26
+map 1:1203 mc1_1 chip 208: 1 cells, first 7,10
+map 1:1203 mc1_1 chip 211: 1 cells, first 25,6
+map 1:1203 mc1_1 chip 214: 2 cells, first 23,6
+map 2:1 mc0_0 chip 16: 4712 cells, first 56,24
+map 2:1 mc1_0 chip 160: 32 cells, first 53,31
+map 2:1 mc1_0 chip 163: 24 cells, first 54,31
+map 2:1 mc1_0 chip 166: 26 cells, first 53,32
+map 2:1 mc1_0 chip 169: 34 cells, first 54,32
+map 2:1 mc1_0 chip 172: 22 cells, first 66,32
+map 2:1 mc1_0 chip 176: 9 cells, first 67,34
+map 2:1 mc1_0 chip 179: 9 cells, first 113,39
+map 2:1 mc1_0 chip 182: 18 cells, first 66,33
+map 2:1 mc1_0 chip 185: 19 cells, first 68,34
+map 2:1 mc1_0 chip 188: 10 cells, first 115,36
+map 2:1 mc1_0 chip 195: 11 cells, first 111,39
+map 2:1 mc1_0 chip 198: 4 cells, first 68,33
+map 2:1 mc1_0 chip 201: 16 cells, first 124,37
+map 2:1 mc1_0 chip 208: 1 cells, first 71,74
+map 2:1 mc1_0 chip 211: 6 cells, first 67,33
+map 2:1 mc1_0 chip 214: 13 cells, first 69,34
+map 2:1203 mc0_1 chip 16: 87 cells, first 21,0
+map 2:1203 mc1_1 chip 160: 6 cells, first 23,4
+map 2:1203 mc1_1 chip 163: 4 cells, first 25,4
+map 2:1203 mc1_1 chip 166: 3 cells, first 22,9
+map 2:1203 mc1_1 chip 169: 4 cells, first 26,9
+map 2:1203 mc1_1 chip 172: 2 cells, first 24,4
+map 2:1203 mc1_1 chip 176: 4 cells, first 22,6
+map 2:1203 mc1_1 chip 179: 3 cells, first 23,7
+map 2:1203 mc1_1 chip 182: 5 cells, first 24,6
+map 2:1203 mc1_1 chip 185: 1 cells, first 24,5
+map 2:1203 mc1_1 chip 188: 6 cells, first 23,10
+map 2:1203 mc1_1 chip 195: 3 cells, first 23,5
+map 2:1203 mc1_1 chip 198: 3 cells, first 25,5
+map 2:1203 mc1_1 chip 201: 4 cells, first 21,26
+map 2:1203 mc1_1 chip 208: 1 cells, first 7,10
+map 2:1203 mc1_1 chip 211: 1 cells, first 25,6
+map 2:1203 mc1_1 chip 214: 2 cells, first 23,6
+map 2:1400 mc9_0 chip 54: 19 cells, first 36,13
+map 2:1401 mc9_0 chip 131: 9 cells, first 21,26
+map 2:1401 mc9_0 chip 97: 7 cells, first 1,32
+map 3:1 gap: 1 cells, first 92,53
+map 3:1 mc0_1 chip 16: 3340 cells, first 0,22
+map 3:1 mc1_1 chip 160: 18 cells, first 39,32
+map 3:1 mc1_1 chip 163: 22 cells, first 41,32
+map 3:1 mc1_1 chip 166: 19 cells, first 8,37
+map 3:1 mc1_1 chip 169: 18 cells, first 43,35
+map 3:1 mc1_1 chip 172: 25 cells, first 40,32
+map 3:1 mc1_1 chip 176: 24 cells, first 8,34
+map 3:1 mc1_1 chip 179: 17 cells, first 39,35
+map 3:1 mc1_1 chip 182: 29 cells, first 40,34
+map 3:1 mc1_1 chip 185: 12 cells, first 40,33
+map 3:1 mc1_1 chip 188: 12 cells, first 41,28
+map 3:1 mc1_1 chip 195: 12 cells, first 39,33
+map 3:1 mc1_1 chip 198: 17 cells, first 41,33
+map 3:1 mc1_1 chip 201: 11 cells, first 83,45
+map 3:1 mc1_1 chip 208: 1 cells, first 62,40
+map 3:1 mc1_1 chip 211: 13 cells, first 41,34
+map 3:1 mc1_1 chip 214: 12 cells, first 39,34
+map 3:2 mc0_1 chip 16: 58 cells, first 33,2
+map 3:2 mc1_1 chip 160: 2 cells, first 31,9
+map 3:2 mc1_1 chip 163: 3 cells, first 32,4
+map 3:2 mc1_1 chip 166: 1 cells, first 30,12
+map 3:2 mc1_1 chip 169: 2 cells, first 33,11
+map 3:2 mc1_1 chip 176: 1 cells, first 30,11
+map 3:2 mc1_1 chip 182: 1 cells, first 32,11
+map 3:2 mc1_1 chip 188: 1 cells, first 34,5
+map 3:2 mc1_1 chip 195: 1 cells, first 31,10
+map 3:2 mc1_1 chip 198: 1 cells, first 32,10
+map 3:2 mc1_1 chip 201: 2 cells, first 35,4
+map 3:2 mc1_1 chip 214: 1 cells, first 31,11
+map 3:3 mc0_1 chip 16: 23 cells, first 10,4
+map 4:1 mc0_0 chip 16: 7070 cells, first 98,0
+map 4:1 mc1_0 chip 160: 7 cells, first 102,39
+map 4:1 mc1_0 chip 163: 11 cells, first 103,39
+map 4:1 mc1_0 chip 166: 10 cells, first 102,41
+map 4:1 mc1_0 chip 169: 8 cells, first 106,43
+map 4:1 mc1_0 chip 172: 5 cells, first 104,41
+map 4:1 mc1_0 chip 176: 6 cells, first 102,40
+map 4:1 mc1_0 chip 179: 4 cells, first 103,40
+map 4:1 mc1_0 chip 182: 5 cells, first 104,42
+map 4:1 mc1_0 chip 185: 11 cells, first 97,84
+map 4:1 mc1_0 chip 188: 7 cells, first 100,40
+map 4:1 mc1_0 chip 192: 4 cells, first 103,41
+map 4:1 mc1_0 chip 195: 4 cells, first 99,83
+map 4:1 mc1_0 chip 198: 4 cells, first 97,83
+map 4:1 mc1_0 chip 201: 10 cells, first 102,38
+map 4:1 mc1_0 chip 211: 3 cells, first 98,85
+map 4:1 mc1_0 chip 214: 5 cells, first 97,85
+map 4:101 mc0_0 chip 16: 52 cells, first 18,10
+map 4:101 mc1_0 chip 160: 4 cells, first 16,10
+map 4:101 mc1_0 chip 163: 3 cells, first 17,10
+map 4:101 mc1_0 chip 166: 3 cells, first 16,11
+map 4:101 mc1_0 chip 169: 4 cells, first 17,11
+map 4:101 mc1_0 chip 188: 2 cells, first 15,13
+map 4:101 mc1_0 chip 201: 2 cells, first 22,13
+map 4:101 mc1_0 chip 208: 1 cells, first 15,17
+map 4:2 mc0_0 chip 16: 978 cells, first 2,0
+map 4:2 mc1_0 chip 160: 74 cells, first 0,0
+map 4:2 mc1_0 chip 163: 79 cells, first 1,0
+map 4:2 mc1_0 chip 166: 79 cells, first 0,1
+map 4:2 mc1_0 chip 169: 70 cells, first 1,1
+map 4:2 mc1_0 chip 172: 34 cells, first 41,0
+map 4:2 mc1_0 chip 176: 27 cells, first 58,1
+map 4:2 mc1_0 chip 179: 31 cells, first 67,1
+map 4:2 mc1_0 chip 182: 38 cells, first 41,1
+map 4:2 mc1_0 chip 185: 12 cells, first 93,2
+map 4:2 mc1_0 chip 188: 25 cells, first 18,0
+map 4:2 mc1_0 chip 192: 15 cells, first 61,1
+map 4:2 mc1_0 chip 195: 14 cells, first 92,2
+map 4:2 mc1_0 chip 198: 4 cells, first 31,58
+map 4:2 mc1_0 chip 201: 42 cells, first 14,0
+map 4:2 mc1_0 chip 211: 4 cells, first 62,2
+map 4:2 mc1_0 chip 214: 10 cells, first 59,1
+map 4:209 gap: 1 cells, first 13,17
+map 4:402 gap: 1 cells, first 5,1
+map 4:503 gap: 1 cells, first 5,1
+map 5:1 mc0_1 chip 16: 16136 cells, first 0,0
+map 5:1 mc1_1 chip 160: 34 cells, first 116,34
+map 5:1 mc1_1 chip 163: 25 cells, first 117,34
+map 5:1 mc1_1 chip 166: 22 cells, first 112,38
+map 5:1 mc1_1 chip 169: 34 cells, first 117,35
+map 5:1 mc1_1 chip 172: 7 cells, first 115,35
+map 5:1 mc1_1 chip 176: 8 cells, first 123,37
+map 5:1 mc1_1 chip 179: 6 cells, first 125,38
+map 5:1 mc1_1 chip 182: 9 cells, first 113,38
+map 5:1 mc1_1 chip 185: 4 cells, first 124,38
+map 5:1 mc1_1 chip 188: 15 cells, first 118,35
+map 5:1 mc1_1 chip 195: 12 cells, first 114,36
+map 5:1 mc1_1 chip 198: 6 cells, first 124,37
+map 5:1 mc1_1 chip 201: 10 cells, first 117,40
+map 5:1 mc1_1 chip 208: 4 cells, first 116,35
+map 5:1 mc1_1 chip 211: 4 cells, first 123,39
+map 5:1 mc1_1 chip 214: 12 cells, first 115,36
+map 5:15 mc0_1 chip 16: 65 cells, first 21,0
+map 5:15 mc1_1 chip 160: 5 cells, first 23,4
+map 5:15 mc1_1 chip 163: 3 cells, first 25,4
+map 5:15 mc1_1 chip 166: 2 cells, first 22,9
+map 5:15 mc1_1 chip 169: 3 cells, first 26,9
+map 5:15 mc1_1 chip 172: 2 cells, first 24,4
+map 5:15 mc1_1 chip 176: 4 cells, first 22,6
+map 5:15 mc1_1 chip 179: 3 cells, first 23,7
+map 5:15 mc1_1 chip 182: 5 cells, first 24,6
+map 5:15 mc1_1 chip 185: 1 cells, first 24,5
+map 5:15 mc1_1 chip 188: 3 cells, first 23,10
+map 5:15 mc1_1 chip 195: 3 cells, first 23,5
+map 5:15 mc1_1 chip 198: 3 cells, first 25,5
+map 5:15 mc1_1 chip 201: 1 cells, first 21,26
+map 5:15 mc1_1 chip 208: 1 cells, first 7,10
+map 5:15 mc1_1 chip 211: 1 cells, first 25,6
+map 5:15 mc1_1 chip 214: 2 cells, first 23,6
+map 5:2001 mc30_0 chip 45: 1 cells, first 8,10
+map 5:602 gap: 1 cells, first 22,6
+map 5:602 gap: 1 cells, first 4,6
+map 5:604 gap: 1 cells, first 6,2
+map 5:606 gap: 1 cells, first 12,4
+map 5:607 gap: 1 cells, first 16,2
+map 5:607 gap: 1 cells, first 21,4
+map 5:607 gap: 1 cells, first 3,4
+map 5:607 gap: 1 cells, first 8,2
+map 6:1 mc0_0 chip 16: 9956 cells, first 0,0
+map 6:1 mc1_0 chip 160: 37 cells, first 135,29
+map 6:1 mc1_0 chip 163: 25 cells, first 136,29
+map 6:1 mc1_0 chip 166: 16 cells, first 134,32
+map 6:1 mc1_0 chip 169: 38 cells, first 138,30
+map 6:1 mc1_0 chip 176: 8 cells, first 135,30
+map 6:1 mc1_0 chip 179: 2 cells, first 89,44
+map 6:1 mc1_0 chip 182: 9 cells, first 135,32
+map 6:1 mc1_0 chip 188: 14 cells, first 140,31
+map 6:1 mc1_0 chip 195: 6 cells, first 135,31
+map 6:1 mc1_0 chip 198: 6 cells, first 136,30
+map 6:1 mc1_0 chip 201: 12 cells, first 139,32
+map 6:1 mc1_0 chip 208: 12 cells, first 137,30
+map 6:1 mc1_0 chip 214: 6 cells, first 136,31
+map 6:1001 gap: 4 cells, first 17,14
+map 6:1002 gap: 4 cells, first 10,16
+map 6:1002 gap: 4 cells, first 21,37
+map 6:1002 gap: 4 cells, first 8,26
+map 6:1002 gap: 5 cells, first 21,29
+map 6:1002 gap: 6 cells, first 16,36
+map 6:1003 gap: 2 cells, first 3,19
+map 6:1003 gap: 2 cells, first 7,29
+map 6:1003 gap: 3 cells, first 27,10
+map 6:1003 gap: 3 cells, first 31,19
+map 6:1003 gap: 4 cells, first 20,18
+map 6:1003 gap: 4 cells, first 3,21
+map 6:1003 gap: 4 cells, first 4,29
+map 6:1003 gap: 4 cells, first 7,31
+map 6:1003 gap: 6 cells, first 20,29
+map 6:1004 gap: 3 cells, first 4,21
+map 6:1004 gap: 4 cells, first 27,22
+map 6:1004 gap: 4 cells, first 27,31
+map 6:1004 gap: 5 cells, first 9,22
+map 6:1004 gap: 6 cells, first 20,22
+map 6:1102 gap: 3 cells, first 12,2
+map 6:1118 gap: 1 cells, first 5,1
+map 6:1124 gap: 1 cells, first 3,1
+map 6:1602 gap: 1 cells, first 7,13
+map 6:1602 gap: 1 cells, first 7,3
+map 6:1612 gap: 1 cells, first 7,13
+map 6:1612 gap: 1 cells, first 7,3
+map 6:2004 gap: 3 cells, first 26,16
+map 7:1 mc0_1 chip 16: 5297 cells, first 78,53
+map 7:1 mc1_1 chip 160: 10 cells, first 82,53
+map 7:1 mc1_1 chip 163: 10 cells, first 85,53
+map 7:1 mc1_1 chip 166: 10 cells, first 82,55
+map 7:1 mc1_1 chip 169: 13 cells, first 83,55
+map 7:1 mc1_1 chip 172: 8 cells, first 83,53
+map 7:1 mc1_1 chip 176: 3 cells, first 82,54
+map 7:1 mc1_1 chip 182: 5 cells, first 84,54
+map 7:1 mc1_1 chip 188: 1 cells, first 76,62
+map 7:1 mc1_1 chip 192: 2 cells, first 85,54
+map 7:1 mc1_1 chip 201: 6 cells, first 88,54
+map 7:1 mc1_1 chip 208: 2 cells, first 83,64
+map 7:1 mc1_1 chip 214: 3 cells, first 83,54
+map 7:1000 gap: 1 cells, first 4,2
+map 7:1005 gap: 1 cells, first 14,14
+map 7:1005 gap: 1 cells, first 27,14
+map 7:1005 gap: 1 cells, first 31,26
+map 7:1005 gap: 1 cells, first 8,41
+map 7:1010 gap: 1 cells, first 17,11
+map 7:1010 gap: 1 cells, first 19,26
+map 7:1010 gap: 1 cells, first 3,26
+map 7:1010 gap: 1 cells, first 5,11
+map 7:501 gap: 1 cells, first 17,24
+map 7:502 mc38_1 chip 212: 1 cells, first 10,31
+map 7:505 gap: 1 cells, first 5,2
+map 7:506 gap: 1 cells, first 5,2
+map 7:507 gap: 1 cells, first 9,2
+map 7:509 gap: 1 cells, first 22,26
+map 7:511 gap: 1 cells, first 35,23
+map 7:551 gap: 1 cells, first 17,24
+map 7:552 mc38_3 chip 212: 1 cells, first 10,31
+map 7:559 gap: 1 cells, first 22,26
+map 7:561 gap: 1 cells, first 35,23
+map 7:601 gap: 1 cells, first 11,2
+map 7:601 gap: 1 cells, first 19,2
+map 7:601 gap: 1 cells, first 3,2
+map 7:603 gap: 1 cells, first 7,2
+map 7:604 gap: 1 cells, first 3,2
+map 7:605 gap: 1 cells, first 3,2
+map 7:606 gap: 1 cells, first 23,2
+map 7:608 gap: 1 cells, first 3,2
+map 7:609 gap: 1 cells, first 15,7
+map 7:609 gap: 1 cells, first 3,7
+map 7:609 gap: 1 cells, first 9,2
+map 8:1 mc0_0 chip 16: 27222 cells, first 0,0
+map 8:1 mc1_0 chip 160: 76 cells, first 121,81
+map 8:1 mc1_0 chip 163: 70 cells, first 122,81
+map 8:1 mc1_0 chip 166: 77 cells, first 121,82
+map 8:1 mc1_0 chip 169: 75 cells, first 122,82
+map 8:1 mc1_0 chip 172: 25 cells, first 148,103
+map 8:1 mc1_0 chip 176: 27 cells, first 141,108
+map 8:1 mc1_0 chip 179: 28 cells, first 153,100
+map 8:1 mc1_0 chip 182: 19 cells, first 111,89
+map 8:1 mc1_0 chip 185: 18 cells, first 141,105
+map 8:1 mc1_0 chip 188: 20 cells, first 118,85
+map 8:1 mc1_0 chip 192: 19 cells, first 146,102
+map 8:1 mc1_0 chip 195: 15 cells, first 111,88
+map 8:1 mc1_0 chip 198: 13 cells, first 112,88
+map 8:1 mc1_0 chip 201: 15 cells, first 115,87
+map 8:1 mc1_0 chip 208: 20 cells, first 151,101
+map 8:1 mc1_0 chip 211: 17 cells, first 140,106
+map 8:1 mc1_0 chip 214: 17 cells, first 136,112
+map 8:1900 gap: 1 cells, first 6,4
+map 8:1900 mc1_0 chip 160: 9 cells, first 6,0
+map 8:1900 mc1_0 chip 163: 8 cells, first 15,1
+map 8:1900 mc1_0 chip 166: 5 cells, first 0,5
+map 8:1900 mc1_0 chip 169: 5 cells, first 5,4
+map 8:1900 mc1_0 chip 172: 6 cells, first 7,0
+map 8:1900 mc1_0 chip 176: 10 cells, first 6,1
+map 8:1900 mc1_0 chip 179: 8 cells, first 18,4
+map 8:1900 mc1_0 chip 182: 2 cells, first 6,3
+map 8:1900 mc1_0 chip 185: 22 cells, first 7,1
+map 8:1900 mc1_0 chip 195: 6 cells, first 6,2
+map 8:1900 mc1_0 chip 198: 5 cells, first 15,2
+map 8:1900 mc1_0 chip 201: 1 cells, first 3,1
+map 8:1900 mc1_0 chip 211: 4 cells, first 7,3
+map 8:1900 mc1_0 chip 214: 4 cells, first 5,3
+map 8:1903 gap: 2 cells, first 15,18
+map 8:1903 gap: 3 cells, first 14,15
+map 8:1903 mc1_0 chip 160: 6 cells, first 17,2
+map 8:1903 mc1_0 chip 163: 11 cells, first 18,2
+map 8:1903 mc1_0 chip 166: 10 cells, first 17,3
+map 8:1903 mc1_0 chip 169: 6 cells, first 18,3
+map 8:1903 mc1_0 chip 172: 3 cells, first 2,5
+map 8:1903 mc1_0 chip 176: 7 cells, first 0,5
+map 8:1903 mc1_0 chip 179: 4 cells, first 16,13
+map 8:1903 mc1_0 chip 182: 3 cells, first 1,6
+map 8:1903 mc1_0 chip 185: 4 cells, first 16,15
+map 8:1903 mc1_0 chip 188: 2 cells, first 17,9
+map 8:1903 mc1_0 chip 198: 6 cells, first 1,5
+map 8:1903 mc1_0 chip 201: 2 cells, first 18,12
+map 8:1903 mc1_0 chip 211: 5 cells, first 2,6
+map 8:1903 mc1_0 chip 214: 2 cells, first 17,17
+map 8:1903 mc30_0 chip 178: 7 cells, first 8,5
+map 8:1903 mc30_0 chip 78: 7 cells, first 18,18
+map 8:1907 gap: 1 cells, first 29,26
+map 8:1907 gap: 1 cells, first 6,19
+map 8:1907 gap: 2 cells, first 10,20
+map 8:1907 gap: 2 cells, first 26,13
+map 8:1907 gap: 2 cells, first 27,12
+map 8:1907 gap: 2 cells, first 27,25
+map 8:1907 gap: 2 cells, first 31,23
+map 8:1907 gap: 3 cells, first 11,23
+map 8:1907 gap: 3 cells, first 31,14
+map 8:1907 gap: 3 cells, first 32,18
+map 8:1907 gap: 3 cells, first 9,24
+map 8:1907 gap: 4 cells, first 29,20
+map 8:1907 gap: 4 cells, first 8,22
+map 8:1907 mc1_0 chip 160: 26 cells, first 9,0
+map 8:1907 mc1_0 chip 163: 17 cells, first 10,0
+map 8:1907 mc1_0 chip 166: 16 cells, first 0,3
+map 8:1907 mc1_0 chip 169: 25 cells, first 5,2
+map 8:1907 mc1_0 chip 172: 23 cells, first 4,1
+map 8:1907 mc1_0 chip 176: 7 cells, first 8,2
+map 8:1907 mc1_0 chip 179: 5 cells, first 34,8
+map 8:1907 mc1_0 chip 182: 20 cells, first 10,2
+map 8:1907 mc1_0 chip 185: 3 cells, first 31,7
+map 8:1907 mc1_0 chip 188: 3 cells, first 7,1
+map 8:1907 mc1_0 chip 195: 17 cells, first 9,1
+map 8:1907 mc1_0 chip 198: 11 cells, first 10,1
+map 8:1907 mc1_0 chip 201: 2 cells, first 2,7
+map 8:1907 mc1_0 chip 211: 9 cells, first 2,3
+map 8:1907 mc1_0 chip 214: 19 cells, first 4,2
+map 8:1907 mc30_0 chip 178: 8 cells, first 18,3
+map 8:1907 mc30_0 chip 78: 1 cells, first 31,15
+map 8:1909 gap: 1 cells, first 11,43
+map 8:1909 gap: 2 cells, first 16,65
+map 8:1909 gap: 2 cells, first 8,30
+map 8:1909 gap: 3 cells, first 9,3
+map 8:1909 gap: 4 cells, first 8,34
+map 8:1909 gap: 5 cells, first 8,19
+map 8:1909 mc1_0 chip 160: 1 cells, first 1,0
+map 8:1909 mc1_0 chip 163: 2 cells, first 8,23
+map 8:1909 mc1_0 chip 166: 3 cells, first 1,1
+map 8:1909 mc1_0 chip 169: 1 cells, first 8,33
+map 8:1909 mc1_0 chip 172: 1 cells, first 19,20
+map 8:1909 mc1_0 chip 185: 7 cells, first 19,21
+map 8:1909 mc1_0 chip 198: 1 cells, first 8,24
+map 8:1909 mc1_0 chip 201: 1 cells, first 9,2
+map 8:1909 mc1_0 chip 211: 1 cells, first 8,28
+map 8:1909 mc1_0 chip 214: 1 cells, first 19,25
+map 8:1911 mc1_0 chip 166: 1 cells, first 8,21
+map 8:1911 mc1_0 chip 182: 1 cells, first 9,21
+map 8:1913 gap: 1 cells, first 11,3
+map 8:1913 gap: 1 cells, first 27,3
+map 8:1913 mc1_0 chip 169: 1 cells, first 16,25
+map 8:1913 mc1_0 chip 188: 1 cells, first 20,22
+map 8:1913 mc30_0 chip 45: 1 cells, first 20,9
+map 8:1914 mc30_0 chip 45: 1 cells, first 6,3
+map 8:200 mc0_0 chip 16: 1 cells, first 1,0
+map 8:200 mc1_0 chip 169: 1 cells, first 0,0
+map 9:1 mc0_1 chip 16: 11726 cells, first 0,0
+map 9:1100 gap: 1 cells, first 16,18
+map 9:1100 gap: 2 cells, first 14,17
+map 9:1100 gap: 2 cells, first 4,17
+map 9:1100 mc1_0 chip 160: 3 cells, first 1,3
+map 9:1100 mc1_0 chip 163: 4 cells, first 17,9
+map 9:1100 mc1_0 chip 166: 5 cells, first 10,3
+map 9:1100 mc1_0 chip 169: 3 cells, first 17,10
+map 9:1100 mc1_0 chip 188: 2 cells, first 1,7
+map 9:1100 mc1_0 chip 198: 2 cells, first 3,3
+map 9:1100 mc1_0 chip 201: 2 cells, first 17,2
+map 9:1100 mc1_0 chip 214: 1 cells, first 17,16
+map 9:1100 mc30_0 chip 178: 26 cells, first 3,0
+map 9:1100 mc30_0 chip 45: 1 cells, first 10,9
+map 9:1100 mc30_0 chip 78: 9 cells, first 18,12
+map 9:1103 mc1_0 chip 160: 1 cells, first 5,1
+map 9:1103 mc1_0 chip 163: 1 cells, first 22,1
+map 9:1103 mc1_0 chip 166: 1 cells, first 8,7
+map 9:1103 mc1_0 chip 188: 1 cells, first 24,28
+map 9:1103 mc1_0 chip 198: 1 cells, first 16,31
+map 9:1103 mc30_0 chip 178: 24 cells, first 10,0
+map 9:1107 gap: 1 cells, first 13,9
+map 9:1107 gap: 2 cells, first 11,7
+map 9:1107 gap: 2 cells, first 12,6
+map 9:1107 gap: 2 cells, first 17,7
+map 9:1107 gap: 3 cells, first 29,21
+map 9:1107 gap: 6 cells, first 21,25
+map 9:1107 mc1_0 chip 160: 5 cells, first 12,4
+map 9:1107 mc1_0 chip 163: 5 cells, first 13,4
+map 9:1107 mc1_0 chip 166: 6 cells, first 12,5
+map 9:1107 mc1_0 chip 169: 5 cells, first 13,5
+map 9:1107 mc1_0 chip 172: 2 cells, first 29,24
+map 9:1107 mc1_0 chip 176: 1 cells, first 28,25
+map 9:1107 mc1_0 chip 182: 2 cells, first 29,26
+map 9:1107 mc1_0 chip 185: 1 cells, first 29,25
+map 9:1107 mc1_0 chip 188: 1 cells, first 2,30
+map 9:1107 mc1_0 chip 195: 1 cells, first 14,7
+map 9:1107 mc1_0 chip 198: 1 cells, first 15,7
+map 9:1107 mc1_0 chip 211: 1 cells, first 14,8
+map 9:1107 mc1_0 chip 214: 1 cells, first 15,8
+map 9:1109 gap: 1 cells, first 1,43
+map 9:1109 gap: 2 cells, first 2,35
+map 9:1109 gap: 2 cells, first 3,4
+map 9:1109 mc1_0 chip 160: 2 cells, first 2,2
+map 9:1109 mc1_0 chip 163: 1 cells, first 12,3
+map 9:1109 mc1_0 chip 169: 1 cells, first 12,4
+map 9:1109 mc1_0 chip 172: 4 cells, first 3,2
+map 9:1109 mc1_0 chip 182: 1 cells, first 3,3
+map 9:1109 mc1_0 chip 188: 1 cells, first 3,20
+map 9:1109 mc1_0 chip 211: 1 cells, first 5,3
+map 9:1111 gap: 1 cells, first 7,2
+map 9:1111 mc1_0 chip 160: 1 cells, first 0,22
+map 9:1111 mc1_0 chip 163: 1 cells, first 1,22
+map 9:1111 mc1_0 chip 166: 1 cells, first 0,23
+map 9:1111 mc1_0 chip 169: 1 cells, first 1,23
+map 9:1111 mc1_0 chip 185: 1 cells, first 0,8
+map 9:1111 mc1_0 chip 201: 1 cells, first 0,18
+map 9:1112 gap: 1 cells, first 5,5
+map 9:1112 gap: 2 cells, first 3,4
+map 9:1112 gap: 2 cells, first 5,19
+map 9:1112 gap: 2 cells, first 6,29
+map 9:1112 gap: 5 cells, first 6,22
+map 9:1112 gap: 5 cells, first 6,33
+map 9:1112 mc1_0 chip 160: 2 cells, first 13,0
+map 9:1112 mc1_0 chip 163: 5 cells, first 14,0
+map 9:1112 mc1_0 chip 166: 1 cells, first 6,21
+map 9:1112 mc1_0 chip 169: 3 cells, first 14,2
+map 9:1112 mc1_0 chip 172: 2 cells, first 3,2
+map 9:1112 mc1_0 chip 176: 1 cells, first 6,20
+map 9:1112 mc1_0 chip 179: 1 cells, first 14,1
+map 9:1112 mc1_0 chip 182: 3 cells, first 13,2
+map 9:1112 mc1_0 chip 195: 1 cells, first 13,1
+map 9:1112 mc1_0 chip 198: 1 cells, first 5,3
+map 9:1113 gap: 1 cells, first 4,29
+map 9:1113 gap: 3 cells, first 23,7
+map 9:1113 gap: 4 cells, first 23,13
+map 9:1113 gap: 5 cells, first 1,19
+map 9:1113 mc1_0 chip 160: 4 cells, first 22,5
+map 9:1113 mc1_0 chip 163: 1 cells, first 23,5
+map 9:1113 mc1_0 chip 166: 2 cells, first 22,6
+map 9:1113 mc1_0 chip 169: 1 cells, first 23,6
+map 9:1113 mc1_0 chip 172: 1 cells, first 1,13
+map 9:1113 mc1_0 chip 176: 1 cells, first 23,11
+map 9:1113 mc1_0 chip 183: 2 cells, first 1,18
+map 9:1113 mc1_0 chip 185: 8 cells, first 1,14
+map 9:1113 mc1_0 chip 195: 2 cells, first 23,18
+map 9:701 gap: 1 cells, first 5,2
+map 9:703 gap: 1 cells, first 3,13
+map 9:703 gap: 1 cells, first 31,13
+map 9:830 mc23_0 chip 124: 1 cells, first 13,0
+map 9:830 mc23_0 chip 125: 1 cells, first 15,0
+map 9:830 mc23_0 chip 140: 1 cells, first 13,1
+map 9:830 mc23_0 chip 141: 1 cells, first 15,1

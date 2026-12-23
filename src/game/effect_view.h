@@ -60,6 +60,25 @@ struct EffectGfx final : mtx::EfcGfx {
         if (d != 0.f)
             for (int i = 0; i < n; ++i) xy[2 * i] += d;
     }
+    // T166 (user 2026-12-22, the flashback of Barbara's story): a picture or fill that covers the original's whole 640 x 384 screen (a tint, a flash)
+    // covers the port's whole, larger view too -- it ended as a box inside it. {the screen's centre in the view, the view's size}; 0: off.
+    // FFD_SCREEN_EFC_CANARY=1: as before.
+    // PARITY: ENHANCEMENT the port's larger view, drawing only
+    std::array<float, 4> screen{};
+    int covered = 0;
+    std::function<void(float, float, float, float)> screen_log;  // (tests: the first one of a frame as drawn: left, top, right, bottom)
+    void Cover(float *xy) {
+        static const bool canary = std::getenv("FFD_SCREEN_EFC_CANARY") != nullptr;
+        if (screen[2] <= 0.f || hidden) return;
+        const auto [x0, x1] = std::minmax({xy[0], xy[2], xy[4], xy[6]});
+        const auto [y0, y1] = std::minmax({xy[1], xy[3], xy[5], xy[7]});
+        const float l = screen[0] - 320.f, t = screen[1] - 192.f;
+        if (x0 > l + 8.f || x1 < l + 632.f || y0 > t + 8.f || y1 < t + 376.f) return;  // (not the whole screen; 8: a shaken one)
+        if (x0 <= 0.f && y0 <= 0.f && x1 >= screen[2] && y1 >= screen[3]) return;      // (covers the view already)
+        const float kx = canary ? 1.f : std::max(1.f, screen[2] / 640.f), ky = canary ? 1.f : std::max(1.f, screen[3] / 384.f);
+        for (int i = 0; i < 8; i += 2) xy[i] = screen[0] + (xy[i] - screen[0]) * kx, xy[i + 1] = screen[1] + (xy[i + 1] - screen[1]) * ky;
+        if (++covered == 1 && screen_log) screen_log(std::min({xy[0], xy[2], xy[4], xy[6]}), std::min({xy[1], xy[3], xy[5], xy[7]}), std::max({xy[0], xy[2], xy[4], xy[6]}), std::max({xy[1], xy[3], xy[5], xy[7]}));
+    }
     void PushMatrix() override { st.push_back(m); }
     void PopMatrix() override {
         if (!st.empty()) m = st.back(), st.pop_back();
@@ -226,6 +245,7 @@ struct EffectGfx final : mtx::EfcGfx {
             Shift(xy, 4);
             sdx = xy[0] - was;
         }
+        Cover(xy);
         if (t->name.compare(0, 8, "efcimg3_") == 0 && (color & 0xffu) != 0) syspic::CardLog(t->name);  // (tests: the card seen)
         std::vector<iart::Quad> qs;
         const bool art = iart::Knows(*t);
@@ -330,6 +350,7 @@ struct EffectGfx final : mtx::EfcGfx {
         }
         const float rgba[16] = {c.r, c.g, c.b, c.a, c.r, c.g, c.b, c.a, c.r, c.g, c.b, c.a, c.r, c.g, c.b, c.a};
         Shift(xy, 4);
+        if (fill) Cover(xy);
         render::DrawColoredVerts(xy, rgba, 4, false, !fill);
     }
     void FillRect(int32_t x, int32_t y, int32_t w, int32_t h) override { Rect(x, y, w, h, true); }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the page of SaveAccess.java -->
+<resources>
+    <string name="access_title">Where your saves are kept</string>
+    <string name="access_title_again">Without this, your saves are deleted with the app</string>
+    <string name="access_why">When an app is deleted, Android deletes the app\'s own files too. So the game also keeps your saves in a folder that stays: Documents/FFD Pixel Remaster. After an update or a new installation they are there by themselves.</string>
+    <string name="access_switch">On the next page, please tap the switch for \"All files access\". The game then goes on by itself. It opens nothing but its own folder.</string>
+    <string name="access_ask">For this, Android asks whether the game may use the files on this device. The game opens nothing but its own folder.</string>
+    <string name="access_without">You can also play without it. Your saves are then deleted when the app is deleted.</string>
+    <string name="access_open">Open the setting</string>
+    <string name="access_continue">Continue</string>
+    <string name="access_play">Play without it</string>
+</resources>

@@ -149,8 +149,8 @@
 #include "test/replay.h"
 #include "game/frame_cap.h"
 
-#if defined(_WIN32)
-#include <SDL_main.h>  // SDL2main supplies WinMain and forwards to main()
+#if defined(_WIN32) || defined(__ANDROID__)
+#include <SDL_main.h>  // SDL2main supplies WinMain and forwards to main(); Android: SDL's activity calls main() (as SDL_main)
 #endif
 
 namespace {
@@ -1226,6 +1226,8 @@ int main(int argc, char **argv) {
     if (automated) ffd::game::SeedGameRand(0x2545f491u);
 #if defined(_WIN32)
     if (opt.log_path.empty() && !automated) opt.log_path = ffd::platform::GetBasePath() + "ffd.log";
+#elif defined(__ANDROID__)
+    if (const char *home = std::getenv("FFD_HOME"); home && opt.log_path.empty()) opt.log_path = std::string(home) + "/ffd.log";
 #endif
     if (!opt.log_path.empty()) {
         // Truncate, then both streams append (one shared end of file).
@@ -1248,9 +1250,14 @@ int main(int argc, char **argv) {
     ffd::fs::DataRoot root;
     if (!ffd::fs::FindDataRoot(opt.data_dir, &root, &err)) {
         std::fprintf(stderr, "%s\n", err.c_str());
+#if defined(__ANDROID__)
+        ffd::platform::ShowError("Final Fantasy Dimensions", "The game's data is missing in this app.\n\nPlease build the APK again with the FFD PC Builder from "
+                                                             "your own Android files and install it over this one. Your saves are kept.");
+#else
         if (argc == 1)  // (started by the player, no option: say it in a window instead of just closing)
             ffd::platform::ShowError("Final Fantasy Dimensions", "The game's data is missing (assets/main.obb).\n\nPlease build the game with the "
                                                                  "FFD PC Builder from your own Android files, and keep ffd.exe in the folder it made.");
+#endif
         return kExitData;
     }
     std::printf("data root: %s\n", root.root.c_str());
@@ -1325,6 +1332,7 @@ int main(int argc, char **argv) {
     bool cap_from_cli = opt.fps_cap > 0.0 || (automated && !measure_rows);
     if (!ffd::platform::Init(params)) return kExitInit;
     ffd::render::LogGlInfo();
+    ffd::platform::WantRate(static_cast<int>(cap_from_cli ? opt.fps_cap : applied.cap));
     {
         int dw = 0, dh = 0;
         ffd::platform::GetDrawableSize(&dw, &dh);
@@ -1334,6 +1342,12 @@ int main(int argc, char **argv) {
         LogVsync(params.vsync);
     }
     ffd::render::InitState();
+    // (Android may take the GL context away while the game is in the background. FFD_GL_LOSE=<frame>, tests: it goes there)
+    const char *const lose_at = std::getenv("FFD_GL_LOSE");
+    if (ffd::platform::PhoneRows() || lose_at) ffd::render::KeepCopies();
+    bool applied_wide = port_rows && disp.wide_169;
+    ffd::platform::SetWide169(applied_wide);
+    bool held = false;
     {
         int dw = 0, dh = 0;
         ffd::platform::GetDrawableSize(&dw, &dh);
@@ -1486,6 +1500,7 @@ int main(int argc, char **argv) {
     double rate_pos1 = 0.0, rate_pos_end = 0.0, rate_t_end = 0.0;
     uint64_t frame = 0;
     uint64_t audio_late_seen = 0;  // underruns already logged
+    double work_sum = 0.0;         // (the Android version's average, for weak chips)
     double work_max = 0.0;         // slowest update + draw (hitch report)
     double dt_avg = 0.0, last_work = 0.0, last_swap = 0.0;  // spike report
     int spikes_logged = 0;
@@ -1495,6 +1510,42 @@ int main(int argc, char **argv) {
         while (ffd::platform::PollEvent(&ev)) {
             if (ev.type == ffd::platform::EventType::Quit) running = false;
             on_event(ev);
+        }
+
+        if (lose_at && frame == std::strtoull(lose_at, nullptr, 10)) ffd::platform::LoseContext();
+        if (ffd::platform::TakeContextLost()) {
+            ffd::render::InitState();
+            const double t0 = ffd::platform::NowSeconds();
+            const int n = ffd::render::RestoreTextures();
+            std::printf("video: a new GL context: %d textures again (%.1f MB, %.0f ms)\n", n, static_cast<double>(ffd::render::CopyBytes()) / 1e6,
+                        (ffd::platform::NowSeconds() - t0) * 1e3);
+        }
+        // (Android) the app was away: its thread stood in PollEvent, so no hold was seen. The time away is no frame's.
+        const auto say_hold = [&](bool on) {
+            std::printf("video: %s at tick %llu, %llu sound frames\n", on ? "held" : "goes on", static_cast<unsigned long long>(opt.bringup ? 0 : game.ticks()),
+                        static_cast<unsigned long long>(sound.mixed_frames()));
+        };
+        if (ffd::platform::TakeResumed() && running) {
+            if (!held) say_hold(true), ffd::platform::AudioHold(false), say_hold(false);
+            last = ffd::platform::NowSeconds();
+        }
+        // (Android) no focus, a call, the pad in use gone: the last picture stays, no step, no sound, until it is over.
+        if (running && ffd::platform::Held() != held) {
+            held = !held;
+            ffd::platform::AudioHold(held);
+            say_hold(held);
+        }
+        if (held && running && !opt.bringup) {
+            int w = 0, h = 0, px = 0, py = 0;
+            ffd::platform::GetDrawableSize(&w, &h);
+            ffd::platform::PictureOrigin(&px, &py);
+            ffd::render::SetOrigin(px, py);
+            game.Render(w, h);
+            ffd::platform::SwapBuffers();
+            ffd::platform::SleepUntil(ffd::platform::NowSeconds() + 0.05);
+            last = ffd::platform::NowSeconds();
+            --frame;  // (no frame of the game's)
+            continue;
         }
 
         std::vector<std::string> shots;
@@ -1550,8 +1601,10 @@ int main(int argc, char **argv) {
         if (dt > 0.1) dt = 0.1;  // clamp: hitches / debugger stops never fast-forward the game
         if (dt < 0.0) dt = 0.0;
 
-        int w = 0, h = 0;
+        int w = 0, h = 0, px = 0, py = 0;
         ffd::platform::GetDrawableSize(&w, &h);
+        ffd::platform::PictureOrigin(&px, &py);
+        ffd::render::SetOrigin(px, py);
         const double work_t0 = ffd::platform::NowSeconds();
         double t_adv = work_t0, t_draw = work_t0, t_pump = work_t0;  // (T62 (d): the hitch line's parts)
         if (opt.bringup) {
@@ -1615,7 +1668,7 @@ int main(int argc, char **argv) {
         // is logged with the tick and scene to find the cause.
         const double work = ffd::platform::NowSeconds() - work_t0;
         last_work = work;
-        work_max = std::max(work_max, work);
+        work_max = std::max(work_max, work), work_sum += work;
         if (work > 0.008 && !opt.bringup) {
             ++hitches;
             const double ms = 1e3;  // (T62 (d): logic ticks, the bookkeeping before the draw, the draw's submission, sound + logs, GL errors)
@@ -1674,6 +1727,13 @@ int main(int argc, char **argv) {
                 if (!automated) ffd::platform::SetWindowedSize(st.window_w, st.window_h);
                 ffd::logmode::Key("video: window size %dx%d (Config)\n", st.window_w, st.window_h);
             }
+            if (st.wide_169 != applied_wide) {
+                applied_wide = st.wide_169;
+                ffd::platform::SetWide169(applied_wide);
+                int dw = 0, dh = 0;
+                ffd::platform::GetDrawableSize(&dw, &dh);
+                ffd::logmode::Key("video: screen shape %s: %dx%d (Config)\n", applied_wide ? "16:9" : "full", dw, dh);
+            }
             if (st.vsync != applied.vsync) {
                 applied.vsync = params.vsync = st.vsync;
                 if (!automated) ffd::platform::SetVsync(st.vsync);
@@ -1682,6 +1742,7 @@ int main(int argc, char **argv) {
             }
             if (st.fps_cap != applied.cap && !cap_canary) {
                 applied.cap = st.fps_cap;
+                ffd::platform::WantRate(st.fps_cap);
                 cap_from_cli = automated;
                 const double hz = ffd::platform::GetDisplayRefreshHz();
                 ffd::logmode::Key("video: fps cap %s (Config): %.1f pictures a second on %.0f Hz\n",
@@ -1690,7 +1751,9 @@ int main(int argc, char **argv) {
             }
         }
         // The cap: the command line's --fps, else the FPS Cap row (T10's rule: each picture the same number of refreshes).
-        const double cap = cap_from_cli ? opt.fps_cap : static_cast<double>(applied.cap);
+        double cap = cap_from_cli ? opt.fps_cap : static_cast<double>(applied.cap);
+        // (Android: never more than the screen shows: its compositor drops the others, they only cost the battery)
+        if (const double hz = ffd::platform::GetDisplayRefreshHz(); ffd::platform::PhoneRows() && cap > hz && hz > 0.0) cap = hz;
         // (Milestone 150: with vsync the pacer runs uncapped too: it holds the monitor's rate when the swap does not wait)
         const bool vsync_now = ffd::platform::GetSwapInterval() != 0;
         if ((cap > 0.0 || vsync_now) && !(deterministic && !cap_from_cli)) {
@@ -1738,6 +1801,7 @@ int main(int argc, char **argv) {
         };
         spread(sorted, "present");
         if (present_dts.size() > 8) spread(std::vector<double>(present_dts.begin() + 4, present_dts.end()), "presented");
+        if (ffd::platform::PhoneRows() && frame) std::printf("work: a frame costs %.2f ms (update + draw, average)\n", work_sum * 1e3 / static_cast<double>(frame));
         std::printf("work: slowest frame %.2f ms (update + draw), %llu over 8 ms\n", work_max * 1e3,
                     static_cast<unsigned long long>(hitches));
     }

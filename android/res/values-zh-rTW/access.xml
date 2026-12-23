@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the page of SaveAccess.java -->
+<resources>
+    <string name="access_title">存檔的保存位置</string>
+    <string name="access_title_again">沒有此權限，存檔會隨應用程式一起被刪除</string>
+    <string name="access_why">刪除應用程式時，Android也會刪除應用程式自己的檔案。因此，遊戲會把存檔同時保存在一個不會被刪除的資料夾中：Documents/FFD Pixel Remaster。更新或重新安裝後，存檔會自動恢復。</string>
+    <string name="access_switch">請在下一個頁面點按開關，開啟「所有檔案存取權」。開啟後會自動返回遊戲。遊戲只會開啟自己的資料夾。</string>
+    <string name="access_ask">接下來，Android會詢問是否允許遊戲使用此裝置上的檔案。遊戲只會開啟自己的資料夾。</string>
+    <string name="access_without">不開啟也可以玩，但刪除應用程式時存檔也會被刪除。</string>
+    <string name="access_open">打開設定</string>
+    <string name="access_continue">繼續</string>
+    <string name="access_play">不開啟，直接玩</string>
+</resources>

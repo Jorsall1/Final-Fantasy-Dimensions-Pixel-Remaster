@@ -2853,6 +2853,7 @@ struct BattleGfx : btl::Gfx {
     GameCore *game = nullptr;
     float alpha = 0.f;
     float ox = 0.f, oy = 0.f, vw = 0.f, vh = 0.f;
+    float left = 0.f, right = 0.f, top_y = 0.f;  // where the windows end: the view's sides (Android: clear of a cutout, Viewport::edge_x)
     uint32_t text_color = 0xffffffffu;   // GameClass::SetColor
     float wx = 0.f, wy = 0.f, ww = 0.f, wh = 0.f;  // the last DrawWindow (the lists draw into it)
     int sprite_pass = 0;
@@ -2957,8 +2958,8 @@ struct BattleGfx : btl::Gfx {
         if (std::getenv("FFD_ROW_NEEDS") && sys->CommandOpen())
             std::printf("rowneed fallback %d vw %.0f room %.0f party %.0f (need %.0f, option A %d) cmd %.0f wn %.0f hp %.0f mp %.0f gauge %.0f\n",
                         r.fallback, vw, r.room, party_w, party_need, wide ? 1 : 0, cmd_w, wn, hpw, mpw, glen);
-        r.party_x = Even(vw - party_w);  // (on the i-mode grid: an odd view width loses its odd px at the right edge)
-        r.party_w = vw - r.party_x;
+        r.party_x = Even(right - party_w);  // (on the i-mode grid: an odd view width loses its odd px at the right edge)
+        r.party_w = right - r.party_x;
         r.cmd_x = Even(r.party_x + kShared - cmd_w);
         r.cmd_w = r.party_x + kShared - r.cmd_x;
         r.enemy_w = r.cmd_x + kShared;
@@ -2968,7 +2969,7 @@ struct BattleGfx : btl::Gfx {
         //  digit, right-aligned `room` inside the right frame); a longer name scrolls in it on a command turn, a whole letter a step. With
         //  no command list the window runs over the command window's place: in a fight whose longest name is too long for the column
         //  every name shows whole and the counts stand one column just after the longest name, at the same gap; else nothing moves.)
-        r.ename_x = kBorder + r.room;
+        r.ename_x = left + kBorder + r.room;
         r.count_r = r.enemy_w - kBorder - r.room;
         r.ename_room = r.count_r - tw("9") - r.room - kShadowW - r.ename_x;
         r.elong = sys->bar_elong_ > r.ename_room;
@@ -2985,8 +2986,7 @@ struct BattleGfx : btl::Gfx {
         // (the names `room` inside the frame; the columns from the RIGHT: the gauge's last column `room` inside the right frame, the MP / HP
         //  right edges `gap` + their width left of it)
         r.name = r.party_x + kBorder + r.room;
-        const float right = vw - kBorder - r.room;
-        r.gauge = right - glen;
+        r.gauge = right - kBorder - r.room - glen;
         if (canary && !std::strcmp(canary, "gauge")) r.gauge -= 8.f;  // (T110's canary: the gauges 8 px further left -> check_row.py fails)
         r.marks = r.gauge + glen - 14.f * 7.f;
         r.mp = r.gauge - r.gap;
@@ -3249,9 +3249,9 @@ struct BattleGfx : btl::Gfx {
         if (x == 0 && w == 0x280 && ((y == 0x38 && (h == 0xd8 || h == 0x29)) || (y == 0x5f && h == 0xad)) && sys->live_ && sys->live_->BarOpen()) return;
         if (x == 0 && y == 0 && w == 0x280 && h == 0x20) {  // PARITY: ENHANCEMENT (Milestone 151, T28) THE TOP BAR: thin, the whole width, at the view's top
             top = true;
-            wx = 0.f, wy = 0.f, ww = vw, wh = TopBarH();
+            wx = left, wy = top_y, ww = right - left, wh = TopBarH();
             if (RowLogOn()) std::printf("topbar %.0f %.0f %d\n", vw, wh, top_lines);
-            return sys->DrawWindow(0.f, 0.f, vw, wh);
+            return sys->DrawWindow(wx, wy, ww, wh);
         }
         if (map == 1) x = static_cast<int32_t>(row.party_x - ox), w = 0x280 - x;  // (ENHANCEMENT T22: the row's places)
         if (map == 2) {  // (T28: while nobody's list is open the enemy window reaches to the party window's border)
@@ -3271,10 +3271,10 @@ struct BattleGfx : btl::Gfx {
             wy -= 8.f, wh += 8.f;
             if (x == 0) ww += 4.f;
             else wx -= 4.f, ww += 4.f;
-            return sys->DrawWindow(x <= 0 ? 0.f : wx, wy, x <= 0 ? wx + ww : vw - wx, std::min(wh, vh - wy));
+            return sys->DrawWindow(x <= 0 ? left : wx, wy, x <= 0 ? wx + ww - left : right - wx, std::min(wh, vh - wy));
         }
-        const float l = x <= 0 ? 0.f : wx, t = y <= 0 ? 0.f : wy;
-        sys->DrawWindow(l, t, (x + w >= 0x280 ? vw : wx + ww) - l, (y + h >= 0x180 ? vh : wy + wh) - t);
+        const float l = x <= 0 ? left : wx, t = y <= 0 ? top_y : wy;
+        sys->DrawWindow(l, t, (x + w >= 0x280 ? right : wx + ww) - l, (y + h >= 0x180 ? vh : wy + wh) - t);
         // (M193's canary FFD_ROW_CANARY=lineleft: the command window's left frame left behind in the merged window -> check_bar_outline.py)
         if (map == 2 && !sys->CommandOpen() && !std::strcmp(LiveBtlHooks::RowCanary(), "lineleft")) sys->DrawWindow(row.cmd_x, t, kShared, vh - t);
     }
@@ -3295,7 +3295,7 @@ struct BattleGfx : btl::Gfx {
         y -= static_cast<float>(align & 0x10 ? h / 2 : align & 0x20 ? h : 0);
         const float px = MapX(x);
         if (top) {  // (T28: the icon in front of the top bar's text, centred up / down with it)
-            const float py = std::floor((TopBarH() - static_cast<float>(h)) * 0.5f);
+            const float py = top_y + std::floor((TopBarH() - static_cast<float>(h)) * 0.5f);
             if (RowLogOn()) std::printf("topicon %.0f %.0f %d %d\n", px, py, w, h);
             return DrawMenuIcon(*game, icon, px, py, static_cast<float>(a) / 255.f);
         }
@@ -3473,6 +3473,7 @@ struct BattleGfx : btl::Gfx {
                 ink_y = Even(std::floor((TopBarH() - ink_h) * 0.5f) - 1.f);
                 py = ink_y - static_cast<float>(it * kScale), block = ink_h;
             }
+            py += top_y, ink_y += top_y;
             if (!std::strcmp(LiveBtlHooks::RowCanary(), "top")) py += 6.f, ink_y += 6.f;  // (T28's canary: the text 3 i-mode px low -> check_row.py fails)
             if (RowLogOn()) std::printf("toptext %.0f %.0f %.0f %.0f %s\n", px, ink_y, tw, block, s.c_str());
         }
@@ -3685,7 +3686,7 @@ struct BattleGfx : btl::Gfx {
         // PARITY: ENHANCEMENT (Milestone 194, T122 / TEXT ROOM): a script's line longer than the bar's text room (3 frame + 6 free i-mode px
         // each side; the pixel font is wider than Android's) breaks at its last space that fits, the bar two lines tall as for a two-line
         // message. FFD_T122_CANARY=topwide: one line (it reaches the frames).
-        top_wrap = std::strcmp(T122Canary(), "topwide") != 0 ? WrapWords(line, vw - 36.f) : std::string();
+        top_wrap = std::strcmp(T122Canary(), "topwide") != 0 ? WrapWords(line, right - left - 36.f) : std::string();
         if (top_wrap == line) top_wrap.clear();
         top_lines = Lines(top_wrap.empty() ? line : top_wrap);
         btl::TopMessageDraw(*sys->btl_, *this);
@@ -3737,8 +3738,8 @@ struct BattleGfx : btl::Gfx {
                 }
                 most = std::max(most, static_cast<float>(render::BitmapFont::TextWidth(line, kScale)));
             }
-            const float left = ox + 0x78, room = 18.f;
-            if (left + most > vw - room) bottom_dx = std::max(room - left, vw - room - (left + most));
+            const float at = ox + 0x78, room = 18.f;
+            if (at + most > right - room) bottom_dx = std::max(left + room - at, right - room - (at + most));
         }
         bottom = true;
         btl::BottomMsgDraw(*sys->btl_, *this);
@@ -3790,7 +3791,7 @@ struct BattleGfx : btl::Gfx {
         if (!on) return;
         const render::Texture *tex = syspic::SheetArt(game->assets(), 2);
         if (!tex) return;
-        const float x = std::floor((vw - 4.f - 34.f) * 0.5f) * 2.f, y = BarTopAt(oy) - 6.f;
+        const float x = std::floor((right - 4.f - 34.f) * 0.5f) * 2.f, y = BarTopAt(oy) - 6.f;
         render::DrawSpriteRegion(*tex, render::Rect{0, 16, 17, 7}, render::SnapPx(x), render::SnapPx(y), 2.f, false,
                                  render::Color{1.f, 1.f, 1.f, 1.f});
     }
@@ -3865,7 +3866,7 @@ struct BattleGfx : btl::Gfx {
                 sys->DrawCommandColumn(*game, row.cmd_x, oy, row.cmd_w, vh);
             } else if (k == 1 || k == 2 || k == 5) {  // PARITY: ENHANCEMENT (Milestone 144, T22 / T21) in the bar (BattleMenuDraw's pages 2..5)
                 if (k == 5) sys->bar_help_ = HandHelp();
-                sys->DrawBarList(*game, k, 0.f, BarTopAt(oy), row.party_x + kShared, vh, oy);
+                sys->DrawBarList(*game, k, left, BarTopAt(oy), row.party_x + kShared - left, vh, oy);
             } else if (k >= 3) {  // a target window (SelectTargetDraw's widget k + 3)
                 // PARITY: ENHANCEMENT (Milestone 145, PHASE2.md T20) the target list window is not drawn: the verified code still builds
                 // and runs it (its rows, buttons, +0x7c54 / +0x7c5c, the pad's Left / Right / LT / RT); the battlefield hands and the
@@ -3927,6 +3928,7 @@ void BattleSystem::Draw(GameCore &game, float alpha) const {
     g.oy = std::floor(v.safe_y);
     g.vw = static_cast<float>(v.vw);
     g.vh = static_cast<float>(v.vh);
+    g.left = v.edge_x, g.right = g.vw - v.edge_x, g.top_y = v.edge_y;
     {  // T36: the frame's shift; the band starts right of the furthest enemy home (the object's +0x1c: the sprite's middle)
         float far = 0.f;
         for (int k = 5; k < btl::kActors; ++k) {
@@ -3938,7 +3940,7 @@ void BattleSystem::Draw(GameCore &game, float alpha) const {
         // T49 (Milestone 160): Party Position "Original" = no shift (FFD_T49_CANARY=shift: the shift kept under Original; block t49 must fail).
         static const bool t49_canary = [] { const char *e = std::getenv("FFD_T49_CANARY"); return e && std::strcmp(e, "shift") == 0; }();
         const bool on = !game.assets().settings.party_original || t49_canary;
-        t36_.Frame(g.vw, g.ox, v.scale, (btl_->b[0x7de8] & 4) != 0, far, on);
+        t36_.Frame(g.vw, g.ox, v.scale, (btl_->b[0x7de8] & 4) != 0, far, on, v.edge_x);
         static int told = -1;  // (once per value; check_settings.py and block t49 read it: the row's word and the frame's shift)
         if (told != (on ? 1 : 0))
             told = on ? 1 : 0, std::printf("t49: party position %s, shift %.2f\n", game.assets().settings.party_original ? "original" : "new", t36_.off);

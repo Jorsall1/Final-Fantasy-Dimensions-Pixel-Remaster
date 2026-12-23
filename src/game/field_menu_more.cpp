@@ -23,6 +23,7 @@
 
 #include "audio/sound_system.h"
 #include "game/job_looks.h"
+#include "game/lang.h"
 #include "game/pad_layout.h"
 #include "game/field_menu.h"
 #include "game/field_menu_session.h"
@@ -58,7 +59,7 @@ std::string HelpLine(GameCore &game, int32_t line) {
     if (line < 0) return std::string();
     // PARITY: ENHANCEMENT (Milestone 147, T7) a line of the touch screen: the pad's own (game/pad_layout.cpp HelpPadLine)
     std::string own(a.messages.Get(2, line, a.language));
-    if (std::string pad_line; !own.empty() && pad::HelpPadLine(line, &pad_line)) return pad_line;
+    if (std::string pad_line; (!own.empty() || (platform::PhoneRows() && lang::PhoneHelp(line))) && pad::HelpPadLine(line, &pad_line)) return pad_line;
     return own;
 }
 

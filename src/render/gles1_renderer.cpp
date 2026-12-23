@@ -11,6 +11,7 @@
 #include <cstdlib>
 #include <set>
 #include <string>
+#include <unordered_map>
 #include <vector>
 #include <algorithm>
 #include <cmath>
@@ -82,6 +83,44 @@ bool ReadTexture(const Texture &tex, std::vector<uint8_t> *rgba) {
 }
 void KeepUpload(std::vector<uint8_t> *keep) { g_keep = keep; }
 
+namespace {
+struct Copy {
+    int w = 0, h = 0;
+    std::vector<uint8_t> rgba;  // (empty: a captured picture: only its size)
+};
+bool g_copies_on = false;
+std::unordered_map<unsigned int, Copy> g_copies;
+int g_org_x = 0, g_org_y = 0;  // SetOrigin
+}  // namespace
+
+void KeepCopies() { g_copies_on = true; }
+
+size_t CopyBytes() {
+    size_t n = 0;
+    for (const auto &[id, c] : g_copies) n += c.rgba.size();
+    return n;
+}
+
+int RestoreTextures() {
+    for (const auto &[id, c] : g_copies) {
+        const bool captured = c.rgba.empty();
+        glBindTexture(GL_TEXTURE_2D, id);  // (a new context has no names in use: the same name again, the scenes keep theirs)
+        const GLint filter = captured ? GL_LINEAR : GL_NEAREST;
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+        const GLint format = captured ? GL_RGB : GL_RGBA;
+        glTexImage2D(GL_TEXTURE_2D, 0, format, c.w, c.h, 0, static_cast<GLenum>(format), GL_UNSIGNED_BYTE, captured ? nullptr : c.rgba.data());
+    }
+    glBindTexture(GL_TEXTURE_2D, 0);
+    DrainGlErrors("RestoreTextures");
+    return static_cast<int>(g_copies.size());
+}
+
+void SetOrigin(int x, int y) { g_org_x = x, g_org_y = y; }
+
 bool UploadWithGutters(const std::vector<uint8_t> &rgba, int width, int height, int cell, Texture *out) {
     if (cell <= 0 || rgba.size() < static_cast<size_t>(width) * static_cast<size_t>(height) * 4) return false;
     const int nc = width / cell, nr = height / cell, pitch = cell + 2, w = nc * pitch, h = nr * pitch;
@@ -124,6 +163,7 @@ bool UploadRgba(const uint8_t *rgba, int width, int height, Texture *out) {
     *out = t;
     static const bool hold = std::getenv("FFD_FLOOR_CHECK") != nullptr;
     if (hold) g_uploads[id] = pot;
+    if (g_copies_on) g_copies[id] = {t.tex_w, t.tex_h, std::move(pot)};
     return DrainGlErrors("UploadRgba") == 0;
 }
 
@@ -140,12 +180,13 @@ void DestroyTexture(Texture *tex) {
     if (tex->id) {
         GLuint id = tex->id;
         glDeleteTextures(1, &id);
+        g_copies.erase(id);
     }
     *tex = Texture{};
 }
 
 void Begin2D(int width, int height) {
-    glViewport(0, 0, width, height);
+    glViewport(g_org_x, g_org_y, width, height);
     // The engine builds its own matrices (matrix44) and hands them over with
     // glLoadMatrixf; it never imports glOrthof. Same here: column-major ortho,
     // l=0 r=width t=0 b=height n=-1 f=1.
@@ -198,6 +239,14 @@ Viewport ComputeViewAtScale(int win_w, int win_h, int base_w, int base_h, float 
     vp.safe_x = std::floor(static_cast<float>(vp.vw - base_w) * 0.5f);
     vp.safe_y = std::floor(static_cast<float>(vp.vh - base_h) * 0.5f);
     return vp;
+}
+
+Viewport ComputeViewInside(int win_w, int win_h, int base_w, int base_h, int inset_x, int inset_y) {
+    const Viewport plain = ComputeView(win_w, win_h, base_w, base_h, false);
+    const float ix = static_cast<float>(inset_x), iy = static_cast<float>(inset_y);
+    if (plain.safe_x * plain.scale >= ix && plain.safe_y * plain.scale >= iy) return plain;
+    const float s = std::min((static_cast<float>(win_w) - 2.f * ix) / static_cast<float>(base_w), (static_cast<float>(win_h) - 2.f * iy) / static_cast<float>(base_h));
+    return s > 0.f ? ComputeViewAtScale(win_w, win_h, base_w, base_h, s) : plain;
 }
 
 namespace {
@@ -305,7 +354,7 @@ float SnapPx(float p) { return std::floor(p * g_snap_scale + 0.001f) / g_snap_sc
 
 void BeginVirtual(int win_h, const Viewport &vp) {
     g_snap_scale = vp.scale > 0.f ? vp.scale : 1.f;
-    glViewport(vp.x, win_h - (vp.y + vp.h), vp.w, vp.h);  // GL origin is bottom-left
+    glViewport(g_org_x + vp.x, g_org_y + win_h - (vp.y + vp.h), vp.w, vp.h);  // GL origin is bottom-left
     // With integer_scale the window may be a few pixels smaller than
     // vw * scale; map exactly window-pixels / scale so texels stay square.
     const float ext_w = static_cast<float>(vp.w) / (vp.scale > 0.f ? vp.scale : 1.f);
@@ -323,7 +372,7 @@ void BeginVirtual(int win_h, const Viewport &vp) {
 
 void ClipRows(int win_h, const Viewport &vp, float y0, float y1) {
     const int a = std::clamp(static_cast<int>(std::lround(y0 * vp.scale)), 0, vp.h), b = std::clamp(static_cast<int>(std::lround(y1 * vp.scale)), a, vp.h);
-    glScissor(vp.x, win_h - (vp.y + b), vp.w, b - a);
+    glScissor(g_org_x + vp.x, g_org_y + win_h - (vp.y + b), vp.w, b - a);
     glEnable(GL_SCISSOR_TEST);
 }
 
@@ -336,7 +385,7 @@ void ClipRect(int win_h, const Viewport &vp, float x0, float y0, float x1, float
     MapPoint(&x1, &y1, &k);
     const int l = std::clamp(static_cast<int>(std::lround(x0 * vp.scale)), 0, vp.w), r = std::clamp(static_cast<int>(std::lround(x1 * vp.scale)), l, vp.w);
     const int a = std::clamp(static_cast<int>(std::lround(y0 * vp.scale)), 0, vp.h), b = std::clamp(static_cast<int>(std::lround(y1 * vp.scale)), a, vp.h);
-    glScissor(vp.x + l, win_h - (vp.y + b), r - l, b - a);
+    glScissor(g_org_x + vp.x + l, g_org_y + win_h - (vp.y + b), r - l, b - a);
     glEnable(GL_SCISSOR_TEST);
 }
 
@@ -598,6 +647,7 @@ bool CaptureView(int win_h, const Viewport &vp, Texture *tex) {
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, tw, th, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+        if (g_copies_on) g_copies[id] = {tw, th, {}};
         tex->id = id;
         tex->tex_w = tw;
         tex->tex_h = th;
@@ -605,7 +655,7 @@ bool CaptureView(int win_h, const Viewport &vp, Texture *tex) {
     tex->width = vp.w;
     tex->height = vp.h;
     glBindTexture(GL_TEXTURE_2D, tex->id);
-    glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, vp.x, win_h - (vp.y + vp.h), vp.w, vp.h);
+    glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, g_org_x + vp.x, g_org_y + win_h - (vp.y + vp.h), vp.w, vp.h);
     glBindTexture(GL_TEXTURE_2D, 0);
     return DrainGlErrors("CaptureView") == 0;
 }
@@ -636,7 +686,7 @@ bool ReadPixels(int win_h, int x, int y, int w, int h, std::vector<uint8_t> *out
     const size_t stride = static_cast<size_t>(w) * 4;
     std::vector<uint8_t> px(stride * static_cast<size_t>(h));
     glPixelStorei(GL_PACK_ALIGNMENT, 1);
-    glReadPixels(x, win_h - y - h, w, h, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
+    glReadPixels(g_org_x + x, g_org_y + win_h - y - h, w, h, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
     out->resize(px.size());
     for (int r = 0; r < h; ++r) std::memcpy(&(*out)[static_cast<size_t>(r) * stride], &px[static_cast<size_t>(h - 1 - r) * stride], stride);
     return DrainGlErrors("glReadPixels") == 0;
@@ -645,7 +695,7 @@ bool ReadPixels(int win_h, int x, int y, int w, int h, std::vector<uint8_t> *out
 void FrameCover(int width, int height, float *mean, int *spread) {
     std::vector<uint8_t> px(static_cast<size_t>(width) * 4 * static_cast<size_t>(height));
     glPixelStorei(GL_PACK_ALIGNMENT, 1);
-    glReadPixels(0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
+    glReadPixels(g_org_x, g_org_y, width, height, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
     uint64_t sum = 0;
     std::array<int, 3> lo{255, 255, 255}, hi{0, 0, 0};
     uint64_t n = 0;
@@ -666,7 +716,7 @@ bool WriteScreenshot(const std::string &path, int width, int height, std::string
     const size_t stride = static_cast<size_t>(width) * 4;
     std::vector<uint8_t> px(stride * height);
     glPixelStorei(GL_PACK_ALIGNMENT, 1);
-    glReadPixels(0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
+    glReadPixels(g_org_x, g_org_y, width, height, GL_RGBA, GL_UNSIGNED_BYTE, px.data());
     if (DrainGlErrors("glReadPixels") != 0) {
         if (error) *error = "glReadPixels failed";
         return false;
@@ -753,7 +803,7 @@ bool Camera3D::Project(float x, float y, float z, float *sx, float *sy, float *w
 }
 
 void Begin3D(int win_h, const Viewport &vp, const Camera3D &cam) {
-    glViewport(vp.x, win_h - (vp.y + vp.h), vp.w, vp.h);
+    glViewport(g_org_x + vp.x, g_org_y + win_h - (vp.y + vp.h), vp.w, vp.h);
     glMatrixMode(GL_PROJECTION);
     glLoadMatrixf(cam.proj);
     glMatrixMode(GL_MODELVIEW);

@@ -134,3 +134,30 @@
 28_0:17 IMODE the edge of a dirt patch (0.80)
 5_1:39 LEFT Android: the inner corner of the white wall frame over the mountains (9:729); i-mode's tile 39 of tileset 5 is plain stone floor, no tile of the sheet has the corner (best 7: the frame's side only); Milestone 140: every i-mode tileset searched (picture_scores, 809 pictures): the corner is only i-mode 5's tile 3 (the square frame's ┐, its inner double line and floor): shown it meets 51 / 10 / 7 with colour steps 30 / 30 / 41 (16.9 -> 34.3 for the chip; chip_table.py's limits 20 / 30 would rise): kept OPEN (0.76)
 26_0:132 LEFT Android: a thatched roof (9:300); our sheet (drawn from 24_0) has only plank roofs; Milestone 140: no i-mode tileset has a thatched roof (all 809 pictures searched by picture_scores: the best, 0.30, a table's top) (0.78)
+# FILLED (T167, the user 2026-12-22: "check for other black squares in the game like this"): Android's own chip is empty (a black square on its maps), i-mode's tile
+# fills it (asset_override.cpp, kEmptyChips). chip_meet.py checks that Android's chip IS empty; every place was looked at beside its surroundings, and i-mode's own maps
+# show the same tile in 19 of the 20 places they have (the 20th: 4:505, a `cell` row of chip_table.txt).
+24_0:53 FILLED the tall grass of the dark forests
+24_0:54 FILLED the tall grass of the dark forests
+24_0:67 FILLED the tall grass of the dark forests
+24_0:82 FILLED the tall grass of the dark forests
+24_1:53 FILLED the tall grass of a forest
+24_1:54 FILLED the tall grass of a forest
+24_1:67 FILLED the tall grass of a forest
+24_1:82 FILLED the tall grass of a forest
+13_0:53 FILLED the tall grass of a meadow
+13_0:54 FILLED the tall grass of a meadow
+13_0:67 FILLED the tall grass of a meadow
+74_0:53 FILLED the tall grass of the red woods
+74_0:54 FILLED the tall grass of the red woods
+74_0:67 FILLED the tall grass of the red woods
+74_0:82 FILLED the tall grass of the red woods
+32_0:46 FILLED a cave's rock over a doorway
+32_0:111 FILLED a cave's rock over a doorway
+7_0:46 FILLED a cave's rock over a doorway
+7_0:111 FILLED a cave's rock over a doorway
+50_1:113 FILLED the ground at a cliff's foot
+50_1:117 FILLED the ground at a cliff's foot
+39_0:113 FILLED the ground at a cliff's foot
+39_0:117 FILLED the ground at a cliff's foot
+5_0:44 FILLED the dark of Castle Lux's water gate

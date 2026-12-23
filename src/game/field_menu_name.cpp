@@ -294,7 +294,8 @@ void FieldMenu::DrawNamePage(GameCore &game, const MenuView &v, float ox, float 
         }
     };
     for (int c = 0; c < kCmdCount; ++c) cell(word(k.cmds[static_cast<size_t>(c)]), gx + kCmdW * static_cast<float>(c), kCmdW, open && l.row == kRows && l.col == c, true);
-    PutText(game, lang::Tr("Type, or pick letters."), ox + 56.f, oy + box_h + 4.f + grid_h + 16.f, 528.f, menu::kGrey);
+    if (!platform::PhoneRows())  // (Android: no keyboard)
+        PutText(game, lang::Tr("Type, or pick letters."), ox + 56.f, oy + box_h + 4.f + grid_h + 16.f, 528.f, menu::kGrey);
     // (T106, Milestone 181: no key-hint line -- the keys are the Controls page's; the grid's commands do the same)
     render::BitmapFont::CountCursors(true);
 }

@@ -19,7 +19,7 @@ option(FFD_GLES1 "Target a native GLES 1.1 driver instead of desktop GL" OFF)
 
 find_package(SDL2 REQUIRED)
 
-add_executable(ffd
+set(FFD_SOURCES
     src/main.cpp
     src/platform/platform_sdl.cpp
     src/fs/obb_archive.cpp
@@ -46,6 +46,7 @@ add_executable(ffd
     src/render/bitmap_font.cpp
     src/render/lang_font.cpp
     src/game/lang.cpp
+    src/game/lang_android.cpp
     src/game/field_drawchara.cpp
     src/game/field_chara_draw.cpp
     src/game/field_scene.cpp
@@ -168,6 +169,15 @@ add_executable(ffd
     src/platform/audio_sdl.cpp
     src/test/replay.cpp
 )
+if(ANDROID)  # (android/build.sh: libmain.so, loaded by SDL's activity)
+    add_library(ffd SHARED ${FFD_SOURCES} src/platform/assets_android.cpp src/platform/bridge_android.cpp src/platform/saves_android.cpp)
+    set_target_properties(ffd PROPERTIES OUTPUT_NAME main)
+    # As on the PC: char is signed, no fused multiply-add (ARM's defaults differ; the logic was checked with these).
+    target_compile_options(ffd PRIVATE -fsigned-char -ffp-contract=off)
+    target_link_libraries(ffd PRIVATE log android)
+else()
+    add_executable(ffd ${FFD_SOURCES})
+endif()
 
 # Vendored public-domain stb: not our code to warn about (GCC -O2 emits a
 # known -Wmaybe-uninitialized false positive inside stb_image.h).
@@ -223,6 +233,10 @@ if(NOT MSVC)
     if(FFD_WERROR)
         target_compile_options(ffd PRIVATE -Werror)
     endif()
+endif()
+
+if(ANDROID)  # (clang's own warnings about the PC code, which GCC builds with -Werror)
+    target_compile_options(ffd PRIVATE -Wno-unused-const-variable -Wno-c++20-extensions)
 endif()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND NOT WIN32)

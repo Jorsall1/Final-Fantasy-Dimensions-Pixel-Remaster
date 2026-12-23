@@ -44,7 +44,7 @@ public:
 
     enum class Row : uint8_t {
         Bgm, Se, Control, Minimap, BattleMode, Cursor, Speed, Messages, BgmMode, Help, Quit, Transition,
-        PartyPosition, AlwaysDash, MessageText, Screen, WindowSize, FpsCap, Vsync, PadButtons, KeyButtons, Defaults,
+        PartyPosition, AlwaysDash, MessageText, Screen, WindowSize, ScreenShape, FpsCap, Vsync, PadButtons, KeyButtons, Defaults,
         RandomEncounters, ExpMult, ApMult, JpMult, GilMult,  // (T50, Milestone 161: the Cheat tab)
         AllJobs,  // (T150, Milestone 212)
         Language,  // (Milestone 221, PHASE3.md)

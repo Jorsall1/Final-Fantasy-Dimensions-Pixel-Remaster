@@ -3581,6 +3581,7 @@ t_lang_texts() {
 local c n
 env -u LD_PRELOAD python3 tools/lang/check_texts.py ja || step_failed "lang_texts ja"
 env -u LD_PRELOAD python3 tools/lang/check_texts.py ja --canary >"$OUT/lang_texts_canary.log" && { echo "FAIL lang_texts: the canary passed"; step_failed $LINENO; }
+env -u LD_PRELOAD python3 tools/lang/check_texts.py ja --canary-loose >"$OUT/lang_texts_loose.log" && { echo "FAIL lang_texts: the canary (a sentence without Tr) passed"; step_failed $LINENO; }
 if [[ -d build/scratch/fonts/fusion/10 ]]; then env -u LD_PRELOAD python3 tools/lang/make_font.py ja --check || step_failed "lang_texts make_font"; fi
 for c in glyph wide; do  # (a glyph taken out; a character widened)
     env -u LD_PRELOAD python3 tools/lang/lang_run.py fit 0 "$OUT/lang_canary_$c" --built --only menu_0_1,shop,battle_cmd_1,l_talk --jobs 2 --canary $c >"$OUT/lang_canary_$c.check" 2>&1 &&
@@ -3602,15 +3603,15 @@ LANG_TAB='110 press down
 200 press r
 210 press r
 220 press r
-240 press down
-250 press down
-260 press down
-270 press down'
+240 press up
+250 press up
+260 press up
+270 press up'
 { printf '40 press menu\n%s\n' "$LANG_TAB"; printf '%s\n' '290 press right' '310 screenshot build/test/lang_settings_ja.png' '330 press cancel' '370 screenshot build/test/lang_menu_ja.png' '380 press down' \
     '390 press down' '400 press confirm' '430 press confirm' '460 press confirm' '490 press confirm' '520 press cancel' '560 press cancel' '620 quit'; } >"$OUT/lang_switch.txt"
 printf '%s\n' '520 press start' '580 press down' '610 press confirm' '680 press confirm' '750 press confirm' '800 press confirm' '1040 press menu' '1110 screenshot build/test/lang_load_ja.png' '1150 quit' >"$OUT/lang_load_ja.txt"
 printf '%s\n' '340 press start' '400 press down' '430 press confirm' '500 press confirm' '570 press confirm' '620 press confirm' '860 press menu' '930 screenshot build/test/lang_load_en.png' '970 quit' >"$OUT/lang_load_en.txt"
-printf '%s\n' '340 press start' '420 press up' '450 press confirm' '480 press r' '490 press r' '500 press r' '510 press down' '520 press down' '530 press down' '540 press down' '560 press right' \
+printf '%s\n' '340 press start' '420 press up' '450 press confirm' '480 press r' '490 press r' '500 press r' '510 press up' '520 press up' '530 press up' '540 press up' '560 press right' \
     '600 press left' '620 press right' '640 press cancel' '680 screenshot build/test/lang_title_ja.png' '700 quit' >"$OUT/lang_title.txt"
 # (French, Milestone 222: two steps right; the page of accents of the name entry is lang_fr_*'s)
 sed -e 's/^290 press right/290 press right\n298 press right/' -e 's/_ja\.png/_fr.png/' "$OUT/lang_switch.txt" >"$OUT/lang_switch_fr.txt"
@@ -4880,7 +4881,7 @@ env -u LD_PRELOAD python3 tools/imode_menu/check_textroom.py "$OUT/t106_640x384.
     { env -u LD_PRELOAD grep -E '^FAIL|OPEN' "$OUT/t106.check" | head -6; echo "FAIL t106"; step_failed $LINENO; }
 t106_rows() {  # the Battle tab ends with Party Position, Display has none
     grep -qF "config: rows Battle: Battle mode | Battle speed | Battle messages | Cursor location | Battle Transition | Party Position | Help" "$1" &&
-        grep -qE "^config: rows Display: Screen \| Window size \| FPS Cap \| VSync \| Language \| Help" "$1"
+        grep -qE "^config: rows Display: Screen \| Window size \| Screen Shape \| FPS Cap \| VSync \| Language \| Help" "$1"
 }
 t106_rows "$OUT/t106_640x384.log" && grep -qF "config: controls Settings" "$OUT/t106_640x384.log" ||
     { echo "FAIL t106: Party Position not the Battle tab's last row, or no Settings page"; grep "config: rows\|config: controls" "$OUT/t106_640x384.log" | head; step_failed $LINENO; }
@@ -5879,8 +5880,10 @@ cat >"$d/title.txt" <<'SCRIPT'
 550 press r
 556 press right
 562 press down
-566 press right
-572 press down
+565 press right
+568 press down
+570 press right
+573 press down
 576 press right
 582 press down
 586 press right
@@ -5906,20 +5909,20 @@ cat >"$d/title.txt" <<'SCRIPT'
 720 quit
 SCRIPT
 FFD_SAVE_DIR="$PWD/$d/title" run st_title 0 --replay "$d/title.txt"
-saw st_title 'title: select "Settings"' "config: open \(title\)" "config: always dash on" "config: screen windowed" "config: window size [0-9]+x[0-9]+" \
+saw st_title 'title: select "Settings"' "config: open \(title\)" "config: always dash on" "config: screen windowed" "config: window size [0-9]+x[0-9]+" "config: screen shape 16:9" \
     "config: fps cap 120" "config: vsync off" "config: pad page" "config: key page" "config: back to defaults\?" "config: defaults kept" \
     "title: settings closed" "config: close"
 [[ $(grep -c "config: open (title)" "$OUT/st_title.log") == 2 ]] || { echo "FAIL settings: Settings not open twice (Back returns to the title, the hand on it)"; step_failed $LINENO; }
 ! grep -q "config: return to title" "$OUT/st_title.log" || { echo "FAIL settings: Return to title worked on the title"; step_failed $LINENO; }
-for kv in "always_dash = 1" "screen = windowed" "fps_cap = 120" "vsync = off"; do
+for kv in "always_dash = 1" "screen = windowed" "fps_cap = 120" "vsync = off" "screen_shape = 16:9"; do
     grep -qxF "$kv" "$d/title/config.ini" || { echo "FAIL settings: config.ini lacks '$kv'"; step_failed $LINENO; }
 done
 # kept after a restart, and the Display rows applied at once (a run that reads them: FFD_PORT_ROWS=1)
-printf '%s\n' '420 press start' '470 press up' '480 press confirm' '500 press r' '506 press r' '512 press r' '520 press left' '530 press down' \
+printf '%s\n' '420 press start' '470 press up' '480 press confirm' '500 press r' '506 press r' '512 press r' '520 press left' '523 press down' '526 press down' '529 press left' \
     '534 press down' '538 press right' '544 press down' '548 press left' '560 press cancel' '600 quit' >"$d/apply.txt"
 FFD_PORT_ROWS=1 FFD_SAVE_DIR="$PWD/$d/title" run st_apply 0 --replay "$d/apply.txt"
 saw st_apply "video: config.ini rows: screen windowed, window [0-9]+x[0-9]+, fps cap 120, vsync off" "game: config.ini loaded" \
-    "video: screen borderless \(Config\)" "video: fps cap uncapped \(Config\)" "video: vsync on \(Config\)"
+    "video: screen borderless \(Config\)" "video: screen shape full: [0-9]+x[0-9]+ \(Config\)" "video: fps cap uncapped \(Config\)" "video: vsync on \(Config\)"
 grep -qxF "fps_cap = uncapped" "$d/title/config.ini" || { echo "FAIL settings: FPS Cap Uncapped not kept"; step_failed $LINENO; }
 # canaries: the title's row not answered, the VSync row not written, the FPS Cap row not applied
 cp -r "$d/title" "$d/canary"
@@ -5935,7 +5938,7 @@ FFD_CONFIG_CANARY=cap FFD_PORT_ROWS=1 FFD_SAVE_DIR="$PWD/$d/canary" run st_canar
 grep -q "video: fps cap uncapped (Config)" "$OUT/st_canary_cap.log" && { echo "FAIL settings canary (the cap ignored) passed"; step_failed $LINENO; } ||
     echo "ok   settings canary (the FPS Cap row not applied) found"
 # a broken config.ini: every broken row its default, no crash
-printf '%s\n' 'screen = sideways' 'window_size = huge' 'fps_cap = 77' 'vsync = maybe' 'pad_confirm = banana' 'key_menu = Escape' 'key_cancel = Up' \
+printf '%s\n' 'screen_shape = round' 'screen = sideways' 'window_size = huge' 'fps_cap = 77' 'vsync = maybe' 'pad_confirm = banana' 'key_menu = Escape' 'key_cancel = Up' \
     'pad_start = dpup' 'battle_speed = 99' >"$d/broken/config.ini"
 FFD_PORT_ROWS=1 FFD_SAVE_DIR="$PWD/$d/broken" run st_broken 0 --scene field --no-encounters --auto-quit 40
 saw st_broken "video: config.ini rows: screen borderless, window 1280x720, fps cap 60, vsync on" "game: config.ini pad_confirm = banana unknown: the default" \
@@ -7923,6 +7926,89 @@ for c in flag item; do
     env -u LD_PRELOAD grep -q "after the load is not the saved one" "$d/$c.txt" && echo "ok   playthrough canary $c caught" || { echo "FAIL playthrough canary $c: wrong reason"; env -u LD_PRELOAD tail -3 "$d/$c.txt"; step_failed $LINENO; }
 done
 :
+}
+# T164 (user 2026-12-22: "add 16:9 to pc as an option, borderless full-screen is still default"): Settings, Display, Screen Shape: 16:9 on a 21:9 and a
+# 16:10 screen = a 16:9 screen's picture in the middle, black around it (tools/check_shape.py; town, battle, world map); canary: Full screen there -> fails.
+block screen_shape
+t_screen_shape() {
+local d="$OUT/screen_shape" k n sz shape args
+rm -rf "$d"; mkdir -p "$d"
+env -u LD_PRELOAD gcc -O2 -shared -fPIC -o "$d/shot.so" tools/full_shot.c -ldl -lSDL2 -lGL
+echo '200 quit' >"$d/r.txt"
+shot() {  # shot <name> <size> <shape> args...
+    local n=$1 sz=$2 shape=$3; shift 3
+    mkdir -p "$d/$n"; echo "screen_shape = $shape" >"$d/$n/config.ini"
+    env LD_PRELOAD="$PWD/$d/shot.so" SHOT_AT=150 SHOT_TO="$d/$n.ppm" FFD_PORT_ROWS=1 FFD_ORIGINAL= FFD_SAVE_DIR="$PWD/$d/$n" timeout 120 build/lang/ffd --size "$sz" --mute \
+        --no-encounters --replay "$d/r.txt" "$@" >"$d/$n.log" 2>&1 || { echo "FAIL screen_shape $n: exit $?"; step_failed $LINENO; }
+}
+for k in town battle world; do
+    case $k in town) args="--scene field --map 600" ;; battle) args="--scene field --battle 1 --party 0,1" ;; world) args="--scene field --map 1" ;; esac
+    # shellcheck disable=SC2086
+    { shot $k 1280x720 full $args; shot ${k}_219 1720x720 16:9 $args; shot ${k}_1610 1280x800 16:9 $args; }
+    for n in 219 1610; do env -u LD_PRELOAD python3 tools/check_shape.py "$d/${k}_$n.ppm" "$d/$k.ppm" || { echo "FAIL screen_shape $k $n"; step_failed $LINENO; }; done
+done
+shot canary 1720x720 full --scene field --map 600
+if env -u LD_PRELOAD python3 tools/check_shape.py "$d/canary.ppm" "$d/town.ppm" >/dev/null; then echo "FAIL screen_shape canary passed"; step_failed $LINENO; else echo "ok   screen_shape canary (full screen) caught"; fi
+rm -f "$d"/*.ppm
+:
+}
+# T165 (user 2026-12-22, a player's report): the prologue's small world map scene (0:101, 27 cells wide) on a 21:9 screen: no black beside the ground (it goes
+# on past the map's sides, mirrored: FieldScene::DrawLayer); canary FFD_WEDGE_CANARY=1: the black wedges -> found.
+block wide_ground
+t_wide_ground() {
+local d="$OUT/wide_ground" c t
+rm -rf "$d"; mkdir -p "$d/0" "$d/1"
+for c in 0 1; do
+    { printf '%s\n' '340 press start' '408 press confirm'; for t in $(seq 1480 40 3440); do echo "$t press confirm"; done
+      for t in 2213 2413 3213; do echo "$t screenshot $d/$c/$t.png"; done; echo '3460 quit'; } | env -u LD_PRELOAD sort -ns >"$d/$c.txt"
+    env LD_PRELOAD= $([[ $c == 0 ]] || echo FFD_WEDGE_CANARY=1) FFD_ORIGINAL= FFD_SAVE_DIR="$PWD/$d/$c" timeout 300 build/lang/ffd --size 1720x720 --mute --replay "$d/$c.txt" >"$d/$c.log" 2>&1 ||
+        { echo "FAIL wide_ground $c: exit $?"; step_failed $LINENO; }
+done
+black() { env -u LD_PRELOAD python3 -c 'import sys
+from PIL import Image
+print(max(sum(1 for p in Image.open(f).convert("L").crop((0, 200, 1720, 420)).tobytes() if p == 0) for f in sys.argv[1:]))' "$d/$1"/*.png; }
+[[ $(black 0) -lt 200 ]] && echo "ok   wide_ground: no black beside the prologue's ground at 21:9" || { echo "FAIL wide_ground: $(black 0) black pixels"; step_failed $LINENO; }
+[[ $(black 1) -gt 5000 ]] && echo "ok   wide_ground canary (the wedges) caught" || { echo "FAIL wide_ground canary passed"; step_failed $LINENO; }
+# the flat maps: a forest (3:110) without black at 21:9, a room (7:302) and a castle (14:1002) the same with and without the fill, the mine (1:405) without its bricks
+local m
+for m in 3:110 7:302 14:1002 1:405; do for c in 0 1; do
+    printf '%s\n' "100 screenshot $d/flat_${m/:/_}_$c.png" '104 quit' >"$d/f.txt"; mkdir -p "$d/f"
+    env LD_PRELOAD= $([[ $c == 0 ]] || echo FFD_WEDGE_CANARY=1) FFD_ORIGINAL= FFD_SAVE_DIR="$PWD/$d/f" timeout 120 build/lang/ffd --size 1720x720 --scene field --chapter ${m%:*} --map ${m#*:} --party 0,1,2,3 --mute \
+        --no-encounters --replay "$d/f.txt" >"$d/flat.log" 2>&1 || { echo "FAIL wide_ground $m: exit $?"; step_failed $LINENO; }
+done; done
+env -u LD_PRELOAD python3 - "$d" <<'PY' && echo "ok   wide_ground: forest filled, mine without bricks, room and castle untouched" || { echo "FAIL wide_ground: the flat maps"; step_failed $LINENO; }
+import sys
+from PIL import Image
+im = lambda m, c: Image.open("%s/flat_%s_%d.png" % (sys.argv[1], m, c)).convert("RGB")
+black = lambda i: i.convert("L").histogram()[0] / (i.width * i.height)
+brick = lambda i: sum(1 for r, g, b in i.crop((0, 0, 200, 220)).getdata() if r > 150 and 40 < g < 100 and b < 60)
+ok = im("7_302", 0).tobytes() == im("7_302", 1).tobytes() and im("14_1002", 0).tobytes() == im("14_1002", 1).tobytes()
+ok = ok and black(im("3_110", 1)) > .1 and black(im("3_110", 0)) < .05 and brick(im("1_405", 1)) > 5000 and brick(im("1_405", 0)) < 100
+print(ok, black(im("3_110", 0)), black(im("3_110", 1)), brick(im("1_405", 0)), brick(im("1_405", 1)))
+sys.exit(not ok)
+PY
+}
+# T166 (user 2026-12-22: "look for the barbara flashback"): a tint over the original's whole 640 x 384 screen (the flashback 1:1030 / 1031 / 1032) covers the whole view
+# at 16:9 and 21:9 (EffectGfx::Cover; FFD_SCREEN_EFC_LOG); canary FFD_SCREEN_EFC_CANARY=1: it ends as a box -> found. Screenshots build/test/screen_effect_*.png.
+block screen_effect
+t_screen_effect() {
+local k z n c
+for k in 1030:1 1031:1 1032:6; do for z in 1280x720 1720x720; do
+    n=screen_effect_${k%:*}_$z
+    printf '%s\n' '150 press confirm' "220 screenshot build/test/$n.png" '240 quit' >"$OUT/$n.txt"
+    for c in "" 1; do
+        (export FFD_ORIGINAL= FFD_SCREEN_EFC_LOG=1; [[ -z $c ]] || export FFD_SCREEN_EFC_CANARY=1; run "$n${c:+_canary}" 0 --size $z --scene field --chapter 1 --map ${k%:*} --start-event ${k#*:} \
+            --party 0,1,2,3 --mute --no-encounters --replay "$OUT/$n.txt")
+    done
+    if grep -q '^screen effect: .*: whole$' "$OUT/$n.log" && ! grep -q '^screen effect: .*: BOX$' "$OUT/$n.log"; then echo "ok   $n: the tint covers the view"; else echo "FAIL $n"; grep -m3 '^screen effect' "$OUT/$n.log"; step_failed $LINENO; fi
+    if grep -q '^screen effect: .*: BOX$' "$OUT/${n}_canary.log"; then echo "ok   $n canary caught"; else echo "FAIL $n canary passed"; step_failed $LINENO; fi
+done; done
+}
+# T167 (user 2026-12-22): no black square on any map: every cell of all 1,674 maps whose chips have nothing drawn is a known one (tools/empty_chips.py); canary.
+block empty_chips
+t_empty_chips() {
+env -u LD_PRELOAD python3 tools/empty_chips.py "$OUT/empty_chips" --jobs 8 >"$OUT/empty_chips.check" && env -u LD_PRELOAD tail -1 "$OUT/empty_chips.check" || { cat "$OUT/empty_chips.check"; echo "FAIL empty_chips"; step_failed $LINENO; }
+env -u LD_PRELOAD python3 tools/empty_chips.py "$OUT/empty_chips_canary" --canary >"$OUT/empty_chips_canary.check" && echo "ok   empty_chips canary found" || { echo "FAIL empty_chips canary passed"; step_failed $LINENO; }
 }
 # T152 (Milestone 213; the user 2026-12-22: "make it use the whole thing, like item menu"): the shop's lists show whole rows down to the
 # window's bottom, 10 buying / 9 selling (ShopRows: the view words and the drawing; the rows below the sixth from the verified functions six

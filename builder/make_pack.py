@@ -3,7 +3,7 @@
 what is NOT Android's (main.obb, res/raw/ and the title logo decoded from main.obb are listed, never packed)."""
 import hashlib, os, sys, zipfile
 src, out = sys.argv[1:3]
-DEC = os.path.expanduser('~/projects/ffd-decomp/')
+DEC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '')
 want = [l.strip() for l in open(DEC + 'tools/win/pc_files.txt') if l.strip() and not l.startswith('#')]
 files = ['ffd.exe', 'SDL2.dll'] + sorted(set(want) | {'assets/override/README.txt'})
 rows, packed = [], []

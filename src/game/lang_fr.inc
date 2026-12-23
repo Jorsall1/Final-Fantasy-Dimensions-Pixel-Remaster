@@ -3,6 +3,7 @@
 // ? ! : ; as in the game's texts. tools/lang/check_texts.py: every Tr() key has its row, no row unused.
 {"Settings", "Réglages"},
 {"Autosave", "Sauv. auto"},
+{"This will save over the current auto save data. Continue anyway?", "Voulez-vous écraser la sauvegarde automatique ?"},
 {"Member ", "Membre "},
 {"The game could not start.\n\nCancel: quit", "Impossible de lancer le jeu.\n\nAnnuler : quitter"},
 {"Could not read the data.", "Échec de la lecture des données."},
@@ -22,6 +23,9 @@
 {"Message Text", "Texte des dialogues"},
 {"Screen", "Affichage"},
 {"Window size", "Taille de la fenêtre"},
+{"Screen Shape", "Format d'écran"},
+{"Full screen", "Plein écran"},
+{"Full screen: the picture fills the screen. 16:9: a 16:9 picture in the middle, black around it.", "Plein écran : l'image remplit l'écran. 16:9 : une image 16:9 au milieu, du noir autour."},
 {"FPS Cap", "Limite d'images/s"},
 {"VSync", "Synchro verticale"},
 {"Language", "Langue"},

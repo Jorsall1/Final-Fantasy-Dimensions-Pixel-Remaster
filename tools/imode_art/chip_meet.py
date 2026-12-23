@@ -343,11 +343,18 @@ def pictures(W):
     return out
 
 
+def android_empty(W, k):
+    """Android has nothing in the chip `k` ("24_0:53"); a sheet no map here uses is no evidence against it"""
+    a, c = k.split(':'); g = [i * 256 + 1 + int(c) for s, i in W.ix.items() if W.name(i * 256 + 1 + int(c)) == k]
+    return not any((W.A[x][..., 3] > 0).any() for x in g)
+
+
 def picture_check(W):
     """every chip over PIC is in chip_picture.txt with its verdict; every line there is still over PIC"""
     known = {l.split()[0]: l.split()[1] for l in open(PICTURES) if l.strip() and l[0] != '#'}; P = pictures(W); over = {k: z for k, z in P.items() if z[0] > PIC}
     bad = [f'the picture of {k} is not Android\'s thing: {z[0]:.2f} on {z[1]} cells at {W.where(z[2])}' for k, z in sorted(over.items(), key=lambda q: -q[1][0]) if k not in known]
-    bad += [f'chip_picture.txt: {k} is no finding any more: take it out' for k in known if k not in over and not (known[k] in ('OPEN', 'LEFT') and k in P)]  # (OPEN / LEFT: also under PIC)
+    bad += [f'chip_picture.txt: {k} is no finding any more: take it out' for k in known if k not in over and not (known[k] in ('OPEN', 'LEFT') and k in P) and known[k] != 'FILLED']  # (OPEN / LEFT: also under PIC)
+    bad += [f'chip_picture.txt: {k} is FILLED, but Android has a picture there' for k in known if known[k] == 'FILLED' and not android_empty(W, k)]
     print(f'pictures: {len(P)} chips shown and not proven, {len(over)} more than {PIC} from Android, {len(known)} listed ({collections.Counter(known.values())})')
     return bad
 

@@ -2,6 +2,7 @@
 // (system_message.dat: 设定, 队列, 飞空艇, 职业, 经验值, 金币, 自由人, ...). tools/lang/check_texts.py: every Tr() key has its row, no row unused.
 {"Settings", "设定"},
 {"Autosave", "自动存档"},
+{"This will save over the current auto save data. Continue anyway?", "要覆盖当前的自动存档吗？"},
 {"Member ", "成员"},
 {"The game could not start.\n\nCancel: quit", "无法开始游戏。\n\n取消：退出"},
 {"Could not read the data.", "存档读取失败"},
@@ -20,6 +21,9 @@
 {"Message Text", "对话显示"},
 {"Screen", "显示模式"},
 {"Window size", "窗口大小"},
+{"Screen Shape", "画面形状"},
+{"Full screen", "全屏"},
+{"Full screen: the picture fills the screen. 16:9: a 16:9 picture in the middle, black around it.", "全屏：画面充满整个屏幕。１６：９：在中间显示１６：９的画面，其余为黑色。"},
 {"FPS Cap", "帧数上限"},
 {"VSync", "垂直同步"},
 {"Language", "语言"},

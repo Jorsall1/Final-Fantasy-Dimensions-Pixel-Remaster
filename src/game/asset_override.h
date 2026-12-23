@@ -77,6 +77,7 @@ struct LoadedTexture {
     int render_chips = 0;    // chips taken from assets/imode_chips/ (the i-mode map renders)
     int rejected_chips = 0;  // i-mode chips replaced by main.obb's (shape / colour check)
     std::vector<bool> chip_android;  // i-mode chip sheets: which chips are main.obb's
+    std::vector<bool> chip_empty;  // (T167: chips with nothing drawn, tools/empty_chips.py)
     int draw_scale = 1;      // i-mode field objects: half the Android size, drawn at 2x
 };
 
@@ -105,6 +106,7 @@ struct ChipAtlas {
     int fallback_chips = 0, render_chips = 0;
     int rejected_chips = 0;          // i-mode chips that failed the shape / colour check
     std::vector<bool> from_android;  // per chip: kept from main.obb
+    std::vector<bool> empty;
 };
 // maps: the map set whose rows of the chip table (imode_chip_table.inc) the sheet shows too, 0 = none.
 bool BuildChipAtlas(const GameAssets &a, const std::string &obb_name, ChipAtlas *out, int maps = 0);

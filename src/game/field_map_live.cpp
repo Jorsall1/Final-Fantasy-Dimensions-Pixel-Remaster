@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <functional>
+#include <map>
 #include <cstdlib>
 #include <cstring>
 #include <set>
@@ -18,6 +20,7 @@
 #include "game/imode_window.h"
 #include "game/interp_probe.h"
 #include "render/gles1_renderer.h"
+#include "render/lang_font.h"
 
 namespace ffd::game {
 
@@ -49,6 +52,124 @@ void FieldScene::BuildChipRecords() {
     }
 }
 
+// T167 (tests, FFD_HOLES_LOG=1; tools/empty_chips.py): once a map, the cells where every layer's chip has nothing drawn, by the first layer's chip, and
+// the gaps -- up to six cells without any chip inside the map, closed in by drawn ones.
+// PARITY: ENHANCEMENT test log
+void FieldScene::LogHoles(fielddraw::ChipView &v) {
+    static int logged = -1;
+    if (logged == maps_loaded_) return;
+    logged = maps_loaded_;
+    const auto &m = chr_.map;
+    std::map<int32_t, std::array<int32_t, 3>> holes;
+    std::vector<uint8_t> none(static_cast<size_t>(m.width * m.height), 0);
+    for (int32_t y = 0; y < m.height; ++y)
+        for (int32_t x = 0; x < m.width; ++x) {
+            int32_t first = 0;
+            bool drawn = false;
+            for (int32_t l = 0; l < m.layer_count; ++l) {
+                const int32_t c = std::max(0, fd::GetUpdateChipIDOfPosition(v, l, x, y));
+                if (!c || c >> 8 > 1 || !chips_[static_cast<size_t>(c >> 8)]) continue;
+                if (!first) first = c;
+                const auto &e = chips_[static_cast<size_t>(c >> 8)]->chip_empty;
+                drawn = drawn || e.empty() || !e[static_cast<size_t>(c & 0xff)];
+            }
+            if (first && !drawn) {
+                auto &h = holes[first];
+                if (h[0]++ == 0) h[1] = x, h[2] = y;
+            }
+            none[static_cast<size_t>(y * m.width + x)] = first == 0;
+        }
+    for (const auto &[c, h] : holes) std::printf("holes: map %d:%d %s chip %d: %d cells, first %d,%d\n", chapter_, map_id_, chips_[static_cast<size_t>(c >> 8)]->name.c_str(), c & 0xff, h[0], h[1], h[2]);
+    for (int32_t i = 0; i < m.width * m.height; ++i) {
+        if (none[static_cast<size_t>(i)] != 1) continue;
+        std::vector<int32_t> q{i};
+        bool edge = false;
+        none[static_cast<size_t>(i)] = 2;
+        for (size_t k = 0; k < q.size(); ++k) {
+            const int32_t x = q[k] % m.width, y = q[k] / m.width;
+            if (x == 0 || y == 0 || x == m.width - 1 || y == m.height - 1) edge = true;
+            for (const auto &[dx, dy] : {std::pair{1, 0}, std::pair{-1, 0}, std::pair{0, 1}, std::pair{0, -1}}) {
+                const int32_t a = x + dx, b = y + dy;
+                if (a < 0 || b < 0 || a >= m.width || b >= m.height || none[static_cast<size_t>(b * m.width + a)] != 1) continue;
+                none[static_cast<size_t>(b * m.width + a)] = 2, q.push_back(b * m.width + a);
+            }
+        }
+        if (!edge && q.size() <= 6) std::printf("holes: map %d:%d gap: %d cells, first %d,%d\n", chapter_, map_id_, static_cast<int>(q.size()), i % m.width, i / m.width);
+    }
+}
+
+// T165: the sides of a flat map (left, right, top, bottom) that end in a repeating surface, each with the length it repeats in (1 .. 4 cells; 0: it does
+// not): nine tenths of the side's rows (columns) hold something, and 85 % of those have, on every layer, their last cells the same as the ones
+// before them: forests, water, the staff roll's panel; never a room or a castle. Found once a map.
+// PARITY: ENHANCEMENT widescreen, drawing only
+const std::array<int32_t, 4> &FieldScene::MapEnds(fielddraw::ChipView &v) {
+    if (map_ends_at_ == maps_loaded_) return map_ends_;
+    map_ends_at_ = maps_loaded_, map_ends_ = {};
+    const auto &m = chr_.map;
+    // (only maps looked at one by one, user 2026-12-22: "indoor areas are fine to have black gaps ... just errors": the forests and the staff roll's pages)
+    static const std::set<std::pair<int, int>> kLooked = {
+        {0, 100}, {0, 300}, {0, 800}, {0, 801}, {0, 802}, {0, 803}, {1, 600}, {1, 900}, {2, 600}, {2, 601}, {2, 900}, {3, 100}, {3, 101}, {3, 102}, {3, 103},
+        {3, 104}, {3, 105}, {3, 106}, {3, 110}, {3, 111}, {3, 112}, {3, 113}, {3, 114}, {3, 115}, {3, 116}, {3, 117}, {3, 120}, {3, 130}, {3, 150}, {3, 151},
+        {3, 152}, {3, 153}, {3, 154}, {3, 155}, {3, 156}, {3, 160}, {3, 161}, {3, 162}, {3, 163}, {3, 164}, {3, 165}, {3, 166}, {3, 167}, {3, 180}, {3, 800},
+        {3, 1110}, {3, 1600}, {3, 1601}, {3, 1602}, {3, 1603}, {3, 1605}, {3, 1606}, {4, 800}, {4, 801}, {4, 802}, {4, 803}, {4, 810}, {4, 811}, {4, 812},
+        {4, 813}, {5, 200}, {5, 201}, {5, 202}, {5, 203}, {5, 205}, {5, 206}, {5, 207}, {5, 208}, {5, 210}, {5, 211}, {5, 212}, {5, 213}, {5, 215}, {5, 216},
+        {5, 217}, {5, 218}, {6, 400}, {6, 601}, {6, 621}, {6, 1505}, {6, 1515}, {8, 1600}, {8, 1610}, {8, 1611}, {8, 1612}, {8, 1615}, {8, 1620}, {8, 1650},
+        {8, 1660}, {8, 1661}, {8, 1662}, {8, 1665}, {8, 1670}, {9, 300}, {9, 400}, {9, 403}, {9, 404}, {9, 410}, {9, 413}, {9, 414}, {10, 1000}, {11, 200},
+        {11, 1800}, {11, 1950}, {11, 2150}, {11, 2300}, {12, 1102}, {12, 1103}, {12, 1104}, {14, 1412}, {14, 1413}, {14, 1420}, {14, 1422}, {14, 1426},
+        {14, 1427}};
+    const std::pair<int, int> here{chapter_, map_id_};
+    const bool mine = map_id_ == 405 && (chapter_ == 1 || chapter_ == 2);  // (DrawLayer)
+    const bool cut = map_id_ == 1031 && (chapter_ == 1 || chapter_ == 2);  // (Barbara's flashback: its grass wraps, a tree at its side is cut: finished)
+    if (!mine && !cut && !kLooked.count(here)) return map_ends_;
+    const bool known = here == std::pair{0, 100} || here == std::pair{0, 300} || here == std::pair{3, 120};  // (the prologue's forest, the camp: less clear ends)
+    const auto side = [&](int32_t len, int32_t deep, const std::function<int32_t(int32_t, int32_t, int32_t)> &at) {
+        for (int32_t p = 1; p <= 4 && 2 * p <= deep; ++p) {
+            int32_t held = 0, same = 0;
+            for (int32_t i = 0; i < len; ++i) {
+                bool any = false, eq = true;
+                for (int32_t l = 0; l < m.layer_count; ++l)
+                    for (int32_t k = 0; k < p; ++k) {
+                        const int32_t a = std::max(0, at(l, i, k));
+                        any = any || a > 0;
+                        eq = eq && a == std::max(0, at(l, i, k + p));
+                    }
+                held += any, same += any && eq;
+            }
+            if (held > 0 && 10 * held >= 9 * len && 100 * same >= (known ? 30 : 85) * held) return p;
+        }
+        return 0;
+    };
+    const auto chip = [&](int32_t l, int32_t x, int32_t y) { return fd::GetUpdateChipIDOfPosition(v, l, x, y); };
+    map_ends_ = {side(m.height, m.width, [&](int32_t l, int32_t i, int32_t k) { return chip(l, k, i); }),
+                 side(m.height, m.width, [&](int32_t l, int32_t i, int32_t k) { return chip(l, m.width - 1 - k, i); }),
+                 side(m.width, m.height, [&](int32_t l, int32_t i, int32_t k) { return chip(l, i, k); }),
+                 side(m.width, m.height, [&](int32_t l, int32_t i, int32_t k) { return chip(l, i, m.height - 1 - k); })};
+    if (here == std::pair{0, 100}) map_ends_[2] = map_ends_[3] = 0;  // (its scenes never reach them)
+    if (mine) map_ends_ = {2, 2, 0, 0};
+    if (cut) map_ends_ = {1, 1, 1, 1};
+    // (what stands beside a chip on this map nearly always: the missing half of a tree the map's end cuts)
+    for (auto &t : map_next_) t.clear();
+    if (map_ends_ != std::array<int32_t, 4>{}) {
+        std::map<std::array<int32_t, 4>, int32_t> n;  // {layer, direction, chip, its neighbour} -> times
+        for (int32_t l = 0; l < m.layer_count; ++l)
+            for (int32_t y = 0; y < m.height; ++y)
+                for (int32_t x = 0; x < m.width; ++x) {
+                    const int32_t c = std::max(0, chip(l, x, y));
+                    if (!c) continue;
+                    if (x > 0) ++n[{l, 0, c, std::max(0, chip(l, x - 1, y))}];
+                    if (x + 1 < m.width) ++n[{l, 1, c, std::max(0, chip(l, x + 1, y))}];
+                    if (y > 0) ++n[{l, 2, c, std::max(0, chip(l, x, y - 1))}];
+                    if (y + 1 < m.height) ++n[{l, 3, c, std::max(0, chip(l, x, y + 1))}];
+                }
+        std::map<std::array<int32_t, 3>, int32_t> all;
+        for (const auto &[k, times] : n) all[{k[0], k[1], k[2]}] += times;
+        for (const auto &[k, times] : n)  // (more often than not)
+            if (2 * times > all[{k[0], k[1], k[2]}]) map_next_[static_cast<size_t>(k[1])][k[0] << 16 | k[2]] = k[3];
+    }
+    if (map_ends_ != std::array<int32_t, 4>{}) std::printf("field: map %d goes on past its sides: %d %d %d %d\n", map_id_, map_ends_[0], map_ends_[1], map_ends_[2], map_ends_[3]);
+    return map_ends_;
+}
+
 // FieldClass::DrawMapChips (VERIFIED) of one layer into the port's batches. (cam_x, cam_y): the map pixel at the view's
 // top left corner (flat) / at its centre (3D: `cam` and the map scale `s` project the rows).
 void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render::Camera3D *cam) {
@@ -71,6 +192,8 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
         float vw, vh, fx = 0.f, fy = 0.f;  // fx, fy: the part of a pixel the integer scroll leaves out
         float v[6][4] = {};
         int n = 0;
+        int only_w = 0;                // (T165: > 0: nothing outside the columns 0 .. only_w - 1)
+        int cell_x = -1, cell_y = -1;  // (T165: a cell past the map's end: the one it repeats)
         Gfx(FieldScene &x, const render::Camera3D *c, float w, float h) : f(x), cam(c), plane(c ? &x.view3d_.plane() : nullptr), vw(w), vh(h) {}
         Tex Texture(int32_t i) override { return {f.chips_[static_cast<size_t>(i)] ? 1 : 0, 512, 512, 0}; }
         void BeginPrimitive(int32_t) override {}
@@ -131,10 +254,11 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
             int image = -1;
             if (single && std::sscanf(shown.name.c_str(), "mc%d", &image) != 1) image = -1;
             for (int k = 0; k < c1 - c0; ++k) {
+                if (only_w > 0 && (mx + k < 0 || mx + k >= only_w)) continue;
                 int chip = r0 * 16 + c0 + k;
                 if (single) {  // (i-mode's picture has another tile in this cell)
                     const int was = chip;
-                    chip = ShownChip(f.chapter_, f.map_id_, mx + k, my, image, chip);
+                    chip = ShownChip(f.chapter_, f.map_id_, cell_x >= 0 ? cell_x : mx + k, cell_x >= 0 ? cell_y : my, image, chip);
                     static int logged = -1;  // (once a map: what block drift_maps looks for)
                     if (chip != was && logged != f.chapter_ * 10000 + f.map_id_) {
                         logged = f.chapter_ * 10000 + f.map_id_;
@@ -156,7 +280,132 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
     g.sx = c.fine_x + ix, g.sy = c.fine_y + iy;
     static const bool still = std::getenv("FFD_CHIP_ANIME_CANARY") != nullptr;  // (run_tests: the chips stand still)
     fd::ChipView v{chr_, chips, still ? 0 : mode_.c34, map_.clear_chip};
+    // (T165: 1:405 / 2:405, outside the mine: its layers wrap, and left of the map a wider view than the original's shows the roof tiles kept at its far
+    //  end. There the layers stop at the map's sides, and the cliff, the earth and the grass go on as on a map that does not wrap)
+    const bool mine = !cam && std::getenv("FFD_WEDGE_CANARY") == nullptr && map_id_ == 405 && (chapter_ == 1 || chapter_ == 2);
+    const bool cut = !cam && map_id_ == 1031 && (chapter_ == 1 || chapter_ == 2);  // (MapEnds)
+    if (mine) g.only_w = chr_.map.width;
+    static const bool holes_log = std::getenv("FFD_HOLES_LOG") != nullptr;
+    if (holes_log) LogHoles(v);
     fd::DrawMapChips(g, v, c, static_cast<int32_t>(layer), static_cast<int32_t>(ix), static_cast<int32_t>(iy));
+    g.only_w = 0;
+    // T165 (user 2026-12-22, a player's report on a 21:9 screen; "just fill in any missing gaps"): the port's view shows more than the original's 640 x 384, so
+    // it reaches past the ends of a map that does not wrap: black there (wedges beside the ground in the 3D view). The map goes on past its ends:
+    // 3D: its columns mirrored; flat: its last columns / rows again and again, only on a side where the map ends in such a pattern already (a forest,
+    // rock, the staff roll's dark panel: MapEnds) -- a room with its walls keeps the dark around it. Only cells outside the map: nothing the original draws changes, nor the camera. FFD_WEDGE_CANARY=1: the gaps.
+    // PARITY: ENHANCEMENT widescreen, drawing only
+    static const bool wedge_canary = std::getenv("FFD_WEDGE_CANARY") != nullptr;
+    const auto &m = chr_.map;
+    if (!wedge_canary && static_cast<int32_t>(layer) < m.layer_count && m.width > 1 && m.height > 1) {
+                const bool loop_x = m.layers[layer].loop_x && !mine, loop_y = m.layers[layer].loop_y || mine;
+        const std::array<int32_t, 4> ends = cam ? std::array<int32_t, 4>{} : MapEnds(v);
+        const int32_t lay = static_cast<int32_t>(layer);
+        const auto chip_at = [&](int32_t x, int32_t y) { return std::max(0, fd::GetUpdateChipIDOfPosition(v, lay, x, y)); };
+        // The cell `out` (1, 2, ...) places past the end `side`, of the line whose cells inward from that end are at(0), at(1), ...: a line that
+        // repeats there goes on; else what the end cuts is finished (its usual neighbour), then nothing -- the ground: `ground`, a line that does.
+        // Gives the chip; *from = the inward cell it repeats, -1 none.
+        const auto past = [&](size_t side, int32_t out, const std::function<int32_t(int32_t)> &at, const std::function<int32_t(int32_t)> &ground, int32_t *from) {
+            const int32_t p = ends[side], k = p - 1 - (out - 1) % p;
+            bool same = true;
+            for (int32_t i = 0; i < p; ++i) same = same && at(i) == at(i + p);
+            if (mine && lay != 0) return *from = -1, 0;  // (its ground alone: what the row holds most near its end)
+            if (mine && !same) {
+                int32_t best = 0, most = 0;
+                for (int32_t i = 0; i < 8; ++i) {
+                    int32_t n = 0;
+                    for (int32_t a = 0; a < 8; ++a) n += at(a) == at(i);
+                    if (n > most) most = n, best = i;
+                }
+                return *from = best, at(best);
+            }
+            if (cut) same = false;
+            *from = same ? k : -1;
+            if (same) return at(k);
+            if (out == 1) {
+                const auto &t = map_next_[side];
+                const auto it = t.find(lay << 16 | at(0));
+                if (it != t.end()) return it->second;
+            }
+            return lay == 0 ? ground(k) : 0;
+        };
+        const auto down = [](float a) { return static_cast<int32_t>(std::floor(a / kCellPx)); };
+        const float half = c.h * 0.5f;
+        int32_t r0 = cam ? down(g.sy - (half + 96.f)) : down(iy) - 1, r1 = cam ? down(g.sy + half + 32.f) : down(iy + vh) + 2;
+        if (cam || loop_y) r0 = std::max(0, r0), r1 = std::min(m.height, r1);
+        for (int32_t r = r0; r < r1; ++r) {
+            if (!cam && ((r < 0 && !ends[2]) || (r >= m.height && !ends[3]))) continue;
+            const float y0 = static_cast<float>(r) * kCellPx - g.sy, y1 = y0 + kCellPx;
+            int32_t c0 = down(ix) - 1, c1 = down(ix + vw) + 1;
+            if (cam) {
+                const float top = g.UnProjectY(y0);
+                if (top < 0.f || g.UnProjectY(y1) > static_cast<float>(g.DestinationHeight())) continue;
+                float ratio[4];
+                g.UnProjectRatio(y0, ratio);
+                c0 = std::max(-m.width, down(g.sx + g.ProjectX(0.f, top, ratio)) - 1), c1 = std::min(2 * m.width - 1, down(g.sx + g.ProjectX(vw, top, ratio)) + 1);
+            }
+            const bool row_in = r >= 0 && r < m.height;
+            for (int32_t k = c0; k <= c1; ++k) {
+                if (row_in && (loop_x || (k >= 0 && k < m.width))) continue;  // (the map's own: drawn above)
+                if (!cam && !loop_x && ((k < 0 && !ends[0]) || (k >= m.width && !ends[1]))) continue;
+                int32_t sx = k, sy = r, chip = 0;
+                if (cam) {
+                    sx = k < 0 ? -1 - k : 2 * m.width - 1 - k;
+                    chip = chip_at(sx, r);
+                } else {
+                    // (a line's nearest one that repeats at the end: the ground's)
+                    const auto column = [&](int32_t x, int32_t *from_y) {  // the cell x of the map's columns at this row (past the top / bottom too)
+                        if (row_in) return *from_y = r, chip_at(x, r);
+                        const bool up = r < 0;
+                        const auto at = [&](int32_t i) { return chip_at(x, up ? i : m.height - 1 - i); };
+                        const auto ground = [&](int32_t i) {
+                            for (int32_t d = 1; d < m.width; ++d)
+                                for (const int32_t q : {x - d, x + d}) {
+                                    if (q < 0 || q >= m.width) continue;
+                                    bool same = true;
+                                    const int32_t p = ends[up ? 2 : 3];
+                                    for (int32_t a = 0; a < p; ++a) same = same && chip_at(q, up ? a : m.height - 1 - a) == chip_at(q, up ? a + p : m.height - 1 - a - p);
+                                    if (same) return chip_at(q, up ? i : m.height - 1 - i);
+                                }
+                            return 0;
+                        };
+                        int32_t from = -1;
+                        const int32_t c = past(up ? 2 : 3, up ? -r : r - m.height + 1, at, ground, &from);
+                        *from_y = from < 0 ? -1 : up ? from : m.height - 1 - from;
+                        return c;
+                    };
+                    if (loop_x || (k >= 0 && k < m.width)) {
+                        sx = ((k % m.width) + m.width) % m.width;
+                        chip = column(sx, &sy);
+                    } else {
+                        const bool left = k < 0;
+                        int32_t from = -1, unused = 0;
+                        const auto at = [&](int32_t i) { return column(left ? i : m.width - 1 - i, &unused); };
+                        const auto ground = [&](int32_t i) {
+                            for (int32_t d = 1; d < m.height; ++d)
+                                for (const int32_t q : {r - d, r + d}) {
+                                    if (q < 0 || q >= m.height) continue;
+                                    bool same = true;
+                                    const int32_t p = ends[left ? 0 : 1];
+                                    for (int32_t a = 0; a < p; ++a) same = same && chip_at(left ? a : m.width - 1 - a, q) == chip_at(left ? a + p : m.width - 1 - a - p, q);
+                                    if (same) return chip_at(left ? i : m.width - 1 - i, q);
+                                }
+                            return 0;
+                        };
+                        chip = past(left ? 0 : 1, left ? -k : k - m.width + 1, at, ground, &from);
+                        sx = from < 0 ? -1 : left ? from : m.width - 1 - from;
+                        if (sx >= 0) column(sx, &sy);
+                    }
+                }
+                if (chip <= 0 || chip >> 8 > 1) continue;
+                const float x0 = static_cast<float>(k) * kCellPx - g.sx, x1 = x0 + kCellPx;
+                const float u0 = static_cast<float>(chip & 0xf) / 16.f, v0 = static_cast<float>((chip & 0xff) >> 4) / 16.f, d = 1.f / 16.f;
+                const float q[6][4] = {{x0, y0, u0, v0}, {x1, y0, u0 + d, v0}, {x0, y1, u0, v0 + d}, {x1, y0, u0 + d, v0}, {x1, y1, u0 + d, v0 + d}, {x0, y1, u0, v0 + d}};
+                g.cell_x = sx >= 0 && sy >= 0 ? sx : 1 << 20, g.cell_y = sy;  // (none: no place of the chip table)
+                for (const auto &e : q) g.Vertex(chip >> 8, e[0], e[1], 0.f), g.TexCoord(chip >> 8, e[2], e[3]);
+            }
+        }
+        g.cell_x = g.cell_y = -1;
+    }
     for (int32_t i = 0; i < 2; ++i) {
         const TexColorScope colours(pal_.At(0x6c + i, draw_alpha_));
         chip_batch_[i].Draw();
@@ -669,7 +918,7 @@ void FieldScene::Draw(GameCore &game, float alpha) {
         // The frozen field dimmed with a centred PAUSE window (as in battle).
         const render::BitmapFont &font = game.assets().font;
         render::FillRect(0.f, 0.f, full_w, full_h, {0.f, 0.f, 0.f, 0.45f});
-        const std::string text = "PAUSE";
+        const std::string text = "PAUSE";  // (in every language: user 2026-12-22, "don't translate pause")
         // PARITY: ENHANCEMENT (M155, TEXT ROOM AND ONE FONT) the one font size (2 layout px a font px, as the banner); the box holds the
         // capitals (7 rows) and the shadow with 6 i-mode px at the sides and 3 above / below inside its 3-px frame.
         const float tw = static_cast<float>(render::BitmapFont::TextWidth(text, 2));
@@ -679,7 +928,7 @@ void FieldScene::Draw(GameCore &game, float alpha) {
         imode::DrawBox(game, std::floor(cx - bw * 0.5f), std::floor(cy - bh * 0.5f), bw, bh);  // (M153: i-mode's box)
         // (T109, M182: 14 = the INK level: "PAUSE"'s capitals and shadow 4 / 4 i-mode px inside the frame -- was 12 (T39's cell rule, the
         //  capitals 1 i-mode px high: the user's photo t109_pause_box.jpg); FFD_TEXTROOM_CANARY=level: 12 again -> text_room's "level" fails)
-        const float ty = textroom::Canary("level") ? 12.f : 14.f;
+        const float ty = textroom::Canary("level") || render::langfont::Tall() ? 12.f : 14.f;  // (the full-height fonts sit 1 i-mode px lower)
         font.Draw(text, std::floor(cx - bw * 0.5f) + 22.f, std::floor(cy - bh * 0.5f) + ty, 2, kWhite, kShadow);
     }
 }

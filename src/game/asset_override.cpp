@@ -710,6 +710,53 @@ const char *ChipMapSetName(int maps) {
     return maps >= 1 && maps <= static_cast<int>(std::size(kChipMapNames)) ? kChipMapNames[maps - 1] : nullptr;
 }
 
+// T167 (user 2026-12-22: "check for other black squares in the game like this"): chips the maps use although Android's sheet has nothing there -- a black
+// square, in the original too. i-mode's tile set has them: the sheet's own extract (assets/imode_chips/) holds the drawing under an empty alpha, or the
+// cave's other sheet does; where neither has it, the ground or the tall grass beside it. Only a chip that is empty is filled; no picture is changed.
+// tools/empty_chips.py finds every one on every map. FFD_HOLE_CANARY=1: the black squares.
+// PARITY: ENHANCEMENT drawing only
+struct EmptyChip {
+    int16_t image, palette, chip;
+    const char *file;  // the extract the tile comes from
+    int16_t tile;
+};
+constexpr EmptyChip kEmptyChips[] = {
+    {24, 0, 53, "mc24_0", 53},   {24, 0, 54, "mc24_0", 54},   {24, 0, 67, "mc24_0", 67},    {24, 0, 82, "mc24_0", 82},     // the tall grass of the dark forests
+    {24, 1, 53, "mc24_1", 65},   {24, 1, 54, "mc24_1", 65},   {24, 1, 67, "mc24_1", 36},    {24, 1, 82, "mc24_1", 65},
+    {13, 0, 53, "mc13_0", 53},   {13, 0, 54, "mc13_0", 53},   {13, 0, 67, "mc13_0", 67},
+    {74, 0, 53, "mc74_0", 65},   {74, 0, 54, "mc74_0", 65},   {74, 0, 67, "mc74_0", 36},    {74, 0, 82, "mc74_0", 65},
+    {32, 0, 46, "mc32_0", 46},   {32, 0, 111, "mc32_0", 111}, {7, 0, 46, "mc32_0", 46},     {7, 0, 111, "mc32_0", 111},    // a cave's rock
+    {50, 1, 113, "mc50_1", 114}, {50, 1, 117, "mc50_1", 114}, {39, 0, 113, "mc39_0", 114},  {39, 0, 117, "mc39_0", 114},   // the ground at a cliff's foot
+    {5, 0, 44, "mc5_0", 44}};                                                                                              // the dark of Castle Lux's water gate
+
+void FillEmptyChips(const GameAssets &a, const std::string &obb_name, int aw, int ah, std::vector<uint8_t> *atlas) {
+    static const bool canary = std::getenv("FFD_HOLE_CANARY") != nullptr;
+    int image = -1, palette = -1;
+    if (canary || a.imode_chips_dir.empty() || aw != 512 || ah != 512 || std::sscanf(obb_name.c_str(), "mc%d_%d", &image, &palette) != 2) return;
+    constexpr int t = 16;
+    std::vector<uint8_t> png, rgba;
+    std::string loaded, why;
+    for (const EmptyChip &e : kEmptyChips) {
+        if (e.image != image || e.palette != palette) continue;
+        const auto at = [&](int x, int y) { return (static_cast<size_t>(e.chip / 16 * 2 * t + y) * static_cast<size_t>(aw) + static_cast<size_t>(e.chip % 16 * 2 * t + x)) * 4; };
+        bool empty = true;
+        for (int y = 0; y < 2 * t && empty; ++y)
+            for (int x = 0; x < 2 * t && empty; ++x) empty = (*atlas)[at(x, y) + 3] == 0;
+        if (!empty) continue;
+        if (loaded != e.file) {
+            int w = 0, h = 0;
+            if (!fs::ReadWholeFile(a.imode_chips_dir + e.file + ".png", &png) || !render::DecodeTextureRgba(png.data(), png.size(), &rgba, &w, &h, &why) || w != 256 || h != 256) continue;
+            loaded = e.file;
+        }
+        for (int y = 0; y < 2 * t; ++y)
+            for (int x = 0; x < 2 * t; ++x) {
+                const size_t src = (static_cast<size_t>(e.tile / 16 * t + y / 2) * 256 + static_cast<size_t>(e.tile % 16 * t + x / 2)) * 4;
+                for (size_t k = 0; k < 3; ++k) (*atlas)[at(x, y) + k] = rgba[src + k];
+                (*atlas)[at(x, y) + 3] = 255;
+            }
+    }
+}
+
 bool BuildChipAtlas(const GameAssets &a, const std::string &obb_name, ChipAtlas *out, int maps) {
     // 1. The Android sheet, 2. merged with its paired i-mode tileset
     // (kChipPairs), 3. overlaid with the chips read off the i-mode map
@@ -747,6 +794,11 @@ bool BuildChipAtlas(const GameAssets &a, const std::string &obb_name, ChipAtlas 
                       out->rgba.begin() + static_cast<std::ptrdiff_t>(o));
         }
     }
+    FillEmptyChips(a, obb_name, aw, ah, &out->rgba);
+    out->empty.assign(256, true);
+    for (int y = 0; y < ah; ++y)
+        for (int x = 0; x < aw; ++x)
+            if (out->rgba[(static_cast<size_t>(y) * static_cast<size_t>(aw) + static_cast<size_t>(x)) * 4 + 3] != 0) out->empty[static_cast<size_t>(y / (ah / 16) * 16 + x / (aw / 16))] = false;
     out->width = aw;
     out->height = ah;
     out->source = from_renders > 0 ? a.imode_chips_dir + Stem(obb_name) + ".png" : path;
@@ -846,6 +898,7 @@ bool LoadTextureWithOverrideImpl(const GameAssets &a, const std::string &obb_nam
             out->render_chips = atlas.render_chips;
             out->rejected_chips = atlas.rejected_chips;
             out->chip_android = atlas.from_android;
+            out->chip_empty = atlas.empty;
             return true;
         }
     }

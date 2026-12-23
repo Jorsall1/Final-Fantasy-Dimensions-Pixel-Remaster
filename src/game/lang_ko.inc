@@ -2,6 +2,7 @@
 // (system_message.dat: 설정, 대열, 비공정, 직업, 경험치, GIL, 무직, ...). tools/lang/check_texts.py: every Tr() key has its row, no row unused.
 {"Settings", "설정"},
 {"Autosave", "자동 저장"},
+{"This will save over the current auto save data. Continue anyway?", "현재 자동 저장 데이터에\n덮어쓰시겠습니까?"},
 {"Member ", "멤버 "},
 {"The game could not start.\n\nCancel: quit", "게임을 시작하지 못했습니다.\n\n취소: 종료"},
 {"Could not read the data.", "데이터를 불러오지 못했습니다"},
@@ -20,6 +21,9 @@
 {"Message Text", "대화 표시"},
 {"Screen", "화면 모드"},
 {"Window size", "창 크기"},
+{"Screen Shape", "화면 비율"},
+{"Full screen", "전체 화면"},
+{"Full screen: the picture fills the screen. 16:9: a 16:9 picture in the middle, black around it.", "전체 화면: 화면을 가득 채웁니다. 16:9: 16:9 화면을 가운데에 표시하고 나머지는 검은색입니다."},
 {"FPS Cap", "FPS 제한"},
 {"VSync", "수직 동기화"},
 {"Language", "언어"},

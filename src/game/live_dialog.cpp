@@ -5,6 +5,7 @@
 // PARITY-FILE: GLUE-ADAPTER the verified dialog's outside calls on the pad; the placing is the port's
 
 #include "game/live_dialog.h"
+#include "game/lang.h"
 
 #include <algorithm>
 #include <cmath>
@@ -71,7 +72,9 @@ void DrawLiveDialog(GameCore &game, const sf::State &flow, const std::string &te
     if (d.dim) render::FillRect(0.f, 0.f, static_cast<float>(vp.vw), static_cast<float>(vp.vh), {0.f, 0.f, 0.f, 0.5f});
     const imode::FrameScreen screen("dialog");
     menu::Origin(game);
-    const Box b = Place(v.loose_text(), yes_no);
+    // (user 2026-12-22: Japanese and Chinese break after any character, so there the text's own line ends stay -- the view has them as spaces,
+    //  and a word was cut in two)
+    const Box b = Place(lang::BreakAnywhere() ? text : v.loose_text(), yes_no);
     menu::Box(game, kX, b.y, kW, b.h);
     float y = b.text;
     for (const std::string &line : b.lines) menu::TextCentre(game, line, 320.f, y, kW - 20.f), y += kLine;

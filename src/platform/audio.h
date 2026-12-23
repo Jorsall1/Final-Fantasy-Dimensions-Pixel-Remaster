@@ -41,6 +41,9 @@ int AudioOpen(const AudioParams &params, AudioMixFn mix, void *user);
 void AudioClose();
 bool AudioIsNull();
 
+// Silence and stop the mixing, or go on where it stopped (platform::Held).
+void AudioHold(bool on);
+
 // Serialise game-thread changes against the mix callback.
 void AudioLock();
 void AudioUnlock();

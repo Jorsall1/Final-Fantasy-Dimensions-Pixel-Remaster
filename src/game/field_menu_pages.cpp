@@ -30,6 +30,7 @@
 #include "game/game_rand.h"
 #include "game/game_run.h"
 #include "game/menu_class.h"
+#include "game/lang.h"
 #include "game/menu_draw.h"
 #include "game/pad_list.h"
 #include "game/pad_reach.h"
@@ -335,7 +336,7 @@ struct LivePageHost final : menucls::Host {
                 // FFD_T112_CANARY=shared: the original's text stays -> block t38's check fails.
                 static const bool t112_canary = std::getenv("FFD_T112_CANARY") != nullptr;
                 if (s->in_suspend && a0 == 0x27 && QuickSaveKeeps(*game) && !t112_canary)
-                    text = "This will save over the current auto save data. Continue anyway?";
+                    text = lang::Tr("This will save over the current auto save data. Continue anyway?");
                 s->dialog.Start(*game, arg(1), text, arg(4) != 0);
                 c->menu.g4def0 = 1;
                 std::printf("menu: dialog %d: %s\n", id, text.c_str());

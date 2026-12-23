@@ -4228,6 +4228,19 @@ void FieldScene::DrawMapAndCharas(float alpha, const CharaProject &project,
     sv.split = chr_.dc2c;
     sv.layer_count = chr_.map.layer_count;
     EffectGfx eg;
+    if (game_) {  // (T166: a tint or flash over the original's whole screen covers the whole view)
+        const render::Viewport &v = game_->view();
+        eg.screen = {static_cast<float>(v.vw) * 0.5f, static_cast<float>(v.vh) * 0.5f, static_cast<float>(v.vw), static_cast<float>(v.vh)};
+        static const bool log = std::getenv("FFD_SCREEN_EFC_LOG") != nullptr;
+        if (log)
+            eg.screen_log = [w = v.vw, h = v.vh](float l, float t, float r, float b) {
+                static std::string last;
+                char s[160];
+                std::snprintf(s, sizeof s, "screen effect: %d,%d .. %d,%d in %dx%d: %s", static_cast<int>(l), static_cast<int>(t), static_cast<int>(r), static_cast<int>(b), w, h,
+                              l <= 0.5f && t <= 0.5f && r >= static_cast<float>(w) - 0.5f && b >= static_cast<float>(h) - 0.5f ? "whole" : "BOX");
+                if (last != s) std::printf("%s\n", s), last = s;
+            };
+    }
     if (sv.effect_count > 0) {
         efx_->Bind(eg);
         eg.m.c = static_cast<float>(game_->view().vw) * 0.5f + cam_rest_x_, eg.m.f = static_cast<float>(game_->view().vh) * 0.5f + cam_rest_y_;

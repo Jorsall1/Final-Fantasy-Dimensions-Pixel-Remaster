@@ -8,6 +8,11 @@
 #include "borderless.h"
 
 #include <SDL.h>
+#if defined(__ANDROID__)
+#include "assets_android.h"
+#include "bridge_android.h"
+#include "saves_android.h"
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -32,12 +37,32 @@ SDL_GLContext g_context = nullptr;
 bool g_sdl_inited = false;
 GlApi g_api = GlApi::DesktopCompat;
 std::deque<Event> g_queue;
-bool g_mouse_down = false;
+[[maybe_unused]] bool g_mouse_down = false;
 bool g_fullscreen = false;
 int g_windowed_w = 1280, g_windowed_h = 720;
 bool g_vsync_wanted = true;
 
 int g_swap_interval = 0;  // what the driver accepted
+bool g_wide169 = false;   // SetWide169
+bool g_context_lost = false, g_resumed = false;
+// Held() (Android): the pad in use went away; a call's hold ended by a button.
+[[maybe_unused]] bool g_pad_gone = false, g_call_skip = false;
+
+SDL_JoystickID g_last_pad = -1;  // the pad that sent the last button / axis (its names on the help page)  // the buttons each pad holds (bit = SDL button)
+
+#if defined(__ANDROID__)
+bool InputHeld() { return g_pad_gone || (droid::InCall() && !g_call_skip); }
+// A pad came (SDL tells it once or twice): the one that ends the wait is the one in use.
+void PadFound(int index) {
+    if (const SDL_JoystickID id = droid::OpenPad(index); id >= 0 && g_pad_gone) g_last_pad = id, g_pad_gone = false;
+}
+// A button while the game is held: it goes on, the button does nothing else (its release then finds nothing held).
+bool WakeHeld() {
+    if (!InputHeld()) return false;
+    g_pad_gone = false, g_call_skip = droid::InCall();
+    return true;
+}
+#endif
 
 // Borderless on Windows: one hidden row / column outside the monitor (borderless.h: recorders, no switching of the display).
 // FFD_SCREEN_EXTRA=0: the exact window (the canary of tools/win/record_check.sh).
@@ -88,7 +113,6 @@ constexpr int kTriggerPress = 16384;  // (past half way; the same way back as th
 bool g_stick_held[6] = {};  // up, down, left, right, the two triggers
 constexpr Key kStickKeys[6] = {Key::Up, Key::Down, Key::Left, Key::Right, Key::LT, Key::RT};
 std::map<SDL_JoystickID, uint32_t> g_pad_buttons;
-SDL_JoystickID g_last_pad = -1;  // the pad that sent the last button / axis (its names on the help page)  // the buttons each pad holds (bit = SDL button)
 // PARITY: PLATFORM test canary (Milestone 147, T9): FFD_PAD_CANARY=map sends the pad's X as Y (Menu), =release drops the
 // first button's release (block pad must fail on each)
 const char *PadCanary() {
@@ -236,12 +260,17 @@ bool MapButton(Uint8 button, Key *out) {
 }
 
 // Window coordinates -> drawable pixels (differs on HiDPI).
-void ToDrawable(int wx, int wy, int *dx, int *dy) {
+[[maybe_unused]] void ToDrawable(int wx, int wy, int *dx, int *dy) {
     int ww = 1, wh = 1, pw = 1, ph = 1;
     SDL_GetWindowSize(g_window, &ww, &wh);
     SDL_GL_GetDrawableSize(g_window, &pw, &ph);
     *dx = ww > 0 ? wx * pw / ww : wx;
     *dy = (wh > 0 ? wy * ph / wh : wy) - g_extra_top;
+    if (g_wide169) {  // (a place in the picture; on the bars: outside it)
+        int w = 0, h = 0;
+        GetDrawableSize(&w, &h);
+        *dx -= (pw - g_extra_right - w) / 2, *dy -= (ph - g_extra_top - h) / 2;
+    }
 }
 
 void StickEdge(int slot, bool held, Key key) {
@@ -299,6 +328,13 @@ void TriggerAxis(int value, int src, int slot) {
     StickEdge(slot, held, key);
 }
 
+void AxisMoved(int axis, int value) {
+    if (axis == SDL_CONTROLLER_AXIS_LEFTX) StickAxis(value, Key::Left, Key::Right, 2, 3);
+    if (axis == SDL_CONTROLLER_AXIS_LEFTY) StickAxis(value, Key::Up, Key::Down, 0, 1);
+    if (axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT) TriggerAxis(value, kTrigL, 4);
+    if (axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT) TriggerAxis(value, kTrigR, 5);
+}
+
 // T11: a changed binding releases every remappable button (a held one would otherwise keep its old key down).
 void ReleaseAll() {
     ReleasePads(-1);
@@ -338,6 +374,15 @@ void Translate(const SDL_Event &ev) {
             break;
         case SDL_KEYDOWN:
         case SDL_KEYUP:
+#if defined(__ANDROID__)  // (Select / Start sent by a device of their own beside the pad: SDL gives them as these keys)
+            if (ev.type == SDL_KEYDOWN && ev.key.repeat == 0 && WakeHeld()) break;
+            if (ev.key.repeat == 0 && (ev.key.keysym.scancode == SDL_SCANCODE_ESCAPE || ev.key.keysym.scancode == SDL_SCANCODE_MENU)) {
+                out.type = ev.type == SDL_KEYDOWN ? EventType::KeyDown : EventType::KeyUp;
+                out.key = ev.key.keysym.scancode == SDL_SCANCODE_ESCAPE ? Key::Select : Key::Start;
+                g_queue.push_back(out);
+                break;
+            }
+#endif
             // Esc is reserved for the window: borderless fullscreen <-> windowed.
             if (ev.key.keysym.sym == SDLK_ESCAPE) {
                 if (ev.type == SDL_KEYDOWN && ev.key.repeat == 0) {
@@ -377,6 +422,9 @@ void Translate(const SDL_Event &ev) {
         case SDL_CONTROLLERBUTTONDOWN:
         case SDL_CONTROLLERBUTTONUP:
             g_last_pad = ev.cbutton.which;
+#if defined(__ANDROID__)
+            if (ev.type == SDL_CONTROLLERBUTTONDOWN && WakeHeld()) break;
+#endif
             if (g_capture == 1 && ev.type == SDL_CONTROLLERBUTTONDOWN && !IsDpadButton(ev.cbutton.button)) {
                 g_captured = SourceName(ev.cbutton.button), g_has_capture = true, g_capture = 0;
                 break;  // (its release finds no held bit: nothing is sent)
@@ -404,21 +452,52 @@ void Translate(const SDL_Event &ev) {
             break;
         case SDL_CONTROLLERAXISMOTION:
             if (ev.caxis.value > kStickRelease || ev.caxis.value < -kStickRelease) g_last_pad = ev.caxis.which;
-            if (ev.caxis.axis == SDL_CONTROLLER_AXIS_LEFTX) StickAxis(ev.caxis.value, Key::Left, Key::Right, 2, 3);
-            if (ev.caxis.axis == SDL_CONTROLLER_AXIS_LEFTY) StickAxis(ev.caxis.value, Key::Up, Key::Down, 0, 1);
-            if (ev.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT) TriggerAxis(ev.caxis.value, kTrigL, 4);
-            if (ev.caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT) TriggerAxis(ev.caxis.value, kTrigR, 5);
+#if defined(__ANDROID__)
+            AxisMoved(ev.caxis.axis, droid::Axis(ev.caxis.which, ev.caxis.axis, ev.caxis.value));
             break;
+        case SDL_JOYBUTTONDOWN:
+        case SDL_JOYBUTTONUP: {  // (a trigger sent as a button too: bridge_android.h)
+            int axis = 0;
+            if (!droid::TriggerButton(ev.jbutton.which, ev.jbutton.button, ev.type == SDL_JOYBUTTONDOWN, &axis)) break;
+            g_last_pad = ev.jbutton.which;
+            AxisMoved(axis, droid::Axis(-1, axis, 0));
+            break;
+        }
+        case SDL_JOYDEVICEADDED:
+            PadFound(ev.jdevice.which);
+            break;
+        case SDL_APP_DIDENTERFOREGROUND:
+            ApplySwapInterval();  // (the drawing surface is a new one)
+            g_resumed = true;
+            break;
+        case SDL_RENDER_DEVICE_RESET:
+            g_context = SDL_GL_GetCurrentContext(), g_context_lost = true;
+            ApplySwapInterval();
+            break;
+#else
+            AxisMoved(ev.caxis.axis, ev.caxis.value);
+            break;
+#endif
         case SDL_CONTROLLERDEVICEREMOVED:
             ReleasePads(ev.cdevice.which);
+#if defined(__ANDROID__)
+            droid::ClosePad(ev.cdevice.which);
+            std::printf("pad: gone%s\n", ev.cdevice.which == g_last_pad ? " (the one in use: the game waits)" : "");
+            if (ev.cdevice.which == g_last_pad) g_pad_gone = true, g_last_pad = -1;
+#endif
             if (SDL_GameController *c = SDL_GameControllerFromInstanceID(ev.cdevice.which)) SDL_GameControllerClose(c);
             break;
         case SDL_CONTROLLERDEVICEADDED:
             // Kept open for the process lifetime; SDL_Quit closes it.
+#if defined(__ANDROID__)
+            PadFound(ev.cdevice.which);
+#else
             if (SDL_IsGameController(ev.cdevice.which)) {
                 SDL_GameControllerOpen(ev.cdevice.which);
             }
+#endif
             break;
+#if !defined(__ANDROID__)  // (the Android version: a controller only, a tap does nothing)
         case SDL_MOUSEBUTTONDOWN:
         case SDL_MOUSEBUTTONUP:
             if (ev.button.button == SDL_BUTTON_LEFT) {
@@ -435,6 +514,7 @@ void Translate(const SDL_Event &ev) {
                 g_queue.push_back(out);
             }
             break;
+#endif
         default:
             break;
     }
@@ -573,6 +653,12 @@ bool Init(const InitParams &params) {
     SDL_SetHint(SDL_HINT_WINDOWS_DPI_AWARENESS, "permonitorv2");
     // The pad by PLACE (T5 (g)): the bottom / right / left / top buttons are A / B / X / Y on every kind (a Switch pad too).
     SDL_SetHint(SDL_HINT_GAMECONTROLLER_USE_BUTTON_LABELS, "0");
+#if defined(__ANDROID__)
+    SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+    SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
+    SDL_SetHint(SDL_HINT_ACCELEROMETER_AS_JOYSTICK, "0");  // (the phone's tilt is no pad)
+    SDL_SetHint(SDL_HINT_JOYSTICK_HIDAPI, "0");  // (every pad through Android's own input: no USB permission question, none listed twice)
+#endif
     VpadLoad();
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_GAMECONTROLLER) != 0) {
         std::fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
@@ -643,6 +729,9 @@ int GetSwapInterval() { return g_swap_interval; }
 
 double GetDisplayRefreshHz() {
     if (!g_window) return 0.0;
+#if defined(__ANDROID__)
+    if (const double hz = droid::RefreshHz(); hz > 0.0) return hz;  // (SDL's is a whole number, told only when the surface changes)
+#endif
     SDL_DisplayMode mode;
     const int display = SDL_GetWindowDisplayIndex(g_window);
     if (display < 0 || SDL_GetCurrentDisplayMode(display, &mode) != 0 || mode.refresh_rate <= 0) return 0.0;
@@ -669,6 +758,9 @@ GlApi GetGlApi() { return g_api; }
 
 bool PollEvent(Event *out) {
     if (!g_vpad.empty()) VpadStep();
+#if defined(__ANDROID__)
+    droid::PollPads();
+#endif
     if (g_queue.empty()) {
         SDL_Event ev;
         while (SDL_PollEvent(&ev)) {
@@ -680,12 +772,18 @@ bool PollEvent(Event *out) {
     }
     *out = g_queue.front();
     g_queue.pop_front();
+    static const bool key_log = std::getenv("FFD_KEY_LOG") != nullptr;  // (tests: android/pads.py)
+    if (key_log && (out->type == EventType::KeyDown || out->type == EventType::KeyUp))
+        std::printf("key: %s %s\n", KeyName(out->key), out->type == EventType::KeyDown ? "down" : "up");
     return true;
 }
 
 void SetTextInput(bool on) {
     if (on == g_text_input) return;
     g_text_input = on;
+#if defined(__ANDROID__)
+    return;  // (the name page by the pad; Android's keyboard never opens)
+#endif
     if (on) SDL_StartTextInput();
     else SDL_StopTextInput();
 }
@@ -696,7 +794,7 @@ PadKind CurrentPad() {
         for (int i = 0; i < SDL_NumJoysticks() && !c; ++i)
             if (SDL_IsGameController(i)) c = SDL_GameControllerFromInstanceID(SDL_JoystickGetDeviceInstanceID(i));
     }
-    if (!c) return PadKind::None;
+    if (!c) return PhoneRows() ? PadKind::Xbox : PadKind::None;  // (Android: the pages name a pad's buttons, never a keyboard's)
     switch (SDL_GameControllerGetType(c)) {
         case SDL_CONTROLLER_TYPE_PS3:
         case SDL_CONTROLLER_TYPE_PS4:
@@ -878,10 +976,93 @@ void GetDrawableSize(int *width, int *height) {
         SDL_GL_GetDrawableSize(g_window, width, height);
         *width = std::max(1, *width - g_extra_right);  // (the hidden row / column is not part of the picture)
         *height = std::max(1, *height - g_extra_top);
+        if (g_wide169) {
+            if (*width * 9 > *height * 16) *width = *height * 16 / 9;
+            else *height = *width * 9 / 16;
+        }
     } else {
         *width = 0;
         *height = 0;
     }
+}
+
+// ---------------------------------------------------------------------------
+// The Android version (platform.h).
+
+bool PhoneRows() {
+#if defined(__ANDROID__)
+    return true;
+#else
+    static const bool on = std::getenv("FFD_PHONE") != nullptr;
+    return on;
+#endif
+}
+
+void SetWide169(bool on) { g_wide169 = on; }
+
+void PictureOrigin(int *x, int *y) {
+    *x = *y = 0;
+    if (!g_wide169 || !g_window) return;
+    int w = 0, h = 0, sw = 0, sh = 0;
+    GetDrawableSize(&w, &h);
+    SDL_GL_GetDrawableSize(g_window, &sw, &sh);
+    sw -= g_extra_right, sh -= g_extra_top;
+    *x = (sw - w) / 2;
+    *y = sh - h - (sh - h) / 2;  // (an odd row: below the picture)
+}
+
+void ScreenInsets(int *x, int *y, int *corner) {
+    *x = *y = *corner = 0;
+    static const char *const test = std::getenv("FFD_INSETS");
+    if (test) {
+        std::sscanf(test, "%d,%d,%d", x, y, corner);
+        return;
+    }
+#if defined(__ANDROID__)
+    int l = 0, t = 0, r = 0, b = 0, px = 0, py = 0, w = 0, h = 0;
+    droid::Insets(&l, &t, &r, &b, corner);
+    if (!(l | t | r | b | *corner)) return;
+    PictureOrigin(&px, &py);
+    GetDrawableSize(&w, &h);
+    // (the same on both sides: the picture stays in the middle and does not jump when the phone is turned over)
+    *x = std::clamp(std::max(l, r) - px, 0, w / 8), *y = std::clamp(std::max(t, b) - py, 0, h / 8);
+    if (px > 0 || py > 0) *corner = std::max(0, *corner - std::max(px, py));  // (16:9: the bars take the corners, or most of them)
+#endif
+}
+
+void WantRate([[maybe_unused]] int cap) {
+#if defined(__ANDROID__)
+    droid::WantRate(cap);
+#endif
+}
+
+bool Held() {
+#if defined(__ANDROID__)
+    if (!droid::InCall()) g_call_skip = false;
+    return InputHeld() || (g_window && !(SDL_GetWindowFlags(g_window) & SDL_WINDOW_INPUT_FOCUS));
+#else
+    return false;
+#endif
+}
+
+bool TakeResumed() {
+    const bool yes = g_resumed;
+    g_resumed = false;
+    return yes;
+}
+
+bool TakeContextLost() {
+    const bool lost = g_context_lost;
+    g_context_lost = false;
+    return lost;
+}
+
+void LoseContext() {
+    if (!g_window || !g_context) return;
+    SDL_GL_DeleteContext(g_context);
+    g_context = SDL_GL_CreateContext(g_window);
+    g_context_lost = g_context != nullptr;
+    ApplySwapInterval();
 }
 
 namespace {
@@ -957,6 +1138,9 @@ std::string GetSaveDir() {
 }
 
 bool ReadFileBytes(const std::string &path, std::vector<uint8_t> *out) {
+#if defined(__ANDROID__)
+    if (saves::IsSave(path)) saves::Start();
+#endif
     std::FILE *f = std::fopen(path.c_str(), "rb");
     if (!f) return false;
     out->clear();
@@ -969,6 +1153,9 @@ bool ReadFileBytes(const std::string &path, std::vector<uint8_t> *out) {
 }
 
 bool WriteFileBytes(const std::string &path, const std::vector<uint8_t> &bytes) {
+#if defined(__ANDROID__)
+    if (saves::IsSave(path)) return saves::Write(bytes);
+#endif
     // Write to a temporary name, then replace: a crash mid-save keeps the old file.
     const std::string tmp = path + ".tmp";
     std::FILE *f = std::fopen(tmp.c_str(), "wb");
@@ -992,12 +1179,25 @@ void RemoveFile(const std::string &path) {
     std::filesystem::remove(path, ec);
 }
 
+std::FILE *OpenRead(const std::string &path) {
+#if defined(__ANDROID__)
+    if (apk::IsAsset(path)) return apk::Open(path);
+#endif
+    return std::fopen(path.c_str(), "rb");
+}
+
 bool FileExists(const std::string &path) {
+#if defined(__ANDROID__)
+    if (apk::IsAsset(path)) return apk::FileExists(path);
+#endif
     std::error_code ec;
     return std::filesystem::is_regular_file(path, ec);
 }
 
 bool DirExists(const std::string &path) {
+#if defined(__ANDROID__)
+    if (apk::IsAsset(path)) return apk::DirExists(path);
+#endif
     std::error_code ec;
     return std::filesystem::is_directory(path, ec);
 }

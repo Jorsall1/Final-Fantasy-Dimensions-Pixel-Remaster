@@ -223,12 +223,16 @@ std::vector<ConfigScreen::Row> ConfigScreen::TabRows(int tab) {
         case 1: r = {Row::AlwaysDash, Row::MessageText, Row::Minimap}; break;  // (T45, M158: Autosave in Load always on, its row gone; T92, M179: Save Anywhere / Quick Save always on, their rows gone)
         case 2: r = {Row::Bgm, Row::Se, Row::BgmMode}; break;
         case 3:
-            r = {Row::Screen, Row::WindowSize, Row::FpsCap, Row::Vsync, Row::Language};  // (Language: Milestone 221, PHASE3.md THE SETTING)
+            r = {Row::Screen, Row::WindowSize, Row::ScreenShape, Row::FpsCap, Row::Vsync, Row::Language};  // (Language: Milestone 221, PHASE3.md THE SETTING)
+            if (platform::PhoneRows()) r = {Row::ScreenShape, Row::FpsCap, Row::Vsync, Row::Language};  // (Android: no window, no monitor)
             if (t107_canary) r.push_back(Row::PartyPosition);
             break;
         // (T35, Milestone 170: the touch d-pad's "Control" row (506, Default / Slide / Fix) is gone -- the PC has no touch screen; the
         //  stored word stays the verified ConfigFunc's / the save's, the mouse keeps walking by it)
-        case 4: r = {Row::PadButtons, Row::KeyButtons}; break;
+        case 4:
+            r = {Row::PadButtons, Row::KeyButtons};
+            if (platform::PhoneRows()) r = {Row::PadButtons};  // (Android: a controller only)
+            break;
         case 5: r = {Row::RandomEncounters, Row::ExpMult, Row::ApMult, Row::JpMult, Row::GilMult, Row::AllJobs}; break;  // (T50, the user's order; T150)
         default: break;
     }
@@ -362,6 +366,7 @@ bool ConfigScreen::StepPort(GameCore &game, Row row, int d) {
             break;
         }
         case Row::Screen: changed = display = flag(st.windowed, d > 0, "screen", "windowed", "borderless"); break;
+        case Row::ScreenShape: changed = display = flag(st.wide_169, d > 0, "screen shape", "16:9", "full"); break;
         case Row::Vsync: changed = display = flag(st.vsync, d < 0, "vsync", "on", "off"); break;
         case Row::FpsCap: {
             static constexpr int kCaps[] = {60, 120, 0};
@@ -410,7 +415,7 @@ void ConfigScreen::Defaults(GameCore &game) {
     st.random_encounters = d.random_encounters, st.exp_mult = d.exp_mult, st.ap_mult = d.ap_mult, st.jp_mult = d.jp_mult,
     st.gil_mult = d.gil_mult;  // (T50)
     st.all_jobs = d.all_jobs;  // (T150)
-    st.windowed = d.windowed, st.window_w = d.window_w, st.window_h = d.window_h, st.fps_cap = d.fps_cap, st.vsync = d.vsync;
+    st.windowed = d.windowed, st.wide_169 = d.wide_169, st.window_w = d.window_w, st.window_h = d.window_h, st.fps_cap = d.fps_cap, st.vsync = d.vsync;
     platform::ResetBindings(true, true);
     ReadBindings(&st);
     st.port_rows_changed = true;
@@ -664,8 +669,10 @@ std::string ConfigScreen::Description(GameCore &game, Row row) const {
         case Row::MessageText: return lang::Tr("Fast: the dialogue appears letter by letter (a key shows the rest). Instant: the whole page at once.");
         case Row::Screen: return lang::Tr("Borderless: the whole monitor at its own resolution. Windowed: a window of the size below. Esc switches too.");
         case Row::WindowSize: return lang::Tr(st.windowed ? "The window's size: the sizes that fit this monitor." : "The window's size (with Screen: Windowed).");
+        case Row::ScreenShape: return lang::Tr("Full screen: the picture fills the screen. 16:9: a 16:9 picture in the middle, black around it.");
         case Row::FpsCap: return lang::Tr("Pictures drawn a second. The game itself always runs 30 steps a second.");
         case Row::Vsync: {
+            if (platform::PhoneRows()) return lang::PhoneText(lang::kVsyncHelp);
             std::string t = lang::Tr("On: each picture waits for the monitor (no tearing). Off: no waiting.");
             if (!st.vsync && platform::GetSwapInterval() != 0) t += lang::Tr(" Your graphics driver keeps it on.");
             return t;
@@ -722,6 +729,7 @@ std::string ConfigScreen::Value(GameCore &game, Row row, std::vector<std::string
         case Row::AlwaysDash: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.always_dash);
         case Row::MessageText: return two(lang::Tr("Fast"), lang::Tr("Instant"), !st.message_typing);
         case Row::Screen: return two(lang::Tr("Borderless"), lang::Tr("Windowed"), st.windowed);
+        case Row::ScreenShape: return two(lang::Tr("Full screen"), "16:9", st.wide_169);
         case Row::WindowSize: return std::to_string(st.window_w) + " x " + std::to_string(st.window_h);
         case Row::FpsCap:
             *choices = {"60", "120", lang::Tr("Uncapped")};
@@ -763,6 +771,7 @@ std::string ConfigScreen::Label(GameCore &game, Row row) {
         case Row::MessageText: return lang::Tr("Message Text");
         case Row::Screen: return lang::Tr("Screen");
         case Row::WindowSize: return lang::Tr("Window size");
+        case Row::ScreenShape: return lang::Tr("Screen Shape");
         case Row::FpsCap: return lang::Tr("FPS Cap");
         case Row::Vsync: return lang::Tr("VSync");
         case Row::Language: return lang::Tr("Language");
@@ -927,7 +936,7 @@ std::vector<ConfigScreen::ControlsLine> ConfigScreen::ControlsLines(int group, i
     const platform::PadKind kind = static_cast<platform::PadKind>(pad_kind);
     std::vector<ControlsLine> out;
     for (const pad::Row &r : pad::Rows()) {
-        if (r.group != grp) continue;
+        if (r.group != grp || (r.act == pad::Act::FullScreen && platform::PhoneRows())) continue;
         const std::vector<std::string> col[3] = {menu::WrapText(lang::Tr(r.what), kControlsW[0]), menu::WrapText(pad::PadLabel(r, kind), kControlsW[1]),
                                                  menu::WrapText(pad::KeyboardLabel(r), kControlsW[2])};
         const size_t n = std::max({col[0].size(), col[1].size(), col[2].size()});
@@ -998,7 +1007,7 @@ void ConfigScreen::DrawControls(GameCore &game) const {
         menu::Text(game, lang::Tr("What it does"), kControlsX[1], y, menu::kYellow);
     } else {
         menu::Text(game, pad_name == std::string("Controller") ? lang::Tr(pad_name) : std::string(pad_name), kControlsX[1], y, menu::kYellow);
-        menu::Text(game, lang::Tr("Keyboard"), kControlsX[2], y, menu::kYellow);
+        if (!platform::PhoneRows()) menu::Text(game, lang::Tr("Keyboard"), kControlsX[2], y, menu::kYellow);
     }
     y += 26.f;
     // (FFD_HELP_DUMP=1, tests: each group's lines once, as drawn -- T11's labels after a remap)

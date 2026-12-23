@@ -141,7 +141,8 @@ std::string PadLabel(const Row &r, PadKind kind) {
 
 // PARITY: ENHANCEMENT a row's keys as words
 std::string KeyboardLabel(const Row &r) {
-    if (r.act == Act::Move || r.act == Act::MenuMove) return lang::Tr("Arrows");
+    if ((r.act == Act::Move || r.act == Act::MenuMove) && !platform::PhoneRows()) return lang::Tr("Arrows");
+    if (platform::PhoneRows()) return "";  // (Android: a controller only)
     if (r.act == Act::FullScreen) return "Esc";
     std::string s = KeyboardName(r.key);
     if (r.key == Key::Confirm) s += " / Enter";
@@ -154,24 +155,27 @@ std::string KeyboardLabel(const Row &r) {
 // PARITY: ENHANCEMENT the label beside a drawn button
 std::string Label(Act a) {
     const Row &r = Of(a);
-    return PadLabel(r, platform::CurrentPad()) + " / " + KeyboardName(r.key);
+    return PadLabel(r, platform::CurrentPad()) + (platform::PhoneRows() ? "" : " / " + KeyboardName(r.key));
 }
 
 // PARITY: ENHANCEMENT accessor
 const char *GroupName(Group g) { return g == Group::Field ? "Field" : g == Group::Battle ? "Battle" : "Menus"; }
+
+// PARITY: ENHANCEMENT the pad's buttons and the keyboard's (Android: the pad's alone)
+static std::string Both(const Row &r) { return PadLabel(r, platform::CurrentPad()) + (platform::PhoneRows() ? "" : " / " + KeyboardLabel(r)); }
 
 // PARITY: ENHANCEMENT (Milestone 147, T7) the help lines of the touch screen, with the pad's / keyboard's way (labels from the table)
 bool HelpPadLine(int line, std::string *out) {
     static const bool t35_canary = std::getenv("FFD_T35_CANARY") != nullptr;  // (T35: one touch line back -> block pad_menus must fail)
     if (t35_canary && line == 12) return false;
     const std::string ok = Label(Act::Talk), menu = Label(Act::FieldMenu), save = Label(Act::SaveShortcut), btn = Label(Act::WorldMap);
-    const std::string next = Label(Act::NextChara), run = PadLabel(Of(Act::RunAway), platform::CurrentPad()) + " / " +
-                                                            KeyboardLabel(Of(Act::RunAway));
-    const std::string one_all = PadLabel(Of(Act::OneAll), platform::CurrentPad()) + " / " + KeyboardLabel(Of(Act::OneAll));
+    const std::string next = Label(Act::NextChara), run = Both(Of(Act::RunAway));
+    const std::string one_all = Both(Of(Act::OneAll));
     const std::string dash = Label(Act::Dash);
-    const std::string map = PadLabel(Of(Act::MiniMap), platform::CurrentPad()) + " / " + KeyboardLabel(Of(Act::MiniMap));
-    if (!lang::English()) {  // (Milestone 221, PHASE3.md: the language's own lines; one it does not replace is the data's)
-        const char *t = lang::HelpLine(line);
+    const std::string map = Both(Of(Act::MiniMap));
+    const char *const phone = platform::PhoneRows() ? lang::PhoneHelp(line) : nullptr;  // (Android: no keyboard, no mouse)
+    if (phone || !lang::English()) {  // (Milestone 221, PHASE3.md: the language's own lines; one it does not replace is the data's)
+        const char *t = phone ? phone : lang::HelpLine(line);
         if (!t) return false;
         *out = t;
         const std::pair<const char *, const std::string *> kName[] = {{"{talk}", &ok}, {"{menu}", &menu}, {"{save}", &save}, {"{world}", &btn},

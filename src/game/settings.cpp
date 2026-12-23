@@ -87,7 +87,7 @@ namespace {
 // T10 / T11 (Milestone 149): the port's own rows that replays ignore (GameSettings::port_rows).
 // PARITY: PLATFORM the rows' names in config.ini
 bool PortRow(const std::string &key) {
-    return key == "screen" || key == "window_size" || key == "fps_cap" || key == "vsync" || key.rfind("pad_", 0) == 0 ||
+    return key == "screen" || key == "screen_shape" || key == "window_size" || key == "fps_cap" || key == "vsync" || key.rfind("pad_", 0) == 0 ||
            key.rfind("key_", 0) == 0;
 }
 
@@ -106,6 +106,8 @@ void ReadPortRow(GameSettings *out, const std::string &key, const std::string &v
         if (std::sscanf(value.c_str(), "%dx%d", &w, &h) == 2) out->window_w = w, out->window_h = h;
     } else if (key == "fps_cap") {
         out->fps_cap = value == "uncapped" ? 0 : std::atoi(value.c_str());
+    } else if (key == "screen_shape") {
+        out->wide_169 = value == "16:9";
     } else if (key == "vsync") {
         if (value == "on" || value == "off" || value == "1" || value == "0") out->vsync = value == "on" || value == "1";
     } else if (key.rfind("pad_", 0) == 0 && BindKey(key.substr(4), &k)) {
@@ -206,6 +208,7 @@ bool SaveSettings(const GameSettings &s) {
         text += s.port_rows_text;  // (a replay's run: the file's own rows stay as they were)
     } else {
         text += std::string("screen = ") + (s.windowed ? "windowed" : "borderless") + "\n";
+        text += std::string("screen_shape = ") + (s.wide_169 ? "16:9" : "full") + "\n";
         text += "window_size = " + std::to_string(s.window_w) + "x" + std::to_string(s.window_h) + "\n";
         text += "fps_cap = " + (s.fps_cap == 0 ? std::string("uncapped") : std::to_string(s.fps_cap)) + "\n";
         // (FFD_CONFIG_CANARY=write, tests: the VSync row not written -> block settings must fail)

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the page of SaveAccess.java -->
+<resources>
+    <string name="access_title">セーブデータの保存場所</string>
+    <string name="access_title_again">許可がないと、セーブデータはアプリと一緒に消えます</string>
+    <string name="access_why">アプリを削除すると、Androidはアプリ内のファイルも削除します。そのため、セーブデータは削除されないフォルダにも保存します：Documents/FFD Pixel Remaster。更新や再インストールのあとも、そのまま続きから遊べます。</string>
+    <string name="access_switch">次の画面で、「すべてのファイルへのアクセス」のスイッチをタップしてオンにしてください。オンにすると自動でゲームに戻ります。ゲームが開くのは自分のフォルダだけです。</string>
+    <string name="access_ask">このあと、端末内のファイルの使用を許可するかどうかをAndroidがたずねます。ゲームが開くのは自分のフォルダだけです。</string>
+    <string name="access_without">許可しなくても遊べますが、アプリを削除するとセーブデータも消えます。</string>
+    <string name="access_open">設定を開く</string>
+    <string name="access_continue">次へ</string>
+    <string name="access_play">許可せずに遊ぶ</string>
+</resources>

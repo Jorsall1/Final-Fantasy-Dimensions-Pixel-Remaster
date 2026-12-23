@@ -19,7 +19,7 @@ def steps(at, back):
 
 
 def field():
-    out = lang_run.settings(3, ["down"] * 4)[:-1]  # (the row is reached at frame 320)
+    out = lang_run.settings(3, ["up"] * 4)[:-1]  # (the row is reached at frame 320)
     out += ["600 press cancel"]
     f = 660
     for _ in range(9):  # (the top page's entries from Config on, each opened and left)
@@ -30,7 +30,7 @@ def field():
 
 
 def talk():
-    out = lang_run.settings(3, ["down"] * 4)[:-1] + ["600 press cancel", "660 press cancel", "730 key up down", "860 key up up"]
+    out = lang_run.settings(3, ["up"] * 4)[:-1] + ["600 press cancel", "660 press cancel", "730 key up down", "860 key up up"]
     return out + lang_run.every(1000, 1500, 30) + ["1520 quit"]
 
 
@@ -38,8 +38,8 @@ def talk():
 TOURS = {
     "field": ("--scene field --mute --map 400 --pos 16,30 --no-encounters --party 0,6,1,7 --magic 1,2,3", field(), 340, 590),
     "talk": ("--scene field --mute --map 400 --pos 16,30 --no-encounters", talk(), 340, 590),
-    "title": ("--mute", ["340 press start", "420 press up", "450 press confirm", "480 press r", "490 press r", "500 press r", "510 press down", "520 press down",
-                         "530 press down", "540 press down", "800 press cancel", "860 press down", "880 press confirm", "940 press cancel", "1000 press down",
+    "title": ("--mute", ["340 press start", "420 press up", "450 press confirm", "480 press r", "490 press r", "500 press r", "510 press up", "520 press up",
+                         "530 press up", "540 press up", "800 press cancel", "860 press down", "880 press confirm", "940 press cancel", "1000 press down",
                          "1020 press confirm", "1100 press confirm", "1500 quit"], 560, 790),
 }
 

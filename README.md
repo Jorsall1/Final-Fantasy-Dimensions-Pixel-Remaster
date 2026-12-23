@@ -1,6 +1,6 @@
 # Final Fantasy Dimensions Pixel Remaster
 
-An unofficial native Windows version of **Final Fantasy Dimensions** with the pixel art of the original Japanese mobile (i-mode) release. You build it on your own PC from your own copy of the Android game (version 1.2.0).
+An unofficial native Windows and Android version of **Final Fantasy Dimensions** with the pixel art of the original Japanese mobile (i-mode) release. You build it on your own PC from your own copy of the Android game (version 1.2.0).
 
 **[Join our Final Fantasy Dimensions Discord](https://discord.gg/6HrKvaS52U)** to talk about this project.
 
@@ -19,6 +19,17 @@ i-mode was a mobile internet service for Japanese flip phones, started in 1999, 
 ![The eight heroes in their parties' own jobs: Android on the left, i-mode on the right](docs/images/android_vs_imode.png)
 
 *Left: the Android version's sprites. Right: the i-mode sprites this project uses.* [All jobs, and how original the art is](docs/ART.md)
+
+## New in 1.0.1: an Android version
+
+Tick **"Also build the Android version (APK)"** in the builder and it makes an APK for your phone or handheld too. The app sits beside the original game, with the same pixel art, languages and settings as on the PC.
+
+- **You need a controller**: a clip-on or Bluetooth one, or a handheld with built-in controls. There are no touch controls.
+- Android 8 or newer, 64-bit.
+- Saves are kept in `Documents/FFD Pixel Remaster`, also when the app is deleted, and `save.bin` works on the PC and on Android.
+- The builder signs the APK with a key made on your own PC. **Back it up** (there is a button): Android only accepts an update signed with the same key.
+
+It was tested in an emulator and on one phone. Reports from other devices are very welcome.
 
 ## New in 1.0.1: six languages
 
@@ -45,15 +56,16 @@ Turn it on in the game under **Config > Cheat > Characters Can Use All Jobs**. I
 
 ## What it does
 
-- Runs natively on Windows, no emulator
+- Runs natively on Windows and Android, no emulator
 - i-mode pixel art for characters, monsters, maps and menus
-- Gamepad and keyboard controls, widescreen, high frame rates
+- Gamepad and keyboard controls, high frame rates
+- Widescreen and ultrawide, or 16:9 with black bars (**Settings > Display > Screen Shape**)
 - Six languages, changed in the settings
 - Battle rules, story and items as in the Android game 1.2.0
 
 ## What you need
 
-- Windows 10 (version 1903 or newer) or Windows 11, about 500 MB of free space
+- Windows 10 (version 1903 or newer) or Windows 11, about 500 MB of free space (750 MB with the Android version)
 - Final Fantasy Dimensions **1.2.0** installed on your Android phone or tablet
 
 ## How to get it running
@@ -73,17 +85,23 @@ Turn it on in the game under **Config > Cheat > Characters Can Use All Jobs**. I
 2. Start `FFD-PC-Builder.exe` and drop your file into the window. Two green ticks appear.
 3. Choose where the game should go, press **Build the game**, then **Play**.
 
+**3. The Android version (only if you want it)**
+
+1. Before you press **Build the game**, tick **Also build the Android version (APK)**. The APK lies beside the game folder when it is done.
+2. Copy it to your phone, open it there and allow the installation.
+3. Connect your controller, start the game and allow the file access it asks for once: it keeps your saves safe.
+
 The builder works offline and never changes your files. Windows may warn about an unknown program, because it is not signed.
 
 ## Good to know
 
 - To update later, choose your existing game folder in a newer builder. Your saves are kept.
-- Saves on the phone are not moved over.
+- Saves of the original Android game cannot be moved over. Saves of this project work on the PC and on Android.
 - The story has been played from New Game to the credits by an automatic test player.
 
 ## How it was made
 
-The game's logic was decompiled from the Android library into C++17 and checked function by function against the original machine code: **2,276 functions verified, none guessed, none left in scope**. The PC parts (graphics, sound, input, menus) are new.
+The game's logic was decompiled from the Android library into C++17 and checked function by function against the original machine code: **2,276 functions verified, none guessed, none left in scope**. The PC and Android parts (graphics, sound, input, menus) are new.
 
 - [How it was made and the decompilation status](docs/HOW_IT_WAS_MADE.md)
 - [The pixel art and how original it is](docs/ART.md)
@@ -93,7 +111,7 @@ The game's logic was decompiled from the Android library into C++17 and checked 
 | Folder | What |
 |---|---|
 | `src/` | the game: decompiled logic and the PC layer |
-| `builder/` | the PC builder |
+| `builder/` | the builder for PC and Android |
 | `tools/parity/` | the checks against the original code |
 | `tools/` | tests, art and build tools |
 

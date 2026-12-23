@@ -78,7 +78,7 @@ bool FindDataRoot(const std::string &override_dir, DataRoot *out, std::string *e
 
 bool ReadWholeFile(const std::string &path, std::vector<uint8_t> *out) {
     out->clear();
-    std::unique_ptr<std::FILE, int (*)(std::FILE *)> f(std::fopen(path.c_str(), "rb"), &std::fclose);
+    std::unique_ptr<std::FILE, int (*)(std::FILE *)> f(platform::OpenRead(path), &std::fclose);
     if (!f) return false;
     NoteFileOpened(path);
     if (std::fseek(f.get(), 0, SEEK_END) != 0) return false;

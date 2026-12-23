@@ -11,6 +11,8 @@
 #include <mutex>
 #include <cstring>
 
+#include "platform/platform.h"
+
 
 namespace ffd::fs {
 
@@ -115,7 +117,11 @@ void NoteFileOpened(const std::string &path) {
 
 bool ObbArchive::Open(const std::string &path, std::string *error) {
     Close();
-    file_ = std::fopen(path.c_str(), "rb");
+#if defined(__ANDROID__)
+    file_ = platform::OpenRead(path);  // (inside the APK)
+#else
+    file_ = std::fopen(path.c_str(), "rb");  // (the parity harnesses link this file without the platform layer)
+#endif
     if (!file_) return Fail(error, "cannot open " + path);
     NoteFileOpened(path);
     std::setvbuf(file_, nullptr, _IOFBF, 256 * 1024);

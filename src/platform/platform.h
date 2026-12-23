@@ -11,6 +11,7 @@
 #pragma once
 
 #include <cstdint>
+#include <cstdio>
 #include <string>
 #include <vector>
 
@@ -132,6 +133,17 @@ void SetVsync(bool on);
 // The usable size of the window's monitor (0 x 0 unknown).
 void GetDisplaySize(int *w, int *h);
 
+// The Android version (platform/bridge_android.cpp); everywhere else: false / 0 / nothing. FFD_PHONE=1 (tests): its rows on Linux too.
+bool PhoneRows();                  // its Settings: Screen Shape in place of Screen / Window size, no keyboard page
+// Picture pixels the texts and windows keep from the left / right and top / bottom (a camera cutout), and the round corners' radius
+// (FFD_INSETS=x,y,radius: tests).
+void ScreenInsets(int *x, int *y, int *corner);
+void WantRate(int cap);            // the FPS Cap: asks Android for the screen mode that suits it
+bool Held();                       // the game stands still and silent: no focus, a call, the pad in use gone (until it is back or a button)
+bool TakeResumed();                // true once after the app was away (Android stops its thread meanwhile)
+bool TakeContextLost();            // true once after the GL context had to be made anew (its textures are gone)
+void LoseContext();                // tests: does that now
+
 // Name <-> Key, for --replay scripts ("up", "confirm", ...). Case-insensitive.
 const char *KeyName(Key key);
 bool KeyFromName(const std::string &name, Key *out);
@@ -155,6 +167,10 @@ double GetDisplayRefreshHz();
 
 // Current drawable size in pixels (may differ from the requested size, e.g. HiDPI).
 void GetDrawableSize(int *width, int *height);
+// Settings: Screen Shape 16:9 -- the picture is the largest 16:9 area in the middle, black around it (GetDrawableSize, the mouse and
+// PictureOrigin follow); PictureOrigin: its place on the drawing surface, from the bottom left.
+void SetWide169(bool on);
+void PictureOrigin(int *x, int *y);
 
 // Monotonic high-resolution clock in seconds (SDL_GetPerformanceCounter),
 // for delta-time and frame pacing. Sub-microsecond on every PC platform.
@@ -182,6 +198,9 @@ std::string GetSaveDir();
 bool ReadFileBytes(const std::string &path, std::vector<uint8_t> *out);
 bool WriteFileBytes(const std::string &path, const std::vector<uint8_t> &bytes);
 void RemoveFile(const std::string &path);
+
+// Open a data file for reading (Android: the "assets/" paths are inside the APK, platform/assets_android.h).
+std::FILE *OpenRead(const std::string &path);
 
 // Whether a regular file / directory exists at path.
 bool FileExists(const std::string &path);

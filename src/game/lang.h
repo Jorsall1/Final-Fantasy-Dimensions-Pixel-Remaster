@@ -40,6 +40,12 @@ std::string Tr(std::string_view en);
 // The same with each "{}" replaced by the next argument.
 std::string Tr(std::string_view en, std::initializer_list<std::string> args);
 
+// The Android version's own rows (platform::PhoneRows), src/game/lang_android.cpp: in the current language, English too.
+enum PhoneMsg { kShape, kFullScreen, kShapeHelp, kVsyncHelp, kPhoneMsgs };
+std::string PhoneText(PhoneMsg id);
+// ... and its lines of the Help pages (a controller only: no keyboard, no mouse); null = the PC's line stays.
+const char *PhoneHelp(int line);
+
 // Lines break between any two characters (Japanese, Chinese), not only at spaces.
 bool BreakAnywhere();
 // `s` in lines of at most `w` layout pixels at the menus' font size, for a BreakAnywhere language: no line begins with a closing mark or a

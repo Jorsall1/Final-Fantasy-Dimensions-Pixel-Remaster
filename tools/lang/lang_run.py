@@ -54,12 +54,15 @@ RUNS = {
     "l_story": ("--mute", ["340 press start", "408 press confirm"] + every(1480, 7000, 40) + ["7000 quit"], None),
     "l_credits": ("--scene field --mute --chapter 14 --map 1426 --start-event 0", ["4000 quit"], None),
     "l_talk": ("--scene field --mute --map 400 --pos 16,30 --no-encounters", ["30 key up down", "160 key up up"] + every(400, 2200, 30) + ["2300 quit"], None),
+    # (user 2026-12-22: Quick Save's question stood in English in every language; the field's PAUSE beside it)
+    "l_quicksave": ("--scene field --mute --map 600 --no-encounters", ["60 press start", "90 press start", "110 press menu", "149 press up", "154 press up", "159 press up",
+                    "164 press up", "174 press confirm", "194 press confirm", "224 press confirm", "260 quit"], None),
     "l_battle": ("--scene field --mute --battle 1 --party 0,6,1,7 --row 6:1 --magic 1,2,3", every(60, 2400, 20) + ["2500 quit"], None),
     "l_battle_wide": ("--scene field --mute --battle 10 --party 0,1,6,7 --size 1920x1080", every(60, 900, 20) + ["1000 quit"], None),
     "l_set_battle": (FIELD, settings(0), None),
     "l_set_field": (FIELD, settings(1), None),
     "l_set_sound": (FIELD, settings(2), None),
-    "l_set_display": (FIELD, settings(3, ["down"] * 4), (236, 10 ** 9)),
+    "l_set_display": (FIELD, settings(3, ["up"] * 4), (236, 10 ** 9)),
     "l_set_controls": (FIELD, settings(4, ["confirm", "down", "down", "cancel", "down", "confirm"]), (236, 300)),
     "l_set_cheat": (FIELD, settings(5), (236, 300)),
     "l_set_help": (FIELD, settings(0, ["up", "up", "up", "confirm", "r", "r", "r", "down", "select", "confirm"]), None),
@@ -70,6 +73,9 @@ RUNS = {
 # T162 (user 2026-12-22) changed two pages on purpose, after the locked commit. The shop's lists have more rows: these runs are compared with the former
 # row counts (FFD_T152_CANARY=old, every frame equal; the new ones: block t152). The party page's hand stands on the hero who asked from the
 # page's first picture: its 12 frames of fade-in may differ (block party8_deck has the hand).
+# T165 / T166 (user 2026-12-22): the staff roll's tint and dark panel reach the view's sides: compared with both switched off (every frame equal; block wide_ground,
+# screen_effect).
+WIDE = {"l_credits": {"FFD_WEDGE_CANARY": "1", "FFD_SCREEN_EFC_CANARY": "1"}}
 T162_ROWS = ("max_sell", "shop_weapons")
 T162_HAND = {"party_edit_bench": (143, 154), "deck503_bench": (143, 154)}
 
@@ -151,7 +157,7 @@ def lock(a, out, jobs):
         key = hashlib.sha256(repr((r["args"], r["replay"], r["env"], open(os.path.join(ROOT, "tools/lang/frame_hash.c")).read())).encode()).hexdigest()
         if base and os.path.exists(os.path.join(kept, key)):
             return 0, open(os.path.join(kept, key)).read().split()
-        rc = one(r, d, BASE if base else ROOT, dict({} if base else dict(canary, **({"FFD_T152_CANARY": "old"} if r["name"] in T162_ROWS else {})), FRAME_HASH=h), pre)
+        rc = one(r, d, BASE if base else ROOT, dict({} if base else dict(canary, **({"FFD_T152_CANARY": "old"} if r["name"] in T162_ROWS else WIDE.get(r["name"], {}))), FRAME_HASH=h), pre)
         got = [x.split()[1] for x in open(h)]
         if base and rc == 0:
             with open(os.path.join(kept, key + ".new"), "w") as f:

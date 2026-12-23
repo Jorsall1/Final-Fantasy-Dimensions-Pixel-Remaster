@@ -154,6 +154,31 @@ def keys(c):
     return k
 
 
+# T162: the shop's list shows 10 rows; the verified view (the "menu: view" line) holds the first 6. A list with more: its last spell is bought in a second run
+# that ends on the list, and the picture shows the row grey (tools/run_tests.sh, t33m_shard).
+VIEW_ROWS, W, H = 6, 640, 400
+
+
+def shot_keys(c):
+    k = [x for x in keys(c) if x.endswith("press confirm") or x.endswith("press down")]
+    return k + ["%d quit" % (int(k[-1].split()[0]) + 16)]
+
+
+def picture_fails(c, png):
+    """each row's price in the picture (rows of 24 pixels from y 136 on at 640 x 400): the first and the last grey (bought), the others white"""
+    if not os.path.exists(png):
+        return ["no picture %s" % png]
+    from PIL import Image
+    i = Image.open(png).convert("L")
+    if i.size != (W, H):
+        return ["the picture is %dx%d" % i.size]
+    n, rows = len(c["ids"]), min(len(c["ids"]), 10)  # (a longer list has scrolled to its end)
+    got = [i.crop((570, 136 + 24 * r, 622, 160 + 24 * r)).getextrema()[1] for r in range(rows)]
+    want = ["grey" if n - rows + r in (0, n - 1) else "white" for r in range(rows)]
+    have = ["grey" if 110 <= v <= 150 else "white" if v >= 230 else str(v) for v in got]
+    return [] if have == want else ["the prices in the picture are %s, wanted %s" % (have, want)]
+
+
 def write(out, spec):
     for c in shard(load(out), spec):
         with open(os.path.join(out, c["name"] + ".txt"), "w") as f:
@@ -161,6 +186,11 @@ def write(out, spec):
         fl = "".join(" --flag %d:%d=%d" % tuple(x) for x in c.get("flags", []) if x[2])
         print("%s|--scene field --chapter %d --map %d --start-event %d --gil %d --no-encounters%s" % (c["name"], c["chapter"], c["map"],
                                                                                                     c["event"], GIL, fl))
+        if len(c["ids"]) > VIEW_ROWS:
+            with open(os.path.join(out, c["name"] + "_end.txt"), "w") as f:
+                f.write("\n".join(shot_keys(c)) + "\n")
+            print("%s_end|--scene field --chapter %d --map %d --start-event %d --gil %d --no-encounters%s --screenshot %s" % (
+                c["name"], c["chapter"], c["map"], c["event"], GIL, fl, os.path.join(out, c["name"] + "_end.png")))
 
 
 def fails_of(c, log):
@@ -180,7 +210,7 @@ def fails_of(c, log):
     if not any(s == "shop: close" for s in log):
         f.append("the shop not closed")
     # the view: after each buy, the list's next view has the cursor's row (the bought one) grey (IsLearnMagicGlobal) at its price
-    for b in bought:
+    for b in bought if n <= VIEW_ROWS else bought[:1]:  # (the last row of a longer list: picture_fails)
         at = log.index(b)
         v = next((x for x in log[at:] if x.startswith("menu: view 13.0:")), "")
         cur = re.search(r"\[R0\.\d+\* ([^]|]+) \| (\d+) #\d+( 808080ff)?\]", v)
@@ -201,6 +231,8 @@ def check(out, spec, canary):
             bad.append("%s: %s" % (c["name"], e))
             continue
         f = fails_of(c, log)
+        if len(c["ids"]) > VIEW_ROWS and not canary:
+            f += picture_fails(c, os.path.join(out, c["name"] + "_end.png"))
         if f:
             bad.append("%s: %s" % (c["name"], "; ".join(f)))
         else:

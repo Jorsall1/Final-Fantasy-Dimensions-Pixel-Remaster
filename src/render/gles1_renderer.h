@@ -77,11 +77,17 @@ struct Viewport {
     float scale = 1.f;               // window pixels per virtual pixel
     int vw = 0, vh = 0;              // virtual view size
     float safe_x = 0.f, safe_y = 0.f;  // offset of the base layout inside the view
+    float edge_x = 0.f, edge_y = 0.f;  // (Android: cutout, round corners) windows that reach the view's sides end this far inside; 0 on the PC
 };
 Viewport ComputeView(int win_w, int win_h, int base_w, int base_h, bool integer_scale);
 // A view at an explicit window-pixels-per-virtual-pixel scale (the field's
 // integer-texel zoom). The view always covers the whole window.
 Viewport ComputeViewAtScale(int win_w, int win_h, int base_w, int base_h, float scale);
+// ComputeView with the base layout at least inset_x / inset_y window pixels from the sides (platform::ScreenInsets: a camera cutout,
+// round corners); the view still covers the whole window. The same as ComputeView where the layout has that room anyway.
+Viewport ComputeViewInside(int win_w, int win_h, int base_w, int base_h, int inset_x, int inset_y);
+// The 16:9 picture (Settings: Screen Shape): every draw and read-back from here on is x / y drawing-surface pixels from the bottom left.
+void SetOrigin(int x, int y);
 // glViewport + ortho so draw calls use virtual coordinates (vp.vw x vp.vh).
 void BeginVirtual(int win_h, const Viewport &vp);
 // B7 (Milestone 101): the one pixel-snapping rule of every moving sprite (field layers / charas, battle actors /
@@ -98,6 +104,12 @@ void ClipRows(int win_h, const Viewport &vp, float y0, float y1);
 void ClipOff();
 // T105 (Milestone 181): draws only inside the virtual rectangle x0..x1, y0..y1 (after the pushed transforms) until ClipOff.
 void ClipRect(int win_h, const Viewport &vp, float x0, float y0, float x1, float y1);
+
+// A GL context the system took away (Android): from KeepCopies on every texture's pixels are kept in memory too; RestoreTextures puts
+// them into the new context under their old names (a captured picture comes back empty) and returns how many. CopyBytes: what they hold.
+void KeepCopies();
+int RestoreTextures();
+size_t CopyBytes();
 
 // Solid rectangle (MtxGraphics3D::FillRect).
 void FillRect(float x, float y, float w, float h, const Color &c);

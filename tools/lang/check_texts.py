@@ -60,6 +60,40 @@ def code(path):
     return re.sub(r"(?m)^\s*//.*$|\s//(?=\s).*$", "", open(path, encoding="utf-8").read())
 
 
+# A sentence of the port written straight into the code (user 2026-12-22: Quick Save's question stood in English in every language). Allowed:
+# the words used when the data has no text (menu::Msg's and battle_system.cpp's: every language has them), the age notice (its table goes
+# through Tr), the English help pages (pad_layout.cpp HelpPadLine; the others: lang::HelpLine), log lines.
+LOOSE_OK = {"battle_system.cpp": ("Preemptive strike!", "Sneak attack!", "Back attack!")}
+LOG = re.compile(r"printf$|puts$|getenv|strcmp$|static_assert$|Tr$|Sprintf|fail$|Unhandled$|Msg$")
+
+
+def loose(text, canary):
+    out = []
+    for f, s in text.items():
+        name = os.path.basename(f)
+        if name in ("pad_layout.cpp", "main_live.cpp", "lang_android.cpp") or name.startswith(("event_sweep", "battle_sweep", "auto_")):
+            continue
+        if canary and name == "field_menu_pages.cpp":
+            s = s.replace('lang::Tr("This will', '("This will')
+        for m in re.finditer(STR, s):
+            if not re.match(r"[A-Z][a-z]*[ ,'].*[a-z][.?!]$", m.group(1)) or m.group(1) in LOOSE_OK.get(name, ()):
+                continue
+            pre, depth, call = s[max(0, m.start() - 500):m.start()], 0, ""
+            for k in range(len(pre) - 1, -1, -1):
+                if pre[k] in ";{}":
+                    break
+                if pre[k] == ")":
+                    depth += 1
+                elif pre[k] == "(":
+                    if depth == 0:
+                        call = re.search(r"([\w:]*)\s*$", pre[:k]).group(1)
+                        break
+                    depth -= 1
+            if not LOG.search(call):
+                out.append((name, m.group(1)))
+    return out
+
+
 def main():
     name = sys.argv[1]
     body = code(SRC + "/game/lang_%s.inc" % name)
@@ -88,6 +122,7 @@ def main():
     table += re.findall(r'case Key::\w+: return "([^"]+)"', s) + re.findall(STR, re.search(r"kNames\[kTabs\] = \{(.*?)\}", s).group(1)) + ["Controller"]
     table += ["".join(re.findall(STR, re.search(r"kNotice =(.*?);", text[SRC + "/game/main_live.cpp"], re.S).group(1)))]
     bad += ["no row for '%s' (a table's)" % en for en in table if en not in rows]
+    bad += ["%s: '%s' is shown without lang::Tr" % x for x in loose(text, "--canary-loose" in sys.argv)]
     everything = "\n".join(text.values())
     for en, x in rows.items():
         if en not in used and en not in table and '"%s"' % en not in everything:

@@ -303,6 +303,7 @@ constexpr ChipCell kChipCells[] = {  // scenario, map, x, y, sheet, chip, its fr
     {3, 505, 10, 40, 27, 48, 3, 121, 3},
     {3, 505, 14, 34, 27, 51, 3, 121, 3},
     {3, 505, 14, 35, 27, 121, 3, 76, 3},
+    {4, 505, 2, 0, 32, 111, 1, 1, 1},
 };
 constexpr ChipRow kChipRows[] = {  // sheet, palette, chip (-1: every chip the file draws), file, tile, map set (0: every map)
     {0, 0, 31, 220, 31, 0}, {0, 0, 71, 246, 71, 0}, {0, 0, 73, 220, 73, 0}, {0, 0, 74, 220, 74, 0}, {0, 0, 75, 220, 75, 0}, {0, 1, 31, 221, 31, 0},

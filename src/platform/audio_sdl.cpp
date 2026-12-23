@@ -167,6 +167,14 @@ AudioStats GetAudioStats() {
     return s;
 }
 
+void AudioHold(bool on) {
+    if (!g_dev) return;
+    SDL_PauseAudioDevice(g_dev, on ? 1 : 0);
+    SDL_LockAudioDevice(g_dev);
+    g_prev_cb = g_first_cb = 0;  // (the pause is no underrun)
+    SDL_UnlockAudioDevice(g_dev);
+}
+
 void AudioLock() {
     if (g_dev) SDL_LockAudioDevice(g_dev);
 }

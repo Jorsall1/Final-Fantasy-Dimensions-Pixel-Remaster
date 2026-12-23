@@ -301,6 +301,11 @@ private:
     void BuildChipRecords();
     void LogChipAnime();
     void DrawLayer(size_t layer, float cam_x, float cam_y, const render::Camera3D *cam);
+    const std::array<int32_t, 4> &MapEnds(fielddraw::ChipView &v);  // T165
+    void LogHoles(fielddraw::ChipView &v);  // T167
+    int map_ends_at_ = -1;
+    std::array<int32_t, 4> map_ends_{};
+    std::array<std::map<int32_t, int32_t>, 4> map_next_;  // by side: layer << 16 | chip -> the chip beside it
     void Draw3D(GameCore &game, float alpha, float look_x, float look_y);
     void DrawFlat(GameCore &game, float alpha, const Chara *look);
     void DrawFarLive(GameCore &game);

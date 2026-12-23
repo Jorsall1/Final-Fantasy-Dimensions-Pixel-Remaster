@@ -218,9 +218,25 @@ int GameCore::Advance(double dt_seconds) {
 }
 
 void GameCore::BeginView(int width, int height) {
-    const float scene_scale = field_ && main_.mode == gmain::kField && !integer_scale_ ? field_->ViewScale(width, height) : 0.f;
+    int in_x = 0, in_y = 0, corner = 0;  // (0 on the PC)
+    platform::ScreenInsets(&in_x, &in_y, &corner);
+    const int side = std::max(in_x, corner);  // (a window in the screen's corner: clear of the round part from its radius on)
+    if (corner > 0) {  // the 640 x 384 layout's own corner cut off by the screen's: 0.293 of the radius in from both sides frees it
+        const render::Viewport p = render::ComputeView(width, height, kScreenW, kScreenH, false);
+        const float r = static_cast<float>(corner), dx = r - p.safe_x * p.scale, dy = r - p.safe_y * p.scale;
+        if (dx > 0.f && dy > 0.f && dx * dx + dy * dy > r * r) {
+            const int in = static_cast<int>(std::ceil(r * 0.293f));
+            in_x = std::max(in_x, in), in_y = std::max(in_y, in);
+        }
+    }
+    const float scene_scale = field_ && main_.mode == gmain::kField && !integer_scale_ ? field_->ViewScale(width - 2 * in_x, height - 2 * in_y) : 0.f;
     viewport_ = scene_scale > 0.f ? render::ComputeViewAtScale(width, height, kScreenW, kScreenH, scene_scale)
+                  : in_x || in_y  ? render::ComputeViewInside(width, height, kScreenW, kScreenH, in_x, in_y)
                                   : render::ComputeView(width, height, kScreenW, kScreenH, integer_scale_);
+    if (side || in_y) {  // (whole i-mode pixels, as the windows)
+        viewport_.edge_x = std::ceil(static_cast<float>(side) / viewport_.scale * 0.5f) * 2.f;
+        viewport_.edge_y = std::ceil(static_cast<float>(in_y) / viewport_.scale * 0.5f) * 2.f;
+    }
     window_h_ = height, window_w_ = width;
     render::Begin2D(width, height);
     render::Clear({0.f, 0.f, 0.f, 1.f});

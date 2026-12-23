@@ -201,6 +201,7 @@ struct GameSettings {
     // T11 (Milestone 149) the buttons (config.ini pad_<button> / key_<button>: platform.h's names; "" = the default).
     // Replays, harnesses and --auto-quit runs ignore these rows (port_rows false: the run's own defaults; SaveSettings then writes
     // the file's own lines back unless a row was changed in the run); FFD_PORT_ROWS=1 reads them there too (tests).
+    bool wide_169 = false;  // "Screen Shape" (config.ini screen_shape = full / 16:9; user 2026-12-22): the 16:9 picture in the middle
     bool windowed = false;
     int window_w = 1280, window_h = 720;
     int fps_cap = 60;

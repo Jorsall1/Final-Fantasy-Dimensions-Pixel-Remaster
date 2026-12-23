@@ -26,3 +26,12 @@ The source holds no game data. You need your own files:
 Paths such as `/mnt/c/Users/you/...` in the scripts have to be set to your own.
 
 `builder/` is the source of the PC builder. Its two pictures and its icon are not included.
+
+**Android**
+
+The same source builds the Android version (`src/platform/*_android.*`, `android/`). No Gradle: `android/build.sh` uses the command-line tools of the Android
+SDK (platform 35, build-tools 35.0.0, NDK 28.2); its head lists what it needs and where it looks.
+
+    android/build.sh release arm64-v8a     # build/android/ffd-release.apk
+
+It makes a signing key of your own at the first run. `builder/` makes the same APK on Windows without any of these tools.

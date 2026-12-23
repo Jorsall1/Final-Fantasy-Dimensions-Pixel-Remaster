@@ -69,10 +69,10 @@ struct Shift {
     // The frame's offset: vw the view's width, safe_x the 640 frame's place in it, scale window px per virtual px; enemy_home the
     // furthest enemy home's x (the band starts right of it).
     // on: T49's Party Position (New = true; Original = false: no shift).
-    void Frame(float vw, float safe_x, float scale, bool back_attack, float enemy_home, bool on = true) {
+    void Frame(float vw, float safe_x, float scale, bool back_attack, float enemy_home, bool on = true, float edge = 0.f) {  // (edge: the view's right part a cutout takes, Android)
         x0 = std::clamp(enemy_home + kEnemyRoom, kX0Min, kX1 - kBandMin), x1 = kX1;
         snap = scale > 0.f ? scale : 1.f;
-        off = (!on || !Enabled() || back_attack) ? 0.f : std::round((kGuideOff + std::max(0.f, vw - 640.f - safe_x)) * snap) / snap;
+        off = (!on || !Enabled() || back_attack) ? 0.f : std::round((kGuideOff + std::max(0.f, vw - edge - 640.f - safe_x)) * snap) / snap;
         this->vw = vw, ox = safe_x;
         if (std::FILE *f = Log()) std::fflush(f), std::fprintf(f, "f %ld %.2f %.0f %.0f %d %.2f %.2f\n", ++frame, off, vw, safe_x, back_attack ? 1 : 0, x0, x1);
     }

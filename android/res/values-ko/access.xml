@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the page of SaveAccess.java -->
+<resources>
+    <string name="access_title">세이브 데이터의 저장 위치</string>
+    <string name="access_title_again">권한이 없으면 세이브 데이터가 앱과 함께 삭제됩니다</string>
+    <string name="access_why">앱을 삭제하면 Android가 앱의 파일도 함께 삭제합니다. 그래서 게임은 세이브 데이터를 삭제되지 않는 폴더에도 저장합니다: Documents/FFD Pixel Remaster. 업데이트하거나 다시 설치해도 그대로 이어서 할 수 있습니다.</string>
+    <string name="access_switch">다음 화면에서 \'모든 파일에 대한 접근 권한\' 스위치를 눌러 켜 주세요. 켜면 자동으로 게임으로 돌아옵니다. 게임은 자신의 폴더만 엽니다.</string>
+    <string name="access_ask">이어서 Android가 이 기기의 파일을 사용하도록 허용할지 묻습니다. 게임은 자신의 폴더만 엽니다.</string>
+    <string name="access_without">켜지 않아도 플레이할 수 있지만, 앱을 삭제하면 세이브 데이터도 삭제됩니다.</string>
+    <string name="access_open">설정 열기</string>
+    <string name="access_continue">계속</string>
+    <string name="access_play">켜지 않고 플레이</string>
+</resources>
