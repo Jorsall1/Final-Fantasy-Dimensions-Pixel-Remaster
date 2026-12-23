@@ -93,10 +93,19 @@ Turn it on in the game under **Config > Cheat > Characters Can Use All Jobs**. I
 
 The builder works offline and never changes your files. Windows may warn about an unknown program, because it is not signed.
 
+## Your saves
+Updating keeps your saves, but make a copy first, just in case.
+
+- **PC:** close the game and copy the `save` folder from inside your game folder.
+- **Android:** close the game and copy `save.bin` from `Documents/FFD Pixel Remaster`.
+- **To update on Android, do not delete the app.** Just open the new APK. If Android says "App not installed", it was signed with a different key: copy `save.bin` first, then delete the app and install the new one.
+- **Allow the file access** the app asks for at the first start. Without it, your saves are only inside the app and are lost if you delete it.
+- **PC and Android use the same `save.bin`**, so you can move your progress between them.
+- Saves from the original Android game cannot be moved over.
+
 ## Good to know
 
-- To update later, choose your existing game folder in a newer builder. Your saves are kept.
-- Saves of the original Android game cannot be moved over. Saves of this project work on the PC and on Android.
+- To update later, choose your existing game folder in a newer builder.
 - The story has been played from New Game to the credits by an automatic test player.
 
 ## How it was made
