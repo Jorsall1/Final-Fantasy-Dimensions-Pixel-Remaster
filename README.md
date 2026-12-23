@@ -100,6 +100,7 @@ Updating keeps your saves, but make a copy first, just in case.
 - **Android:** close the game and copy `save.bin` from `Documents/FFD Pixel Remaster`.
 - **To update on Android, do not delete the app.** Just open the new APK. If Android says "App not installed", it was signed with a different key: copy `save.bin` first, then delete the app and install the new one.
 - **Allow the file access** the app asks for at the first start. Without it, your saves are only inside the app and are lost if you delete it.
+- **Played without file access?** [How to update and keep your save](docs/ANDROID_SAVES.md)
 - **PC and Android use the same `save.bin`**, so you can move your progress between them.
 - Saves from the original Android game cannot be moved over.
 
