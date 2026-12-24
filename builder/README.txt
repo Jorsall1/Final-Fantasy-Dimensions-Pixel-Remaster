@@ -1,16 +1,22 @@
-FINAL FANTASY DIMENSIONS PIXEL REMASTER 1.0.1 - BUILDER FOR PC AND ANDROID
+FINAL FANTASY DIMENSIONS PIXEL REMASTER 1.0.2 - BUILDER FOR PC AND ANDROID
 
 Makes the PC version from your own copy of the Android game, version 1.2.0,
 and, if you tick a box, an Android version too.
 
-NEW IN 1.0.1
-  - An Android version (new), for playing with a controller.
-  - Six languages, on the PC and on Android.
-  - Shops use the whole window. On the airship, the party page opens with the hand on
-    the character who asked to join.
-  - Wide screens: no black corners in the prologue, forests reach the sides, no box in
-    Barbara's flashback. New setting "Screen Shape": Full screen or 16:9.
-  - Black squares on about 30 maps are filled (the original has them too).
+NEW IN 1.0.2
+  - Android: touch controls. Every button is on the screen and hides while a controller
+    is connected. Settings, Controls tab: turn them off, move and resize them, change
+    their opacity and vibration, or remap them.
+    Recommended with them: Settings, Battle tab, Party Position: Original. Your party
+    then stands clear of the buttons.
+  - Battles: Cid and the Devoted Wife are no longer invisible. Blind, Paralysis, Poison,
+    Toxin and Berserk are drawn where they belong. No black bar above the messages.
+  - Skies: no boxes around the clouds.
+  - The Coins and FP counters are proper windows, also on wide screens.
+  - The Item menu and the shops show arrows when a list goes on.
+  - Nine characters redrawn from official i-mode sprites.
+  - PC: the mouse works on the Settings page on wide screens.
+  - Android: the game no longer closes when the device changes its theme or font.
 
 WHAT YOU NEED
   - Windows 10 (version 1903 or newer) or Windows 11, about 500 MB of free space
@@ -30,8 +36,9 @@ WHAT YOU NEED
   - Choose where the game should go, press "Build the game", then "Play".
 
 3. THE ANDROID VERSION (only if you want it)
-  - YOU NEED A CONTROLLER: a clip-on or Bluetooth pad, or a handheld with built-in
-    buttons. There are no touch controls. Android 8 or newer, 64-bit.
+  - Android 8 or newer, 64-bit. Play with the on-screen buttons or a controller (clip-on,
+    Bluetooth, or a handheld's own). The on-screen buttons are hidden while a
+    controller is connected.
   - Tick "Also build the Android version (APK)" before you press the build button.
     The APK is put beside the game folder: FFD-pixel-remaster.apk, about 235 MB.
   - Copy it to your device, open it there and allow the installation. Android may warn
@@ -62,8 +69,8 @@ GOOD TO KNOW
   - It works without internet and only reads your files; it never changes them.
   - A newer builder can update a game folder: choose that folder. Your saves are kept.
   - Windows may warn about an unknown program, because it is not signed.
-  - Saves of the original Android game use the same save.bin format and can be moved over,
-    but not easily: that app keeps them in private storage.
+  - Saves of the original Android game use the same format, but that app keeps them private:
+    they can be moved over only on some devices.
 
 The Android game's data is not part of this builder; it comes from your files.
 SDL2 (zlib licence, libsdl.org) is included.

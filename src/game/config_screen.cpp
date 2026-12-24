@@ -231,7 +231,7 @@ std::vector<ConfigScreen::Row> ConfigScreen::TabRows(int tab) {
         //  stored word stays the verified ConfigFunc's / the save's, the mouse keeps walking by it)
         case 4:
             r = {Row::PadButtons, Row::KeyButtons};
-            if (platform::PhoneRows()) r = {Row::PadButtons};  // (Android: a controller only)
+            if (platform::PhoneRows()) r = {Row::PadButtons, Row::TouchButtons, Row::TouchLayout, Row::TouchOpacity, Row::TouchVibration};  // (Android: no keyboard)
             break;
         case 5: r = {Row::RandomEncounters, Row::ExpMult, Row::ApMult, Row::JpMult, Row::GilMult, Row::AllJobs}; break;  // (T50, the user's order; T150)
         default: break;
@@ -367,6 +367,15 @@ bool ConfigScreen::StepPort(GameCore &game, Row row, int d) {
         }
         case Row::Screen: changed = display = flag(st.windowed, d > 0, "screen", "windowed", "borderless"); break;
         case Row::ScreenShape: changed = display = flag(st.wide_169, d > 0, "screen shape", "16:9", "full"); break;
+        case Row::TouchButtons: changed = display = flag(st.touch_off, d > 0, "touch buttons", "off", "auto"); break;
+        case Row::TouchVibration: changed = display = flag(st.touch_vibration, d < 0, "touch vibration", "on", "off"); break;
+        case Row::TouchOpacity: {
+            const int next = std::clamp(st.touch_opacity + 10 * d, 10, 100);
+            if (next == st.touch_opacity) break;
+            st.touch_opacity = next, changed = display = true;
+            std::printf("config: touch opacity %d\n", next);
+            break;
+        }
         case Row::Vsync: changed = display = flag(st.vsync, d < 0, "vsync", "on", "off"); break;
         case Row::FpsCap: {
             static constexpr int kCaps[] = {60, 120, 0};
@@ -415,6 +424,7 @@ void ConfigScreen::Defaults(GameCore &game) {
     st.random_encounters = d.random_encounters, st.exp_mult = d.exp_mult, st.ap_mult = d.ap_mult, st.jp_mult = d.jp_mult,
     st.gil_mult = d.gil_mult;  // (T50)
     st.all_jobs = d.all_jobs;  // (T150)
+    st.touch_off = d.touch_off, st.touch_opacity = d.touch_opacity, st.touch_vibration = d.touch_vibration, st.touch_layout = d.touch_layout;
     st.windowed = d.windowed, st.wide_169 = d.wide_169, st.window_w = d.window_w, st.window_h = d.window_h, st.fps_cap = d.fps_cap, st.vsync = d.vsync;
     platform::ResetBindings(true, true);
     ReadBindings(&st);
@@ -572,6 +582,7 @@ ConfigScreen::Result ConfigScreen::Tick(GameCore &game) {
         return Result::Running;
     }
     if (mode_ == Mode::Remap || mode_ == Mode::Capture) return TickRemap(game);
+    if (mode_ == Mode::TouchEdit) return TickTouch(game);
 
     const std::vector<Row> rows = TabRows(tab_);
     const int n = static_cast<int>(rows.size());
@@ -579,8 +590,7 @@ ConfigScreen::Result ConfigScreen::Tick(GameCore &game) {
     const pad::Row &pg = pad::Of(pad::Act::MenuPage);
     int tab_step = in.Repeat(pg.key) ? -1 : in.Repeat(pg.key2) || in.Pressed(Key::Select) ? 1 : 0;
     if (tap) {  // (the mouse: a tab, or a row: picked, then Confirm)
-        const render::Viewport &v = game.view();
-        const float tx = static_cast<float>(in.touch_x()) - std::floor(v.safe_x), ty = static_cast<float>(in.touch_y()) - std::floor(v.safe_y);
+        const float tx = static_cast<float>(in.touch_x()), ty = static_cast<float>(in.touch_y());  // (T175: the page's places already, GameCore::OnEvent)
         if (ty >= kTabY && ty < kTabY + kTabH) {
             float x = kBoxX + kSide;
             const float gap = TabGap();
@@ -644,6 +654,12 @@ ConfigScreen::Result ConfigScreen::Tick(GameCore &game) {
             remap_note_.clear();
             mode_ = Mode::Remap;
             std::printf("config: %s page\n", remap_pad_ ? "pad" : "key");
+        } else if (row == Row::TouchLayout) {
+            game.PlayUi(audio::UiSound::Ok);
+            mode_ = Mode::TouchEdit;
+            touch_was_ = game.assets().settings.touch_layout;
+            platform::TouchEdit(true);
+            std::printf("config: touch layout\n");
         } else if (!Enabled(game, row)) {
             game.PlayUi(audio::UiSound::Failed);
         } else if (Step(game, row, 1) || Step(game, row, -1)) {
@@ -663,6 +679,10 @@ std::string ConfigScreen::Description(GameCore &game, Row row) const {
     const GameSettings &st = game.assets().settings;
     switch (row) {
         case Row::None: return {};
+        case Row::TouchButtons: return lang::PhoneText(lang::kTouchButtonsHelp);
+        case Row::TouchLayout: return lang::PhoneText(lang::kTouchLayoutHelp);
+        case Row::TouchOpacity: return lang::PhoneText(lang::kTouchOpacityHelp);
+        case Row::TouchVibration: return lang::PhoneText(lang::kTouchVibrationHelp);
         case Row::PartyPosition: return lang::Tr("Where the party stands. New: further right. Original: Android's places.");
         case Row::Transition: return lang::Tr("How battles begin. New: a ring or lightning. Classic: a zoom and a white flash.");
         case Row::AlwaysDash: return lang::Tr("On: walk at dash speed in towns and dungeons; holding {} then walks.", {pad::Label(pad::Act::Dash)});
@@ -728,6 +748,10 @@ std::string ConfigScreen::Value(GameCore &game, Row row, std::vector<std::string
         case Row::PartyPosition: return two(lang::Tr("New"), lang::Tr("Original"), st.party_original);
         case Row::AlwaysDash: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.always_dash);
         case Row::MessageText: return two(lang::Tr("Fast"), lang::Tr("Instant"), !st.message_typing);
+        case Row::TouchButtons: return two(lang::PhoneText(lang::kTouchAuto), m(kMsgOff, "Off"), st.touch_off);
+        case Row::TouchLayout: return lang::PhoneText(lang::kTouchEdit);
+        case Row::TouchOpacity: return std::to_string(st.touch_opacity) + "%";
+        case Row::TouchVibration: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.touch_vibration);
         case Row::Screen: return two(lang::Tr("Borderless"), lang::Tr("Windowed"), st.windowed);
         case Row::ScreenShape: return two(lang::Tr("Full screen"), "16:9", st.wide_169);
         case Row::WindowSize: return std::to_string(st.window_w) + " x " + std::to_string(st.window_h);
@@ -777,6 +801,10 @@ std::string ConfigScreen::Label(GameCore &game, Row row) {
         case Row::Language: return lang::Tr("Language");
         case Row::PadButtons: return lang::Tr("Controller buttons");
         case Row::KeyButtons: return lang::Tr("Keyboard keys");
+        case Row::TouchButtons: return lang::PhoneText(lang::kTouchButtons);
+        case Row::TouchLayout: return lang::PhoneText(lang::kTouchLayout);
+        case Row::TouchOpacity: return lang::PhoneText(lang::kTouchOpacity);
+        case Row::TouchVibration: return lang::PhoneText(lang::kTouchVibration);
         case Row::Defaults: return lang::Tr("Back to defaults");
         case Row::RandomEncounters: return lang::Tr("Random Encounters");  // (T50)
         case Row::ExpMult: return lang::Tr("EXP Multiplier");
@@ -888,7 +916,7 @@ void ConfigScreen::DrawRemap(GameCore &game) const {
         }
         if (r == kRemapRows) continue;
         const Key k = kRemapKeys[r];
-        std::string val = remap_pad_ ? pad::SourceName(platform::PadBinding(k), kind) : platform::KeyBinding(k);
+        std::string val = remap_pad_ ? pad::SourceName(platform::OnTouchPad() ? platform::DefaultPadBinding(k) : platform::PadBinding(k), kind) : platform::KeyBinding(k);
         if (mode_ == Mode::Capture && r == remap_row_) val = "...";
         text(val, kRemapValueX, y, kImodeWhite);
     }
@@ -910,6 +938,92 @@ void ConfigScreen::DrawRemap(GameCore &game) const {
     // (TEXT ROOM, Milestone 154: one line here; the menu keys that stay are the Controls page's Menus rows)
 }
 
+// The on-screen buttons' editor (the Android version, user 2026-12-23, from a mock-up): a window between the two thumbs' buttons.
+namespace {
+constexpr float kTouchX = 150.f, kTouchY = 60.f, kTouchW = 340.f, kTouchH = 200.f;
+constexpr float kTouchSizeY = kTouchY + 62.f, kTouchOpY = kTouchSizeY + 40.f, kTouchFootY = kTouchOpY + 38.f;
+constexpr float kTouchMinus = kTouchX + 168.f, kTouchBar = kTouchMinus + 34.f, kTouchPlus = kTouchBar + 88.f, kTouchKey = 28.f;
+constexpr float kTouchFootH = 40.f, kTouchFootW = 146.f, kTouchResetX = kTouchX + 16.f, kTouchDoneX = kTouchX + kTouchW - 16.f - kTouchFootW;
+}  // namespace
+
+// PARITY: ENHANCEMENT the on-screen buttons' editor
+ConfigScreen::Result ConfigScreen::TickTouch(GameCore &game) {
+    PadInput &in = game.input();
+    GameSettings &st = game.assets().settings;
+    const auto done = [&] {
+        st.touch_layout = platform::TouchLayout();
+        if (st.touch_layout != touch_was_) st.port_rows_changed = dirty_ = true;
+        platform::TouchEdit(false);
+        mode_ = Mode::Rows;
+        game.PlayUi(audio::UiSound::Ok);
+        std::printf("config: touch layout done \"%s\"\n", st.touch_layout.c_str());
+        return Result::Running;
+    };
+    if (in.Pressed(Key::Cancel) || in.Pressed(Key::Confirm) || in.Pressed(Key::Menu)) return done();  // (a pad connected meanwhile)
+    if (!in.TouchPressed()) return Result::Running;
+    const float x = static_cast<float>(in.touch_x()), y = static_cast<float>(in.touch_y());  // (the page's own places: GameCore::OnEvent)
+    const auto on = [&](float bx, float by, float w, float h) { return x >= bx - 6.f && x < bx + w + 6.f && y >= by - 5.f && y < by + h + 5.f; };
+    const float key = kTouchKey, up = -6.f;
+    if (on(kTouchDoneX, kTouchFootY, kTouchFootW, kTouchFootH)) return done();
+    if (on(kTouchResetX, kTouchFootY, kTouchFootW, kTouchFootH)) {
+        platform::TouchReset();
+        game.PlayUi(audio::UiSound::Ok);
+        std::printf("config: touch layout reset\n");
+    } else if (int d = on(kTouchMinus, kTouchSizeY + up, key, key) ? -1 : on(kTouchPlus, kTouchSizeY + up, key, key) ? 1 : 0; d) {
+        int k = 0, step = 0;
+        const bool ok = platform::TouchPicked(&k, &step) && step + d >= 1 && step + d <= 10;
+        if (ok) platform::TouchSize(d);
+        game.PlayUi(ok ? audio::UiSound::Select : audio::UiSound::Failed);
+    } else if (d = on(kTouchMinus, kTouchOpY + up, key, key) ? -1 : on(kTouchPlus, kTouchOpY + up, key, key) ? 1 : 0; d) {
+        game.PlayUi(Step(game, Row::TouchOpacity, d) ? audio::UiSound::Select : audio::UiSound::Failed);
+    }
+    return Result::Running;
+}
+
+// PARITY: ENHANCEMENT the on-screen buttons' editor
+void ConfigScreen::DrawTouch(GameCore &game) const {
+    const render::Viewport &v = game.view();
+    const float ox = std::floor(v.safe_x), oy = std::floor(v.safe_y);
+    const render::BitmapFont &font = game.assets().font;
+    const auto text = [&](const std::string &t, float x, float y, const render::Color &c) { font.Draw(t, ox + x, oy + y, kScale, c, menu::kShadow); };
+    const auto width = [](const std::string &t) { return static_cast<float>(render::BitmapFont::TextWidth(t, kScale)); };
+    // Where the battle's windows lie, the places to keep free: outlines (the battle's view is 384 high, the menus' another).
+    const float whole = static_cast<float>(v.vh), wide = static_cast<float>(v.vw), k384 = whole / 384.f;
+    const float top = std::floor(whole * 0.6875f), split = std::floor(wide - 268.f * k384);
+    const auto outline = [&](float x0, float x1) {
+        render::FillRect(x0, top, x1 - x0, whole - top, {0.05f, 0.05f, 0.2f, 1.f});
+        for (const float yy : {top, whole - 2.f}) render::FillRect(x0, yy, x1 - x0, 2.f, kImodeGrey);
+        for (const float xx : {x0, x1 - 2.f}) render::FillRect(xx, top, 2.f, whole - top, kImodeGrey);
+    };
+    outline(0.f, split), outline(split, wide);
+    imode::DrawBox(game, ox + kTouchX, oy + kTouchY, kTouchW, kTouchH);
+    text(lang::PhoneText(lang::kTouchDrag), kTouchX + kSide, kTouchY + kRoom + 8.f, kImodeWhite);
+    int k = 0, step = 0;
+    const bool picked = platform::TouchPicked(&k, &step);
+    std::string size = lang::PhoneText(lang::kTouchSize);
+    if (picked) size += " " + (k < 0 ? std::string("+") : pad::PadName(static_cast<Key>(k), platform::PadKind::Xbox));
+    const auto row = [&](const std::string &label, float y, int value, bool on) {
+        text(label, kTouchX + kSide, y, on ? kChosen : kImodeGrey);
+        const render::Color c = on ? kImodeWhite : kImodeGrey;
+        for (const float bx : {kTouchMinus, kTouchPlus}) {
+            const float x0 = ox + bx, y0 = oy + y - 6.f, e = kTouchKey;
+            render::FillRect(x0, y0, e, 2.f, c), render::FillRect(x0, y0 + e - 2.f, e, 2.f, c);
+            render::FillRect(x0, y0, 2.f, e, c), render::FillRect(x0 + e - 2.f, y0, 2.f, e, c);
+            render::FillRect(x0 + 8.f, y0 + 13.f, e - 16.f, 2.f, c);
+            if (bx == kTouchPlus) render::FillRect(x0 + 13.f, y0 + 8.f, 2.f, e - 16.f, c);
+        }
+        for (int i = 0; i < 10; ++i) render::FillRect(ox + kTouchBar + 8.f * static_cast<float>(i), oy + y, 6.f, 16.f, on && i < value ? kImodeWhite : render::Color{0.28f, 0.28f, 0.53f, 1.f});
+    };
+    row(size, kTouchSizeY, step, picked);
+    row(lang::PhoneText(lang::kTouchOp), kTouchOpY, game.assets().settings.touch_opacity / 10, true);
+    const auto foot = [&](const std::string &t, float x) {
+        imode::DrawBox(game, ox + x, oy + kTouchFootY, kTouchFootW, kTouchFootH);
+        text(t, x + std::floor((kTouchFootW - width(t)) * 0.25f) * 2.f, kTouchFootY + 13.f, kImodeWhite);
+    };
+    foot(lang::PhoneText(lang::kTouchReset), kTouchResetX);
+    foot(lang::PhoneText(lang::kTouchDone), kTouchDoneX);
+}
+
 // PARITY: ENHANCEMENT (Milestone 149, T10) the page's drawing
 void ConfigScreen::Draw(GameCore &game, bool held) const {
     if (!active_ && !held) return;
@@ -924,6 +1038,7 @@ void ConfigScreen::Draw(GameCore &game, bool held) const {
     }
     const render::Viewport &v = game.view();
     render::FillRect(0.f, 0.f, static_cast<float>(v.vw), static_cast<float>(v.vh), kBlack);
+    if (mode_ == Mode::TouchEdit) return DrawTouch(game);
     if (mode_ == Mode::Remap || mode_ == Mode::Capture) return DrawRemap(game);
     DrawRows(game);
     if (mode_ == Mode::ConfirmQuit) s_->dialog.Draw(game);

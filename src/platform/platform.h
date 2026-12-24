@@ -113,6 +113,15 @@ PadKind CurrentPad();
 // "paddle1".."paddle4", "touchpad"), keys by SDL's key names ("Z", "Space", "Left Shift").
 bool IsRemappable(Key k);
 std::string PadBinding(Key k);
+// The Android version's on-screen buttons (android/java TouchPad.java; elsewhere nothing). SetTouchRows: the settings, at every frame (told on when they change).
+void SetTouchRows(bool off, int opacity, bool vibration, const std::string &layout, const std::string &hint);
+bool TakeTouchOn();              // true once: a finger was held on the screen while they were off
+void TouchEdit(bool on);         // the editor: buttons are dragged, not pressed; other touches come as TouchDown / TouchUp
+void TouchSize(int d);           // the picked button a step larger / smaller
+void TouchReset();
+bool TouchPicked(int *key, int *step);  // the picked button: the Key whose letter it shows (-1: the D-pad), its size 1 .. 10; false: none
+std::string TouchLayout();       // the places and sizes, for config.ini
+bool OnTouchPad();  // Android without a pad: every button is named by its first place (the on-screen letters move with the jobs)
 std::string KeyBinding(Key k);
 std::string DefaultPadBinding(Key k);
 std::string DefaultKeyBinding(Key k);

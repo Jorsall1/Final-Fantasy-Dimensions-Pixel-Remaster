@@ -491,15 +491,17 @@ void FieldMenu::DrawItems(GameCore &game, const MenuView &v, float ox, float oy)
     } else {
         const int32_t places = mc::I32(m, 0x2c8);
         int32_t first = -1;
+        const bool scrolls = Paint::Arrows(places, kItemRows * 2);  // (T168: the arrows' column -- the right column a little to the left)
         for (const Line &r : v.rows()) {
             if (r.kind != mc::kRowItem) continue;
             if (first < 0) first = r.index;
             const int32_t j = r.index - first;
             if (j >= kItemRows * 2 || r.index >= places) continue;
-            const float cx = 160.f * static_cast<float>(j % 2), y = bag + 7.f + kRow * static_cast<float>(j / 2);
+            const float cx = (scrolls ? 160.f - Paint::kArrowCol : 160.f) * static_cast<float>(j % 2), y = bag + 7.f + kRow * static_cast<float>(j / 2);
             const int32_t cursor = held ? (r.index == s.drop ? 1 : 0) : !tabs && !cmds && r.cursor == 1 ? 1 : 0;
             ListRow(P, r, cx + 25.f, y, cx + 150.f, cursor);
         }
+        if (first >= 0 && scrolls) P.ListArrows(first > 0, first + kItemRows * 2 < places, bag + 7.f, bag + 7.f + kRow * static_cast<float>(kItemRows - 1));
     }
     // (T103, Milestone 181: no Back button -- B does Back; FFD_T103_CANARY=back draws it -> block t103 fails)
     if (const char *c = std::getenv("FFD_T103_CANARY"); c && std::string(c) == "back") {

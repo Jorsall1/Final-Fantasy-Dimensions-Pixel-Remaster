@@ -342,6 +342,14 @@ private:
     std::string ExpandTokens(std::string_view text) const;
     void DrawMessage(GameCore &game);
     void DrawSentence(GameCore &game);
+    // T176 (user 2026-12-24, from a mock-up): Android's see-through corner panel (Coins, FP, the race's start lights, a banner) as i-mode windows.
+    bool PanelSeen();
+    struct PanelLine {
+        std::string text;
+        int x = 0, y = 0, align = 0, color = 0;
+    };
+    void DrawCounter(GameCore &game, const std::vector<PanelLine> &lines);
+    bool panel_seen_ = false;
     void DrawError(GameCore &game);
     const LoadedTexture *CharaTexture(int image, int palette);
 

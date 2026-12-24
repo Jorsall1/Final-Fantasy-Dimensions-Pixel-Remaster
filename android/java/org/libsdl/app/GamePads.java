@@ -53,9 +53,24 @@ public final class GamePads extends SDLJoystickHandler_API19 {
         }
     }
 
+    /** A device with a pad's buttons (a volume key's or a fingerprint reader's has none). */
+    public static boolean isPad(InputDevice d) {
+        return d != null && !d.isVirtual() && SDLControllerManager.isDeviceSDLJoystick(d.getId()) && mask(d) != 0;
+    }
+
+    public static boolean any() {
+        for (int id : InputDevice.getDeviceIds())
+            if (isPad(InputDevice.getDevice(id))) return true;
+        return false;
+    }
+
     @Override
     public int getButtonMask(InputDevice device) {
         order.add(device.getId());
+        return mask(device);
+    }
+
+    private static int mask(InputDevice device) {
         final int[] codes = new int[KEYS.length];
         for (int i = 0; i < codes.length; ++i) codes[i] = KEYS[i][0];
         final boolean[] has = device.hasKeys(codes);

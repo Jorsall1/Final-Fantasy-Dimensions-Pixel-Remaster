@@ -403,9 +403,9 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {
     const DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN;
     RECT r{0, 0, D(608 + kArt), D(kHigh)};
     AdjustWindowRectExForDpi(&r, style, FALSE, WS_EX_ACCEPTFILES, static_cast<UINT>(g_dpi));
-    g_wnd = CreateWindowExW(WS_EX_ACCEPTFILES, L"FfdBuilder", L"FFD PC Builder 1.0.1", style, CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top, nullptr, nullptr, inst, nullptr);
+    g_wnd = CreateWindowExW(WS_EX_ACCEPTFILES, L"FfdBuilder", L"FFD PC Builder 1.0.2", style, CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top, nullptr, nullptr, inst, nullptr);
     Fonts();
-    g_title = Make(L"STATIC", L"Final Fantasy Dimensions - PC Builder 1.0.1", 0, 0);
+    g_title = Make(L"STATIC", L"Final Fantasy Dimensions - PC Builder 1.0.2", 0, 0);
     SendMessageW(g_title, WM_SETFONT, reinterpret_cast<WPARAM>(g_big), TRUE);
     g_text = Make(L"STATIC", L"Makes the PC version, and an Android version if you tick the box, from your own copy of the Android game, version 1.2.0. It needs two files from your device: base.apk and split_asset_pack.apk (or one .apks, .xapk or .apkm file that holds both).", 0, 0);
     g_drop = Make(L"STATIC", L"Drop your files or their folder anywhere in this window", SS_CENTER | SS_CENTERIMAGE | WS_BORDER, 0);

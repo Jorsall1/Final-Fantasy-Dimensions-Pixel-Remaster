@@ -87,7 +87,7 @@ namespace {
 // T10 / T11 (Milestone 149): the port's own rows that replays ignore (GameSettings::port_rows).
 // PARITY: PLATFORM the rows' names in config.ini
 bool PortRow(const std::string &key) {
-    return key == "screen" || key == "screen_shape" || key == "window_size" || key == "fps_cap" || key == "vsync" || key.rfind("pad_", 0) == 0 ||
+    return key == "screen" || key == "screen_shape" || key == "window_size" || key == "fps_cap" || key == "vsync" || key.rfind("touch_", 0) == 0 || key.rfind("pad_", 0) == 0 ||
            key.rfind("key_", 0) == 0;
 }
 
@@ -110,6 +110,14 @@ void ReadPortRow(GameSettings *out, const std::string &key, const std::string &v
         out->wide_169 = value == "16:9";
     } else if (key == "vsync") {
         if (value == "on" || value == "off" || value == "1" || value == "0") out->vsync = value == "on" || value == "1";
+    } else if (key == "touch_buttons") {
+        out->touch_off = value == "off";
+    } else if (key == "touch_opacity") {
+        if (const int v = std::atoi(value.c_str()) / 10 * 10; v >= 10 && v <= 100) out->touch_opacity = v;
+    } else if (key == "touch_vibration") {
+        out->touch_vibration = value != "off";
+    } else if (key == "touch_layout") {
+        out->touch_layout = value;
     } else if (key.rfind("pad_", 0) == 0 && BindKey(key.substr(4), &k)) {
         out->pad_bind[static_cast<size_t>(k)] = value;
     } else if (key.rfind("key_", 0) == 0 && BindKey(key.substr(4), &k)) {
@@ -214,6 +222,11 @@ bool SaveSettings(const GameSettings &s) {
         // (FFD_CONFIG_CANARY=write, tests: the VSync row not written -> block settings must fail)
         static const bool skip = std::getenv("FFD_CONFIG_CANARY") && std::string(std::getenv("FFD_CONFIG_CANARY")) == "write";
         if (!skip) text += std::string("vsync = ") + (s.vsync ? "on" : "off") + "\n";
+        if (platform::PhoneRows()) {
+            text += std::string("touch_buttons = ") + (s.touch_off ? "off" : "auto") + "\ntouch_opacity = " + std::to_string(s.touch_opacity) +
+                    "\ntouch_vibration = " + (s.touch_vibration ? "on" : "off") + "\n";
+            if (!s.touch_layout.empty()) text += "touch_layout = " + s.touch_layout + "\n";
+        }
         for (size_t i = 0; i < static_cast<size_t>(platform::Key::Count); ++i) {
             const auto k = static_cast<platform::Key>(i);
             if (!platform::IsRemappable(k)) continue;

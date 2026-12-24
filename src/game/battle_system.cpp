@@ -2096,6 +2096,8 @@ struct ActorGfx final : mtx::AnmGfx {
             const std::pair<int, int> lg = logic ? logic(tex) : std::pair<int, int>{0, 0};
             const float rx = lg.first > 0 ? static_cast<float>(t->tex.width) / static_cast<float>(lg.first) : 1.f;
             const float ry = lg.second > 0 ? static_cast<float>(t->tex.height) / static_cast<float>(lg.second) : 1.f;
+            const float px[4] = {uu * rx, vv * ry, uw * rx, vh * ry};
+            iart::NoteRegion(*t, {x, y, w, h, uu, vv, uw, vh, flip, 0}, px);
             if (!measure)
                 render::DrawSpriteRegion(t->tex,
                                          {static_cast<int>(uu * rx), static_cast<int>(vv * ry), std::max(1, static_cast<int>(uw * rx)),
@@ -3263,6 +3265,11 @@ struct BattleGfx : btl::Gfx {
         wx = ox + static_cast<float>(x), wy = oy + static_cast<float>(y);
         ww = static_cast<float>(w), wh = static_cast<float>(h);
         if (map) wy = BarTopAt(oy), y = 1, h = 0x180;  // (T29: the bar's top at the field's end, no black band; to the view's bottom)
+        // PARITY: ENHANCEMENT (T169, user 2026-12-23): the story's message window (0x113) too: its top at the field's end, its bottom where it was
+        if (!map && y == 0x113) {
+            const float up = wy - BarTopAt(oy);
+            wy -= up, wh += up;
+        }
         // PARITY: ENHANCEMENT (Milestone 156, TEXT ROOM): the spoils' members window (BattleScaduleWinDraw's 0x80 / 0x84) 4 i-mode px taller
         // upwards and 2 wider on its open side, so its header line (0x8c, centred on y) and right-aligned numbers keep the battle's room
         // (4 i-mode px stay free under the window above it); the Gil / EXP / JP window (0x28 / 0x48) 1 taller upwards (its first line)

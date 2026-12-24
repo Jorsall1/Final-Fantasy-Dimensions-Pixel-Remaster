@@ -278,7 +278,19 @@ bool Place(const LoadedTexture &t, const Call &call, const Affine &m, const Hold
             out->push_back(MakeQuad(t.tex, s, c.x, c.y, c.w, c.h, c.flip & 3, m, 1.f));
             break;
         }
-        case ArtLayout::Region: case ArtLayout::Field: case ArtLayout::Pose: case ArtLayout::Sky: break;
+        case ArtLayout::Region: {
+            // T173 (user 2026-12-23): a person who only walks (Cid beside Argy, 6:120 / 6:123; the Devoted Wife, 11:225): the sheet is the first three rows of the walking sheet
+            // with the battle poses. A pose it does not have (hurt, down): nothing, as Android's sheet is empty there too.
+            int cell[4];
+            float at[2];
+            if (!ShortWalk(t) || Canary("short") || !BodyCell(ArtLayout::Walk, c.u, c.v, c.uw, c.vh, cell, at)) break;
+            known = true;
+            if (cell[0] + cell[2] > t.tex.width || cell[1] + cell[3] > t.tex.height) break;
+            const float px[4] = {static_cast<float>(cell[0]), static_cast<float>(cell[1]), static_cast<float>(cell[2]), static_cast<float>(cell[3])};
+            Region(t, c, m, at, px, out);
+            break;
+        }
+        case ArtLayout::Field: case ArtLayout::Pose: case ArtLayout::Sky: break;
     }
     if (!known) {  // the region at the picture's own ratio
         const float rx = t.logic_w > 0 ? static_cast<float>(t.tex.width) / static_cast<float>(t.logic_w) : 1.f;
@@ -306,6 +318,13 @@ bool Place(const LoadedTexture &t, const Call &call, const Affine &m, const Hold
     return known;
 }
 
+void NoteRegion(const LoadedTexture &t, const Call &c, const float px[4]) {
+    std::FILE *const f = t.kind == OverrideKind::Imode ? Log() : nullptr;
+    if (!f) return;
+    const Affine m{1.f, 0.f, 0.f, 0.f, 1.f, 0.f};
+    const std::string line = Describe(t, c, m, Hold{}, false, {MakeQuad(t.tex, px, c.x, c.y, c.w, c.h, c.flip & 3, m, 1.f)}, false);
+    if (LogSeen().insert(line).second) std::fprintf(f, "%s\n", line.c_str()), std::fflush(f);
+}
 const Count &Drawn() { return g_count; }
 long WeaponDraws() { return g_weapon_draws; }
 void ArtLogMark(const std::string &mark) {

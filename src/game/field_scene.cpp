@@ -2545,8 +2545,18 @@ struct FieldScene::SentHost : game::fieldsent::Host {
         return static_cast<int32_t>((static_cast<uint32_t>(a & 0xff) << 24) | ((r & 0xff) << 16) | ((gg & 0xff) << 8) | (b & 0xff));
     }
     void SetColor(int32_t c) override { color = c; }
+    std::vector<PanelLine> *panel = nullptr;  // (T176: the lines at the screen's top go into the panel's window)
     void DrawString(const game::fieldsent::Line &s, int32_t x, int32_t y, int32_t align) override {
         if (!g || !s || s->empty()) return;
+        if (panel && y < 64) {
+            for (const PanelLine &l : *panel)  // (the counters' events say their line again every 4 ticks: several at one place, the last one counts)
+                if (l.x == x && l.y == y) {
+                    panel->erase(panel->begin() + (&l - panel->data()));
+                    break;
+                }
+            panel->push_back({*s, x, y, align, color});
+            return;
+        }
         const int th = render::BitmapFont::kCellH * kMsgScale;
         if (y + th / 2 < clip_y || y + th / 2 > clip_y + clip_h) return;
         const render::Viewport &v = g->view();
@@ -4241,6 +4251,8 @@ void FieldScene::DrawMapAndCharas(float alpha, const CharaProject &project,
                 if (last != s) std::printf("%s\n", s), last = s;
             };
     }
+    panel_seen_ = false;
+    if (game_ && game_->assets().imode_art) eg.panel = [this] { return PanelSeen(); };
     if (sv.effect_count > 0) {
         efx_->Bind(eg);
         eg.m.c = static_cast<float>(game_->view().vw) * 0.5f + cam_rest_x_, eg.m.f = static_cast<float>(game_->view().vh) * 0.5f + cam_rest_y_;
@@ -4709,7 +4721,64 @@ bool FieldScene::NextLinesOpenMessage() const {
 // PARITY: GLUE-ADAPTER draw driver
 void FieldScene::DrawSentence(GameCore &game) {
     SentHost h(*this, &game);
+    std::vector<PanelLine> lines;
+    if (panel_seen_) h.panel = &lines;
     game::fieldsent::DrawSentence(h, sent_);
+    if (!lines.empty()) DrawCounter(game, lines);
+}
+
+namespace {
+constexpr float kPanelH = 42.f, kPanelX = 8.f, kPanelY = 8.f, kPanelSide = 20.f, kPanelText = 14.f;  // (TEXT ROOM: the frame + 6 i-mode px, 14 above / below)
+// PARITY: ENHANCEMENT test log (T176): each window once per place and text
+void PanelLog(const char *what, float x, float w, const std::string &text) {
+    static const bool on = std::getenv("FFD_PANEL_LOG") != nullptr;
+    static std::string last;
+    const std::string one = std::string(what) + " x " + std::to_string(static_cast<int>(x)) + " w " + std::to_string(static_cast<int>(w)) + " \"" + text + "\"";
+    if (on && one != last) std::printf("panel: %s\n", one.c_str()), last = one;
+}
+}  // namespace
+
+// The panel's first piece of a frame, in the effects' order. The race's start lights (7:360 / 7:395) are charas over it: their window now; the others have
+// a text, drawn with it (DrawSentence). FFD_PANEL_CANARY=1: Android's panel (block t176 must fail).
+// PARITY: ENHANCEMENT (T176)
+bool FieldScene::PanelSeen() {
+    static const bool canary = std::getenv("FFD_PANEL_CANARY") != nullptr;
+    if (canary) return false;
+    if (std::exchange(panel_seen_, true)) return true;
+    if (events_vm_.chapter() == 7 && (map_id_ == 360 || map_id_ == 395)) {
+        const render::Viewport &v = game_->view();
+        imode::DrawBox(*game_, std::floor(v.safe_x) + 68.f, std::floor(v.safe_y) + 2.f, 152.f, 44.f);
+        PanelLog("lights", 68.f, 152.f, "");
+    }
+    return true;
+}
+
+// The counters: a window in the view's corner with room for the most the events allow (Coins 999999, FP 99999), wider for a longer text, so it never
+// changes its size while the number grows. A text over the whole width (11:2117): the place names' banner.
+// PARITY: ENHANCEMENT (T176)
+void FieldScene::DrawCounter(GameCore &game, const std::vector<PanelLine> &lines) {
+    const render::Viewport &v = game.view();
+    const imode::FrameScreen screen("panel");
+    const render::BitmapFont &font = game.assets().font;
+    const auto width = [](const std::string &t) { return static_cast<float>(render::BitmapFont::TextWidth(t, kMsgScale)); };
+    const auto digits = [](const std::string &t) { return static_cast<int>(std::count_if(t.begin(), t.end(), [](char c) { return c >= '0' && c <= '9'; })); };
+    const auto text = [&](const std::string &t, float x, float y) { font.Draw(t, x, y, kMsgScale, kWhite, kShadow); };
+    const float y = std::floor(v.safe_y) + kPanelY;
+    if (lines.front().align & 2) {
+        const float x = std::floor(v.safe_x), w = std::floor(static_cast<float>(v.vw) - 2.f * v.safe_x);
+        imode::DrawBox(game, x, y, w, kPanelH);
+        text(lines.front().text, std::floor(x + (w - width(lines.front().text)) * 0.5f), y + kPanelText);
+        return PanelLog("banner", x, w, lines.front().text);
+    }
+    // One line (FP), or a word and its number: beside each other, the number at the right end.
+    const std::string label = lines.size() > 1 ? lines.front().text : "", value = lines.back().text;
+    const float most = width(value) + static_cast<float>(std::max(0, (label.empty() ? 5 : 6) - digits(value)) * render::BitmapFont::kCellW * kMsgScale);
+    const float top = v.edge_y + kPanelY;  // (the view's own corner: over the on-screen Back button too)
+    const float x = v.edge_x + kPanelX, w = 2.f * kPanelSide + (label.empty() ? 0.f : width(label) + 16.f) + most;
+    imode::DrawBox(game, x, top, w, kPanelH);
+    if (!label.empty()) text(label, x + kPanelSide, top + kPanelText);
+    text(value, x + w - kPanelSide - width(value), top + kPanelText);
+    PanelLog("counter", x, w, label + (label.empty() ? "" : " ") + value);
 }
 
 // PARITY: PLATFORM error text

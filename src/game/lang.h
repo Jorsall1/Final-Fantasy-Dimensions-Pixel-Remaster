@@ -41,7 +41,8 @@ std::string Tr(std::string_view en);
 std::string Tr(std::string_view en, std::initializer_list<std::string> args);
 
 // The Android version's own rows (platform::PhoneRows), src/game/lang_android.cpp: in the current language, English too.
-enum PhoneMsg { kShape, kFullScreen, kShapeHelp, kVsyncHelp, kPhoneMsgs };
+enum PhoneMsg { kShape, kFullScreen, kShapeHelp, kVsyncHelp,
+                kTouchButtons, kTouchAuto, kTouchLayout, kTouchEdit, kTouchOpacity, kTouchVibration, kTouchButtonsHelp, kTouchLayoutHelp, kTouchOpacityHelp, kTouchVibrationHelp, kTouchDrag, kTouchSize, kTouchOp, kTouchReset, kTouchDone, kTouchDpad, kTouchHint, kPhoneMsgs };
 std::string PhoneText(PhoneMsg id);
 // ... and its lines of the Help pages (a controller only: no keyboard, no mouse); null = the PC's line stays.
 const char *PhoneHelp(int line);

@@ -1131,10 +1131,10 @@ fldchr127_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/127
 fldchr128_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/128_00.png	-	1.0	0.22	chapter1_v1.0.0:z11_052_pal1	-
 fldchr129_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/129_00.png	-	0.431	0.194	chapter1_v1.0.0:z11_059_pal2	-
 fldchr130_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/130_00.png	-	1.0	0.2	chapter1_v1.0.0:z11_105	-
-fldchr131_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/131_00.png	-	0.797	0.176	chapter3_v1.3.0:z11_084	-
-fldchr131_1	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/131_01.png	-	0.797	0.165	gladiators_hall_v1.7.0:z11_052_pal4	-
-fldchr131_2	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/131_02.png	-	0.797	0.173	chapter1_v1.0.0:z11_052_pal1	-
-fldchr131_3	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/131_03.png	-	0.797	0.167	chapter1_v1.0.0:z11_053	-
+fldchr131_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/131_00.png	-	0.796	0.176	chapter3_v1.3.0:z11_084	-
+fldchr131_1	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/131_01.png	-	0.796	0.165	gladiators_hall_v1.7.0:z11_052_pal4	-
+fldchr131_2	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/131_02.png	-	0.796	0.173	chapter1_v1.0.0:z11_052_pal1	-
+fldchr131_3	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/131_03.png	-	0.796	0.167	chapter1_v1.0.0:z11_053	-
 fldchr133_0	right	copy	assets/imode/chapter5_v1.3.0/sp/field_sprites/z11_133.png	chapter5_v1.3.0:z11_133;gladiators_hall_v1.7.0:z11_133	0.251	0.251	chapter5_v1.3.0:z11_133	45.7/45.7 #
 fldchr133_1	right	copy	assets/imode/chapter5_v1.3.0/sp/field_sprites/z11_133.png	chapter5_v1.3.0:z11_133;gladiators_hall_v1.7.0:z11_133	0.216	0.216	chapter5_v1.3.0:z11_133	51.7/51.7
 fldchr134_0	right	copy	assets/imode/chapter4_v1.3.0/sp/field_sprites/z11_134.png	chapter4_v1.3.0:z11_134;gladiators_hall_v1.7.0:z11_134	0.435	0.435	chapter4_v1.3.0:z11_134	33.3/33.3 #
@@ -1174,7 +1174,7 @@ fldchr162_0	right-eye	copy	assets/imode/chapter5_v1.3.0/sp/field_sprites/z11_162
 fldchr163_0	right	copy	assets/imode/chapter5_v1.3.0/sp/field_sprites/z11_163.png	chapter5_v1.3.0:z11_163	0.1	0.1	chapter5_v1.3.0:z11_163	62.7/62.7 #
 fldchr164_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/164_00.png	-	0.772	0.184	chapter3_v1.3.0:z11_002_pal15	-
 fldchr165_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/165_00.png	-	0.986	0.151	chapter3_v1.3.0:z11_002_pal18	-
-fldchr166_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/166_00.png	-	0.676	0.12	gladiators_hall_v1.7.0:z11_076_pal4	-
+fldchr166_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/166_00.png	-	0.688	0.12	gladiators_hall_v1.7.0:z11_076_pal4	-
 fldchr167_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/167_00.png	-	0.774	0.152	chapter3_v1.3.0:z11_047_pal5	-
 fldchr168_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/168_00.png	-	0.798	0.159	chapter3_v1.3.0:z11_055	-
 fldchr170_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/170_00.png	-	1.0	0.185	chapter1_v1.0.0:z11_111	-
@@ -1198,7 +1198,7 @@ fldchr184_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/184
 fldchr185_0	right-eye	other	assets/imode_extract/sprites/characters/Postgame/185_00.png	-	0.851	0.195	chapter3_v1.3.0:z11_002_pal15	-
 fldchr186_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/186_00.png	-	1.0	0.142	chapter1_v1.0.0:z11_004_pal2	-
 fldchr187_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/187_00.png	-	1.0	0.244	gladiators_hall_v1.7.0:z11_204	-
-fldchr188_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/188_00.png	-	0.805	0.205	chapter3_v1.3.0:z11_002_pal15	-
+fldchr188_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/188_00.png	-	0.691	0.205	chapter3_v1.3.0:z11_002_pal15	-
 fldchr189_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/189_00.png	-	0.709	0.203	chapter1_v1.0.0:z11_075_pal1	-
 fldchr190_0	recreation	recreation	assets/imode_extract/sprites/characters/Postgame/190_00.png	-	0.705	0.21	chapter1_v1.0.0:z11_075_pal1	-
 fldchr191_0	standin	standin	assets/imode_extract/sprites/characters/Postgame/191_00.png	-	1.0	0.216	chapter3_v1.3.0:z11_089_pal1	-

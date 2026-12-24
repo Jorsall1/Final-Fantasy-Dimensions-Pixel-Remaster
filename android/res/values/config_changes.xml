@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the manifest's configChanges: every change with a name (0x5000ffff) and 0x80000000, a system overlay switched on or off (theme, colours, font,
+     navigation bar), which has no name in this SDK: without it Android makes the activity anew, and the game closes (android/overlay.py) -->
+<resources>
+    <integer name="config_changes">0xd000ffff</integer>
+</resources>

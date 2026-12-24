@@ -49,8 +49,15 @@ Quad MakeQuad(const render::Texture &t, const float s[4], float x, float y, floa
 // `out` then holds the region itself at the picture's own ratio). `held`: the weapon was placed in the hand (by `hold`).
 bool Place(const LoadedTexture &t, const Call &call, const Affine &m, const Hold &hold, bool snap, std::vector<Quad> *out, bool *held = nullptr);
 
+// T173 / T174: a person's sheet without battle poses (the first three rows of the walking sheet, its first 3, 4 or 5 columns), as a battle's enemy: Cid, the Devoted Wife.
+inline bool ShortWalk(const LoadedTexture &t) {
+    return t.kind == OverrideKind::Imode && t.layout == ArtLayout::Region && (t.tex.width == 48 || t.tex.width == 64 || t.tex.width == 80) && t.tex.height == 72 && t.name.rfind("fldchr", 0) == 0;
+}
 // True when Place knows the picture's layout (an i-mode battle picture).
-inline bool Knows(const LoadedTexture &t) { return t.layout != ArtLayout::Region && t.layout < ArtLayout::Field; }
+inline bool Knows(const LoadedTexture &t) { return (t.layout != ArtLayout::Region && t.layout < ArtLayout::Field) || ShortWalk(t); }
+
+// T174: an i-mode picture drawn without a table (the region at the two pictures' ratio), into FFD_ART_LOG too: tools/imode_art/check_blank.py.
+void NoteRegion(const LoadedTexture &t, const Call &c, const float px[4]);
 
 // The i-mode cell (x, y, w, h) that shows the grid cell an Android body region lies in, and the Android place of its top-left
 // corner in the sheet; false: none.

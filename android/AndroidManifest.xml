@@ -31,7 +31,7 @@
             android:alwaysRetainTaskState="true"
             android:screenOrientation="sensorLandscape"
             android:resizeableActivity="true"
-            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density|layoutDirection|colorMode|fontScale|fontWeightAdjustment|grammaticalGender">
+            android:configChanges="@integer/config_changes">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

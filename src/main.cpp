@@ -140,6 +140,7 @@
 #include "game/imode_field.h"
 #include "game/interp_probe.h"
 #include "game/game_core.h"
+#include "game/lang.h"
 #include "game/frame_prof.h"
 #include "game/game_rand.h"
 #include "platform/audio.h"
@@ -1726,6 +1727,15 @@ int main(int argc, char **argv) {
                 applied.w = st.window_w, applied.h = st.window_h;
                 if (!automated) ffd::platform::SetWindowedSize(st.window_w, st.window_h);
                 ffd::logmode::Key("video: window size %dx%d (Config)\n", st.window_w, st.window_h);
+            }
+            if (ffd::platform::PhoneRows()) {  // (the on-screen buttons: Settings, Controls)
+                if (ffd::platform::TakeTouchOn() && st.touch_off) {
+                    game.assets().settings.touch_off = false;
+                    game.assets().settings.port_rows_changed = true;
+                    ffd::game::SaveSettings(game.assets().settings);
+                    ffd::logmode::Key("touch buttons: back (held)\n");
+                }
+                ffd::platform::SetTouchRows(st.touch_off, st.touch_opacity, st.touch_vibration, st.touch_layout, ffd::game::lang::PhoneText(ffd::game::lang::kTouchHint));
             }
             if (st.wide_169 != applied_wide) {
                 applied_wide = st.wide_169;

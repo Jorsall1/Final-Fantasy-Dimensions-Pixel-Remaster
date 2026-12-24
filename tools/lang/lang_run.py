@@ -77,6 +77,9 @@ RUNS = {
 # screen_effect).
 WIDE = {"l_credits": {"FFD_WEDGE_CANARY": "1", "FFD_SCREEN_EFC_CANARY": "1"}}
 T162_ROWS = ("max_sell", "shop_weapons")
+# T168 (user 2026-12-23): the arrows in the lists that scroll: these runs, the only ones with such a list, are compared with them off (every frame
+# equal; the arrows: block t168).
+T168 = ("max_menu_0_1", "max_menu_0_2", "save_menu_0", "save2_menu_0", "max_sell", "shop_weapons")
 T162_HAND = {"party_edit_bench": (143, 154), "deck503_bench": (143, 154)}
 
 
@@ -157,7 +160,7 @@ def lock(a, out, jobs):
         key = hashlib.sha256(repr((r["args"], r["replay"], r["env"], open(os.path.join(ROOT, "tools/lang/frame_hash.c")).read())).encode()).hexdigest()
         if base and os.path.exists(os.path.join(kept, key)):
             return 0, open(os.path.join(kept, key)).read().split()
-        rc = one(r, d, BASE if base else ROOT, dict({} if base else dict(canary, **({"FFD_T152_CANARY": "old"} if r["name"] in T162_ROWS else WIDE.get(r["name"], {}))), FRAME_HASH=h), pre)
+        rc = one(r, d, BASE if base else ROOT, dict({} if base else dict(canary, **({"FFD_T152_CANARY": "old"} if r["name"] in T162_ROWS else WIDE.get(r["name"], {})), **({"FFD_T168_CANARY": "off"} if r["name"] in T168 else {})), FRAME_HASH=h), pre)
         got = [x.split()[1] for x in open(h)]
         if base and rc == 0:
             with open(os.path.join(kept, key + ".new"), "w") as f:

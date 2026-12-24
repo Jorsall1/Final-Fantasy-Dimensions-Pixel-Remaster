@@ -114,7 +114,7 @@ std::string PadName(Key k, PadKind kind) {
         case Key::Count: return "";
         default: break;
     }
-    return SourceName(LabelCanary() ? platform::DefaultPadBinding(k) : platform::PadBinding(k), kind);
+    return SourceName(LabelCanary() || platform::OnTouchPad() ? platform::DefaultPadBinding(k) : platform::PadBinding(k), kind);
 }
 
 // PARITY: ENHANCEMENT the keyboard's names: the button's present key (T11; platform_sdl.cpp MapKeycode)

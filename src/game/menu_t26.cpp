@@ -134,6 +134,29 @@ void Paint::AbilityHead(const std::string &t, float ix, float iy, const render::
 // PARITY: ENHANCEMENT
 void Paint::Icon(int32_t icon, float ix, float iy) const { DrawMenuIcon(game_, icon, X(ix), Y(iy - 1.f)); }
 
+// PARITY: ENHANCEMENT (T168) (FFD_T168_CANARY=off, tests: no list has arrows, the pages as before T168 -> the English lock compares them)
+bool Paint::Arrows(int entries, int shown) {
+    static const bool off = [] { const char *c = std::getenv("FFD_T168_CANARY"); return c && std::string(c) == "off"; }();
+    return entries > shown && !off;
+}
+
+// T168 (user 2026-12-23): i-mode's arrows as the battle's bar lists draw them (BattleSystem::DrawBarList: icons 6 / 7 up, 4 / 5 down, white / black,
+// 8 ticks each). FFD_T168_LOG=1 (tests): a line per change; FFD_T168_CANARY=both: both always drawn.
+// PARITY: ENHANCEMENT (T168) drawing only
+void Paint::ListArrows(bool up, bool down, float y0, float y1) const {
+    static const bool log = std::getenv("FFD_T168_LOG") != nullptr;
+    static const bool both = [] { const char *c = std::getenv("FFD_T168_CANARY"); return c && std::string(c) == "both"; }();
+    if (both) up = down = true;
+    const bool lit = ((age_ >> 3) & 1) == 0;
+    if (up) Icon(lit ? 6 : 7, 301.f, y0 + 2.f);
+    if (down) Icon(lit ? 4 : 5, 301.f, y1 + 2.f);
+    if (log) {
+        static int last = -1;
+        const int now = (up ? 1 : 0) + (down ? 2 : 0) + (lit ? 4 : 0);
+        if (now != last) std::printf("t168: up %d down %d lit %d\n", up ? 1 : 0, down ? 1 : 0, lit ? 1 : 0), last = now;
+    }
+}
+
 // PARITY: ENHANCEMENT
 float Paint::W(const std::string &t) { return static_cast<float>(render::BitmapFont::TextWidth(t, kScale)) * 0.5f; }
 

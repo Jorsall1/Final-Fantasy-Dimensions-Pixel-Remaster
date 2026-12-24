@@ -65,6 +65,7 @@ struct EffectGfx final : mtx::EfcGfx {
     // FFD_SCREEN_EFC_CANARY=1: as before.
     // PARITY: ENHANCEMENT the port's larger view, drawing only
     std::array<float, 4> screen{};
+    std::function<bool()> panel;  // (T176: the corner panel of the Coins / FP counters, efcimg3_37: true = the caller draws an i-mode window for it)
     int covered = 0;
     std::function<void(float, float, float, float)> screen_log;  // (tests: the first one of a frame as drawn: left, top, right, bottom)
     void Cover(float *xy) {
@@ -246,6 +247,7 @@ struct EffectGfx final : mtx::EfcGfx {
             sdx = xy[0] - was;
         }
         Cover(xy);
+        if (panel && t->name.compare(0, 11, "efcimg3_37_") == 0 && panel()) return;
         if (t->name.compare(0, 8, "efcimg3_") == 0 && (color & 0xffu) != 0) syspic::CardLog(t->name);  // (tests: the card seen)
         std::vector<iart::Quad> qs;
         const bool art = iart::Knows(*t);

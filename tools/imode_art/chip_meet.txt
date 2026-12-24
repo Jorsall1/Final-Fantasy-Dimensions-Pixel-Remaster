@@ -33,5 +33,4 @@
 5_1:60 LEFT the inside of the arch at 9:720: the floor shows lighter below the dark
 5_2:60 LEFT the inside of the door at 2:1053 (as 5_1:60)
 5_2:91 LEFT the statue's base at 6:1615
-9_2:178 LEFT the evening sky of 0:1852: the clouds' band ends in straight lines at the cells' edges
 cell@3:505@13,35 LEFT the shore's second animation frame in a cell i-mode's picture gives another chip

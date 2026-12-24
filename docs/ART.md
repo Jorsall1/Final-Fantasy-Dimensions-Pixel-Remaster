@@ -4,9 +4,9 @@ Every picture the game uses from the i-mode side has a category. The full list, 
 
 | Category | Files | What it means |
 |---|---:|---|
-| **Original** | 1,841 | A real i-mode picture, unchanged |
-| **Recreation** | 230 | Made from real i-mode drawings (recoloured, or put together from several of them), or drawn new in their style |
-| **Stand-in** | 158 | We have no i-mode picture of it. Nearly all are made from the Android picture, brought to the i-mode style |
+| **Original** | 1,842 | A real i-mode picture, unchanged |
+| **Recreation** | 231 | Made from real i-mode drawings (recoloured, or put together from several of them), or drawn new in their style |
+| **Stand-in** | 157 | We have no i-mode picture of it. Nearly all are made from the Android picture, brought to the i-mode style |
 | **Tile sheet** | 167 | Map tiles, put together tile by tile (next table) |
 
 An original i-mode picture is never edited. Recreations and stand-ins are separate files and carry a label inside the PNG (`ffd-recreation` or `ffd-standin`) that says how they were
@@ -23,12 +23,13 @@ parties each have five jobs of their own; the option "Characters Can Use All Job
 
 ### Recreated characters
 
-![Fifteen recreated characters](images/recreated_characters.png)
+![Sixteen recreated characters](images/recreated_characters.png)
 
 Characters whose i-mode sheets we do not have. All are **recreations**:
 
-- **Drawn new in the i-mode style:** 131 (four colours), 166 and 168.
-- **Partly from real i-mode sprites, recoloured, the rest drawn new:** 129, 171, 183, 189, 190, 197 and 207.
+- **Built on an official i-mode front view:** 129, 131 (four colours), 166, 171, 188 and 207. Final Fantasy V's old Android version still holds these six standing sprites, without the last three rows of the feet. Those rows and all other poses were drawn to match; 131's three other colours are recoloured copies.
+- **Drawn new in the i-mode style:** 168.
+- **Partly from real i-mode sprites, recoloured, the rest drawn new:** 183, 189, 190 and 197.
 - **A recoloured real i-mode sprite:** 148.
 - **167 (Shango):** the side view is a sprite found online, source unknown; the other poses were drawn around it. If you know who made it, please open an issue.
 

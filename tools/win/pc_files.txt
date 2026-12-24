@@ -2632,6 +2632,7 @@ assets/imode_extract/tilesets/mobile/Chapter_1/entry044_pal0.png
 assets/imode_extract/tilesets/mobile/Chapter_3/entry000_pal0.png
 assets/imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png
 assets/imode_extract/tilesets/mobile/Chapter_3/entry000_pal3.png
+assets/imode_extract/tilesets/mobile/Chapter_3/entry009_pal0.png
 assets/imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png
 assets/imode_extract/tilesets/mobile/Chapter_3/entry010_pal7.png
 assets/imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png

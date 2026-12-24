@@ -215,6 +215,13 @@ void DrawStatusAnime(GameCore &game, int32_t anime, int32_t time, int32_t flip, 
         float x = 0.f, y = 0.f, a;
         int32_t flip = 0;
         Gfx(GameCore &g, float al) : game(g), a(al) {}
+        std::vector<std::array<float, 3>> kept;  // T171: each piece of a mark starts from the mark's place, not from the piece before it
+        void PushMatrix() override { kept.push_back({x, y, static_cast<float>(flip)}); }
+        void PopMatrix() override {
+            static const bool canary = std::getenv("FFD_T171_CANARY") != nullptr;  // (as before T171: block t171 must fail)
+            if (!canary) x = kept.back()[0], y = kept.back()[1], flip = static_cast<int32_t>(kept.back()[2]);
+            kept.pop_back();
+        }
         void Translate(float dx, float dy, float) override { x += flip & 1 ? -dx : dx, y += dy; }
         void Flip(int32_t f) override { flip ^= f; }
         void DrawImageEx(uint64_t, float, float, float w, float h, float u, float v, float, float, int32_t f, uint32_t, int32_t) override {

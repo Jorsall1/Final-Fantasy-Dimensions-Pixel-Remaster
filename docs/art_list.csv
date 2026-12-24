@@ -2192,12 +2192,12 @@ imode_extract/sprites/characters/Postgame/125_00.png,original,
 imode_extract/sprites/characters/Postgame/125_01.png,original,
 imode_extract/sprites/characters/Postgame/127_00.png,stand-in,made from Android fldchr127_0.dat; no i-mode sheet in any dump
 imode_extract/sprites/characters/Postgame/128_00.png,stand-in,made from Android fldchr128_0.dat; no i-mode sheet in any dump
-imode_extract/sprites/characters/Postgame/129_00.png,recreation,side views: i-mode Dragoon (040) recoloured; front and back drawn in the i-mode style
+imode_extract/sprites/characters/Postgame/129_00.png,recreation,"official i-mode pixels: the standing front view, rows 0-20 (left in FF5's Android version, fldchr65_0_1); its last 3 rows and the other poses drawn to match (side views: i-mode Dragoon (040) recoloured)"
 imode_extract/sprites/characters/Postgame/130_00.png,stand-in,made from Android fldchr130_0.dat; no i-mode sheet in any dump
-imode_extract/sprites/characters/Postgame/131_00.png,recreation,drawn in the i-mode style (no i-mode sheet in any dump)
-imode_extract/sprites/characters/Postgame/131_01.png,recreation,drawn in the i-mode style (no i-mode sheet in any dump)
-imode_extract/sprites/characters/Postgame/131_02.png,recreation,drawn in the i-mode style (no i-mode sheet in any dump)
-imode_extract/sprites/characters/Postgame/131_03.png,recreation,drawn in the i-mode style (no i-mode sheet in any dump)
+imode_extract/sprites/characters/Postgame/131_00.png,recreation,"official i-mode pixels: the standing front view, rows 0-20 (left in FF5's Android version, fldchr53_0_1); its last 3 rows and the other poses drawn to match"
+imode_extract/sprites/characters/Postgame/131_01.png,recreation,"recoloured copy of the official dancer (131_00) in the colours of Android fldchr131_1.dat"
+imode_extract/sprites/characters/Postgame/131_02.png,recreation,"recoloured copy of the official dancer (131_00) in the colours of Android fldchr131_2.dat"
+imode_extract/sprites/characters/Postgame/131_03.png,recreation,"recoloured copy of the official dancer (131_00) in the colours of Android fldchr131_3.dat"
 imode_extract/sprites/characters/Postgame/133_00.png,original,
 imode_extract/sprites/characters/Postgame/134_00.png,original,
 imode_extract/sprites/characters/Postgame/134_01.png,original,
@@ -2213,11 +2213,11 @@ imode_extract/sprites/characters/Postgame/157_00.png,original,
 imode_extract/sprites/characters/Postgame/160_00.png,original,
 imode_extract/sprites/characters/Postgame/164_00.png,recreation,"the real i-mode wolf (141), a copy made smaller and brown; cells of 24 x 24"
 imode_extract/sprites/characters/Postgame/165_00.png,stand-in,made from Android fldchr165_0.dat; no i-mode sheet in any dump
-imode_extract/sprites/characters/Postgame/166_00.png,recreation,drawn in the i-mode style (no i-mode sheet in any dump)
+imode_extract/sprites/characters/Postgame/166_00.png,recreation,"official i-mode pixels: the standing front view, rows 0-20 (left in FF5's Android version, fldchr68_0_1); its last 3 rows and the other poses drawn to match"
 imode_extract/sprites/characters/Postgame/167_00.png,recreation,side view: a Shango sprite the user found (source unknown); other poses drawn around it in the i-mode style
 imode_extract/sprites/characters/Postgame/168_00.png,recreation,drawn in the i-mode style (no i-mode sheet in any dump)
 imode_extract/sprites/characters/Postgame/170_00.png,stand-in,made from Android fldchr170_0.dat; no i-mode sheet in any dump
-imode_extract/sprites/characters/Postgame/171_00.png,recreation,"recoloured copy of real i-mode characters (17, 17, 17); front drawn in the i-mode style"
+imode_extract/sprites/characters/Postgame/171_00.png,recreation,"official i-mode pixels: the standing front view, rows 0-20 (left in FF5's Android version, fldchr63_0_1); its last 3 rows and the other poses drawn to match"
 imode_extract/sprites/characters/Postgame/172_00.png,recreation,"i-mode's own brazier (tile sheet z13_2_0, 3 frames) on a glow made after Android fldchr172_0.dat"
 imode_extract/sprites/characters/Postgame/173_00.png,original,
 imode_extract/sprites/characters/Postgame/175_00.png,stand-in,made from Android fldchr175_0.dat; no i-mode sheet in any dump
@@ -2232,7 +2232,7 @@ imode_extract/sprites/characters/Postgame/184_00.png,stand-in,made from Android 
 imode_extract/sprites/characters/Postgame/185_00.png,original,
 imode_extract/sprites/characters/Postgame/186_00.png,stand-in,made from Android fldchr186_0.dat; no i-mode sheet in any dump
 imode_extract/sprites/characters/Postgame/187_00.png,stand-in,made from Android fldchr187_0.dat; no i-mode sheet in any dump
-imode_extract/sprites/characters/Postgame/188_00.png,stand-in,made from Android fldchr188_0.dat; no i-mode sheet in any dump
+imode_extract/sprites/characters/Postgame/188_00.png,recreation,"official i-mode pixels: the standing front view, rows 0-20 (left in FF5's Android version, fldchr71_0_1); its last 3 rows and the other poses drawn to match"
 imode_extract/sprites/characters/Postgame/189_00.png,recreation,"recoloured copy of real i-mode characters (50, None, 50); front drawn in the i-mode style"
 imode_extract/sprites/characters/Postgame/190_00.png,recreation,"recoloured copy of real i-mode characters (75, 50, 50); front drawn in the i-mode style"
 imode_extract/sprites/characters/Postgame/191_00.png,stand-in,made from Android fldchr191_0.dat; no i-mode sheet in any dump
@@ -2250,7 +2250,7 @@ imode_extract/sprites/characters/Postgame/202_00.png,stand-in,made from Android 
 imode_extract/sprites/characters/Postgame/203_00.png,stand-in,made from Android fldchr203_0.dat; no i-mode sheet in any dump
 imode_extract/sprites/characters/Postgame/204_00.png,original,
 imode_extract/sprites/characters/Postgame/205_00.png,stand-in,made from Android fldchr205_0.dat; no i-mode sheet in any dump
-imode_extract/sprites/characters/Postgame/207_00.png,recreation,"recoloured copy of real i-mode characters (76, 16, 76); front drawn in the i-mode style"
+imode_extract/sprites/characters/Postgame/207_00.png,recreation,"official i-mode pixels: the standing front view, rows 0-20 (left in FF5's Android version, fldchr96_0_1); its last 3 rows and the other poses drawn to match (head from behind and beside: i-mode Sarah (016), hair up)"
 imode_extract/sprites/characters/Postgame/208_00.png,stand-in,made from Android fldchr208_0.dat; no i-mode sheet in any dump
 imode_extract/sprites/characters/Postgame/209_00.png,original,
 imode_extract/sprites/characters/Postgame/210_00.png,original,
@@ -2351,6 +2351,7 @@ imode_extract/tilesets/mobile/Chapter_1/entry044_pal0.png,original,
 imode_extract/tilesets/mobile/Chapter_3/entry000_pal0.png,original,
 imode_extract/tilesets/mobile/Chapter_3/entry000_pal1.png,original,
 imode_extract/tilesets/mobile/Chapter_3/entry000_pal3.png,original,
+imode_extract/tilesets/mobile/Chapter_3/entry009_pal0.png,original,
 imode_extract/tilesets/mobile/Chapter_3/entry009_pal1.png,original,
 imode_extract/tilesets/mobile/Chapter_3/entry010_pal7.png,original,
 imode_extract/tilesets/mobile/Chapter_3/entry013_pal1.png,original,

@@ -48,6 +48,7 @@ public:
         RandomEncounters, ExpMult, ApMult, JpMult, GilMult,  // (T50, Milestone 161: the Cheat tab)
         AllJobs,  // (T150, Milestone 212)
         Language,  // (Milestone 221, PHASE3.md)
+        TouchButtons, TouchLayout, TouchOpacity, TouchVibration,  // (the Android version, user 2026-12-23)
         None
     };
     static constexpr int kTabs = 6;
@@ -56,7 +57,7 @@ public:
     static std::vector<Row> TabRows(int tab);  // the tab's own rows, then Help, Back to defaults, Return to title
 
 private:
-    enum class Mode : uint8_t { Rows, Help, ConfirmQuit, ConfirmDefaults, Remap, Capture };
+    enum class Mode : uint8_t { Rows, Help, ConfirmQuit, ConfirmDefaults, Remap, Capture, TouchEdit };
     struct Session;
     struct Host;
     // One tick of ConfigFunc with the widget item `pick` (0: none) picked; true when a setting changed.
@@ -91,6 +92,10 @@ private:
     void DrawRemap(GameCore &game) const;
     std::vector<std::pair<int, int>> WindowSizes() const;
     Result TickRemap(GameCore &game);
+    // The on-screen buttons' editor: a small window (size, opacity, Reset, Done); the buttons themselves are Android's (TouchPad.java).
+    Result TickTouch(GameCore &game);
+    void DrawTouch(GameCore &game) const;
+    std::string touch_was_;
 
     bool active_ = false, can_quit_ = true, dirty_ = false;
     Mode mode_ = Mode::Rows;

@@ -11,7 +11,6 @@
 #   LEFT AS IT IS: every i-mode tileset searched (tools/imode_art/chip_search/band_ends.py: water tiles with a band that starts / ends); the only band sets (entry023 64-66 /
 #   80-82 / 96-98, entry018 64-66 / 125-126, entry033 67-69, entry042 36 / 140) are 2-3 px ripple lines, not a 5 px shadow: their ends do not meet ours, the whole set
 #   in their place makes the shadow a thin line (a cut-back). Pictures: summary/m142-t25/.
-9_2:178|9_2:163|V I-MODE 362 places, 16 px, at 0:1852 @21,1: the evening sky of 0:1852: the clouds' band ends in straight lines at the cells' edges (chip_meet.txt 9_2:178)
 23_0:167|17_0:7|V EDGE 99 places, 10 px, at 0:603 @11,13
 23_0:166|17_0:7|V EDGE 92 places, 9 px, at 0:603 @10,13
 17_0:32|17_0:246|V EDGE 86 places, 16 px, at 0:601 @20,6

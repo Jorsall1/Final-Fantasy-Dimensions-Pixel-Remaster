@@ -7,6 +7,8 @@
 
 #include <SDL.h>
 
+#include <string>
+
 namespace ffd::platform::droid {
 
 // From the activity (its own thread writes, the game's reads).
@@ -24,6 +26,16 @@ void ClosePad(SDL_JoystickID id);
 // An axis event -> the value that counts: of all pads the one pushed furthest (a drifting built-in stick never lets go what another
 // pad holds), a trigger's button as a full pull (triggers as an axis, as a button or as both: one press).
 int Axis(SDL_JoystickID id, int axis, int value);
+// The on-screen buttons (TouchPad.java) come as this pad's own SDL controller events; no device stands behind it.
+constexpr SDL_JoystickID kTouchPad = 0x46464400;
+// The letter each on-screen button shows (one digit per button: whose letter).
+void TouchNames(const std::string &names);
+void TouchRows(bool off, int opacity, bool vibration, const std::string &layout, const std::string &hint);
+void TouchCommand(int what);     // 0 / 1 the editor off / on, 2 / 3 smaller / larger, 4 reset
+std::string TouchLayout();
+bool TakeTouchOn();
+int TouchPickedAt(int *step);    // TouchPad's number of the picked button (10: the D-pad; -1: none)
+constexpr int kTouchTap = 0x46464401;  // (SDL_USEREVENT's code: a touch beside the buttons while they are edited; data1 / data2 the place, windowID 1 down)
 // L2 / R2 sent as a button (SDL's 15 / 16) by a pad whose trigger is an axis: true and which trigger axis it counts for.
 bool TriggerButton(SDL_JoystickID id, int button, bool down, int *axis);
 

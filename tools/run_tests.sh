@@ -8041,6 +8041,155 @@ for c in "" lone old; do
 done
 :
 }
+# T168 (user 2026-12-23): the battle lists' arrows in the Item page and the shop's Buy / Sell where rows are hidden: down only at the top, both
+# in the middle, up only at the end, none in a list that fits. Canary both: always drawn -> FAIL.
+block t168
+t_t168() {
+local n c many got want
+many=$(for c in $(seq 418 429) $(seq 2 27); do printf -- '--item %d:99 ' "$c"; done)
+t168_downs() { local k; for k in $(seq 0 $(($2 - 1))); do echo "$(($1 + k * 8)) press down"; done; }
+{ printf '%s\n' '40 press menu' '60 press confirm' '80 press confirm' '100 press confirm'; t168_downs 130 17; echo '290 quit'; } >"$OUT/t168_item.txt"
+{ t168_downs 70 14; echo '200 quit'; } >"$OUT/t168_buy.txt"
+{ echo '40 press r'; t168_downs 70 17; echo '230 quit'; } >"$OUT/t168_sell.txt"
+sed '/press down/d' "$OUT/t168_item.txt" >"$OUT/t168_few.txt"
+for c in "" both; do for n in item few buy sell; do
+    # shellcheck disable=SC2086
+    case $n in
+    item) FFD_T168_LOG=1 FFD_T168_CANARY=$c run "t168_$n${c:+_$c}" 0 --scene field --no-encounters --mute --party 0,6 $many --replay "$OUT/t168_$n.txt" ;;
+    few) FFD_T168_LOG=1 FFD_T168_CANARY=$c run "t168_$n${c:+_$c}" 0 --scene field --no-encounters --mute --party 0,6 --item 420:2 --replay "$OUT/t168_$n.txt" ;;
+    buy) FFD_T168_LOG=1 FFD_T168_CANARY=$c run "t168_$n${c:+_$c}" 0 --scene field --chapter 10 --map 305 --start-event 3 --gil 500 --no-encounters --party 0 --mute --replay "$OUT/t168_$n.txt" ;;
+    sell) FFD_T168_LOG=1 FFD_T168_CANARY=$c run "t168_$n${c:+_$c}" 0 --scene field --map 507 --start-event 2 --gil 500 --no-encounters $many --party 0 --mute --replay "$OUT/t168_$n.txt" ;;
+    esac
+    got=$(grep '^t168' "$OUT/t168_$n${c:+_$c}.log" | cut -d' ' -f2-5 | uniq | tr '\n' ';' || true)
+    want='up 0 down 1;up 1 down 1;up 1 down 0;'; [[ $n == few ]] && want=
+    if [[ -z $c ]]; then [[ $got == "$want" ]] && echo "ok   t168 $n: ${got:-no arrows}" || { echo "FAIL t168 $n: $got"; step_failed $LINENO; }
+    elif [[ $n != few && $got == "$want" ]]; then echo "FAIL t168 canary $c ($n) passed"; step_failed $LINENO; fi
+done; done
+:
+}
+
+# T169 (user 2026-12-23): the story's message window in a battle begins where the battlefield ends: no black row between them, at four screen sizes.
+# Canary: T29's FFD_ROW_CANARY=band (the window's old top) must show black rows.
+block t169
+t_t169() {
+local c z
+for c in "" band; do for z in 640x384 1920x1080 2560x1600 2560x1080; do
+    FFD_ROW_CANARY=$c run "t169_$z${c:+_$c}" 0 --size "$z" --scene field --chapter 3 --map 101 --pos 35,30 --battle 62 --mute --auto-quit 420 --screenshot "$OUT/t169_$z${c:+_$c}.png"
+    grep -q '^battle: script message 180' "$OUT/t169_$z${c:+_$c}.log" || { echo "FAIL t169 $z: no message"; step_failed $LINENO; }
+    if env -u LD_PRELOAD python3 -I - "$OUT/t169_$z${c:+_$c}.png" <<'PY'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert('RGB'); w, h = im.size
+black = [y for y in range(h * 6 // 10, h * 8 // 10) if max(v for _, v in im.crop((0, y, w, y + 1)).getextrema()) < 12]
+frame = [y for y in range(h * 6 // 10, h * 8 // 10) if min(im.getpixel((w // 2, y))) > 230]
+print('t169:', w, h, len(black), 'black rows, frame at', frame[:1]); sys.exit(1 if black or not frame else 0)
+PY
+    then [[ -z $c ]] || { echo "FAIL t169 canary band ($z) passed"; step_failed $LINENO; }
+    else [[ -n $c ]] || { echo "FAIL t169 $z: a black bar over the message window"; step_failed $LINENO; }; fi
+done; done
+:
+}
+
+# T171 (user 2026-12-23): a status mark of several pieces: each piece stands from the mark's own place (blind showed a second pair of glasses beside the head; also paralysis,
+# poison, toxicity), and blind is i-mode's one pair, its two frames at (-16, -10) from the figure's middle (i-mode's -6, 4 higher: the user's choice). Canary: FFD_T171_CANARY=1 (as before) must fail.
+block t171
+t_t171() {
+local c
+for c in "" 1; do
+    printf '%s\n' "200 screenshot $OUT/t171${c}_a.png" "206 screenshot $OUT/t171${c}_b.png" "240 quit" >"$OUT/t171$c.rep"
+    if [[ -n $c ]]; then export FFD_T171_CANARY=1; fi
+    run "t171$c" 0 --size 640x384 --scene field --battle 1 --party 0 --member-word 0:0x120:4 --mute --replay "$OUT/t171$c.rep"
+    unset FFD_T171_CANARY
+    # (the glasses' own dark colours, right of the enemies: their box in both frames)
+    if env -u LD_PRELOAD python3 - "$OUT/t171$c" <<'PY'
+import sys
+import numpy as np
+from PIL import Image
+g = np.array(Image.open('assets/imode/gladiators_hall_v1.7.0/btl_system.png').convert('RGBA')).astype(int)
+bad = 0; seen = set()
+for f in 'ab':
+    a = np.array(Image.open(sys.argv[1] + '_' + f + '.png').convert('RGB')).astype(int)[::2, ::2]
+    hits = []
+    for n, y0 in ((0, 2), (1, 10)):
+        q = g[y0:y0 + 6, 2:14]; m = q[..., 3] > 0
+        hits += [(n, x, y) for y in range(20, 70) for x in range(230, 300) if (a[y:y + 6, x:x + 12][m] == q[m][:, :3]).all()]
+    print('t171:', f, hits); seen |= {h[0] for h in hits}
+    bad += len(hits) != 1 or hits[0][1:] != (256, 35)
+sys.exit(1 if bad else 0)
+PY
+    then [[ -z $c ]] || { echo "FAIL t171 canary passed"; step_failed $LINENO; }
+    else [[ -n $c ]] || { echo "FAIL t171: not one pair of glasses at its place"; step_failed $LINENO; }; fi
+done
+:
+}
+
+# T173 (user 2026-12-23): Cid beside Argy (6:120, 6:123) was not seen: his i-mode sheet has the walking rows only (80 x 72). Drawn from his own cell (0, 48) now.
+# Canary: FFD_ART_CANARY=short (the region at the pictures' ratio, as before).
+block t173
+t_t173() {
+local b c
+for b in 120 123; do for c in "" short; do
+    FFD_ART_CANARY=$c FFD_ART_LOG="$OUT/t173_$b$c.art" run "t173_$b$c" 0 --size 640x384 --scene field --chapter 6 --battle "$b" --party 0,1 --mute --auto-quit 120
+    if grep -q '^fldchr66_0 z11_066.png .* : 16.00,48.00,' "$OUT/t173_$b$c.art"; then [[ -z $c ]] || { echo "FAIL t173 canary ($b) passed"; step_failed $LINENO; }
+    else [[ -n $c ]] || { echo "FAIL t173 $b: Cid is not drawn from his sheet"; step_failed $LINENO; }; fi
+done; done
+:
+}
+
+# T174 (user 2026-12-23: "Anything else like this? Can you search?"): no picture of a battle is blank where the original's is not (check_blank.py). The fights with enemies
+# drawn as persons (every kind of sheet; all 1,853 fights of all scenarios were scanned once: Cid and the Devoted Wife). Canary: FFD_ART_CANARY=short.
+block t174
+t_t174() {
+local b c n
+run t174_src 0 --mute --dump-art-sources "$OUT/t174.tsv"
+for c in "" short; do n=
+    for b in 0:150 1:65 6:120 6:122 6:123 8:154 10:34 11:225 12:13; do
+        FFD_ART_CANARY=$c FFD_ART_LOG="$OUT/t174_${b/:/_}$c.art" run "t174_${b/:/_}$c" 0 --size 640x384 --scene field --chapter "${b%:*}" --battle "${b#*:}" --party 0 --mute --auto-quit 60
+        n+=" $OUT/t174_${b/:/_}$c.art"
+    done
+    # shellcheck disable=SC2086
+    if env -u LD_PRELOAD PYTHONPATH="$PYLIB" python3 tools/imode_art/check_blank.py "$OUT/t174.tsv" $n; then [[ -z $c ]] || { echo "FAIL t174 canary passed"; step_failed $LINENO; }
+    else [[ -n $c ]] || { echo "FAIL t174: a blank picture"; step_failed $LINENO; }; fi
+done
+:
+}
+
+# T175 (2026-12-23): a click on the settings page hits what it points at on wide windows too (the page's margin was taken off twice: a click on a tab did nothing).
+block t175
+t_t175() {
+local z
+for z in "1280x720 600 105 600 285" "640x384 230 18 200 140"; do
+    # shellcheck disable=SC2086
+    set -- $z
+    printf '%s\n' '40 press menu' '90 press down' '100 press down' '110 press down' '120 press down' '130 press down' '150 press confirm' "200 touch down $2 $3" "204 touch up $2 $3" '240 quit' >"$OUT/t175_$1.txt"
+    run "t175_$1" 0 --size "$1" --scene field --map 400 --pos 16,30 --no-encounters --mute --replay "$OUT/t175_$1.txt"
+    [[ $1 != 1280x720 ]] || { grep -q '^config: tab Display' "$OUT/t175_$1.log" || { echo "FAIL t175 $1: the click on Display missed"; step_failed $LINENO; }; }
+    [[ $1 != 640x384 ]] || { grep -q '^config: tab ' "$OUT/t175_$1.log" || { echo "FAIL t175 $1: the click on a tab missed"; step_failed $LINENO; }; }
+done
+:
+}
+
+# T176 (user 2026-12-24, from a mock-up): Android's see-through corner panel (Coins, FP, the race's start lights, the banner of 11:2117) as i-mode windows. The counters have
+# room for the most the events allow (999999, 99999): one width for every number. Canary: FFD_PANEL_CANARY=1 (Android's panel).
+block t176
+t_t176() {
+local n c
+printf '%s\n' "200 press confirm" "260 press confirm" "305 quit" >"$OUT/t176_fp.txt"
+{ for n in $(seq 200 30 740); do echo "$n press confirm"; done; echo "765 quit"; } >"$OUT/t176_long.txt"
+t176() { FFD_PANEL_LOG=1 run "t176_$1" 0 --mute --no-encounters --scene field "${@:2}"; }
+t176 most --size 2400x1080 --chapter 7 --map 320 --pos 12,6 --var 1:40=5000000 --auto-quit 120
+t176 few --size 640x384 --chapter 7 --map 320 --pos 12,6 --var 1:40=7 --auto-quit 120
+t176 fp --size 1280x800 --chapter 10 --map 302 --start-event 4 --replay "$OUT/t176_fp.txt"
+t176 lights --size 1280x800 --chapter 7 --map 360 --start-event 7 --replay "$OUT/t176_long.txt"
+t176 banner --size 1280x800 --chapter 11 --map 2117 --start-event 9 --replay "$OUT/t176_long.txt"
+FFD_PANEL_CANARY=1 t176 canary --size 640x384 --chapter 7 --map 320 --pos 12,6 --auto-quit 120
+for c in 'most|counter x 8 w 196 "Coins: 999999"' 'few|counter x 8 w 196 "Coins: 7"' 'fp|counter x 8 w 134 "0 FP"' 'lights|lights x 68 w 152 ""' 'banner|banner x 0 w 640 "D Ability!"'; do
+    n=$(grep '^panel:' "$OUT/t176_${c%%|*}.log" | head -1 || true)
+    [[ $n == "panel: ${c#*|}" ]] && echo "ok   t176 ${c%%|*}: ${c#*|}" || { echo "FAIL t176 ${c%%|*}: ${n:-no window}"; step_failed $LINENO; }
+done
+grep -q '^panel:' "$OUT/t176_canary.log" && { echo "FAIL t176 canary"; step_failed $LINENO; }
+:
+}
 # M202, T142 (URGENT, the user's own route): A pressed while walking onto the airship took the party onto its deck (map 500): T47's kept A
 # was fed at the cell's end as the original's confirm, which the airship's own event takes as "go inside". Now on a vehicle cell (button 0
 # set, or a vehicle chara shown on the player's cell) the kept A goes to T125's vehicle key A (= Embark / Disembark; B stays the only way

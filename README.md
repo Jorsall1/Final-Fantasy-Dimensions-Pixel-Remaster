@@ -20,18 +20,30 @@ i-mode was a mobile internet service for Japanese flip phones, started in 1999, 
 
 *Left: the Android version's sprites. Right: the i-mode sprites this project uses.* [All jobs, and how original the art is](docs/ART.md)
 
-## New in 1.0.1: an Android version
+## New in 1.0.2: touch controls and fixes
+
+**The Android version now has touch controls, so you no longer need a controller.** Every button is on the screen, and the buttons hide by themselves while a controller is connected.
+
+- **Settings > Controls:** turn them off, move and resize them, change their opacity and vibration, or remap them.
+- **Recommended with touch controls: Settings > Battle > Party Position > Original.** Your party then stands clear of the buttons.
+- **Fixed in battle:** Cid and the Devoted Wife are no longer invisible, Blind and the other status effects are drawn where they belong, and the black bar above the messages is gone.
+- **Fixed elsewhere:** no boxes around the clouds, proper windows for the Coins and FP counters, arrows in long item and shop lists, and the mouse on the Settings page on wide screens. On Android, the game no longer closes when the phone changes its theme or font.
+- **Nine characters** redrawn from official i-mode sprites.
+
+[All changes in 1.0.2](../../releases/tag/v1.0.2)
+
+## The Android version
 
 Tick **"Also build the Android version (APK)"** in the builder and it makes an APK for your phone or handheld too. The app sits beside the original game, with the same pixel art, languages and settings as on the PC.
 
-- **You need a controller**: a clip-on or Bluetooth one, or a handheld with built-in controls. There are no touch controls.
+- Play with the **touch controls** or a **controller**: a clip-on or Bluetooth one, or a handheld with built-in controls.
 - Android 8 or newer, 64-bit.
 - Saves are kept in `Documents/FFD Pixel Remaster`, also when the app is deleted, and `save.bin` works on the PC and on Android.
 - The builder signs the APK with a key made on your own PC. **Back it up** (there is a button): Android only accepts an update signed with the same key.
 
 It was tested in an emulator and on one phone. Reports from other devices are very welcome.
 
-## New in 1.0.1: six languages
+## Six languages
 
 English, Japanese, French, Simplified Chinese, Traditional Chinese and Korean. Change it in the game under **Settings > Display > Language**, at any time. English is the default.
 
@@ -39,7 +51,7 @@ English, Japanese, French, Simplified Chinese, Traditional Chinese and Korean. C
 
 Story, items and names are the original game's own texts, and each language has its own chapter cards; Japanese also has its own title. The texts this project added (settings, controls, some help lines) were translated by AI and not yet read by native speakers. If something sounds wrong, please [open an issue](../../issues/new/choose).
 
-## New: every job for every hero
+## Every job for every hero
 
 In the original, the two parties each have five jobs of their own, and nobody can use the other side's:
 
@@ -58,7 +70,7 @@ Turn it on in the game under **Config > Cheat > Characters Can Use All Jobs**. I
 
 - Runs natively on Windows and Android, no emulator
 - i-mode pixel art for characters, monsters, maps and menus
-- Gamepad and keyboard controls, high frame rates
+- Gamepad, keyboard and (on Android) touch controls, high frame rates
 - Widescreen and ultrawide, or 16:9 with black bars (**Settings > Display > Screen Shape**)
 - Six languages, changed in the settings
 - Battle rules, story and items as in the Android game 1.2.0
@@ -89,7 +101,7 @@ Turn it on in the game under **Config > Cheat > Characters Can Use All Jobs**. I
 
 1. Before you press **Build the game**, tick **Also build the Android version (APK)**. The APK lies beside the game folder when it is done.
 2. Copy it to your phone, open it there and allow the installation.
-3. Connect your controller, start the game and allow the file access it asks for once: it keeps your saves safe.
+3. Start the game and allow the file access it asks for once: it keeps your saves safe. Play with the buttons on the screen, or connect a controller.
 
 The builder works offline and never changes your files. Windows may warn about an unknown program, because it is not signed.
 
@@ -143,5 +155,6 @@ Unofficial fan project, not connected with or endorsed by Square Enix. Final Fan
 
 - **Spindaboy** (Discord) for the i-mode asset dump
 - **stibium** (Discord) for playtesting
+- **Luccax** (Discord) for the idea and a first version of the touch controls
 - **ogdanimal** for the reference projects
 - **Keitai World** and everyone who saves these games from old phones

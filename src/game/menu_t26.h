@@ -46,6 +46,11 @@ public:
     // T105 (Milestone 184): the same in `iw` i-mode px of room -- a longer text clipped there, the chosen row's scrolled (textroom::Marquee)
     void RowFit(const std::string &t, float ix, float iy, float iw, const render::Color &c, int32_t cursor, float hand_ix = -1.f) const;
     static float W(const std::string &t);  // the text's width in i-mode pixels
+    // T168: a list longer than its window -- the battle lists' arrows in a column of their own at the window's right end: up on the first
+    // row (y0) while entries are hidden above, down on the last (y1) while some are hidden below. kArrowCol: how far what stands there moves left.
+    static constexpr float kArrowCol = 9.f;
+    static bool Arrows(int entries, int shown);  // whether a list of `entries` with `shown` in view has the column
+    void ListArrows(bool up, bool down, float y0, float y1) const;
     // TEXT ROOM (PHASE2.md section 3, M156): the step to the next line -- 11 i-mode px after a line with a descender, 9 after one
     // without (the ink of two lines never touches: 1 free px between them, shadows included).
     static float Step(const std::string &t);

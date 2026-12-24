@@ -36,6 +36,12 @@ CODE_WIN = ("code", "a window / list frame piece: i-mode draws its windows by co
 TOUCH = ("none", "a touch-screen button: no i-mode picture (the pad / keyboard UI replaces the touch layer)")
 
 
+# (T171) Drawings that lie on a figure's own pixels stand at i-mode's place, not centred on Android's drawing: {(sheet, region): (dx, dy)}. The glasses: i-mode
+# (-8, -3) from the figure's middle (z07 anime (6, 0) 0) = (-16, -6) Android pixels, Android's piece at (-17, -7) (sysanm.dat block 3 anime 0); 2 i-mode
+# pixels higher (the user, 2026-12-23, from a preview): on the eyes, as Android's.
+PLACED = {(1, (192, 32, 32, 16)): (1, -3), (1, (224, 32, 32, 16)): (1, -3)}
+
+
 def table():
     """{(block, cell): state}; the regions of the effects: {('fx', name): (region, state)}."""
     t = {}
@@ -78,7 +84,9 @@ def table():
     for k in (4, 5, 6): t[(1, k)] = ("imode", I, 24, 48, 16, 8)  # the acting member's marker (game/hand_cursor: its own table)
     t[(1, 7)], t[(1, 8)] = ("imode", B, 0, 48, 16, 8), ("imode", B, 48, 64, 32, 8)  # (Milestone 221: the Japanese words, drawn in Japanese; block ja_art)
     for k in (9, 10, 11): t[(1, k)] = ("imode", B, 64, 56, 16, 8)
-    t[(1, 12)], t[(1, 13)] = ("imode", B, 0, 8, 16, 8), ("imode", B, 0, 0, 16, 8)
+    # (T171, user 2026-12-23) Blind: i-mode's two frames of ONE pair of glasses (z07 anime (6, 0) 0: plain, then a glint), both on the eyes; Android's
+    # second picture is a dark smudge over its glasses. Their place: PLACED.
+    t[(1, 12)], t[(1, 13)] = ("imode", B, 0, 0, 16, 8), ("imode", B, 0, 8, 16, 8)
     t[(1, 14)], t[(1, 15)], t[(1, 16)] = ("imode", B, 48, 56, 8, 8), ("imode", B, 56, 56, 8, 8), ("imode", B, 72, 64, 8, 8)
     t[(1, 17)], t[(1, 18)], t[(1, 19)] = ("imode", B, 32, 48, 8, 8), ("imode", B, 40, 48, 8, 8), ("imode", B, 48, 48, 8, 8)
     t[(1, 20)], t[(1, 21)], t[(1, 22)] = ("imode", B, 16, 0, 16, 9), ("imode", B, 16, 10, 8, 6), ("imode", B, 24, 10, 8, 6)
@@ -151,6 +159,7 @@ def build():
             x, y, w, h = x + box[0], y + box[1], box[2], box[3]
             ab = opaque_box(A[s][r[1]:r[1] + r[3], r[0]:r[0] + r[2]]) or (0, 0, r[2], r[3])
             dx = int(round(ab[0] + ab[2] / 2 - w)); dy = int(round(ab[1] + ab[3] / 2 - h))
+            dx, dy = PLACED.get((s, tuple(r)), (dx, dy))
             placed = (sheet, int(x), int(y), int(w), int(h), dx, dy)
         if (s, r) in seen:
             if st is not None and (seen[(s, r)][2][0] != st[0] or (st[0] in ("imode", "ours") and seen[(s, r)][2][1:] != st[1:])): sys.exit("sys_table: %s and %s share a region with two states" % (seen[(s, r)][1], name))

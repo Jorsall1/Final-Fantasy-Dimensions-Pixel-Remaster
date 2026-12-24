@@ -74,3 +74,11 @@ Where things are
 - Scripts here: compose.py, waves.py, eyes.py (present versions), standins.py (list / build / remove), README.md (everything else).
 - Android sheets: build/scratch/ch2/and/; pictures for the user: build/scratch/ch2/gallery/ (1_characters.png is the present state);
   backup of the old art: build/scratch/ch2/backup (install.sh --undo). build/ and assets/ are not committed.
+
+## 2026-12-23 (user): six official fronts found, nine sheets replaced
+FF5's old Android version (1.2.5) keeps i-mode Legends sprites as placeholders: fldchrN_0_1.dat, N 45..97, drawn at 2x (one row and one column of most
+repeated once more), front view only, rows 0-20 of 24. Matched against every i-mode sheet: all known but six = our 129 (N 65), 131 (53), 166 (68), 171 (63),
+188 (71), 207 (96). Installed: the front's rows 0-20 are those pixels, unchanged; rows 21-23, the steps and the other views are drawn to match (user: the lower
+half, the mouse's feet, the side views of 166 and 188). 131_01..03: the same dancer in their own colours. No headband, 131_00 in the official blue. No full
+sheet of the six in any dump, FF5 or Android file (searched by palette, known sprites as the control). Sources: build/scratch/ch2/redraw/; the replaced
+sheets and the scripts: build/scratch/ff5_leftovers/. A real sheet from a new dump replaces them.

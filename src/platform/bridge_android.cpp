@@ -27,7 +27,9 @@ std::atomic<bool> g_call{false}, g_pads{false};
 std::mutex g_said_lock;
 std::string g_said;  // the activity's lines, until the game's thread logs them
 jclass g_class = nullptr;
-jmethodID g_want_rate = nullptr, g_poll_pads = nullptr, g_pad_opened = nullptr;
+jmethodID g_want_rate = nullptr, g_poll_pads = nullptr, g_pad_opened = nullptr, g_touch_names = nullptr, g_touch_rows = nullptr, g_touch_command = nullptr, g_touch_layout = nullptr;
+std::atomic<int> g_touch_pick{-1}, g_touch_step{4};
+std::atomic<bool> g_touch_on{false};
 
 struct Pad {
     int value[SDL_CONTROLLER_AXIS_MAX] = {};
@@ -68,6 +70,46 @@ bool InCall() { return g_call.load(); }
 void WantRate(int cap) {
     auto *env = static_cast<JNIEnv *>(SDL_AndroidGetJNIEnv());
     if (env && g_want_rate) env->CallStaticVoidMethod(g_class, g_want_rate, static_cast<jint>(cap));
+}
+
+void TouchNames(const std::string &names) {
+    auto *env = static_cast<JNIEnv *>(SDL_AndroidGetJNIEnv());
+    if (!env || !g_touch_names) return;
+    jstring s = env->NewStringUTF(names.c_str());
+    env->CallStaticVoidMethod(g_class, g_touch_names, s);
+    env->DeleteLocalRef(s);
+}
+
+void TouchRows(bool off, int opacity, bool vibration, const std::string &layout, const std::string &hint) {
+    auto *env = static_cast<JNIEnv *>(SDL_AndroidGetJNIEnv());
+    if (!env || !g_touch_rows) return;
+    // (the hint as UTF-16: NewStringUTF takes no four-byte letters and the texts are ours)
+    jstring l = env->NewStringUTF(layout.c_str()), h = env->NewStringUTF(hint.c_str());
+    env->CallStaticVoidMethod(g_class, g_touch_rows, static_cast<jboolean>(off), static_cast<jint>(opacity), static_cast<jboolean>(vibration), l, h);
+    if (env->ExceptionCheck()) env->ExceptionClear();
+    env->DeleteLocalRef(l), env->DeleteLocalRef(h);
+}
+
+void TouchCommand(int what) {
+    auto *env = static_cast<JNIEnv *>(SDL_AndroidGetJNIEnv());
+    if (env && g_touch_command) env->CallStaticVoidMethod(g_class, g_touch_command, static_cast<jint>(what));
+}
+
+std::string TouchLayout() {
+    auto *env = static_cast<JNIEnv *>(SDL_AndroidGetJNIEnv());
+    if (!env || !g_touch_layout) return {};
+    auto s = static_cast<jstring>(env->CallStaticObjectMethod(g_class, g_touch_layout));
+    std::string out;
+    if (const char *t = s ? env->GetStringUTFChars(s, nullptr) : nullptr) out = t, env->ReleaseStringUTFChars(s, t);
+    if (s) env->DeleteLocalRef(s);
+    return out;
+}
+
+bool TakeTouchOn() { return g_touch_on.exchange(false); }
+
+int TouchPickedAt(int *step) {
+    *step = g_touch_step.load();
+    return g_touch_pick.load();
 }
 
 void PollPads() {
@@ -170,6 +212,10 @@ JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeSetup(JNIEn
     droid::g_want_rate = env->GetStaticMethodID(c, "wantRate", "(I)V");
     droid::g_poll_pads = env->GetStaticMethodID(c, "pollPads", "()V");
     droid::g_pad_opened = env->GetStaticMethodID(c, "padOpened", "(I)V");
+    droid::g_touch_names = env->GetStaticMethodID(c, "touchNames", "(Ljava/lang/String;)V");
+    droid::g_touch_rows = env->GetStaticMethodID(c, "touchRows", "(ZIZLjava/lang/String;Ljava/lang/String;)V");
+    droid::g_touch_command = env->GetStaticMethodID(c, "touchCommand", "(I)V");
+    droid::g_touch_layout = env->GetStaticMethodID(c, "touchLayout", "()Ljava/lang/String;");
 }
 
 JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeRefresh(JNIEnv *, jclass, jfloat hz) { droid::g_hz.store(hz); }
@@ -182,6 +228,32 @@ JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeInsets(JNIE
 JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeCall(JNIEnv *, jclass, jboolean on) { droid::g_call.store(on == JNI_TRUE); }
 
 JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativePadsChanged(JNIEnv *, jclass) { droid::g_pads.store(true); }
+
+// A button of the on-screen pad (100 / 101: the triggers; platform_sdl.cpp TouchKey): SDL's queue takes events from any thread.
+JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeTouch(JNIEnv *, jclass, jint source, jboolean down) {
+    SDL_Event ev;
+    SDL_zero(ev);
+    ev.type = down ? SDL_CONTROLLERBUTTONDOWN : SDL_CONTROLLERBUTTONUP;
+    ev.cbutton.which = droid::kTouchPad;
+    ev.cbutton.button = static_cast<Uint8>(source);
+    ev.cbutton.state = down ? SDL_PRESSED : SDL_RELEASED;
+    SDL_PushEvent(&ev);
+}
+
+// The editor of the on-screen pad: the picked button and its size; a touch beside the buttons (surface pixels); the buttons asked back.
+JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeTouchPicked(JNIEnv *, jclass, jint button, jint step) {
+    droid::g_touch_pick.store(button), droid::g_touch_step.store(step);
+}
+JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeTouchTap(JNIEnv *, jclass, jint x, jint y, jboolean down) {
+    SDL_Event ev;
+    SDL_zero(ev);
+    ev.type = SDL_USEREVENT;
+    ev.user.code = droid::kTouchTap;
+    ev.user.windowID = down ? 1 : 0;
+    ev.user.data1 = reinterpret_cast<void *>(static_cast<intptr_t>(x)), ev.user.data2 = reinterpret_cast<void *>(static_cast<intptr_t>(y));
+    SDL_PushEvent(&ev);
+}
+JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeTouchOn(JNIEnv *, jclass) { droid::g_touch_on.store(true); }
 
 // The activity's lines for the game's log (sizes, screen modes).
 JNIEXPORT void JNICALL Java_com_ffd_pixelremaster_GameActivity_nativeLog(JNIEnv *env, jclass, jstring s) {

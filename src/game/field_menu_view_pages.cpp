@@ -142,8 +142,11 @@ void FieldMenu::DrawShop(GameCore &game, float ox, float oy) const {
     const float lw = 320.f - lx;
     P.Box(lx, by, lw, bh);
     int32_t first = -1;
+    const int32_t in_list = sell ? ability::S32(pages_->g->list.data() + 4) : pages_->g->shop[1];
+    const int32_t in_view = ShopRows(sell) * (sell ? 2 : 1);
+    const float arrows = t26::Paint::Arrows(in_list, in_view) ? t26::Paint::kArrowCol : 0.f;  // (T168: the arrows' column -- what stands at the right end, to the left)
     const auto cell = [&](const Line &r, int32_t k) {
-        const float cw = sell ? lw * 0.5f : lw, cx = lx + (sell ? cw * static_cast<float>(k % 2) : 0.f);
+        const float cw = sell ? lw * 0.5f : lw - arrows, cx = lx + (sell ? (cw - arrows) * static_cast<float>(k % 2) : 0.f);
         const float y = by + 7.f + 12.f * static_cast<float>(sell ? k / 2 : k);
         if (!r.icon.empty()) P.Icon(r.icon[0], cx + 22.f, y);
         if (r.text.size() > 1) P.Right(r.text.back(), cx + cw - 10.f, y, ViewColor(r.color.back()));
@@ -166,7 +169,7 @@ void FieldMenu::DrawShop(GameCore &game, float ox, float oy) const {
     // T152: the rows below the sixth, from the same verified function six rows on (ShopNextView), down to the window's bottom (ShopRows);
     // at the list's end nothing (the verified view has no text past it; the buy list's end is the shop's count).
     // PARITY: ENHANCEMENT (T152) drawing only
-    const int32_t in_list = sell ? ability::S32(pages_->g->list.data() + 4) : pages_->g->shop[1];
+    if (first >= 0 && arrows > 0.f) P.ListArrows(first > 0, first + in_view < in_list, by + 7.f, by + 7.f + 12.f * static_cast<float>(ShopRows(sell) - 1));
     if (first >= 0 && !T152Canary("lone")) {
         const int32_t cols = sell ? 2 : 1, from = first + 6 * cols + (sell ? 1 : 0), end = std::min(in_list, first + ShopRows(sell) * cols);
         if (from < end) {

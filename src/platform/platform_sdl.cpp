@@ -191,6 +191,48 @@ bool IsDpadButton(int b) {
     return b == SDL_CONTROLLER_BUTTON_DPAD_UP || b == SDL_CONTROLLER_BUTTON_DPAD_DOWN || b == SDL_CONTROLLER_BUTTON_DPAD_LEFT ||
            b == SDL_CONTROLLER_BUTTON_DPAD_RIGHT;
 }
+#if defined(__ANDROID__)
+// The on-screen pad (TouchPad.java, in its order): each button presses the key its place is bound to and shows the letter of that key's first place, so
+// "A" always chooses wherever it lies (user 2026-12-23). A key bound to something only a real pad has (a stick's click) takes a place left over.
+constexpr int kTouchSources[] = {SDL_CONTROLLER_BUTTON_A, SDL_CONTROLLER_BUTTON_B, SDL_CONTROLLER_BUTTON_X, SDL_CONTROLLER_BUTTON_Y, kTrigL,
+                                 SDL_CONTROLLER_BUTTON_LEFTSHOULDER, kTrigR, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER, SDL_CONTROLLER_BUTTON_BACK, SDL_CONTROLLER_BUTTON_START};
+constexpr int kTouchCount = static_cast<int>(sizeof kTouchSources / sizeof *kTouchSources);
+std::map<int, Key> g_touch_held;
+bool g_touch_edit = false;  // the editor is open: only then a touch beside the buttons counts
+Key KeyOfSource(int src);
+void TouchKeys(Key (&out)[kTouchCount]) {
+    std::vector<Key> left;
+    for (const Key k : kRemap)
+        if (std::find(std::begin(kTouchSources), std::end(kTouchSources), g_pad_src[static_cast<size_t>(k)]) == std::end(kTouchSources)) left.push_back(k);
+    size_t at = 0;
+    for (int i = 0; i < kTouchCount; ++i) {
+        out[i] = KeyOfSource(kTouchSources[i]);
+        if (out[i] == Key::Count && at < left.size()) out[i] = left[at++];
+    }
+}
+void TellTouchPad() {
+    Key keys[kTouchCount];
+    TouchKeys(keys);
+    std::string names;  // (one character per place: the number of the button whose letter it shows)
+    for (const Key k : keys)
+        names += static_cast<char>('0' + (std::find(std::begin(kTouchSources), std::end(kTouchSources), DefaultPadSource(k)) - std::begin(kTouchSources)));
+    droid::TouchNames(names);
+}
+bool TouchKey(int src, Key *out) {
+    switch (src) {
+        case SDL_CONTROLLER_BUTTON_DPAD_UP: *out = Key::Up; return true;
+        case SDL_CONTROLLER_BUTTON_DPAD_DOWN: *out = Key::Down; return true;
+        case SDL_CONTROLLER_BUTTON_DPAD_LEFT: *out = Key::Left; return true;
+        case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: *out = Key::Right; return true;
+        default: break;
+    }
+    Key keys[kTouchCount];
+    TouchKeys(keys);
+    for (int i = 0; i < kTouchCount; ++i)
+        if (kTouchSources[i] == src && keys[i] != Key::Count) return *out = keys[i], true;
+    return false;
+}
+#endif
 // The button a pad source / key presses (Count: none).
 Key KeyOfSource(int src) {
     InitBinds();
@@ -292,6 +334,17 @@ void StickAxis(int value, Key negative, Key positive, int neg_slot, int pos_slot
 // A pad taken away or the window losing the focus: every key that pad (or every pad: which < 0) holds is released,
 // so nobody keeps walking (SDL sends no controller events to a window without the focus).
 void ReleasePads(SDL_JoystickID which) {
+#if defined(__ANDROID__)
+    if (which < 0) {
+        for (const auto &[src, k] : g_touch_held) {
+            Event out;
+            out.type = EventType::KeyUp;
+            out.key = k;
+            g_queue.push_back(out);
+        }
+        g_touch_held.clear();
+    }
+#endif
     for (auto it = g_pad_buttons.begin(); it != g_pad_buttons.end();) {
         if (which >= 0 && it->first != which) {
             ++it;
@@ -423,6 +476,27 @@ void Translate(const SDL_Event &ev) {
         case SDL_CONTROLLERBUTTONUP:
             g_last_pad = ev.cbutton.which;
 #if defined(__ANDROID__)
+            if (ev.cbutton.which == droid::kTouchPad) {
+                const int src = ev.cbutton.button;
+                if (ev.type == SDL_CONTROLLERBUTTONUP) {
+                    const auto it = g_touch_held.find(src);
+                    if (it == g_touch_held.end()) break;
+                    out.type = EventType::KeyUp, out.key = it->second;
+                    g_touch_held.erase(it);
+                    g_queue.push_back(out);
+                    break;
+                }
+                if (WakeHeld()) break;
+                if (g_capture == 1 && !IsDpadButton(src)) {
+                    g_captured = SourceName(src), g_has_capture = true, g_capture = 0;
+                    break;
+                }
+                if (g_touch_held.count(src) || !TouchKey(src, &key)) break;
+                g_touch_held[src] = key;
+                out.type = EventType::KeyDown, out.key = key;
+                g_queue.push_back(out);
+                break;
+            }
             if (ev.type == SDL_CONTROLLERBUTTONDOWN && WakeHeld()) break;
 #endif
             if (g_capture == 1 && ev.type == SDL_CONTROLLERBUTTONDOWN && !IsDpadButton(ev.cbutton.button)) {
@@ -466,6 +540,13 @@ void Translate(const SDL_Event &ev) {
         case SDL_JOYDEVICEADDED:
             PadFound(ev.jdevice.which);
             break;
+        case SDL_USEREVENT:  // (the on-screen pad's editor: a touch on its window)
+            if (ev.user.code != droid::kTouchTap || (ev.user.windowID && !g_touch_edit)) break;
+            out.type = ev.user.windowID ? EventType::TouchDown : EventType::TouchUp;
+            ToDrawable(0, 0, &out.x, &out.y);  // (the picture's corner on the surface)
+            out.x += static_cast<int>(reinterpret_cast<intptr_t>(ev.user.data1)), out.y += static_cast<int>(reinterpret_cast<intptr_t>(ev.user.data2));
+            g_queue.push_back(out);
+            break;
         case SDL_APP_DIDENTERFOREGROUND:
             ApplySwapInterval();  // (the drawing surface is a new one)
             g_resumed = true;
@@ -497,7 +578,7 @@ void Translate(const SDL_Event &ev) {
             }
 #endif
             break;
-#if !defined(__ANDROID__)  // (the Android version: a controller only, a tap does nothing)
+#if !defined(__ANDROID__)  // (the Android version: touches are the on-screen pad's, TouchPad.java)
         case SDL_MOUSEBUTTONDOWN:
         case SDL_MOUSEBUTTONUP:
             if (ev.button.button == SDL_BUTTON_LEFT) {
@@ -906,6 +987,62 @@ void GetDisplaySize(int *w, int *h) {
     if (SDL_GetDisplayUsableBounds(std::max(0, SDL_GetWindowDisplayIndex(g_window)), &r) == 0) *w = r.w, *h = r.h;
 }
 
+void SetTouchRows(bool off, int opacity, bool vibration, const std::string &layout, const std::string &hint) {
+#if defined(__ANDROID__)
+    static std::string told;
+    const std::string now = std::to_string(off) + "|" + std::to_string(opacity) + "|" + std::to_string(vibration) + "|" + layout + "|" + hint;
+    if (now == told) return;
+    told = now;
+    std::printf("touch rows: %s, opacity %d, vibration %s, layout \"%s\"\n", off ? "off" : "auto", opacity, vibration ? "on" : "off", layout.c_str());
+    droid::TouchRows(off, opacity, vibration, layout, hint);
+#else
+    (void)off, (void)opacity, (void)vibration, (void)layout, (void)hint;
+#endif
+}
+#if defined(__ANDROID__)
+bool TakeTouchOn() { return droid::TakeTouchOn(); }
+void TouchEdit(bool on) {
+    g_touch_edit = on;
+    droid::TouchCommand(on ? 1 : 0);
+    if (on) return;
+    Event up;  // (a finger the game still believes in would walk the player: the field's touch control)
+    up.type = EventType::TouchUp;
+    g_queue.push_back(up);
+}
+void TouchSize(int d) { droid::TouchCommand(d < 0 ? 2 : 3); }
+void TouchReset() { droid::TouchCommand(4); }
+std::string TouchLayout() { return droid::TouchLayout(); }
+bool TouchPicked(int *key, int *step) {
+    const int at = droid::TouchPickedAt(step);
+    if (at < 0 || at > kTouchCount) return false;
+    *key = -1;
+    if (at < kTouchCount) {
+        Key keys[kTouchCount];
+        TouchKeys(keys);
+        *key = static_cast<int>(keys[at]);
+    }
+    return true;
+}
+#else
+bool TakeTouchOn() { return false; }
+void TouchEdit(bool) {}
+void TouchSize(int) {}
+void TouchReset() {}
+std::string TouchLayout() { return {}; }
+bool TouchPicked(int *, int *) { return false; }
+#endif
+
+// No real pad: the on-screen one, whose letters move with their jobs (TellTouchPad).
+bool OnTouchPad() {
+#if defined(__ANDROID__)
+    for (int i = 0; i < SDL_NumJoysticks(); ++i)
+        if (SDL_IsGameController(i)) return false;
+    return true;
+#else
+    return false;
+#endif
+}
+
 bool IsRemappable(Key k) { return DefaultPadSource(k) != kNoSource; }
 
 std::string PadBinding(Key k) {
@@ -931,6 +1068,9 @@ bool SetPadBinding(Key k, const std::string &name) {
     if (other != Key::Count) g_pad_src[static_cast<size_t>(other)] = mine;  // (the swap)
     mine = src;
     ReleaseAll();
+#if defined(__ANDROID__)
+    TellTouchPad();
+#endif
     return true;
 }
 
@@ -954,6 +1094,9 @@ void ResetBindings(bool pad, bool keyboard) {
         if (keyboard) g_key_code[static_cast<size_t>(k)] = DefaultKeycode(k);
     }
     ReleaseAll();
+#if defined(__ANDROID__)
+    TellTouchPad();
+#endif
 }
 
 void BeginCapture(bool pad) {
