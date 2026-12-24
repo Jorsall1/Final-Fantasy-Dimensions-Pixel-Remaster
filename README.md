@@ -41,7 +41,7 @@ English, Japanese, French, Spanish, Simplified Chinese, Traditional Chinese and 
 
 In six of them, story, items and names are the original game's own texts, with their own chapter cards; Japanese also has its own title.
 
-**The Spanish version (only that one)** uses the fan translation by **joseas** ([ferrervicente14-creator](https://github.com/ferrervicente14-creator)), from the language pack of [FFDimensions-Recomp](https://github.com/ogdanimal/FFDimensions-Recomp) by ogdanimal. Six of its texts were shortened a little to fit their windows. Pictures with words in them, such as the chapter cards, stay in English.
+**The Spanish version (only that one)** uses the fan translation by **joseas** ([ferrervicente14-creator](https://github.com/ferrervicente14-creator)), from the language pack of [FFDimensions-Recomp](https://github.com/ogdanimal/FFDimensions-Recomp) by ogdanimal. Pictures with words in them, such as the chapter cards, stay in English.
 
 The texts this project added (settings, controls, some help lines) were translated by AI and not yet read by native speakers. If something sounds wrong, please [open an issue](../../issues/new/choose).
 
