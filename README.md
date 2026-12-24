@@ -20,23 +20,12 @@ i-mode was a mobile internet service for Japanese flip phones, started in 1999, 
 
 *Left: the Android version's sprites. Right: the i-mode sprites this project uses.* [All jobs, and how original the art is](docs/ART.md)
 
-## New in 1.0.3: Spanish, and full-width effects
-
-- **Spanish (Español)** is the seventh language: **Settings > Display > Language**. The Spanish version uses the **fan translation by joseas** ([ferrervicente14-creator](https://github.com/ferrervicente14-creator)).
-- **Wide screens (16:9 and most of all 21:9):** flashes, tints, fire, clouds and water fill the whole screen in battles and cutscenes. The ending's credits do too.
-- **Battles:** the long beams of some summons, abilities and enemy attacks start at whoever fires them.
-- **At the edge of the screen,** characters in tall grass and big objects on the world map no longer disappear.
-- **Random Encounters: Half** is a new choice under **Settings > Cheat**.
-
-[All changes in 1.0.3](../../releases/tag/v1.0.3)
-
-**Playing with touch controls?** Set **Settings > Battle > Party Position** to **Original**. Your party then stands clear of the buttons.
-
 ## The Android version
 
 Tick **"Also build the Android version (APK)"** in the builder and it makes an APK for your phone or handheld too. The app sits beside the original game, with the same pixel art, languages and settings as on the PC.
 
 - Play with the **touch controls** or a **controller**: a clip-on or Bluetooth one, or a handheld with built-in controls.
+- With touch controls, set **Settings > Battle > Party Position** to **Original**. Your party then stands clear of the buttons.
 - Android 8 or newer, 64-bit.
 - Saves are kept in `Documents/FFD Pixel Remaster`, also when the app is deleted, and `save.bin` works on the PC and on Android.
 - The builder signs the APK with a key made on your own PC. **Back it up** (there is a button): Android only accepts an update signed with the same key.
@@ -122,6 +111,7 @@ Updating keeps your saves, but make a copy first, just in case.
 
 ## Good to know
 
+- [All changes in 1.0.3](../../releases/tag/v1.0.3)
 - To update later, choose your existing game folder in a newer builder.
 - The story has been played from New Game to the credits by an automatic test player.
 
