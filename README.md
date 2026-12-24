@@ -25,10 +25,11 @@ i-mode was a mobile internet service for Japanese flip phones, started in 1999, 
 Tick **"Also build the Android version (APK)"** in the builder and it makes an APK for your phone or handheld too. The app sits beside the original game, with the same pixel art, languages and settings as on the PC.
 
 - Play with the **touch controls** or a **controller**: a clip-on or Bluetooth one, or a handheld with built-in controls.
-- With touch controls, set **Settings > Battle > Party Position** to **Original**. Your party then stands clear of the buttons.
 - Android 8 or newer, 64-bit.
 - Saves are kept in `Documents/FFD Pixel Remaster`, also when the app is deleted, and `save.bin` works on the PC and on Android.
 - The builder signs the APK with a key made on your own PC. **Back it up** (there is a button): Android only accepts an update signed with the same key.
+
+**Playing with touch controls?** Set **Settings > Battle > Party Position** to **Original**. Your party then stands clear of the buttons.
 
 It was tested in an emulator and on one phone. Reports from other devices are very welcome.
 
