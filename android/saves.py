@@ -8,7 +8,7 @@
   newkey  after "update": an APK with another key (env OTHER, the builder's) is refused and changes nothing; the README's way for a lost key: the app
           deleted, that APK installed: the save is there
   old     Android 10: its question, saved, uninstalled, installed; refused for good (keys instead of a pad)
-  looks   the page in six languages and on small screens -> build/android/saves/page_*.png
+  looks   the page in seven languages and on small screens -> build/android/saves/page_*.png
 Everything in the folder and the app is deleted first: emulators only."""
 import hashlib, os, random, re, subprocess, sys, time
 from pad import ADB, Pad
@@ -207,13 +207,13 @@ def old():
 def looks():
     clean(); install()
     size = sh("wm size").split()[-1]
-    for n, (l, wh) in enumerate((("en-US", ""), ("ja-JP", ""), ("fr-FR", ""), ("zh-CN", ""), ("zh-TW", ""), ("ko-KR", ""), ("fr-FR", "480x640"), ("ja-JP", "720x720"), ("fr-FR", "1080x2520"))):
+    for n, (l, wh) in enumerate((("en-US", ""), ("ja-JP", ""), ("fr-FR", ""), ("zh-CN", ""), ("zh-TW", ""), ("ko-KR", ""), ("es-ES", ""), ("fr-FR", "480x640"), ("ja-JP", "720x720"), ("fr-FR", "1080x2520"))):
         sh(f"am force-stop {PKG}; wm size {wh or 'reset'}; wm density {160 if wh == '480x640' else 'reset'}; cmd locale set-app-locales {PKG} --locales {l}")
         time.sleep(0.5); start(); time.sleep(2); shot(f"page_{n}")
     sh(f"wm size reset; wm density reset; cmd locale set-app-locales {PKG} --locales ''")
     from PIL import Image
-    sheet = Image.new("RGB", (2400, 1620), (90, 0, 90))
-    for n in range(9):
+    sheet = Image.new("RGB", (2400, 2160), (90, 0, 90))
+    for n in range(10):
         im = Image.open(f"{OUT}/page_{n}.png").convert("RGB"); im.thumbnail((790, 530)); sheet.paste(im, (n % 3 * 800, n // 3 * 540))
     sheet.save(OUT + "/pages.png"); print("look at", OUT + "/pages.png")
 

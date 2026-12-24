@@ -81,6 +81,7 @@ final class SaveAccess {
                 switch (s.substring(s.indexOf('=') + 1).trim()) {
                     case "japanese": l = Locale.JAPAN; break;
                     case "french": l = Locale.FRANCE; break;
+                    case "spanish": l = new Locale("es", "ES"); break;
                     case "simplified_chinese": l = Locale.SIMPLIFIED_CHINESE; break;
                     case "traditional_chinese": l = Locale.TRADITIONAL_CHINESE; break;
                     case "korean": l = Locale.KOREA; break;

@@ -352,7 +352,7 @@ void FieldScene::LogShakeChara(const Chara &c, const CharaSpot &spot) {
 
 // PARITY: GLUE-ADAPTER the chara record `rec` through the VERIFIED FieldClass::DrawChara (game/field_drawchara.cpp) and the
 // VERIFIED MtxAnmCtrl::Draw (game/mtx_anm.cpp). Live inputs (GLUE-ADAPTER): the layer scroll is a reference camera
-// on the look chara (the original's 640 x 384 screen around it: the mode-1 scissor line is screen space), the cull
+// (the original's 640 x 384 screen: its columns round the look chara, its rows round the record itself, T177: the mode-1 scissor line is screen space), the cull
 // extents are open (the port's widescreen view culls), the shake is the spot's (P12), MtxGraphics3D's
 // words 384 / 1 / 1, UnProjectRatio1 answers 0 (no 3D depth fade: the port's fog stands in;
 // PARITY-TODO(MtxGraphics3D::UnProjectRatio1: the world map's depth fade)). The renderer (ENHANCEMENT) places each
@@ -364,7 +364,12 @@ bool FieldScene::DrawCharaVerified(int rec, const CharaSpot &spot, float scale, 
     const fc::Chara &c = chr_.c[static_cast<size_t>(rec)];
     const Chara &look = LookChara();
     const fc::Chara &lr = chr_.c[static_cast<size_t>(look.rec >= 0 ? look.rec : chr_.player)];
-    const int32_t cam_x = lr.at(0x54) - 320, cam_y = lr.at(0x58) - 192;
+    // T177 (user 2026-12-24): the mode-1 scissor's rows end with the original's 384-row screen. Round the look chara they cut a chara in grass or
+    // water that only the port's taller view (or a camera at rest elsewhere) shows: its whole part was missing from the head down. So every
+    // chara has the screen round itself, its feet at row 296: the drawing is relative to the record's anchor, nothing else depends on it.
+    // FFD_T177_CANARY=1: round the look chara (block t177 must fail).
+    static const bool t177_canary = std::getenv("FFD_T177_CANARY") != nullptr;
+    const int32_t cam_x = lr.at(0x54) - 320, cam_y = t177_canary ? lr.at(0x58) - 192 : c.at(0x58) - 280;
     const bool is3d = view3d_.is_3d();
     struct Host final : fd::Host {
         FieldScene &f;

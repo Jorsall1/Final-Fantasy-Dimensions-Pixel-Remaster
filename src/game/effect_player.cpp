@@ -7,6 +7,7 @@
 #include "game/effect_player.h"
 
 #include <cstdio>
+#include <cstdlib>
 #include <fstream>
 #include <functional>
 #include <set>
@@ -30,6 +31,9 @@ bool PlayEffects(GameCore &game, const std::string &plan, const std::string &log
     bool ok = in && out && fx.Open(game, &why);
     if (!why.empty()) std::fprintf(stderr, "effect play: %s\n", why.c_str());
     if (ok) fx.InitReferenceWork(0x40, 0x1ff);  // (the field keeps a few slots for effects, a battle many)
+    // (T180: FFD_EFFECT_VIEW=WxH -- on a view of that size, as a battle on a wide screen draws them)
+    int ww = 640, wh = 384;
+    if (const char *e = std::getenv("FFD_EFFECT_VIEW")) std::sscanf(e, "%dx%d", &ww, &wh);
     int played = 0, missing = 0;
     long images = 0;
     for (std::string line; ok && std::getline(in, line);) {
@@ -46,11 +50,13 @@ bool PlayEffects(GameCore &game, const std::string &plan, const std::string &log
         int32_t ticks = fx.S32(fx.encount() + 0x50);
         for (int32_t t = 0; t < ticks; ++t) {
             fx.ExecEncount();
-            game.BeginView(640, 384);
+            game.BeginView(ww, wh);
             render::Clear({0.2f, 0.2f, 0.3f, 1.f});
             EffectGfx g;
             fx.Bind(g);
-            g.m.c = 320.f, g.m.f = 192.f;
+            const float vw = static_cast<float>(game.view().vw), vh = static_cast<float>(game.view().vh);
+            g.m.c = vw * 0.5f, g.m.f = vh * 0.5f;
+            if (ww != 640 || wh != 384) g.screen = {vw * 0.5f, vh * 0.5f, vw, vh};
             g.observe = [&](const LoadedTexture &p, const iart::Call &c, uint32_t colour, int layer, bool art) {
                 ++images;
                 std::fprintf(out, "%d %d %d %d %d %s %g %g %g %g %g %g %g %g %d %.4f %.4f %.2f %.4f %.4f %.2f %08x %d %d %.3f,%.3f,%.3f,%.3f %d\n", kind, id, variant,
@@ -60,12 +66,16 @@ bool PlayEffects(GameCore &game, const std::string &plan, const std::string &log
                              static_cast<double>(g.m.e), static_cast<double>(g.m.f), colour, g.blend, static_cast<int>(g.env_mode), static_cast<double>(g.env[0]),
                              static_cast<double>(g.env[1]), static_cast<double>(g.env[2]), static_cast<double>(g.env[3]), art ? 1 : 0);
             };
+            g.shape_log = [&](const float *q, float al) {
+                std::printf("effect shape %d:%d tick %d: %.0f %.0f %.0f %.0f alpha %.3f blend %d\n", kind, id, static_cast<int>(t), static_cast<double>(q[0]), static_cast<double>(q[1]),
+                            static_cast<double>(q[6]), static_cast<double>(q[7]), static_cast<double>(al), g.blend);
+            };
             fx.BeginFrame(1.f);
             fx.DrawEncount(g, false);
             fx.EndFrame();
             missing += g.miss;
             if (every > 0 && t % every == 0 && !folder.empty())
-                render::WriteScreenshot(folder + "/" + std::to_string(kind) + "_" + std::to_string(id) + "_" + std::to_string(t) + ".png", 640, 384, &why);
+                render::WriteScreenshot(folder + "/" + std::to_string(kind) + "_" + std::to_string(id) + "_" + std::to_string(t) + ".png", ww, wh, &why);
         }
         fx.FreeEncount();
     }

@@ -1224,7 +1224,7 @@ int main(int argc, char **argv) {
     const bool automated = opt.auto_quit > 0 || !opt.replay_path.empty();
     // GetRand seeds from the clock (game_rand.h); automated runs use a fixed
     // seed so replays and their expectations are reproducible.
-    if (automated) ffd::game::SeedGameRand(0x2545f491u);
+    if (automated) ffd::game::SeedGameRand(std::getenv("FFD_RAND_SEED") ? static_cast<uint32_t>(std::strtoul(std::getenv("FFD_RAND_SEED"), nullptr, 0)) : 0x2545f491u);
 #if defined(_WIN32)
     if (opt.log_path.empty() && !automated) opt.log_path = ffd::platform::GetBasePath() + "ffd.log";
 #elif defined(__ANDROID__)

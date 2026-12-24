@@ -25,6 +25,9 @@ bool Canary(const char *name) {
 const Glyph kFr[] = {
 #include "render/lang_font_fr.inc"
 };
+const Glyph kEs[] = {
+#include "render/lang_font_es.inc"
+};
 const Glyph kJa[] = {
 #include "render/lang_font_ja.inc"
 };
@@ -43,10 +46,10 @@ struct Font {
     size_t count;
     Texture atlas;
 };
-// (French first: a letter English lacks is looked for in order, and French's stand on the English font's line)
-Font g_fonts[] = {{kFr, std::size(kFr), {}}, {kJa, std::size(kJa), {}}, {kZhs, std::size(kZhs), {}}, {kZht, std::size(kZht), {}}, {kKo, std::size(kKo), {}}};
-constexpr int kFrench = 0;
-constexpr int kOfLanguage[6] = {1, -1, kFrench, 2, 3, 4};  // fs::Language -> g_fonts (-1: the English font)
+// (French and Spanish first: a letter English lacks is looked for in order, and French's stand on the English font's line)
+Font g_fonts[] = {{kFr, std::size(kFr), {}}, {kEs, std::size(kEs), {}}, {kJa, std::size(kJa), {}}, {kZhs, std::size(kZhs), {}}, {kZht, std::size(kZht), {}}, {kKo, std::size(kKo), {}}};
+constexpr int kFrench = 0, kSpanish = 1;
+constexpr int kOfLanguage[7] = {2, -1, kFrench, 3, 4, 5, kSpanish};  // fs::Language -> g_fonts (-1: the English font)
 int g_font = -1;
 
 // The atlas: 12 x 12 texels a glyph (10 + 2 blank, so no texel of a neighbour is ever sampled), 85 columns.
@@ -77,11 +80,11 @@ const Glyph *In(const Font &f, uint32_t code) {
 }  // namespace
 
 // PARITY: PLATFORM the language's font
-void SetLanguage(int language) { g_font = language >= 0 && language < 6 ? kOfLanguage[language] : -1; }
+void SetLanguage(int language) { g_font = language >= 0 && language < 7 ? kOfLanguage[language] : -1; }
 // PARITY: PLATFORM accessor
 bool Active() { return g_font >= 0; }
 // PARITY: PLATFORM accessor
-bool Tall() { return g_font > kFrench; }
+bool Tall() { return g_font > kSpanish; }
 
 // PARITY: PLATFORM glyph lookup (tests: FFD_LANG_CANARY=glyph, the hiragana "no" / the e acute taken out -> "text check: no glyph"; =wide,
 // the katakana long mark / the e acute 90 px wide -> TEXT ROOM: both must fail; Milestone 223: Chinese "de", Korean "i" for both)

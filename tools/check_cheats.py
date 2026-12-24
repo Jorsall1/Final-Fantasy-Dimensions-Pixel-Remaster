@@ -74,12 +74,13 @@ def runs():
             '2110 press down 400', '2520 press left 400', '2930 press up 400', '3400 quit']
     r.append(dict(name='w_on', cfg=[], args='--scene field', keys=walk))
     r.append(dict(name='w_off', cfg=['random_encounters = off'], args='--scene field', keys=walk))
+    r.append(dict(name='w_half', cfg=['random_encounters = half'], args='--scene field', keys=walk))  # (T183)
     r.append(dict(name='ev_off', cfg=['random_encounters = off'], args='--scene field --chapter 0 --map 2620 --start-event 3',
                   keys=['600 quit']))
     # The Config: the menu (T26's one column: five down, confirm), L = the last tab (Cheat), Random Encounters right (Off), EXP right x2
     # (4x), AP left x2 (0x), JP left (0.5x), Gil right (2x); a screenshot; Cancel x 2 (config.ini written when the page closes).
     k = ['30 press menu', '64 press down', '69 press down', '74 press down', '79 press down', '84 press down', '94 press confirm',
-         '130 press l', '140 press right', '150 press down', '160 press right', '170 press right', '180 press down', '190 press left',
+         '130 press l', '136 press right', '143 press right', '150 press down', '160 press right', '170 press right', '180 press down', '190 press left',
          '200 press left', '210 press down', '220 press left', '230 press down', '240 press right',
          '260 screenshot build/test/t50_cheat_tab.png', '280 press cancel', '300 press cancel', '340 quit']
     r.append(dict(name='cfg_set', cfg=[], args='--scene field --size 1280x800', keys=k))
@@ -175,6 +176,7 @@ def check(d, logdir, prefix=''):
     on, off = L['w_on'], L['w_off']
     ok('battle: formation' in on and 'audio: se 8' in on, 'w_on: a random battle (SE 8, ENCOUNT)')
     ok('battle: formation' not in off and 'audio: se 8' not in off, 'w_off: no random battle')
+    ok('battle: formation' in L['w_half'] and 'cheat: rows encounters half' in L['w_half'], 'w_half: a random battle, the row read back')  # (T183; how often: block t183)
     cells = len(set(re.findall(r'hero at \((\d+,\d+)\)', off)))
     ok(cells >= 20, f'w_off: the hero walked ({cells} cells)')
     ok('battle: formation 136' in L['ev_off'], 'ev_off: the story battle (formation 136) starts with encounters Off')

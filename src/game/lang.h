@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -32,6 +33,13 @@ fs::Language Current();
 inline bool English() { return Current() == fs::Language::English; }
 
 inline bool French() { return Current() == fs::Language::French; }
+inline bool Spanish() { return Current() == fs::Language::Spanish; }
+// The column of the original's data a language is read from: its own; Spanish, which the original does not have: English's (GameAssets::language).
+inline fs::Language Column(fs::Language l) { return l == fs::Language::Spanish ? fs::Language::English : l; }
+// A text file of main.obb (system_message.dat, msg<n>.dat) with the Spanish texts in the English column (game/lang_es.cpp).
+void ToSpanish(const std::string &file, std::vector<uint8_t> *bytes);
+// A member's Spanish name where it differs from the English one, else nullptr.
+const char *SpanishName(int member);
 // A level's label and value as one word where French's "Niv. " has no room beside it: "Niv.99".
 std::string Level(std::string_view label, std::string_view value);
 

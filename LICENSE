@@ -13,4 +13,5 @@ PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIG
 CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 This licence covers only the authors' own work. Final Fantasy Dimensions, its code, art, music, text and data belong to Square Enix and are not licensed here.
+src/game/lang_es_texts.inc is the Spanish fan translation by joseas (GitHub: ferrervicente14-creator) and is not licensed here.
 third_party/stb is by Sean Barrett and contributors, under its own terms (public domain / MIT).

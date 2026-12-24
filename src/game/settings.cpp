@@ -139,7 +139,7 @@ int *CheatMult(GameSettings *s, const std::string &key) {
 // PARITY: ENHANCEMENT (Milestone 161, T50) the Cheat tab's rows in config.ini
 bool ReadCheatRow(GameSettings *out, const std::string &key, const std::string &value) {
     if (key == "random_encounters") {
-        out->random_encounters = !(value == "off" || value == "0" || value == "false");
+        out->random_encounters = value == "off" || value == "0" || value == "false" ? 0 : value == "half" ? 1 : 2;
         return true;
     }
     if (key == "all_jobs") {  // (T150, Milestone 212)
@@ -207,7 +207,7 @@ bool SaveSettings(const GameSettings &s) {
         text += '\n';
     }
     text += "language = " + s.language + "\n";  // (Milestone 221)
-    text += std::string("random_encounters = ") + (s.random_encounters ? "on" : "off") + "\n";  // (T50)
+    text += std::string("random_encounters = ") + (s.random_encounters == 2 ? "on" : s.random_encounters ? "half" : "off") + "\n";  // (T50)
     text += std::string("all_jobs = ") + (s.all_jobs ? "on" : "off") + "\n";  // (T150)
     for (const auto &[key, m] : {std::pair<const char *, int>{"exp_multiplier", s.exp_mult}, {"ap_multiplier", s.ap_mult},
                                  {"jp_multiplier", s.jp_mult}, {"gil_multiplier", s.gil_mult}})

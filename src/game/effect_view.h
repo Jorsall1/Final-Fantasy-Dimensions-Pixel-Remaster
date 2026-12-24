@@ -5,6 +5,7 @@
 // This software may be modified and distributed under the terms of the MIT license.
 #pragma once
 
+#include <tuple>
 #include <array>
 #include <algorithm>
 #include <cmath>
@@ -52,6 +53,14 @@ struct EffectGfx final : mtx::EfcGfx {
     // own (null: the shape's). quad_log: each drawn effect quad's first x (party_right.h Quad; null: none).
     std::function<float(float)> hold_shift;
     std::function<void(bool, float, int)> quad_log;  // (held, x, the effect 2:n)
+    // T184 (user 2026-12-24): a long BEAM (efcimg2_20's cell 352,0 80x304: effects 1:42, 1:50, 4:63, 4:189, 4:191, 4:210, 4:224, 5:11, 5:17) reaches from
+    // its caster over the whole screen: moved as one piece by its centre it stood away from the caster. Each END gets its own shift instead (the
+    // piece is stretched between them). {the near and the far end's x} -> their shifts; null: as every other piece. beam_log: (tests) a beam's two ends
+    // as drawn and whether each lay off the original's screen, or (star) the centre of a flash of the same sheet.
+    // FFD_BEAM_CANARY=1: as before.
+    // PARITY: ENHANCEMENT presentation only
+    std::function<std::array<float, 2>(float, float)> beam;
+    std::function<void(bool, float, float, float, float)> beam_log;
     void Shift(float *xy, int n) const {
         if (!shift || n <= 0) return;
         float cx = 0.f;
@@ -68,6 +77,48 @@ struct EffectGfx final : mtx::EfcGfx {
     std::function<bool()> panel;  // (T176: the corner panel of the Coins / FP counters, efcimg3_37: true = the caller draws an i-mode window for it)
     int covered = 0;
     std::function<void(float, float, float, float)> screen_log;  // (tests: the first one of a frame as drawn: left, top, right, bottom)
+    std::function<void(const float *, float)> shape_log;  // (tests: a filled rectangle before Cover, its alpha)
+    // T180 (user 2026-12-24, a boss's death at 21:9): the battle's flashes the same way (fills, and the hard-edged gradient efcimg2_76). Its rings and
+    // glows fade out by themselves and keep their size (soft_images). A whole-screen flash is not moved by T36's shift.
+    bool soft_images = false;
+    bool fill_view = false;  // (battle and field: the flashes wherever they stand, the gradient, the walls)
+    // The walls of flames / ice, the clouds and the water are pieces side by side over the original's width: the same pieces go on to the left and right
+    // (the row's own spacing; 0: four pieces wide) as far as the view goes. Extra drawing only: no count or check sees the added pieces.
+    const char *wall = nullptr;
+    float wall_period = 0.f;
+    bool wall_copy = false;
+    bool wall_joined = false;  // (the clouds' and the water's pieces meet edge to edge: not snapped one by one, or a bright line stands where two overlap)
+    int wall_drawn = 0;  // (tests)
+    bool Whole(const float *xy, bool wide = false) const {  // (wide: the width alone -- the gradient is drawn in two halves)
+        if (screen[2] <= 0.f) return false;
+        const auto [x0, x1] = std::minmax({xy[0], xy[2], xy[4], xy[6]});
+        const auto [y0, y1] = std::minmax({xy[1], xy[3], xy[5], xy[7]});
+        const float l = screen[0] - 320.f, t = screen[1] - 192.f;
+        return x0 <= l + 8.f && x1 >= l + 632.f && (wide || (y0 <= t + 8.f && y1 >= t + 376.f));
+    }
+    // (the gradient's pieces, all in [x0, x1]: spread over the view's width)
+    void Spread(float *xy, float x0, float x1) const {
+        static const bool canary = std::getenv("FFD_SCREEN_EFC_CANARY") != nullptr;
+        if (canary || hidden || x1 - x0 < 1.f) return;
+        const float l = std::min(x0, -2.f), r = std::max(x1, screen[2] + 2.f);  // (2: a snapped edge)
+        for (int i = 0; i < 8; i += 2) xy[i] = l + (xy[i] - x0) * (r - l) / (x1 - x0);
+    }
+    // (a fill as large as the original's screen, wherever it stands: some flashes are centred on their target, not on the screen)
+    bool Flash(const float *xy) const {
+        return fill_view && screen[2] > 0.f && std::fabs(xy[1] - xy[3]) < 0.01f && std::fabs(xy[0] - xy[4]) < 0.01f && std::fabs(xy[2] - xy[0]) >= 639.f &&
+               std::fabs(xy[5] - xy[1]) >= 383.f;
+    }
+    void CoverFlash(float *xy) {
+        static const bool canary = std::getenv("FFD_SCREEN_EFC_CANARY") != nullptr;
+        if (hidden) return;
+        const auto [x0, x1] = std::minmax(xy[0], xy[2]);
+        const auto [y0, y1] = std::minmax(xy[1], xy[5]);
+        std::array<float, 4> b{x0, y0, x1, y1};
+        if (!canary) b = {std::min(x0, 0.f), std::min(y0, 0.f), std::max(x1, screen[2]), std::max(y1, screen[3])};
+        const float q[8] = {b[0], b[1], b[2], b[1], b[0], b[3], b[2], b[3]};
+        std::copy(q, q + 8, xy);
+        if (++covered == 1 && screen_log) screen_log(b[0], b[1], b[2], b[3]);
+    }
     void Cover(float *xy) {
         static const bool canary = std::getenv("FFD_SCREEN_EFC_CANARY") != nullptr;
         if (screen[2] <= 0.f || hidden) return;
@@ -155,6 +206,19 @@ struct EffectGfx final : mtx::EfcGfx {
             if (k) std::memcpy(&f, k + 0x90, 4);
             layers.emplace_back(i, static_cast<int>(f));
         }
+        if (fill_view && pack) {  // (T180: one of the walls below?)
+            struct Wall {
+                int type, id;
+                const char *picture;
+                float period;
+            };
+            static constexpr Wall kWalls[] = {{4, 90, "efcimg2_35_", 617.f},  {4, 91, "efcimg2_35_", 617.f},  {4, 111, "efcimg2_35_", 617.f}, {4, 127, "efcimg2_35_", 617.f},
+                                              {4, 179, "efcimg2_35_", 617.f}, {4, 274, "efcimg2_35_", 617.f}, {6, 47, "efcimg2_150_", 768.f}, {6, 53, "efcimg2_151_", 0.f}};
+            for (const Wall &w : kWalls) {
+                const uint64_t t = pack + word(pack + 4 + 4 * static_cast<uint64_t>(w.type));
+                if (static_cast<int>(word(t)) > w.id && t + word(t + 4 + 4 * static_cast<uint64_t>(w.id)) == blk) wall = w.picture, wall_period = w.period * std::fabs(m.a), wall_joined = w.type == 6;
+            }
+        }
         if (sub) return layers.clear();
         if (!pack) return;
         const uint64_t table = pack + word(pack + 4 + 4 * 2);
@@ -164,6 +228,7 @@ struct EffectGfx final : mtx::EfcGfx {
     }
     void Leave() {
         hold = {};
+        wall = nullptr, wall_period = 0.f, wall_joined = false;
         layers.clear();
         blend_n = efc_tick = 0;
         hold_next = false;
@@ -223,6 +288,32 @@ struct EffectGfx final : mtx::EfcGfx {
             return;
         }
         const LoadedTexture *t = texture ? texture(tex) : nullptr;
+        const bool in_wall = wall && t && t->name.compare(0, std::strlen(wall), wall) == 0;
+        const bool joined = in_wall && wall_joined;
+        const bool snap_one = snap && !joined;
+        const auto grid = [](float *q) {  // (1/16 px: two pieces' shared edge is the same number)
+            for (int i = 0; i < 8; ++i) q[i] = std::round(q[i] * 16.f) / 16.f;
+        };
+        if (in_wall && !wall_copy && t->tex.id && (color & 0xffu) != 0) {
+            static const bool canary = std::getenv("FFD_SCREEN_EFC_CANARY") != nullptr;
+            const float ax = m.a * x + m.b * y + m.c, bx = m.a * (x + w) + m.b * (y + h) + m.c, span = std::fabs(m.a * w), rise = wall_period > 0.f || m.a * w == 0.f ? 0.f : m.d / m.a;
+            const float step = wall_period > 0.f ? wall_period : 4.f * span;
+            const auto was = std::make_tuple(drawn, miss, bad, mirrors.size());
+            const float at = m.c, at_y = m.f;
+            const auto look = observe;
+            const auto quads = quad_log;
+            observe = nullptr, quad_log = nullptr, wall_copy = true;
+            for (int n = 1; step > 32.f && n <= 8 && !canary; ++n)
+                for (const float d : {-step * static_cast<float>(n), step * static_cast<float>(n)}) {
+                    if (std::max(ax, bx) + d <= 0.f || std::min(ax, bx) + d >= screen[2]) continue;
+                    m.c = at + d, m.f = at_y + d * rise;  // (a slanted row goes on slanted)
+                    DrawImageEx(tex, x, y, w, h, u, v, uw, vh, flip, color, 0);
+                    ++wall_drawn;
+                }
+            m.c = at, m.f = at_y, observe = look, quad_log = quads, wall_copy = false;
+            drawn = std::get<0>(was), miss = std::get<1>(was), bad = std::get<2>(was);
+            mirrors.resize(std::get<3>(was));
+        }
         if (!t || !t->tex.id || t->tex.tex_w <= 0 || t->tex.tex_h <= 0) {
             ++miss;
             mirrors.push_back(2);
@@ -241,12 +332,29 @@ struct EffectGfx final : mtx::EfcGfx {
         P(x, y + h, xy + 4);
         P(x + w, y + h, xy + 6);
         float sdx = 0.f;  // (T36: the shift by the box's centre, the i-mode quads moved with it)
-        if (shift) {
+        const bool gradient = fill_view && t->name.compare(0, 11, "efcimg2_76_") == 0 && Whole(xy, true);
+        const bool sheet20 = t->name.compare(0, 11, "efcimg2_20_") == 0;
+        const bool is_beam = beam && sheet20 && u == 352.f && v == 0.f && uw == 80.f && vh == 304.f;
+        std::array<float, 2> ends{};  // (T184: the shifts of the beam's two ends)
+        const float bx = (xy[0] + xy[2]) * 0.5f, by = (xy[1] + xy[3]) * 0.5f, ex = (xy[4] + xy[6]) * 0.5f - bx, ey = (xy[5] + xy[7]) * 0.5f - by;
+        const auto stretch = [&](float *q) {
+            const float len = ex * ex + ey * ey;
+            for (int i = 0; i < 8; i += 2) q[i] += ends[0] + (len > 0.f ? (ends[1] - ends[0]) * ((q[i] - bx) * ex + (q[i + 1] - by) * ey) / len : 0.f);
+        };
+        if (is_beam) {
+            ends = beam(bx, bx + ex);
+            stretch(xy);
+            if (beam_log && (color & 0xffu) != 0) beam_log(false, bx, bx + ends[0], bx + ex, bx + ex + ends[1]);
+        } else if (shift && !gradient && !in_wall) {
             const float was = xy[0];
             Shift(xy, 4);
             sdx = xy[0] - was;
         }
-        Cover(xy);
+        if (beam_log && sheet20 && !is_beam && (color & 0xffu) != 0) beam_log(true, 0.f, (xy[0] + xy[2] + xy[4] + xy[6]) * 0.25f, 0.f, 0.f);
+        const auto [gx0, gx1] = std::minmax({xy[0], xy[2], xy[4], xy[6]});
+        const float gl = gx0, gr = gx1;
+        if (gradient) Spread(xy, gl, gr);
+        else if (!soft_images) Cover(xy);
         if (panel && t->name.compare(0, 11, "efcimg3_37_") == 0 && panel()) return;
         if (t->name.compare(0, 8, "efcimg3_") == 0 && (color & 0xffu) != 0) syspic::CardLog(t->name);  // (tests: the card seen)
         std::vector<iart::Quad> qs;
@@ -263,7 +371,13 @@ struct EffectGfx final : mtx::EfcGfx {
             call.env_mode = env_mode == 1 || env_mode == 2 ? env_mode : 0;
             call.env = env.data();
             bool held = false;
-            iart::Place(*t, call, {m.a, m.b, m.c + sdx, m.d, m.e, m.f}, at, snap, &qs, &held);
+            iart::Place(*t, call, {m.a, m.b, m.c + sdx, m.d, m.e, m.f}, at, snap_one, &qs, &held);
+            if (joined)
+                for (iart::Quad &q : qs) grid(&q.xy[0]);
+            if (is_beam)
+                for (iart::Quad &q : qs) stretch(&q.xy[0]);  // (T184: its i-mode picture the same)
+            if (gradient)
+                for (iart::Quad &q : qs) Spread(&q.xy[0], gl, gr);  // (T180: its i-mode picture the same)
             if (quad_log && !qs.empty()) quad_log(held, qs.front().xy[0], hold.effect);
         }
         syspic::Hit sys;
@@ -283,7 +397,8 @@ struct EffectGfx final : mtx::EfcGfx {
         if (observe)
             observe(*t, {x, y, w, h, u, v, uw, vh, flip, efc_tick}, color,
                     blend_n > 0 && static_cast<size_t>(blend_n) <= layers.size() ? layers[static_cast<size_t>(blend_n) - 1].first : -1, art);
-        if (snap) {  // B7: the shared snapping rule, on the quad's first corner (the shape is kept)
+        if (joined) grid(xy);
+        if (snap_one) {  // B7: the shared snapping rule, on the quad's first corner (the shape is kept)
             const float sx = render::SnapPx(xy[0]) - xy[0], sy = render::SnapPx(xy[1]) - xy[1];
             for (int i = 0; i < 8; i += 2) xy[i] += sx, xy[i + 1] += sy;
         }
@@ -351,8 +466,12 @@ struct EffectGfx final : mtx::EfcGfx {
             P(fx, fy, xy), P(fx + fw, fy, xy + 2), P(fx + fw, fy + fh, xy + 4), P(fx, fy + fh, xy + 6);
         }
         const float rgba[16] = {c.r, c.g, c.b, c.a, c.r, c.g, c.b, c.a, c.r, c.g, c.b, c.a, c.r, c.g, c.b, c.a};
-        Shift(xy, 4);
-        if (fill) Cover(xy);
+        const bool flash = fill && Flash(xy);
+        static const bool canary = std::getenv("FFD_SCREEN_EFC_CANARY") != nullptr;  // (as before: moved with the party)
+        if (!flash || canary) Shift(xy, 4);
+        if (shape_log && fill) shape_log(xy, c.a);
+        if (flash) CoverFlash(xy);
+        else if (fill && !soft_images) Cover(xy);
         render::DrawColoredVerts(xy, rgba, 4, false, !fill);
     }
     void FillRect(int32_t x, int32_t y, int32_t w, int32_t h) override { Rect(x, y, w, h, true); }

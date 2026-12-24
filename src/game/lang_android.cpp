@@ -1,4 +1,4 @@
-// lang_android.cpp -- the texts only the Android version shows (its Display rows), in the six languages (game/lang.h PhoneText).
+// lang_android.cpp -- the texts only the Android version shows (its Display rows), in the seven languages (game/lang.h PhoneText).
 // Every character is in the language's font already (src/render/lang_font_*.inc): android/check_lang.py.
 //
 // This software may be modified and distributed under the terms of the MIT license.
@@ -19,6 +19,7 @@ size_t At() {
         case fs::Language::ChineseS: return 3;
         case fs::Language::ChineseT: return 4;
         case fs::Language::Korean: return 5;
+        case fs::Language::Spanish: return 6;
         default: return 0;
     }
 }
@@ -141,7 +142,26 @@ std::string PhoneText(PhoneMsg id) {
          "초기화",
          "완료",
          "방향 버튼",
-         "화면을 누르고 있으면 버튼이 돌아옵니다."}};
+         "화면을 누르고 있으면 버튼이 돌아옵니다."},
+        {"Formato de imagen", "Completa", "Completa: la imagen llena la pantalla. 16:9: la imagen del PC en el centro y negro alrededor.",
+         "Sí: cada imagen espera a la pantalla. No: sin espera. En algunos dispositivos, desactivarla no cambia nada.",
+         "Botones táctiles",
+         "Auto",
+         "Posición de botones",
+         "Editar",
+         "Opacidad de botones",
+         "Vibración",
+         "Auto: botones en la pantalla si no hay un mando conectado. No: nunca. Mantén un dedo en la pantalla dos segundos para recuperarlos.",
+         "Mueve los botones de la pantalla y cambia su tamaño.",
+         "Lo visibles que son los botones de la pantalla.",
+         "Sí: una vibración corta con cada botón de la pantalla.",
+         "Arrastra un botón.",
+         "Tamaño",
+         "Opacidad",
+         "Original",
+         "Listo",
+         "Cruceta",
+         "Mantén un dedo en la pantalla para recuperar los botones."}};
     return kText[At()][id];
 }
 
@@ -165,7 +185,10 @@ const char *PhoneHelp(int line) {
         {{"用方向鍵或左搖杆移動角色。", "在城鎮和迷宮中，按住{dash}可以奔跑。", "設定的“始終奔跑”為ＯＮ時，按住則改為行走。", "", "■行走的角色和小地圖",
           "在地圖上行走的是隊列中最上方的角色。", "{map}：小地圖 標準／放大／關閉", ""}, 15, {"按{next}可以切換操控角色的順序。", "", ""}},
         {{"방향 버튼, 왼쪽 스틱으로 움직입니다.", "마을과 던전에서는 {dash} 버튼으로 대시합니다.", "\"항상 대시\"가 ON이면 반대로 걷습니다.", "", "■걷는 캐릭터와 미니맵",
-          "대열의 맨 위 캐릭터가 걷습니다.", "{map}: 미니맵 보통 / 크게 / 끄기", ""}, 15, {"{next} 버튼을 누르면", "커맨드 입력 순서를 바꿀 수 있습니다.", ""}}};
+          "대열의 맨 위 캐릭터가 걷습니다.", "{map}: 미니맵 보통 / 크게 / 끄기", ""}, 15, {"{next} 버튼을 누르면", "커맨드 입력 순서를 바꿀 수 있습니다.", ""}},
+        {{"La cruceta o el stick izquierdo mueven a tu personaje.", "Mantén {dash} para correr en pueblos y mazmorras", "(o para andar, con \"Correr siempre\").",
+          "Los botones se cambian en Opciones, Controles.", "", "Personaje visible y minimapa", "Se ve al primer personaje del grupo.", "{map}: minimapa normal / grande / no."},
+         17, {nullptr, "y cambiar así el orden de acción.", ""}}};
     const Page &p = kPage[At()];
     if (line >= 2 && line <= 9) return p.move[line - 2];
     if (line >= 10 && line <= p.last) return "";

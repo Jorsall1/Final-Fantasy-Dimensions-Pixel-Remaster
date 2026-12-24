@@ -1542,7 +1542,7 @@ imode_chips/redone/mc76_1.png,recreation,i-mode's drawing of mc0_0 / mc0_1 / mc0
 imode_chips/redone/mc77_0.png,recreation,i-mode's drawing of mc9_0 / mc40_0 / mc63_0 in the colours of Android's mc77_0 (tools/imode_art/chip_search/recolour.py); ground.py; meet.py
 imode_chips/redone/mc77_2.png,recreation,i-mode's drawing of mc9_0 / mc40_0 in the colours of Android's mc77_2 (tools/imode_art/chip_search/recolour.py); ground.py; meet.py
 imode_chips/redone/mc78_1.png,recreation,i-mode's drawing of mc10_0 / mc21_0 / mc35_0 / mc48_0 in the colours of Android's mc78_1 (tools/imode_art/chip_search/recolour.py); ground.py; meet.py
-imode_chips/redone/mc79_0.png,recreation,i-mode's drawing of mc9_0 / mc40_0 / mc44_0 in the colours of Android's mc79_0 (tools/imode_art/chip_search/recolour.py); ground.py; meet.py
+imode_chips/redone/mc79_0.png,recreation,i-mode's drawing of mc9_0 / mc40_0 / mc44_0 in the colours of Android's mc79_0 (tools/imode_art/chip_search/recolour.py); ground.py; meet.py; sun.py
 imode_chips/redone/mc9_1.png,recreation,i-mode's drawing in the colours of Android's mc9_1 (tools/imode_art/chip_search/ground.py); meet.py
 imode_chips/redone/mc9_2.png,recreation,i-mode's drawing of mc9_0/1 in the colours of Android's mc9_2 (tools/imode_art/chip_search/recolour.py); ground.py; meet.py
 imode_effects/efcimg2_100_0__g2_057.png,recreation,i-mode effect g2_057_00 in the colours of Android efcimg2_100_0.dat

@@ -120,7 +120,21 @@ const std::array<int32_t, 4> &FieldScene::MapEnds(fielddraw::ChipView &v) {
     const std::pair<int, int> here{chapter_, map_id_};
     const bool mine = map_id_ == 405 && (chapter_ == 1 || chapter_ == 2);  // (DrawLayer)
     const bool cut = map_id_ == 1031 && (chapter_ == 1 || chapter_ == 2);  // (Barbara's flashback: its grass wraps, a tree at its side is cut: finished)
-    if (!mine && !cut && !kLooked.count(here)) return map_ends_;
+    // T181 (user 2026-12-24, eight outdoor maps narrower than a 21:9 view): the sides (left, right) and how many of their last cells go on, whatever they are:
+    // `carry`.
+    // kMirror: the map's picture mirrored past that side. Each one looked at.
+    constexpr int32_t kMirror = 9;
+    struct Side {
+        int32_t left, right;
+        bool carry;
+    };
+    static const std::map<std::pair<int, int>, Side> kSides = {{{0, 200}, {kMirror, kMirror, false}}, {{0, 400}, {1, 1, false}}, {{0, 450}, {1, 1, false}}, {{0, 1400}, {kMirror, kMirror, false}},
+                                                               {{5, 813}, {kMirror, kMirror, false}}, {{6, 1200}, {kMirror, 1, true}}, {{6, 2009}, {2, 2, false}}, {{14, 1300}, {1, 1, true}},
+        {{2, 1400}, {kMirror, kMirror, false}}, {{0, 1853}, {kMirror, kMirror, false}}, {{0, 1803}, {kMirror, kMirror, false}}, {{0, 2600}, {1, 1, true}}, {{4, 500}, {0, kMirror, false}}, {{8, 105}, {0, kMirror, false}}, {{6, 2011}, {2, 2, false}}, {{10, 811}, {kMirror, kMirror, false}}, {{6, 1601}, {1, 1, true}}, {{6, 1611}, {1, 1, true}}, {{3, 1302}, {kMirror, kMirror, false}}};
+    map_carry_ = false;
+    if (const auto it = kSides.find(here); it != kSides.end()) map_ends_ = {it->second.left, it->second.right, 0, 0}, map_carry_ = it->second.carry;
+    const bool tried = map_ends_ != std::array<int32_t, 4>{};
+    if (!mine && !cut && !tried && !kLooked.count(here)) return map_ends_;
     const bool known = here == std::pair{0, 100} || here == std::pair{0, 300} || here == std::pair{3, 120};  // (the prologue's forest, the camp: less clear ends)
     const auto side = [&](int32_t len, int32_t deep, const std::function<int32_t(int32_t, int32_t, int32_t)> &at) {
         for (int32_t p = 1; p <= 4 && 2 * p <= deep; ++p) {
@@ -140,7 +154,8 @@ const std::array<int32_t, 4> &FieldScene::MapEnds(fielddraw::ChipView &v) {
         return 0;
     };
     const auto chip = [&](int32_t l, int32_t x, int32_t y) { return fd::GetUpdateChipIDOfPosition(v, l, x, y); };
-    map_ends_ = {side(m.height, m.width, [&](int32_t l, int32_t i, int32_t k) { return chip(l, k, i); }),
+    if (!tried)
+      map_ends_ = {side(m.height, m.width, [&](int32_t l, int32_t i, int32_t k) { return chip(l, k, i); }),
                  side(m.height, m.width, [&](int32_t l, int32_t i, int32_t k) { return chip(l, m.width - 1 - k, i); }),
                  side(m.width, m.height, [&](int32_t l, int32_t i, int32_t k) { return chip(l, i, k); }),
                  side(m.width, m.height, [&](int32_t l, int32_t i, int32_t k) { return chip(l, i, m.height - 1 - k); })};
@@ -193,6 +208,8 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
         float v[6][4] = {};
         int n = 0;
         int only_w = 0;                // (T165: > 0: nothing outside the columns 0 .. only_w - 1)
+        int show_from = -(1 << 20), show_to = 1 << 20;  // (T181: only the columns show_from .. show_to - 1)
+        bool flip = false;  // (T181: the cell mirrored)
         int cell_x = -1, cell_y = -1;  // (T165: a cell past the map's end: the one it repeats)
         Gfx(FieldScene &x, const render::Camera3D *c, float w, float h) : f(x), cam(c), plane(c ? &x.view3d_.plane() : nullptr), vw(w), vh(h) {}
         Tex Texture(int32_t i) override { return {f.chips_[static_cast<size_t>(i)] ? 1 : 0, 512, 512, 0}; }
@@ -255,6 +272,7 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
             if (single && std::sscanf(shown.name.c_str(), "mc%d", &image) != 1) image = -1;
             for (int k = 0; k < c1 - c0; ++k) {
                 if (only_w > 0 && (mx + k < 0 || mx + k >= only_w)) continue;
+                if (mx + k < show_from || mx + k >= show_to) continue;
                 int chip = r0 * 16 + c0 + k;
                 if (single) {  // (i-mode's picture has another tile in this cell)
                     const int was = chip;
@@ -265,7 +283,7 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
                         std::fprintf(stderr, "chip cells: map %d:%d cell %d,%d draws chip %d of mc%d for %d (chip_table.txt)\n", f.chapter_, f.map_id_, mx + k, my, chip, image, was);
                     }
                 }
-                f.chip_batch_[i].AddEdges({chip % 16 * (px + 2) + 1, chip / 16 * (px + 2) + 1, px, px}, edge(mx + k, sx, ox), edge(my, sy, oy), edge(mx + k + 1, sx, ox),
+                f.chip_batch_[i].AddEdges({chip % 16 * (px + 2) + 1, chip / 16 * (px + 2) + 1, px, px}, edge(mx + k + (flip ? 1 : 0), sx, ox), edge(my, sy, oy), edge(mx + k + (flip ? 0 : 1), sx, ox),
                                           edge(my + 1, sy, oy), inset, cam ? 1 : 0);
             }
         }
@@ -287,8 +305,78 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
     if (mine) g.only_w = chr_.map.width;
     static const bool holes_log = std::getenv("FFD_HOLES_LOG") != nullptr;
     if (holes_log) LogHoles(v);
+    // T181 (user 2026-12-24: "extend the dark half"): the staff roll's pages (14:1411 .. 1441) are a scene and a dark half for the names, side by side at the
+    // screen's middle; the half is one chip on the top layer, ten cells wide, and past it a wider view showed the scene's map again. It goes on to the view's side;
+    // on the scene's side the half that comes round again is left out where the scene has its ground there. Only cells outside the original's 640.
+    // FFD_STAFF_CANARY=1: as before.
+    // PARITY: ENHANCEMENT widescreen, drawing only
+    static const bool staff_canary = std::getenv("FFD_STAFF_CANARY") != nullptr;
+    int32_t half_chip = 0, half_side = 0;
+    std::vector<std::pair<int32_t, int32_t>> scene_on;  // (a column of the view, the scene's column it shows)
+    if (!cam && !staff_canary && chapter_ == 14 && map_id_ >= 1411 && map_id_ <= 1441 && chr_.map.layer_count > 2) {
+        const int32_t w = chr_.map.width, h = chr_.map.height, mid = static_cast<int32_t>(std::lround((ix + vw * 0.5f) / kCellPx));
+        const auto col = [&](int32_t k) { return ((k % w) + w) % w; };
+        const auto chip_of = [&](int32_t k) {  // (the one chip of a column of the top layer -- 14:1433's lacks its first row; 0: none)
+            const int32_t a = std::max(0, fd::GetUpdateChipIDOfPosition(v, 2, col(k), h / 2));
+            int32_t n = 0;
+            for (int32_t y = 0; a && y < h; ++y) n += std::max(0, fd::GetUpdateChipIDOfPosition(v, 2, col(k), y)) == a;
+            return a && 10 * n >= 9 * h ? a : 0;
+        };
+        for (const int32_t side : {-1, 1}) {
+            const int32_t a = chip_of(mid + side * 5);
+            if (a && a == chip_of(mid + side * 3) && a == chip_of(mid + side * 8) && !chip_of(mid - side * 5)) half_chip = a, half_side = side;
+        }
+        staff_side_ = half_side, staff_map_ = map_id_;  // (DrawStaffNames)
+        if (half_chip) {  // (the half's edge beside the scene, in the view)
+            int32_t k = mid + half_side * 3;
+            while (chip_of(k - half_side) == half_chip && std::abs(k - mid) < 12) k -= half_side;
+            staff_edge_ = static_cast<float>(half_side > 0 ? k : k + 1) * kCellPx - ix;
+        }
+        if (vw <= 640.f) half_chip = 0;
+        if (half_chip) {
+            int32_t k = mid - half_side * 11;  // (the scene's side, past the original's screen)
+            const int32_t end = mid - half_side * (static_cast<int32_t>(vw * 0.5f / kCellPx) + 3);
+            const auto ground = [&](int32_t x) {
+                int32_t n = 0;
+                for (int32_t y = 0; y < h; ++y) n += fd::GetUpdateChipIDOfPosition(v, 0, col(x), y) > 0;
+                return 2 * n > h;
+            };
+            while (k != end && chip_of(k) != half_chip) k -= half_side;
+            const int32_t last = k + half_side;  // (the scene's last column: it goes on where nothing else lies under the half)
+            const bool plain = map_id_ == 1430 || map_id_ == 1432 || map_id_ == 1433;  // (its last column is plain ground; the others' has a wall's line: they keep the dark)
+            for (; plain && k != end; k -= half_side)
+                if (chip_of(k) == half_chip && !ground(k)) scene_on.push_back({k, col(last)});
+            k = last - half_side;
+            while (!plain && k != end && !(chip_of(k) == half_chip && ground(k))) k -= half_side;
+            if (layer == 2 && half_side > 0) g.show_from = k + 1;
+            else if (layer == 2) g.show_to = k;
+        }
+    }
     fd::DrawMapChips(g, v, c, static_cast<int32_t>(layer), static_cast<int32_t>(ix), static_cast<int32_t>(iy));
     g.only_w = 0;
+    g.show_from = -(1 << 20), g.show_to = 1 << 20;
+    if (half_chip) {
+        const int32_t w = chr_.map.width, h = chr_.map.height, mid = static_cast<int32_t>(std::lround((ix + vw * 0.5f) / kCellPx)), far = static_cast<int32_t>(vw * 0.5f / kCellPx) + 3;
+        const auto cell = [&](int32_t k, int32_t q, int32_t chip, int32_t at_x, int32_t at_y) {
+            if (chip <= 0 || chip >> 8 > 1) return;
+            const float u0 = static_cast<float>(chip & 0xf) / 16.f, v0 = static_cast<float>((chip & 0xff) >> 4) / 16.f, d = 1.f / 16.f;
+            const float x0 = static_cast<float>(k) * kCellPx - g.sx, y0 = static_cast<float>(q) * kCellPx - g.sy, x1 = x0 + kCellPx, y1 = y0 + kCellPx;
+            const float t[6][4] = {{x0, y0, u0, v0}, {x1, y0, u0 + d, v0}, {x0, y1, u0, v0 + d}, {x1, y0, u0 + d, v0}, {x1, y1, u0 + d, v0 + d}, {x0, y1, u0, v0 + d}};
+            g.cell_x = at_x, g.cell_y = at_y;
+            for (const auto &e : t) g.Vertex(chip >> 8, e[0], e[1], 0.f), g.TexCoord(chip >> 8, e[2], e[3]);
+        };
+        for (int32_t q = static_cast<int32_t>(std::floor(iy / kCellPx)) - 1; q <= static_cast<int32_t>(std::floor((iy + vh) / kCellPx)) + 1; ++q) {
+            const int32_t y = ((q % h) + h) % h;
+            for (const auto &[k, x] : scene_on) {  // (14:1430: the plain colour of its first row, not its room's wall)
+                const int32_t from = map_id_ == 1430 ? 0 : y;
+                cell(k, q, std::max(0, fd::GetUpdateChipIDOfPosition(v, static_cast<int32_t>(layer), x % w, from)), x, from);
+            }
+            for (int32_t n = 10; layer == 2 && n <= far; ++n) cell(half_side > 0 ? mid + n : mid - n - 1, q, half_chip, 1 << 20, 0);
+        }
+        g.cell_x = g.cell_y = -1;
+        static int logged = -1;
+        if (logged != map_id_) logged = map_id_, std::printf("field: staff roll page %d: its dark half goes on to the %s\n", map_id_, half_side > 0 ? "right" : "left");
+    }
     // T165 (user 2026-12-22, a player's report on a 21:9 screen; "just fill in any missing gaps"): the port's view shows more than the original's 640 x 384, so
     // it reaches past the ends of a map that does not wrap: black there (wedges beside the ground in the 3D view). The map goes on past its ends:
     // 3D: its columns mirrored; flat: its last columns / rows again and again, only on a side where the map ends in such a pattern already (a forest,
@@ -319,6 +407,7 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
                 return *from = best, at(best);
             }
             if (cut) same = false;
+            if (map_carry_) same = true;
             *from = same ? k : -1;
             if (same) return at(k);
             if (out == 1) {
@@ -351,6 +440,10 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
                 if (cam) {
                     sx = k < 0 ? -1 - k : 2 * m.width - 1 - k;
                     chip = chip_at(sx, r);
+                } else if (row_in && !loop_x && (k < 0 ? ends[0] : ends[1]) == 9) {  // (T181: mirrored)
+                    sx = k < 0 ? -1 - k : 2 * m.width - 1 - k;
+                    chip = sx >= 0 && sx < m.width ? chip_at(sx, r) : 0;
+                    g.flip = true;
                 } else {
                     // (a line's nearest one that repeats at the end: the ground's)
                     const auto column = [&](int32_t x, int32_t *from_y) {  // the cell x of the map's columns at this row (past the top / bottom too)
@@ -396,12 +489,16 @@ void FieldScene::DrawLayer(size_t layer, float cam_x, float cam_y, const render:
                         if (sx >= 0) column(sx, &sy);
                     }
                 }
-                if (chip <= 0 || chip >> 8 > 1) continue;
+                if (chip <= 0 || chip >> 8 > 1) {
+                    g.flip = false;
+                    continue;
+                }
                 const float x0 = static_cast<float>(k) * kCellPx - g.sx, x1 = x0 + kCellPx;
                 const float u0 = static_cast<float>(chip & 0xf) / 16.f, v0 = static_cast<float>((chip & 0xff) >> 4) / 16.f, d = 1.f / 16.f;
                 const float q[6][4] = {{x0, y0, u0, v0}, {x1, y0, u0 + d, v0}, {x0, y1, u0, v0 + d}, {x1, y0, u0 + d, v0}, {x1, y1, u0 + d, v0 + d}, {x0, y1, u0, v0 + d}};
                 g.cell_x = sx >= 0 && sy >= 0 ? sx : 1 << 20, g.cell_y = sy;  // (none: no place of the chip table)
                 for (const auto &e : q) g.Vertex(chip >> 8, e[0], e[1], 0.f), g.TexCoord(chip >> 8, e[2], e[3]);
+                g.flip = false;
             }
         }
         g.cell_x = g.cell_y = -1;
@@ -497,11 +594,22 @@ void FieldScene::Draw3D(GameCore &game, float alpha, float look_x, float look_y)
         }
         plane([&] { DrawLayer(l, look_x - ox, look_y - oy, &cam); });
     };
+    // T178 (user 2026-12-24: the big tree and the crashed airship vanished near the view's edge): a billboard is left out only when nothing of it
+    // can show. The margin was a person's (64 px at the sides, 96 under the view); the biggest pictures of the 3D maps are 352 x 300 px round or
+    // over their feet. And over the seam of a looping map the nearest copy is drawn, as the original's DrawChara does (its msub by the map's
+    // width / height). FFD_T178_CANARY=1: the old margin and no copy (block t178 must fail).
+    static const bool t178_canary = std::getenv("FFD_T178_CANARY") != nullptr;
+    const bool any_layer = chr_.map.layer_count > 0;
+    const float span_x = !t178_canary && any_layer && chr_.map.layers[0].loop_x ? static_cast<float>(chr_.map.width) * kCellPx : 0.f;
+    const float span_y = !t178_canary && any_layer && chr_.map.layers[0].loop_y ? static_cast<float>(chr_.map.height) * kCellPx : 0.f;
+    const float side = t178_canary ? 64.f : 384.f, under = t178_canary ? 96.f : 384.f;
     const CharaProject billboard = [&](float fx, float fy, float lift, CharaSpot *out) {
-        float sx = 0.f, sy = 0.f, w = 0.f;
-        if (!cam.Project((fx - look_x) * s, (fy - look_y) * s, -lift * s, &sx, &sy, &w)) return false;
+        float sx = 0.f, sy = 0.f, w = 0.f, dx = fx - look_x, dy = fy - look_y;
+        if (span_x > 0.f) dx -= std::round(dx / span_x) * span_x;
+        if (span_y > 0.f) dy -= std::round(dy / span_y) * span_y;
+        if (!cam.Project(dx * s, dy * s, -lift * s, &sx, &sy, &w)) return false;
         const float k = FieldView3D::EyeDistance() / w;
-        if (sx < -64.f * k || sx > static_cast<float>(vw) + 64.f * k || sy < -8.f || sy > static_cast<float>(vh) + 96.f * k)
+        if (sx < -side * k || sx > static_cast<float>(vw) + side * k || sy < (t178_canary ? -8.f : -side * k) || sy > static_cast<float>(vh) + under * k)
             return false;
         *out = {render::SnapPx(sx), render::SnapPx(sy), k, view3d_.FogAmount(w), k * s, sx, sy};  // (the rule of every sprite: whole window pixels)
         return true;
@@ -835,15 +943,31 @@ void FieldScene::Draw(GameCore &game, float alpha) {
         // last tick left them, as the original draws them; interpolated, a chara that had just stepped shook between two places at 60 Hz
         // under the encounter's effect, which keeps its own alpha)
         void DrawMapField(float zoom) override { f.DrawMapFieldLive(game, f.InBattlePause() ? 1.f : alpha, zoom), prof::Mark("map"); }
-        void DrawTimer() override { f.DrawTimerLive(game), prof::Mark("timer"); }
-        void DrawMiniMap() override { f.DrawMiniMap(game), prof::Mark("minimap"); }
+        // T179 (user 2026-12-24: a dark strip at the right edge as a battle starts on the world map): the original's DrawEncountEffect zooms the map
+        // alone (DrawMapField). The port zooms a capture of the frame, and what lies over the map (the mini map, whose rest was the strip, the
+        // timer, the name, the windows) was caught in it. FFD_T179_CANARY=1: caught again (block t179 must fail).
+        bool MapAlone() const {
+            static const bool canary = std::getenv("FFD_T179_CANARY") != nullptr;
+            return f.EncountDrawn() && !canary;
+        }
+        void DrawTimer() override {
+            if (!MapAlone()) f.DrawTimerLive(game), prof::Mark("timer");
+        }
+        void DrawMiniMap() override {
+            if (!MapAlone()) f.DrawMiniMap(game), prof::Mark("minimap");
+        }
         void DrawMapName() override {
+            if (MapAlone()) return;
             f.DrawMapName(game);
             f.DrawButtons(game);
             prof::Mark("name");
         }
-        void DrawSentence() override { f.DrawSentence(game), prof::Mark("sentence"); }
-        void DrawMoneyWindow() override { f.DrawMoneyWindow(game); }
+        void DrawSentence() override {
+            if (!MapAlone()) f.DrawSentence(game), prof::Mark("sentence");
+        }
+        void DrawMoneyWindow() override {
+            if (!MapAlone()) f.DrawMoneyWindow(game);
+        }
         bool IsMovePlayerActiveOfTrigger() override { return f.StepDamage(0); }
         bool IsDiseaseDamageEnabled() override { return f.StepDamage(1); }
         bool IsDamagedPoison() override { return f.StepDamage(2); }

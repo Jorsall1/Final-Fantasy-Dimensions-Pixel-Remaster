@@ -46,6 +46,7 @@ set(FFD_SOURCES
     src/render/bitmap_font.cpp
     src/render/lang_font.cpp
     src/game/lang.cpp
+    src/game/lang_es.cpp
     src/game/lang_android.cpp
     src/game/field_drawchara.cpp
     src/game/field_chara_draw.cpp

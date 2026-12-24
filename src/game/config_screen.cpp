@@ -340,7 +340,13 @@ bool ConfigScreen::StepPort(GameCore &game, Row row, int d) {
         case Row::PartyPosition: changed = flag(st.party_original, d > 0, "party position", "original", "new"); break;  // (T49)
         case Row::AlwaysDash: changed = flag(st.always_dash, d < 0, "always dash", "on", "off"); break;
         case Row::MessageText: changed = flag(st.message_typing, d < 0, "message text", "fast", "instant"); break;  // (T44: "Typed" -> "Fast")
-        case Row::RandomEncounters: changed = flag(st.random_encounters, d < 0, "random encounters", "on", "off"); break;  // (T50)
+        case Row::RandomEncounters: {  // (T50; T183: On / Half / Off)
+            const int next = std::clamp(st.random_encounters - d, 0, 2);
+            if (next == st.random_encounters) break;
+            st.random_encounters = next, changed = true;
+            std::printf("config: random encounters %s\n", next == 2 ? "on" : next ? "half" : "off");
+            break;
+        }
         case Row::AllJobs: changed = flag(st.all_jobs, d < 0, "all jobs", "on", "off"); break;  // (T150)
         case Row::ExpMult: case Row::ApMult: case Row::JpMult: case Row::GilMult: {  // (T50)
             int &m = row == Row::ExpMult ? st.exp_mult : row == Row::ApMult ? st.ap_mult : row == Row::JpMult ? st.jp_mult : st.gil_mult;
@@ -355,11 +361,11 @@ bool ConfigScreen::StepPort(GameCore &game, Row row, int d) {
         case Row::Language: {  // (Milestone 221, PHASE3.md: at once; the page's help rows are the language's)
             const auto &all = lang::List();
             int at = 0;
-            while (at + 1 < static_cast<int>(all.size()) && all[static_cast<size_t>(at)].id != game.assets().language) ++at;
+            while (at + 1 < static_cast<int>(all.size()) && all[static_cast<size_t>(at)].id != lang::Current()) ++at;
             const int next = std::clamp(at + d, 0, static_cast<int>(all.size()) - 1);
             if (next == at) break;
             game.SetLanguage(all[static_cast<size_t>(next)].id);
-            st.language = lang::KeyOf(game.assets().language);
+            st.language = lang::KeyOf(lang::Current());
             LoadHelp(game);
             changed = true;
             std::printf("config: language %s\n", st.language.c_str());
@@ -701,7 +707,7 @@ std::string ConfigScreen::Description(GameCore &game, Row row) const {
         case Row::PadButtons: return lang::Tr("Give the controller's actions other buttons.");
         case Row::KeyButtons: return lang::Tr("Give the keyboard's actions other keys.");
         case Row::Defaults: return lang::Tr("Every setting back to its first value (the language stays).");
-        case Row::RandomEncounters: return lang::Tr("Off: no random battles while walking. Story and boss battles still happen.");
+        case Row::RandomEncounters: return lang::Tr("Half: half as many random battles. Off: none. Story and boss battles still happen.");
         case Row::ExpMult: return lang::Tr("The EXP a won battle gives, times this. 1x: the game's own.");
         case Row::ApMult: return lang::Tr("The AP (job points) a won battle gives, times this. 1x: the game's own.");
         case Row::JpMult: return lang::Tr("The JP the story gives (to raise a job's highest level), times this. 1x: the game's own.");
@@ -761,10 +767,13 @@ std::string ConfigScreen::Value(GameCore &game, Row row, std::vector<std::string
             return {};
         case Row::Language:  // (each in its own name; Milestone 223: the six do not fit beside each other -- the current one alone, as Window size)
             for (const lang::Offered &o : lang::List())
-                if (o.id == game.assets().language) return o.name;
+                if (o.id == lang::Current()) return o.name;
             return {};
         case Row::Vsync: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.vsync);
-        case Row::RandomEncounters: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.random_encounters);  // (T50)
+        case Row::RandomEncounters:  // (T50; T183)
+            *choices = {m(kMsgOn, "On"), lang::Tr("Half"), m(kMsgOff, "Off")};
+            *chosen = 2 - st.random_encounters;
+            return {};
         case Row::AllJobs: return two(m(kMsgOn, "On"), m(kMsgOff, "Off"), !st.all_jobs);  // (T150)
         case Row::ExpMult: case Row::ApMult: case Row::JpMult: case Row::GilMult:
             *choices = {cheats::kMultName, cheats::kMultName + cheats::kMults};

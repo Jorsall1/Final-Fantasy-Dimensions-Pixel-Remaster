@@ -70,10 +70,10 @@ void FieldMenu::DrawShop(GameCore &game, float ox, float oy) const {
         const Line *r = v.FindRow(mc::kRowButton, i);
         if (!r || r->text.empty()) continue;
         if (i == 1) sell = r->cursor != 0;
-        P.Row(r->text[0], i ? 185.f : lang::French() ? 122.f : 130.f, 6.f, ViewColor(r->color[0]), r->cursor);
+        P.Row(r->text[0], i ? (lang::Spanish() ? 177.f : 185.f) : lang::Spanish() ? 118.f : lang::French() ? 122.f : 130.f, 6.f, ViewColor(r->color[0]), r->cursor);
     }
     if (const Line *r = v.FindRow(mc::kRowTitle, 1); r && r->text.size() >= 2) {
-        P.Text(r->text[0], 230.f, 6.f, t26::White());
+        P.Text(r->text[0], lang::Spanish() ? 219.f : 230.f, 6.f, t26::White());  // (PHASE4.md: "Comprar", "Vender", "Guiles" and eight digits)
         P.Right(r->text[1], 310.f, 6.f, t26::White());
     }
     // The help: the head, the description, "Owned" and "Equipped", the selling price.
@@ -301,7 +301,7 @@ void DrawHelpView(GameCore &game, const mc::Menu &image, ability::GameState &g, 
             // (C2 "rows", Milestone 190: 36 = 18 i-mode px a row -- 37 drew the rows 18 / 19 apart on the i-mode grid; FFD_C2_CANARY=help: 37)
             static const bool help_canary = [] { const char *c = std::getenv("FFD_C2_CANARY"); return c && std::string(c) == "help"; }();
             // (Milestone 221: 2 i-mode px lower in a font with full-height characters: the first row's hand off the title's letters)
-            const float cy = oy + 48.f + (render::langfont::Tall() ? 4.f : 0.f) + (help_canary ? 37.f : 36.f) * static_cast<float>(r.index - top);
+            const float cy = oy + 48.f + (render::langfont::Tall() || lang::Spanish() ? 4.f : 0.f) + (help_canary ? 37.f : 36.f) * static_cast<float>(r.index - top);
             if (r.cursor) menu::ChosenAt(game, r.text[0], ox + 60.f, std::floor(cy - 8.f), age);  // (THE T26 STYLE's chosen row)
             else PutText(game, r.text[0], ox + 60.f, cy, 540.f, ViewColor(r.color[0]));
         }

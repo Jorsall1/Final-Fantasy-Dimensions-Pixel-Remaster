@@ -11,7 +11,7 @@ GO cd88c749948cb7a62764e5fd74f1e5fde01d152a build/scratch/ch2/redraw/164_00.png
 GO 43c7cb1dd6c1ef41c41f456083f38035fbcef630 build/scratch/ch2/redraw/166_00.png
 GO a5630bd2a7d76cf84e20d1e69ea8f708d5873fb8 build/scratch/ch2/redraw/167_00.png
 GO 2a7a7d9ee471c8a05edc4562cc77ce5c9696aae6 build/scratch/ch2/redraw/168_00.png
-GO a5f4d74fc37b09ab76ce8b69b9b6a1e00cefdfd1 build/scratch/ch2/redraw/171_00.png
+GO 5475ba2a4dca973da86a96508f493a3b66850704 build/scratch/ch2/redraw/171_00.png
 GO 018c6f8feab00c169908ab1f37cfaa0ba7c3369b build/scratch/ch2/redraw/183_00.png
 GO e19858c53887c43586f36458660e101190c39092 build/scratch/ch2/redraw/189_00.png
 GO 15fc43098f5895620f11999da7710495f97cc269 build/scratch/ch2/redraw/190_00.png

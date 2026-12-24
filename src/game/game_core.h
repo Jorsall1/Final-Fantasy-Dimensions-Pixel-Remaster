@@ -56,6 +56,7 @@
 #include "fs/raw_resource.h"
 #include "game/game_main.h"
 #include "game/game_run.h"
+#include "game/lang.h"
 #include "game/member_ability.h"
 #include "game/pad_input.h"
 #include "game/present_clock.h"
@@ -187,9 +188,9 @@ struct GameSettings {
     int minimap_size = 0;
     bool pad_looks = true;
     // T50 (Milestone 161) the Cheat tab (game/cheats.h; ENHANCEMENT, the user's explicit exception to T8's "no balance setting"):
-    // config.ini random_encounters (on / off, default On) and exp_ / ap_ / jp_ / gil_multiplier (0x / 0.5x / 1x / 2x / 4x, default 1x;
+    // config.ini random_encounters (on / half / off, default On) and exp_ / ap_ / jp_ / gil_multiplier (0x / 0.5x / 1x / 2x / 4x, default 1x;
     // stored as the index 0..4 of cheats::kMultName). FFD_ORIGINAL=1 puts them all back to the defaults (the original bit for bit).
-    bool random_encounters = true;
+    int random_encounters = 2;  // 0 off, 1 half (T183: user 2026-12-24), 2 on
     int exp_mult = 2, ap_mult = 2, jp_mult = 2, gil_mult = 2;
     // T150 (Milestone 212) config.ini all_jobs (on / off, default Off): the main characters may take the other side's jobs too
     // (game/all_jobs.h). FFD_ORIGINAL=1: off, and all_jobs_drop off (a loaded other-side job is not changed: the harnesses' own runs).
@@ -269,12 +270,16 @@ struct GameAssets {
         return RecordName(table >= 5 && table <= 9 ? kOf[table - 5] : gmain::kOfPurchase, table >= 5 && table <= 9 ? id : -1, field);
     }
 
+    // system_message.dat / msg<n>.dat for the language in use (Spanish: PHASE4.md).
+    bool ReadTexts(const std::string &file, std::vector<uint8_t> *bytes) const;
+
     // (Milestone 221) Is `name` the member's default name (message table 4) in any language? A save keeps names as text: one made in another
     // language has that language's default there, which nobody typed.
     bool IsDefaultName(int member, std::string_view name) const {
         for (int l = 0; l < fs::kLanguages; ++l)
             if (const std::string_view n = messages.Get(4, member, static_cast<fs::Language>(l)).substr(0, 0x2f); !n.empty() && n == name) return true;
-        return false;
+        const char *es = lang::SpanishName(member);
+        return es && name == std::string_view(es).substr(0, 0x2f);
     }
     // A save's name of a member as the file pages show it: a default name in the language in use, a typed one as it is.
     std::string SavedName(int member, std::string_view name) const {

@@ -95,7 +95,7 @@ void GameCore::LoadBoot() {
 void GameCore::SettingNames() {
     GameAssets &a = assets_;
     std::vector<uint8_t> bytes;
-    if (fs::SystemMessages sm; a.obb->Read("system_message.dat", &bytes) &&
+    if (fs::SystemMessages sm; a.ReadTexts("system_message.dat", &bytes) &&
                                fs::LoadMessageData(bytes.data(), bytes.size(), static_cast<int32_t>(a.language), &sm))
         a.help_rows = sm.help;
     // PARITY: GLUE-ADAPTER the records' name pointers -> the texts
@@ -119,12 +119,24 @@ void GameCore::SettingNames() {
     gmain::SettingMessageData(names, {t.magic_count, t.job_count, t.command_count, t.passive_count, t.monster_count, scenario_count_, 0});
 }
 
+// PARITY: ENHANCEMENT (PHASE4.md) a text file as the language in use has it
+bool GameAssets::ReadTexts(const std::string &file, std::vector<uint8_t> *bytes) const {
+    if (!obb->Read(file, bytes)) return false;
+    if (lang::Spanish()) lang::ToSpanish(file, bytes);
+    return true;
+}
+
 // PARITY: ENHANCEMENT (Milestone 221, PHASE3.md) the language of every text, changed while the game runs
 void GameCore::SetLanguage(fs::Language l) {
-    const fs::Language before = assets_.language;
-    assets_.language = l;
+    const fs::Language before = lang::Current();
+    assets_.language = lang::Column(l);
     lang::Use(l);
     if (l == before) return;
+    if ((l == fs::Language::Spanish) != (before == fs::Language::Spanish)) {  // (PHASE4.md: the English column's texts change)
+        std::vector<uint8_t> bytes;
+        std::string why;
+        if (!assets_.ReadTexts("system_message.dat", &bytes) || !assets_.messages.Parse(bytes, &why)) std::printf("text check: %s\n", why.c_str());
+    }
     if (assets_.tables) SettingNames();
     if (field_) field_->LanguageChanged(*this);
     if (main_live_) main_live_->LanguageChanged();

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the page of SaveAccess.java -->
+<resources>
+    <string name="access_title">Dónde se guardan tus partidas</string>
+    <string name="access_title_again">Sin esto, tus partidas se borran con la aplicación</string>
+    <string name="access_why">Al borrar una aplicación, Android borra también sus archivos. Por eso, el juego guarda además tus partidas en una carpeta que se conserva: Documents/FFD Pixel Remaster. Después de actualizar o volver a instalar, aparecen solas.</string>
+    <string name="access_switch">En la página siguiente, activa el interruptor «Acceso a todos los archivos». Después, el juego continúa solo. El juego solo abre su propia carpeta.</string>
+    <string name="access_ask">Para ello, Android pregunta si el juego puede usar los archivos de este dispositivo. El juego solo abre su propia carpeta.</string>
+    <string name="access_without">También puedes jugar sin esto. En ese caso, tus partidas se borran al borrar la aplicación.</string>
+    <string name="access_open">Abrir el ajuste</string>
+    <string name="access_continue">Continuar</string>
+    <string name="access_play">Jugar sin esto</string>
+</resources>

@@ -5,6 +5,7 @@ count x 6 languages x fields records {u16 BE length, UTF-8, 0}. Languages: 0 Jap
 usage: texts.py <language> [--dump]     (the counts / every text as "<table> <id> <field> <repr>")
 """
 import os
+import re
 import struct
 import sys
 
@@ -32,8 +33,23 @@ def table(d, pos, end, fields):
     return out
 
 
+SPANISH = 6  # (PHASE4.md: the port's own; src/game/lang_es_texts.inc over the English column)
+
+
+def spanish():
+    """{(table, message, field): text}"""
+    src = open(os.path.join(ROOT, "src/game/lang_es_texts.inc"), encoding="utf-8").read()
+    un = lambda s: re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t"}.get(m[1], m[1]), s)
+    return {(int(t), int(m), int(f)): un(s) for t, m, f, s in re.findall(r'(?m)^\{(\d+), (\d+), (\d+), \w+, "(.*)"\},$', src)}
+
+
 def texts(lang=None):
     """(table, message, language, field, text); table 100 + n = msg<n>.dat."""
+    if lang == SPANISH:
+        es = spanish()
+        for t, m, _, f, s in texts(1):
+            yield t, m, lang, f, es.get((t, m, f), s)
+        return
     o = obb.Obb(os.path.join(ROOT, "orig/android/assets/main.obb"))
     d = o.read("system_message.dat")
     n = struct.unpack_from("<I", d, 0)[0]

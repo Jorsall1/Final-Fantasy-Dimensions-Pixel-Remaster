@@ -361,7 +361,7 @@ def picture_check(W):
 
 
 # How many chips are more than 2 / 6 / 20 off their ground, i-mode's own and ours, in animation frames 0 / 1 / 2 (Milestone 134; they only go down)
-LIMITS = {2: (273, 334, 253), 6: (51, 95, 49), 20: (11, 11, 11)}  # (Milestone 213, T151 the user's request: 248 animated chips' odd frames fixed = one still drawing in every frame; a still shore beside a water whose frames move is off the water in frames 1 / 2: 257 / 314 -> 273 / 334, 82 -> 95; down: 13 -> 11, 258 -> 253. Milestone 135: 261 / 317 / 261 -> 260 / 316 / 260; 141: frame 0's 260 -> 259, 27_0:12 PLAIN; 209: T147's COMPOSE, each -2)
+LIMITS = {2: (272, 333, 252), 6: (51, 95, 49), 20: (11, 11, 11)}  # (T182: the sun's tiles, down; Milestone 213, T151 the user's request: 248 animated chips' odd frames fixed = one still drawing in every frame; a still shore beside a water whose frames move is off the water in frames 1 / 2: 257 / 314 -> 273 / 334, 82 -> 95; down: 13 -> 11, 258 -> 253. Milestone 135: 261 / 317 / 261 -> 260 / 316 / 260; 141: frame 0's 260 -> 259, 27_0:12 PLAIN; 209: T147's COMPOSE, each -2)
 
 
 def twins(W):

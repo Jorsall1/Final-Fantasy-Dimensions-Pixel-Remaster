@@ -3585,6 +3585,15 @@ struct BattleGfx : btl::Gfx {
             eg.m.c = b.ox + b.mat_t;
             eg.m.f = b.oy;
             eg.drop_flip = std::getenv("FFD_EFCDRAW_CANARY") != nullptr;
+            // T180: a flash over the original's whole screen covers the whole view
+            eg.screen = {b.ox + 320.f, b.oy + 192.f, b.vw, b.vh};
+            eg.soft_images = eg.fill_view = true;
+            static const bool log = std::getenv("FFD_SCREEN_EFC_LOG") != nullptr;
+            if (log)
+                eg.screen_log = [w = b.vw, h = b.vh](float l, float t, float r, float bo) {
+                    std::printf("battle flash: %.0f,%.0f .. %.0f,%.0f in %.0fx%.0f: %s\n", static_cast<double>(l), static_cast<double>(t), static_cast<double>(r), static_cast<double>(bo),
+                                static_cast<double>(w), static_cast<double>(h), l <= 0.5f && t <= 0.5f && r >= w - 0.5f && bo >= h - 0.5f ? "whole" : "BOX");
+                };
             eg.sys_assets = &b.game->assets();
             eg.texture = [&hh](uint64_t t) -> const LoadedTexture * {
                 if (t < kTexBase || t >= kTexMgr) return nullptr;
@@ -3600,6 +3609,29 @@ struct BattleGfx : btl::Gfx {
                 if (efc && mixed) return bg.sys->t36_.Mixed(sx - bg.ox, member_x, enemy_x, enemy_half);
                 return bg.sys->t36_.Dx(owner != t36::kNone && efc ? owner_x : sx - bg.ox, owner, efc ? t36::kEffect : t36::kSprite);
             };
+            // T184: a beam's two ends, each moved with what stands there; an end off the original's screen goes on past the view's edge
+            static const bool beam_canary = std::getenv("FFD_BEAM_CANARY") != nullptr, beam_log = std::getenv("FFD_BEAM_LOG") != nullptr;
+            eg.beam = [this](float a, float c) -> std::array<float, 2> {
+                if (beam_canary) return {eg.shift((a + c) * 0.5f), eg.shift((a + c) * 0.5f)};
+                const float ox = bg.ox, right = std::max(0.f, bg.vw - bg.ox - 640.f);
+                const bool owned = efc && owner != t36::kNone;
+                const bool a_near = std::fabs(a - ox - owner_x) <= std::fabs(c - ox - owner_x);
+                const auto one = [&](float wx, bool near) {
+                    const float x = wx - ox;
+                    float d = efc && mixed ? bg.sys->t36_.Mixed(x, member_x, enemy_x, enemy_half)
+                              : owned && near ? bg.sys->t36_.Dx(owner_x, owner, t36::kEffect) : bg.sys->t36_.Dx(x, t36::kNone, t36::kEffect);
+                    if (x < 0.f) d += (std::min(d, -ox) - d) * std::min(1.f, -x / 60.f);  // (60: every beam's far end lies further out)
+                    if (x > 640.f) d += (std::max(d, right) - d) * std::min(1.f, (x - 640.f) / 60.f);
+                    return d;
+                };
+                const float dc = one(c, !a_near);  // (the first corner's end last: party_right.h Quad's order)
+                return {one(a, a_near), dc};
+            };
+            if (beam_log)
+                eg.beam_log = [this](bool star, float a, float da, float c, float dc) {
+                    if (star) std::printf("beam star %.1f\n", static_cast<double>(da));
+                    else std::printf("beam ends %.1f %.1f was %.1f %.1f view %.1f\n", static_cast<double>(da), static_cast<double>(dc), static_cast<double>(a - bg.ox), static_cast<double>(c - bg.ox), static_cast<double>(bg.vw));
+                };
             // T63 (M174): the held weapon's piece moves with its holder (the effect's base object: the attacker), checked as its draw
             // (a piece drawn held logs and checks its holder's draw line before its drawn place: party_right.h Quad)
             eg.hold_shift = [this](float sdx) {
@@ -4982,6 +5014,26 @@ void BattleSystem::ActWordsAtForTest(const char *spec) {
     }
 }
 
+// PARITY: ENHANCEMENT test hook (T180, block battle_flash) FFD_BTL_EFFECT_AT=<tick>@<kind>:<id>[:p | :m | :e][;...]: the effect played by and on the first
+// enemy, as a boss's death plays 6:48 (:p a member on the enemy, :m a member on itself, :e the enemy on a member); never set outside that block.
+void BattleSystem::EffectAtForTest(const char *spec) {
+    for (const char *p = spec; p && *p;) {
+        long t = 0;
+        int kind = 0, id = 0;
+        char who = 0;
+        if (std::sscanf(p, "%ld@%d:%d:%c", &t, &kind, &id, &who) >= 3 && t == age_)
+            for (int k = 5; k < btl::kActors; ++k) {
+                const uint8_t *a = btl_->Act(k);
+                if (!a[0]) continue;
+                const uint64_t o = Get64(a + 0x648), mine = Get64(btl_->Act(0) + 0x648);
+                std::printf("battle: test effect %d:%d %s\n", kind, id, mtx::BtlEffectPlay(live_->efc_mem, kind, id, who == 'p' || who == 'm' ? mine : o, who == 'e' || who == 'm' ? mine : o, -1, 7, 0) ? "played" : "MISSING");
+                break;
+            }
+        p = std::strchr(p, ';');
+        if (p) ++p;
+    }
+}
+
 // PARITY: ENHANCEMENT test hook (event_sweep.cpp)
 void BattleSystem::SetEndWord(uint32_t w) {
     if (!btl_) {
@@ -5382,6 +5434,7 @@ void BattleSystem::SyncLive(GameCore &game) {
     for (Actor &a : actors_) {
         a.prev_gauge = a.gauge;
     }
+    if (const char *w = std::getenv("FFD_BTL_EFFECT_AT")) EffectAtForTest(w);  // (test hook, T180: a chosen effect in a real battle)
     if (const char *w = std::getenv("FFD_BTL_ACTWORD_AT")) ActWordsAtForTest(w);  // (test hook, M209: T146's Float gained / lost mid-battle)
     if (message_ticks_ > 0) --message_ticks_;
     const int32_t scene = ability::S32(B + 0x6de8), sched = ability::S32(B + 0x6dfc);

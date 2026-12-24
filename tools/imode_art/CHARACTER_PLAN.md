@@ -82,3 +82,7 @@ repeated once more), front view only, rows 0-20 of 24. Matched against every i-m
 half, the mouse's feet, the side views of 166 and 188). 131_01..03: the same dancer in their own colours. No headband, 131_00 in the official blue. No full
 sheet of the six in any dump, FF5 or Android file (searched by palette, known sprites as the control). Sources: build/scratch/ch2/redraw/; the replaced
 sheets and the scripts: build/scratch/ff5_leftovers/. A real sheet from a new dump replaces them.
+
+## 2026-12-24 (user): Azhar's (171) legs and walk
+"Can we clean him up ... His legs", "his legs go inward": the steps (front, back, side), the standing boots and the swinging arms redrawn after i-mode's own caped sheet 017 (Nacht); only
+rows 15-23 of the cells, his own colours; the official rows 0-20 of the standing front unchanged. Approved from a GIF beside Nacht. Sources and the sheet before: build/scratch/azhar/.

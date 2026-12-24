@@ -30,7 +30,8 @@ namespace ffd::fs {
 
 constexpr int kLanguages = 6;
 
-enum class Language : uint8_t { Japanese = 0, English = 1, French = 2, ChineseS = 3, ChineseT = 4, Korean = 5 };
+enum class Language : uint8_t { Japanese = 0, English = 1, French = 2, ChineseS = 3, ChineseT = 4, Korean = 5,
+    Spanish = 6 };  // (the port's own, PHASE4.md: no column of the data; its texts stand in English's, game/lang_es.cpp)
 
 // Table 0 message ids (system_message.dat).
 constexpr int kMsgTouchToStart = 38;

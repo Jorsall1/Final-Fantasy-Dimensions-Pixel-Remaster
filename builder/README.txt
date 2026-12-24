@@ -1,7 +1,27 @@
-FINAL FANTASY DIMENSIONS PIXEL REMASTER 1.0.2 - BUILDER FOR PC AND ANDROID
+FINAL FANTASY DIMENSIONS PIXEL REMASTER 1.0.3 - BUILDER FOR PC AND ANDROID
 
 Makes the PC version from your own copy of the Android game, version 1.2.0,
 and, if you tick a box, an Android version too.
+
+NEW IN 1.0.3
+  - Spanish (Español), the seventh language: Settings, Display tab, Language.
+    The Spanish texts (only those) are the fan translation by joseas; the Spanish
+    pack comes from FFDimensions-Recomp by ogdanimal.
+  - Characters in tall grass or water no longer lose their body near the edge of the
+    screen.
+  - World maps: big objects (the great tree, the crashed airship, castles) no longer
+    disappear while part of them should still show, and objects across the edge of a
+    map that goes round are drawn.
+  - No dark strip at the right edge when a battle starts on the world map.
+  - Wide screens (16:9, most of all 21:9): flashes, fire, clouds and water in battles
+    and cutscenes fill the whole screen. They ended as a box or left a gap at one side.
+  - Battles: the long beams of some summons, abilities and enemy attacks start at whoever
+    fires them and reach the edge of the screen. There was a gap (Party Position: New).
+  - Wide screens: the ending's credits have their dark half up to the edge of the screen,
+    with every name whole and clear of the picture; open maps have no bars at the sides.
+  - The sun in the ending is round again.
+  - Settings, Cheat tab: Random Encounters can be set to Half.
+  - Azhar walks properly: his legs were redrawn.
 
 NEW IN 1.0.2
   - Android: touch controls. Every button is on the screen and hides while a controller
@@ -63,8 +83,9 @@ WHAT YOU NEED
     Remaster, delete the app, install the new APK and allow the access to files again.
 
 GOOD TO KNOW
-  - Six languages: English, Japanese, French, Simplified Chinese, Traditional Chinese
-    and Korean. In the game: Settings, Display tab, Language.
+  - Seven languages: English, Japanese, French, Spanish (fan translation by joseas),
+    Simplified Chinese, Traditional Chinese and Korean. In the game: Settings,
+    Display tab, Language.
   - The two files base.apk and split_asset_pack.apk work as well, and so do .xapk and .apkm.
   - It works without internet and only reads your files; it never changes them.
   - A newer builder can update a game folder: choose that folder. Your saves are kept.

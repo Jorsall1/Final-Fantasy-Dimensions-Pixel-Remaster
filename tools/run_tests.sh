@@ -2872,7 +2872,7 @@ t_t50_a() { t50_runs 'a_ref|a_[0-3]'; :; }
 block t50_j
 t_t50_j() { t50_runs 'j_ref|j_half|j_4|ev_off'; :; }
 block t50_w
-t_t50_w() { t50_runs 'w_on|w_off'; :; }
+t_t50_w() { t50_runs 'w_on|w_off|w_half'; :; }
 block t50_cfg
 t_t50_cfg() { t50_runs 'cfg_set'; t50_runs 'cfg_load|cfg_small'; :; }
 block t90_b
@@ -3750,8 +3750,8 @@ for _l in "zhs 3 U+7684" "zht 4 U+7684" "ko 5 U+C774"; do
         cat \"\$OUT/lang_${_n}_$_s.check\"
         }"
     done
-    # (the Language row: English, Japanese, French, Simplified, Traditional, Korean: $_i steps to the right)
-    awk -v n=$_i '/^290 press right/ {for (k = 0; k < n; ++k) print 290 + 4 * k " press right"; next} {print}' "$OUT/lang_switch.txt" | sed "s/_ja\.png/_$_n.png/" >"$OUT/lang_switch_$_n.txt"
+    # (the Language row: English, Japanese, French, Spanish, Simplified, Traditional, Korean: $_i + 1 steps to the right)
+    awk -v n=$((_i + 1)) '/^290 press right/ {for (k = 0; k < n; ++k) print 290 + 4 * k " press right"; next} {print}' "$OUT/lang_switch.txt" | sed "s/_ja\.png/_$_n.png/" >"$OUT/lang_switch_$_n.txt"
     sed "s/_en\.png/_$_n.png/" "$OUT/lang_load_en.txt" >"$OUT/lang_load_$_n.txt"
     block lang_texts_$_n
     eval "t_lang_texts_$_n() { lang_texts_block $_n $_i $_u; :; }"
@@ -3760,6 +3760,47 @@ for _l in "zhs 3 U+7684" "zht 4 U+7684" "ko 5 U+C774"; do
     block ${_n}_art
     eval "t_${_n}_art() { lang_art_block $_n $_i; :; }"
 done
+# SPANISH (PHASE4.md, 1.0.3; index 6: the port's own, the English column with joseas's texts): its pages, texts, letters and the switch, as the other
+# languages'. No lang_events_es: the original has no Spanish to compare with (its logic runs in English, block english_lock's). lang_places: the widest
+# names of places in the menu and the list of files, every language (a name longer than its room ran over the play time).
+for _s in 0 1 2 3; do
+    block lang_es_$_s
+    eval "t_lang_es_$_s() {
+    env -u LD_PRELOAD python3 tools/lang/lang_run.py fit 6 \"\$OUT/lang_es_$_s\" --built --shard $_s/4 --jobs 3 >\"\$OUT/lang_es_$_s.check\" 2>&1 ||
+        { echo 'FAIL lang_es ($_s)'; step_failed lang_es_$_s; }
+    cat \"\$OUT/lang_es_$_s.check\"
+    }"
+done
+awk '/^290 press right/ {for (k = 0; k < 3; ++k) print 290 + 4 * k " press right"; next} {print}' "$OUT/lang_switch.txt" | sed "s/_ja\.png/_es.png/" >"$OUT/lang_switch_es.txt"
+sed "s/_en\.png/_es.png/" "$OUT/lang_load_en.txt" >"$OUT/lang_load_es.txt"
+block lang_texts_es
+t_lang_texts_es() {
+lang_texts_block es 6 U+00E9
+if [[ -f build/scratch/es/src/recomp/src/runtime/lang_es.c ]]; then env -u LD_PRELOAD python3 tools/lang/make_es.py --check || step_failed "lang_texts_es make_es"; fi
+:
+}
+block lang_switch_es
+t_lang_switch_es() {
+# (the names are the English ones: lang_switch_block's last check is for languages with their own)
+local d="$OUT/lang_switch_es_save" w log="$OUT/lang_switch_es.log"
+rm -rf "$d"; mkdir -p "$d"
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_switch_es 0 --scene field --no-encounters --mute --party 0,6,1,7 --name 1:Rex --replay "$OUT/lang_switch_es.txt"
+FFD_ORIGINAL= FFD_TEXT_LOG=1 FFD_SAVE_DIR="$PWD/$d" run lang_load_es 0 --no-encounters --mute --replay "$OUT/lang_load_es.txt"
+for w in Sol Rex Language Idioma Español Opciones "Partida guardada." -- "Nueva partida" "Cargar partida" Rex Fila; do
+    [[ $w == -- ]] && { log="$OUT/lang_load_es.log"; continue; }
+    grep -qxF "drawn: $w" "$log" || { echo "FAIL lang_switch_es: '$w' not drawn in $(basename "$log")"; step_failed lang_switch_es; }
+done
+grep -qxF "language = spanish" "$d/config.ini" || { echo "FAIL lang_switch_es: config.ini"; step_failed $LINENO; }
+grep -q "logo effect 75: made" "$OUT/lang_load_es.log" || { echo "FAIL lang_switch_es: not effect 0x4b"; step_failed $LINENO; }
+if grep -qxE "drawn: (New Game|Load Game|Row|Equipment|Settings)" "$OUT/lang_load_es.log"; then echo "FAIL lang_switch_es: English texts"; step_failed $LINENO; fi
+:
+}
+block lang_places
+t_lang_places() {
+local l
+for l in 0 1 2 3 4 5 6; do env -u LD_PRELOAD python3 tools/lang/places.py $l "$OUT/places_$l" --count 6 || step_failed "lang_places $l"; done
+:
+}
 block lang_switch_zhs
 t_lang_switch_zhs() { lang_switch_block zhs simplified_chinese 语言 简体中文 设定 索尔 存档完成 -- 新游戏 读取存档 索尔 Rex 队列; :; }
 block lang_switch_zht
@@ -8189,6 +8230,199 @@ for c in 'most|counter x 8 w 196 "Coins: 999999"' 'few|counter x 8 w 196 "Coins:
 done
 grep -q '^panel:' "$OUT/t176_canary.log" && { echo "FAIL t176 canary"; step_failed $LINENO; }
 :
+}
+
+# T177 (user 2026-12-24): a chara in half see-through grass or water stays whole up to the view's edges. DrawCharaAt's mode-1 scissor ends with the
+# original's 384-row screen; round the look chara it cut the whole part of a chara that only the port's taller view shows (0:800's chocobo 9 cells over
+# the hero, 1920x1080: 432 rows). Every chara frame there has both passes, the full one over the half one (check_t64.py). Canary: FFD_T177_CANARY=1.
+block t177
+t_t177() {
+local c n
+t177() { FFD_T64_LOG="$OUT/t177_$1.t64" run "t177_$1" 0 --mute --no-encounters --scene field --chapter 0 --map 800 --pos 22,22 --size 1920x1080 --auto-quit 60; }
+t177 new
+FFD_T177_CANARY=1 t177 canary
+for c in new canary; do
+    n=$(awk '$1 == "C" { k = $2 " " $3; if ($4 < 0.9) h[k]; else f[k] } END { for (k in h) { t++; if (!(k in f)) b++ } print t + 0, b + 0 }' "$OUT/t177_$c.t64")
+    echo "t177 $c: charas with see-through legs, of them without a body: $n"
+    [[ ${n% *} -ge 30 ]] || { echo "FAIL t177 $c: too few frames"; step_failed $LINENO; }
+    if [[ $c == new ]]; then [[ ${n#* } == 0 ]] || { echo "FAIL t177: a body is missing"; step_failed $LINENO; }
+    else [[ ${n#* } != 0 ]] || { echo "FAIL t177 canary"; step_failed $LINENO; }; fi
+done
+:
+}
+
+# T178 (user 2026-12-24): THE BIG PICTURES OF THE 3D MAPS (the crashed airship 130 on 1:1, the tree 10 on 3:1) stay until nothing of them can show: the
+# billboards' margin was a person's (64 px at the sides, 96 under the view). FFD_SPRITE_LOG: a second chara beside the hero is drawn at each place.
+# Canary: FFD_T178_CANARY=1 (the old margin): none of them.
+block t178
+t_t178() {
+local c n k
+t178() { FFD_SPRITE_LOG="$OUT/t178_$1.spr" run "t178_$1" 0 --mute --no-encounters --scene field --size 1920x1080 --auto-quit 40 "${@:2}"; }
+t178 wreck_under --chapter 1 --map 1 --pos 77,18
+t178 wreck_side --chapter 1 --map 1 --pos 87,24
+t178 tree_under --chapter 3 --map 1 --pos 66,40
+FFD_T178_CANARY=1 t178 canary_wreck_under --chapter 1 --map 1 --pos 77,18
+FFD_T178_CANARY=1 t178 canary_wreck_side --chapter 1 --map 1 --pos 87,24
+FFD_T178_CANARY=1 t178 canary_tree_under --chapter 3 --map 1 --pos 66,40
+for c in wreck_under wreck_side tree_under; do
+    n=$(awk '$1 == "Q" && $3 != 0 { s[$3] } END { print length(s) }' "$OUT/t178_$c.spr") k=$(awk '$1 == "Q" && $3 != 0 { s[$3] } END { print length(s) }' "$OUT/t178_canary_$c.spr")
+    [[ $n -gt $k ]] && echo "ok   t178 $c: $n drawn beside the hero, with the old margin $k" || { echo "FAIL t178 $c: $n, with the old margin $k"; step_failed $LINENO; }
+done
+:
+}
+
+# T179 (user 2026-12-24): NO STRIP OF THE MINI MAP AS A BATTLE STARTS. The original's DrawEncountEffect zooms the map alone; the port's capture had the mini
+# map in it. A random battle on the world map 1:1: its zoomed frames equal those of the same run with the mini map set to Off. Canary: FFD_T179_CANARY=1.
+{ for n in $(seq 0 7); do echo "$((60 + n * 120)) press right 55"; echo "$((120 + n * 120)) press left 55"; done
+  for n in 812 816 820 824 828; do echo "$n screenshot @$n.png"; done; echo '840 quit'; } | env -u LD_PRELOAD sort -s -n -k1,1 >"$OUT/t179.txt"
+block t179
+t_t179() {
+local c n d="$OUT/t179" same=0 differ=0
+rm -rf "$d"; mkdir -p "$d"/{on,off,canary}
+printf 'minimap = off\n' >"$d/off/config.ini"
+t179() { sed "s#@#$d/$1/#" "$OUT/t179.txt" >"$d/$1.txt"; FFD_SAVE_DIR="$PWD/$d/$1" run "t179_$1" 0 --mute --scene field --chapter 1 --map 1 --pos 85,34 --size 1920x1080 --replay "$d/$1.txt"; }
+t179 on; t179 off
+FFD_T179_CANARY=1 t179 canary
+grep -q 'encounter effect 3' "$OUT/t179_on.log" || { echo "FAIL t179: no battle on the way"; step_failed $LINENO; }
+for n in 812 816 820 824 828; do
+    cmp -s "$d/on/$n.png" "$d/off/$n.png" && same=$((same + 1)) || { echo "FAIL t179: frame $n is not the map alone"; step_failed $LINENO; }
+    cmp -s "$d/canary/$n.png" "$d/off/$n.png" || differ=$((differ + 1))
+done
+echo "t179: $same of 5 zoomed frames without the mini map; with it caught (canary) $differ differ"
+[[ $differ == 5 ]] || { echo "FAIL t179 canary"; step_failed $LINENO; }
+:
+}
+# T180 (user 2026-12-24, a boss's death at 21:9): A BATTLE'S FLASHES FILL THE WHOLE VIEW. Chosen effects in a real battle (FFD_BTL_EFFECT_AT) at 16:9, 21:9 and
+# 32:9: every fill as large as the original's screen reaches all four sides (FFD_SCREEN_EFC_LOG); the fire tint (4:188, 5:3: a gradient picture) and the wall of
+# flames (4:111) have no edge inside the view (check_flash_edges.py). Canary FFD_SCREEN_EFC_CANARY=1: boxes, edges.
+block battle_flash
+t_battle_flash() {
+local e n z c d="$OUT/battle_flash"
+rm -rf "$d"; mkdir -p "$d"
+flash() { FFD_ORIGINAL= FFD_SCREEN_EFC_LOG=1 FFD_BTL_EFFECT_AT="150@$1" run "$2" 0 --size $3 --scene field --battle 1 --party 0,1,2,3 --mute --replay "$d/$4.txt"; }
+echo '620 quit' >"$d/fill.txt"
+for e in 6:48 4:195:p 4:195:m 4:195:e 1:72 1:79 1:85 4:92 4:232 6:14 6:21 6:27 6:38 6:44 6:45 6:53 7:71; do for z in 1720x720 1280x720 2560x720; do
+    [[ $z != 1720x720 && $e != 6:48 && $e != 6:27 ]] && continue
+    n=battle_flash_${e//:/_}_$z
+    flash $e $n $z fill
+    grep -q '^battle flash: .*: whole$' "$OUT/$n.log" && ! grep -q '^battle flash: .*: BOX$' "$OUT/$n.log" && echo "ok   $n" || { echo "FAIL $n"; grep -m2 '^battle flash' "$OUT/$n.log"; step_failed $LINENO; }
+done; done
+FFD_SCREEN_EFC_CANARY=1 flash 4:195:p battle_flash_canary_party 1720x720 fill  # (Gaia's Wrath by a member, the user's second picture: the tint moved right with the party)
+grep -q '^battle flash: .*: BOX$' "$OUT/battle_flash_canary_party.log" && echo "ok   battle_flash canary (party) caught" || { echo "FAIL battle_flash canary (party) passed"; step_failed $LINENO; }
+FFD_SCREEN_EFC_CANARY=1 flash 6:48 battle_flash_canary 1720x720 fill
+grep -q '^battle flash: .*: BOX$' "$OUT/battle_flash_canary.log" && echo "ok   battle_flash canary caught" || { echo "FAIL battle_flash canary passed"; step_failed $LINENO; }
+for e in 4:188 5:3 4:111; do for c in "" 1; do
+    n=wall_${e/:/_}${c:+_canary}
+    { for z in 350 370 390 406 420; do echo "$z screenshot $d/${n}_$z.png"; done; echo '440 quit'; } >"$d/$n.txt"
+    (export LC_ALL=C; [[ -z $c ]] || export FFD_SCREEN_EFC_CANARY=1; flash $e battle_flash_$n 1720x720 $n)
+    if env -u LD_PRELOAD python3 tools/check_flash_edges.py "$d/$n"_{350,370,390,406,420}.png >"$d/$n.check"; then [[ -z $c ]]; else [[ -n $c ]] && grep -q '^box: ' "$d/$n.check"; fi &&
+        echo "ok   battle_flash $n" || { echo "FAIL battle_flash $n"; cat "$d/$n.check"; step_failed $LINENO; }
+done; done
+:
+}
+# T184 (user 2026-12-24): A LONG BEAM STAYS WITH ITS CASTER with the party on the right (T36) and runs off a wide view. The nine effects with efcimg2_20's beam at
+# 16:9, 21:9 and 32:9 (FFD_BEAM_LOG; tools/check_beams.py). Canary FFD_BEAM_CANARY=1: the piece moved whole by its centre.
+block beams
+t_beams() {
+local e z k n d="$OUT/beams"
+rm -rf "$d"; mkdir -p "$d"
+echo '700 quit' >"$d/r.txt"
+for e in 5:17:p 4:191:e 1:42:p 1:50:p 4:63:e 4:189:e 4:210:e 4:224:e 5:11:p; do for z in 1280x720 1720x720 2560x720; do for k in "" 1; do
+    [[ -n $k && ( $z != 1720x720 || ( $e != 5:17:p && $e != 4:191:e && $e != 1:42:p ) ) ]] && continue
+    n=beams_${e//:/_}_$z${k:+_canary}
+    (export FFD_ORIGINAL= FFD_BEAM_LOG=1 FFD_BTL_EFFECT_AT="150@$e"; [[ -z $k ]] || export FFD_BEAM_CANARY=1
+        run "$n" 0 --size $z --scene field --battle 1 --party 0,1,2,3 --mute --replay "$d/r.txt")
+    if env -u LD_PRELOAD python3 tools/check_beams.py "$OUT/$n.log" >"$d/$n.check"; then [[ -z $k ]]; else [[ -n $k ]] && grep -q '^BAD' "$d/$n.check"; fi &&
+        echo "ok   $n" || { echo "FAIL $n"; cat "$d/$n.check"; step_failed $LINENO; }
+done; done; done
+:
+}
+# T180's cutscenes: an event's EFFECT line run alone on its own map (FFD_FIELD_EFFECT_AT) at 16:9 and 21:9: the sun's flash centred on a chara (6:27, 14:1), the flashback
+# (6:38, 1:1000) and the water's tint (6:53, 4:209) reach all sides; the clouds (6:47, 10:100) have no edge inside the view. Canary FFD_SCREEN_EFC_CANARY=1.
+block field_flash
+t_field_flash() {
+local e l c m z n k d="$OUT/field_flash"
+mkdir -p "$d"
+while read -r e c m l; do for z in 1720x720 1280x720; do for k in "" 1; do
+    n=${e}_$z${k:+_canary}
+    printf '%s\n' "160 screenshot $d/${n}_160.png" "212 screenshot $d/${n}_212.png" '230 quit' >"$d/$n.txt"
+    (export FFD_ORIGINAL= FFD_SCREEN_EFC_LOG=1 FFD_FIELD_EFFECT_AT="70@$l"; [[ -z $k ]] || export FFD_SCREEN_EFC_CANARY=1
+        run "field_flash_$n" 0 --size $z --scene field --chapter $c --map $m --party 0,1,2,3 --mute --no-encounters --replay "$d/$n.txt")
+    if [[ $e == clouds ]]; then
+        if env -u LD_PRELOAD python3 tools/check_flash_edges.py "$d/$n"_{160,212}.png >"$d/$n.check"; then [[ -z $k ]]; else [[ -n $k ]] && grep -q '^box: ' "$d/$n.check"; fi
+    elif [[ -z $k ]]; then grep -q '^screen effect: .*: whole$' "$OUT/field_flash_$n.log" && ! grep -q '^screen effect: .*: BOX$' "$OUT/field_flash_$n.log"
+    else grep -q '^screen effect: .*: BOX$' "$OUT/field_flash_$n.log"; fi && echo "ok   field_flash $n" || { echo "FAIL field_flash $n"; step_failed $LINENO; }
+done; done; done <<'LINES'
+sun 14 1 061b01070000000a000000000a00000c
+flashback 1 1000 06260104000200000000020000000004
+water 4 209 06350107000200000000020000000004
+clouds 10 100 062f010700020000000002000000000c
+LINES
+:
+}
+# T181 (user 2026-12-24): THE STAFF ROLL AND THE OPEN MAPS ON WIDE VIEWS. (a) the names of the pages with two columns or long lines stand whole in the dark half, no line
+# touching another, the scene or the side, at 16:9, 21:9, 16:10 and the original's size (check_staff.py); (b) the dark half reaches the view's side (14:1411) and nine maps
+# have no bar at a side; canary FFD_STAFF_CANARY=1 / FFD_WEDGE_CANARY=1: found.
+block staff_roll
+t_staff_roll() {
+local p z c m d="$OUT/staff_roll"
+mkdir -p "$d"
+for p in 1411 1421 1430 1434 1435 1437 1439 1440 1441; do for z in 1280x720 1720x720 1280x800 960x576; do
+    printf '%s\n' "200 screenshot $d/${p}_$z.png" '400 quit' >"$d/$p.txt.$z"
+    FFD_ORIGINAL= FFD_STAFF_LOG=1 run "staff_${p}_$z" 0 --size $z --scene field --chapter 14 --map $p --mute --no-encounters --replay "$d/$p.txt.$z"
+done; done
+env -u LD_PRELOAD python3 tools/check_staff.py "$OUT"/staff_14??_*x*.log && echo "ok   staff_roll: the names" || { echo "FAIL staff_roll: the names"; step_failed $LINENO; }
+printf '%s\n' "200 screenshot $d/1411_canary.png" '400 quit' >"$d/canary.txt"
+FFD_ORIGINAL= FFD_STAFF_LOG=1 FFD_STAFF_CANARY=1 run staff_canary 0 --size 1720x720 --scene field --chapter 14 --map 1411 --mute --no-encounters --replay "$d/canary.txt"
+if env -u LD_PRELOAD python3 tools/check_staff.py "$OUT/staff_canary.log" >/dev/null; then echo "FAIL staff_roll canary passed"; step_failed $LINENO; else echo "ok   staff_roll canary caught"; fi
+for m in 0:200 0:400 0:1400 5:813 6:1200 6:2009 14:1300 6:1601 6:2011; do for c in "" 1; do
+    printf '%s\n' "90 screenshot $d/map_${m/:/_}$c.png" '94 quit' >"$d/m.txt"
+    (export FFD_ORIGINAL=; [[ -z $c ]] || export FFD_WEDGE_CANARY=1; run "staff_map_${m/:/_}$c" 0 --size 1720x720 --scene field --chapter ${m%:*} --map ${m#*:} --mute --no-encounters --replay "$d/m.txt")
+done; done
+env -u LD_PRELOAD python3 - "$d" <<'PY' && echo "ok   staff_roll: no bar beside the open maps, the dark half to the side" || { echo "FAIL staff_roll: a bar"; step_failed $LINENO; }
+import sys
+import numpy as np
+from PIL import Image
+d = sys.argv[1]
+def bar(f):  # the plain columns at the two sides
+    a = np.asarray(Image.open(f).convert("RGB")).astype(int); out = []
+    for b in (a, a[:, ::-1]):
+        n = 0
+        while n < 800 and (np.abs(b[:, n] - b[360, 0]).sum(-1) <= 6).all(): n += 1
+        out.append(n)
+    return max(out)
+maps = ["0_200", "0_400", "0_1400", "5_813", "6_1200", "6_2009", "14_1300", "6_1601", "6_2011"]
+now, was = [bar("%s/map_%s.png" % (d, m)) for m in maps], [bar("%s/map_%s1.png" % (d, m)) for m in maps]
+p, c = (np.asarray(Image.open("%s/1411_%s.png" % (d, n)).convert("RGB")).astype(int) for n in ("1720x720", "canary"))
+half = [int(np.abs(i[:, -4] - i[:, 1000]).sum()) for i in (p, c)]
+print("bars now", now, "without the fill", was, "the half's far side", half)
+sys.exit(not (max(now) < 6 and sum(w >= 6 for w in was) >= 7 and half[0] == 0 and half[1] > 0))
+PY
+}
+# T183 (user 2026-12-24): RANDOM ENCOUNTERS "HALF": the steps to the first random battle over the same 24 walks (FFD_RAND_SEED) On and Half: 1.6 to 2.4 times as many.
+block t183
+t_t183() {
+local r i d="$OUT/t183"
+mkdir -p "$d"
+python3 -c 'f = 30
+while f < 9000:
+    for d in ("right", "left"): print(f, "press", d, 300); f += 310
+print("9100 quit")' >"$d/walk.txt"
+for r in on half; do mkdir -p "$d/$r"; echo "random_encounters = $r" >"$d/$r/config.ini"; done
+for i in $(seq 1 24); do for r in on half; do
+    LD_PRELOAD= FFD_LOG_FULL=1 FFD_ORIGINAL= FFD_RAND_SEED=$((i * 7919 + 13)) FFD_SAVE_DIR="$PWD/$d/$r" timeout 200 build/lang/ffd --size 640x384 --scene field --chapter 1 --map 1 --pos 85,34 --mute \
+        --auto-quit 9000 --replay "$d/walk.txt" >"$OUT/t183_${r}_$i.log" 2>&1 &
+done; ((i % 4)) || wait; done
+wait
+env -u LD_PRELOAD python3 - "$OUT" <<'PY' && echo "ok   t183: Half" || { echo "FAIL t183: Half"; step_failed $LINENO; }
+import sys
+n = {}
+for r in ("on", "half"):
+    t = [open("%s/t183_%s_%d.log" % (sys.argv[1], r, i), errors="replace").read() for i in range(1, 25)]
+    n[r] = [x.split("encounter group")[0].count("field: hero at") for x in t]
+    print(r, sum("encounter group" in x for x in t), "of 24 walks met a battle,", sum(n[r]), "steps")
+sys.exit(not (1.6 <= sum(n["half"]) / sum(n["on"]) <= 2.4 and all("encounter group" in x for x in t)))
+PY
 }
 # M202, T142 (URGENT, the user's own route): A pressed while walking onto the airship took the party onto its deck (map 500): T47's kept A
 # was fed at the cell's end as the original's confirm, which the airship's own event takes as "go inside". Now on a vehicle cell (button 0

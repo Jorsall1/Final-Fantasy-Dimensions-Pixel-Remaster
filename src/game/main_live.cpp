@@ -556,7 +556,7 @@ int32_t MainLive::DrawCall(gm::Fn fn, const int32_t *a) {
                 const float cx = ox + kButtonX + kButtonW * 0.5f, cy = oy + f(b.y) + kButtonH * 0.5f;
                 float tx = std::floor(cx - f(w) * 0.5f);
                 if (!lang::English()) tx = std::max(tx, ox + kButtonX + 24.f);  // (Milestone 221: a longer word starts right of the hand)
-                if (lang::French()) tx = std::min(tx, 640.f + 2.f * ox - 6.f - f(w));  // ("Nouvelle partie" on a 640-wide view)
+                if (lang::French() || lang::Spanish()) tx = std::min(tx, 640.f + 2.f * ox - 6.f - f(w));  // ("Nouvelle partie", "Cargar partida" on a 640-wide view)
                 as.font.Draw(t, tx, std::floor(cy - f(render::BitmapFont::kCellH) + 2.f), 2, {0.25f, 0.25f, 0.25f, in});
                 const render::Color edge{0.82f, 0.82f, 0.82f, 0.f}, mid{0.82f, 0.82f, 0.82f, in};
                 const render::GradientTag tag("android");  // (the title's own rule: an Android screen)

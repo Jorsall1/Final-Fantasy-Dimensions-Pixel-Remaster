@@ -99,7 +99,7 @@ bool GameCore::Init(const fs::ObbArchive &obb, const fs::DataRoot &, const Optio
 
     // GameClass::LoadMessageData / SettingMessageData.
     std::vector<uint8_t> bytes;
-    if (!obb.Read("system_message.dat", &bytes) || !a.messages.Parse(bytes, error)) {
+    if (!a.ReadTexts("system_message.dat", &bytes) || !a.messages.Parse(bytes, error)) {
         if (error && error->empty()) *error = "main.obb: system_message.dat";
         return false;
     }
@@ -110,14 +110,14 @@ bool GameCore::Init(const fs::ObbArchive &obb, const fs::DataRoot &, const Optio
         std::printf("game: config.ini loaded\n");
     // Milestone 221 (PHASE3.md THE SETTING): the language is the player's (config.ini, default English), not the phone's res/raw/language.dat.
     fs::Language language = lang::FromKey(a.settings.language);
-    if (const char *t = std::getenv("FFD_LANGUAGE"))  // PARITY: ENHANCEMENT tests (game/text_probe.cpp): the texts of language 0..5
-        if (*t >= '0' && *t <= '5' && !t[1]) language = static_cast<fs::Language>(*t - '0');
+    if (const char *t = std::getenv("FFD_LANGUAGE"))  // PARITY: ENHANCEMENT tests (game/text_probe.cpp): the texts of language 0..5; 6: Spanish
+        if (*t >= '0' && *t <= '6' && !t[1]) language = static_cast<fs::Language>(*t - '0');
     SetLanguage(language);
     if (a.settings.port_rows) ApplyBindings(&a.settings);  // (T11; a replay's run keeps the default buttons)
     if (const char *o = std::getenv("FFD_ORIGINAL"); o && *o) {  // PARITY: ENHANCEMENT switch: the original's behaviour (tests, sweeps)
         a.settings.autosave_entry = a.settings.save_anywhere = a.settings.dash = a.settings.always_dash = a.settings.message_typing = a.settings.pad_looks = a.settings.talk_walking = a.settings.quick_save_keep = a.settings.keep_settings_on_load = a.settings.ride_speed_fix = a.settings.status_cycle = a.settings.float_shown = a.settings.vehicle_keys = a.settings.deck_hand = a.settings.encounter_sound_once = a.settings.imode_encounter_sound = a.settings.declick = false;
         a.settings.menu_looks_original = true;  // (T66 / T73: Android's member pictures, the Change of +0x5f0)
-        a.settings.random_encounters = true;  // (T50: the Cheat tab's defaults = the original)
+        a.settings.random_encounters = 2;  // (T50: the Cheat tab's defaults = the original)
         a.settings.all_jobs = a.settings.all_jobs_drop = false;  // (T150)
         a.settings.exp_mult = a.settings.ap_mult = a.settings.jp_mult = a.settings.gil_mult = 2;
         std::printf("game: the port's behaviour features off (FFD_ORIGINAL)\n");
@@ -127,13 +127,13 @@ bool GameCore::Init(const fs::ObbArchive &obb, const fs::DataRoot &, const Optio
     if (std::getenv("FFD_MESSAGE_TYPING")) a.settings.message_typing = true;  // PARITY: ENHANCEMENT test switch (T155: T17's typing alone, block t155's trace)
     if (std::getenv("FFD_TALK_WALKING")) a.settings.talk_walking = true;  // PARITY: ENHANCEMENT test switch (T142: T47's feed with the vehicle keys, block t142's traces)
     if (a.settings.all_jobs) std::printf("cheat: all jobs on\n");  // PARITY: ENHANCEMENT T150's log
-    if (const GameSettings &c = a.settings; !c.random_encounters || c.exp_mult != cheats::kMultOne || c.ap_mult != cheats::kMultOne ||
+    if (const GameSettings &c = a.settings; c.random_encounters != 2 || c.exp_mult != cheats::kMultOne || c.ap_mult != cheats::kMultOne ||
                                              c.jp_mult != cheats::kMultOne || c.gil_mult != cheats::kMultOne)  // PARITY: ENHANCEMENT T50's log
-        std::printf("cheat: rows encounters %s, exp %s, ap %s, jp %s, gil %s\n", c.random_encounters ? "on" : "off", cheats::kMultName[c.exp_mult],
+        std::printf("cheat: rows encounters %s, exp %s, ap %s, jp %s, gil %s\n", c.random_encounters == 2 ? "on" : c.random_encounters ? "half" : "off", cheats::kMultName[c.exp_mult],
                     cheats::kMultName[c.ap_mult], cheats::kMultName[c.jp_mult], cheats::kMultName[c.gil_mult]);
     ApplySettings(false);
     std::printf("game: %zu message tables, %zu system messages, language %d\n", a.messages.table_count(),
-                a.messages.message_count(0), static_cast<int>(a.language));
+                a.messages.message_count(0), static_cast<int>(lang::Current()));
 
     field_start_map_ = opt.field_map;
     field_start_chapter_ = opt.field_chapter;

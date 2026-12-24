@@ -36,6 +36,12 @@ const Table kFr = {
 constexpr Line kFrHelp[] = {
 #include "game/lang_fr_help.inc"
 };
+const Table kEs = {
+#include "game/lang_es.inc"
+};
+constexpr Line kEsHelp[] = {
+#include "game/lang_es_help.inc"
+};
 const Table kZhs = {
 #include "game/lang_zhs.inc"
 };
@@ -61,6 +67,7 @@ const Table *TableOf(Language l) {
     switch (l) {
         case Language::Japanese: return &kJa;
         case Language::French: return &kFr;
+        case Language::Spanish: return &kEs;
         case Language::ChineseS: return &kZhs;
         case Language::ChineseT: return &kZht;
         case Language::Korean: return &kKo;
@@ -88,6 +95,7 @@ const std::vector<Offered> &List() {
     static const std::vector<Offered> kList = {{Language::English, "english", "English"},
                                                {Language::Japanese, "japanese", "日本語"},
                                                {Language::French, "french", "Français"},
+                                               {Language::Spanish, "spanish", "Español"},
                                                {Language::ChineseS, "simplified_chinese", "简体中文"},
                                                {Language::ChineseT, "traditional_chinese", "繁體中文"},
                                                {Language::Korean, "korean", "한국어"}};
@@ -209,6 +217,7 @@ const char *HelpLine(int line) {
     switch (g_now) {
         case Language::Japanese: return in(kJaHelp);
         case Language::French: return in(kFrHelp);
+        case Language::Spanish: return in(kEsHelp);
         case Language::ChineseS: return in(kZhsHelp);
         case Language::ChineseT: return in(kZhtHelp);
         case Language::Korean: return in(kKoHelp);

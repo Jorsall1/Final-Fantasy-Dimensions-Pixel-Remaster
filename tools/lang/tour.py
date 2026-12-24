@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tour.py <out> [--built] [--canary] -- ENGLISH AFTER THE OTHER LANGUAGES (PHASE3.md M224): the Language row steps through all six languages and back
+"""tour.py <out> [--built] [--canary] -- ENGLISH AFTER THE OTHER LANGUAGES (PHASE3.md M224): the Language row steps through all seven languages and back
 to English, in an open game and on the title; from then on every frame (menu pages, a talk with its window, the title and its pages) must be byte for
 byte that of the same run without the steps. Each language must really have been drawn on the way (its name in the row).
 --canary: the way back is one step short (French stays): must fail."""
@@ -10,12 +10,12 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lang_run  # noqa: E402
 
-NAMES = ["日本語", "Français", "简体中文", "繁體中文", "한국어"]
+NAMES = ["日本語", "Français", "Español", "简体中文", "繁體中文", "한국어"]
 
 
 def steps(at, back):
-    """five steps right, `back` steps left, 20 frames apart"""
-    return ["%d press %s" % (at + 20 * i, k) for i, k in enumerate(["right"] * 5 + ["left"] * back)]
+    """six steps right, `back` steps left, 20 frames apart"""
+    return ["%d press %s" % (at + 20 * i, k) for i, k in enumerate(["right"] * 6 + ["left"] * back)]
 
 
 def field():
@@ -55,7 +55,7 @@ def main():
         name, tour = job
         args, replay, at, _ = TOURS[name]
         if tour:
-            replay = sorted(replay + steps(at, 4 if canary else 5), key=lambda x: int(x.split()[0]))
+            replay = sorted(replay + steps(at, 5 if canary else 6), key=lambda x: int(x.split()[0]))
         d = os.path.join(out, "tour" if tour else "plain")
         os.makedirs(d, exist_ok=True)
         r = dict(name=name, args=args + " --size 854x480", replay=replay, env="")

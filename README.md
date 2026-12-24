@@ -20,17 +20,17 @@ i-mode was a mobile internet service for Japanese flip phones, started in 1999, 
 
 *Left: the Android version's sprites. Right: the i-mode sprites this project uses.* [All jobs, and how original the art is](docs/ART.md)
 
-## New in 1.0.2: touch controls and fixes
+## New in 1.0.3: Spanish, and full-width effects
 
-**The Android version now has touch controls, so you no longer need a controller.** Every button is on the screen, and the buttons hide by themselves while a controller is connected.
+- **Spanish (Español)** is the seventh language: **Settings > Display > Language**. The Spanish version uses the **fan translation by joseas** ([ferrervicente14-creator](https://github.com/ferrervicente14-creator)).
+- **Wide screens (16:9 and most of all 21:9):** flashes, tints, fire, clouds and water fill the whole screen in battles and cutscenes. The ending's credits do too.
+- **Battles:** the long beams of some summons, abilities and enemy attacks start at whoever fires them.
+- **At the edge of the screen,** characters in tall grass and big objects on the world map no longer disappear.
+- **Random Encounters: Half** is a new choice under **Settings > Cheat**.
 
-- **Settings > Controls:** turn them off, move and resize them, change their opacity and vibration, or remap them.
-- **Recommended with touch controls: Settings > Battle > Party Position > Original.** Your party then stands clear of the buttons.
-- **Fixed in battle:** Cid and the Devoted Wife are no longer invisible, Blind and the other status effects are drawn where they belong, and the black bar above the messages is gone.
-- **Fixed elsewhere:** no boxes around the clouds, proper windows for the Coins and FP counters, arrows in long item and shop lists, and the mouse on the Settings page on wide screens. On Android, the game no longer closes when the phone changes its theme or font.
-- **Nine characters** redrawn from official i-mode sprites.
+[All changes in 1.0.3](../../releases/tag/v1.0.3)
 
-[All changes in 1.0.2](../../releases/tag/v1.0.2)
+**Playing with touch controls?** Set **Settings > Battle > Party Position** to **Original**. Your party then stands clear of the buttons.
 
 ## The Android version
 
@@ -43,13 +43,17 @@ Tick **"Also build the Android version (APK)"** in the builder and it makes an A
 
 It was tested in an emulator and on one phone. Reports from other devices are very welcome.
 
-## Six languages
+## Seven languages
 
-English, Japanese, French, Simplified Chinese, Traditional Chinese and Korean. Change it in the game under **Settings > Display > Language**, at any time. English is the default.
+English, Japanese, French, Spanish, Simplified Chinese, Traditional Chinese and Korean. Change it in the game under **Settings > Display > Language**, at any time. English is the default.
 
-![The same talk in all six languages](docs/images/languages.png)
+![The same talk in all seven languages](docs/images/languages.png)
 
-Story, items and names are the original game's own texts, and each language has its own chapter cards; Japanese also has its own title. The texts this project added (settings, controls, some help lines) were translated by AI and not yet read by native speakers. If something sounds wrong, please [open an issue](../../issues/new/choose).
+In six of them, story, items and names are the original game's own texts, with their own chapter cards; Japanese also has its own title.
+
+**The Spanish version (only that one)** uses the fan translation by **joseas** ([ferrervicente14-creator](https://github.com/ferrervicente14-creator)), from the language pack of [FFDimensions-Recomp](https://github.com/ogdanimal/FFDimensions-Recomp) by ogdanimal. Six of its texts were shortened a little to fit their windows. Pictures with words in them, such as the chapter cards, stay in English.
+
+The texts this project added (settings, controls, some help lines) were translated by AI and not yet read by native speakers. If something sounds wrong, please [open an issue](../../issues/new/choose).
 
 ## Every job for every hero
 
@@ -72,7 +76,7 @@ Turn it on in the game under **Config > Cheat > Characters Can Use All Jobs**. I
 - i-mode pixel art for characters, monsters, maps and menus
 - Gamepad, keyboard and (on Android) touch controls, high frame rates
 - Widescreen and ultrawide, or 16:9 with black bars (**Settings > Display > Screen Shape**)
-- Six languages, changed in the settings
+- Seven languages, changed in the settings
 - Battle rules, story and items as in the Android game 1.2.0
 
 ## What you need
@@ -143,7 +147,7 @@ Please [open an issue](../../issues/new/choose). A screenshot and the place in t
 
 ## Legal
 
-Unofficial fan project, not connected with or endorsed by Square Enix. Final Fantasy Dimensions, its characters, art and music belong to Square Enix. The Android game's data is not included; you need your own copy. The licence in this repository covers only the authors' own code. SDL2 is used under the zlib licence.
+Unofficial fan project, not connected with or endorsed by Square Enix. Final Fantasy Dimensions, its characters, art and music belong to Square Enix. The Android game's data is not included; you need your own copy. The licence in this repository covers only the authors' own code; the Spanish texts are joseas's work. SDL2 is used under the zlib licence.
 
 ## Sources and references
 
@@ -156,5 +160,6 @@ Unofficial fan project, not connected with or endorsed by Square Enix. Final Fan
 - **Spindaboy** (Discord) for the i-mode asset dump
 - **stibium** (Discord) for playtesting
 - **Luccax** (Discord) for the idea and a first version of the touch controls
-- **ogdanimal** for the reference projects
+- **joseas** ([ferrervicente14-creator](https://github.com/ferrervicente14-creator)) for the Spanish translation
+- **ogdanimal** for the reference projects and the Spanish language pack
 - **Keitai World** and everyone who saves these games from old phones

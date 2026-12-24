@@ -4,7 +4,7 @@ import os, re, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")
 body = open(R + "/game/lang_android.cpp", encoding="utf-8").read().split("kText[]", 1)[1].split("return kText", 1)[0]
 text = re.findall(r'"([^"]*)"', body)
-langs, bad = ["en", "ja", "fr", "zhs", "zht", "ko"], 0
+langs, bad = ["en", "ja", "fr", "zhs", "zht", "ko", "es"], 0
 if len(text) != 21 * len(langs): sys.exit(f"{len(text)} texts, not {21 * len(langs)}")
 for i, l in enumerate(langs):
     have = set(range(0x20, 0x7f))

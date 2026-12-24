@@ -1,0 +1,14 @@
+# es_fixes.txt -- mechanical changes to joseas's Spanish texts (PHASE4.md: his texts stay as they are; only what cannot be shown is changed, and listed).
+# <table> <entry> <slot> <text>
+4 18 0 Enmascarado
+# the save page's question, too long for its window over Yes / No (was: Se sobrescribirán los datos actuales. ¿Continuar de todos modos?)
+0 53 0 Se sobrescribirán los datos. ¿Continuar?
+# beside "NVT" in the party's rows there is room for nine letters (was: ¡Dominado!)
+0 105 0 Dominado
+# a battle's message window shows four lines with the name; these three had five
+# (was: He oído que el inframundo está lleno de chicas monas. ¡Ojalá pudiera ir aunque fuera una vez!)
+3 410 0 Osho:\nHe oído que el inframundo está\nlleno de chicas monas.\n¡Ojalá pudiera ir una vez!
+# (was: Podrías haber venido con nosotros. ¡Te habríamos recibido con los brazos abiertos!)
+3 535 0 <cha1>:\nPodrías haber venido. ¡Te\nhabríamos recibido con los\nbrazos abiertos!
+# (was: ¿¡Qué habéis hecho!? ¡Si le hacéis daño a mi bebé, os enseñaré el verdadero significado del dolor!)
+3 617 0 Kobayashi:\n¿¡Qué habéis hecho!? ¡Si le\nhacéis daño a mi bebé, os\nenseñaré qué es el dolor!

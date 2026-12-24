@@ -49,6 +49,10 @@ constexpr Page kJapanese[] = {
 constexpr Page kFrench[] = {{"ABC", {"ABCDEFGHIJKLM", "NOPQRSTUVWXYZ", "abcdefghijklm", "nopqrstuvwxyz", "0123456789.-'"}},
                             {"ÀÉÇ", {"ÀÂÄÇÉÈÊËÎÏÔÖŒ", "ÙÛÜ　　　　　　　　　　", "àâäçéèêëîïôöœ", "ùûü　　　　　　　　　　", "0123456789.-'"}}};
 
+// (PHASE4.md: Spanish: its own letters in a page beside the English ones)
+constexpr Page kSpanish[] = {{"ABC", {"ABCDEFGHIJKLM", "NOPQRSTUVWXYZ", "abcdefghijklm", "nopqrstuvwxyz", "0123456789.-'"}},
+                             {"ÁÑÜ", {"ÁÉÍÓÚÜÑ　　　　　　", "　　　　　　　　　　　　　", "áéíóúüñ　　　　　　", "　　　　　　　　　　　　　", "0123456789.-'"}}};
+
 // (Milestone 223: the characters of the game's own names in these languages -- the main characters' first, then the most frequent ones of its speakers --; any
 // other character of the texts can be typed)
 constexpr Page kChineseS[] = {{"字１", {"索尔艾吉斯达克塞拉纳哈特阿芭狄安娜格", "雷夫弗德多黑骑士玛托雅高文阵内菲亚假", "面男子大王之人的老主员小盗长兵声布希", "根海瓦音一丝乌凯利卢团女妃姆山巴帝戈", "旅水灵理田精美英野飞也代伊伯伽光兽博"}},
@@ -71,10 +75,12 @@ const Keyboard &Keys() {
     static const Keyboard en{kEnglish, 1, {Cmd::Space, Cmd::Delete, Cmd::Default, Cmd::Ok}};
     static const Keyboard ja{kJapanese, 3, {Cmd::Page, Cmd::Space, Cmd::Delete, Cmd::Default, Cmd::Ok}};
     static const Keyboard fr{kFrench, 2, {Cmd::Page, Cmd::Space, Cmd::Delete, Cmd::Default, Cmd::Ok}};
+    static const Keyboard es{kSpanish, 2, fr.cmds};
     static const Keyboard zhs{kChineseS, 3, ja.cmds}, zht{kChineseT, 3, ja.cmds}, ko{kKorean, 2, ja.cmds};
     switch (lang::Current()) {
         case fs::Language::Japanese: return ja;
         case fs::Language::French: return fr;
+        case fs::Language::Spanish: return es;
         case fs::Language::ChineseS: return zhs;
         case fs::Language::ChineseT: return zht;
         case fs::Language::Korean: return ko;

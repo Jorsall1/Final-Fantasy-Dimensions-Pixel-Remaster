@@ -175,6 +175,7 @@ public:
     void SetEndWord(uint32_t w);  // (the event sweep: a battle that was not fought)
     void MaxStatForTest();
     void ActWordsForTest(const char *spec);
+    void EffectAtForTest(const char *spec);  // (T180 test hook: FFD_BTL_EFFECT_AT)
     void ActWordsAtForTest(const char *spec);  // (T146 test hook: FFD_BTL_ACTWORD_AT)  // (T141 test hook: FFD_BTL_ACTWORD)        // (M193's test hook: FFD_BTL_MAXSTAT)
     int32_t EndWord() const { return btl_ ? ability::S32(btl_->b.data() + 0x7dec) : 0; }
 

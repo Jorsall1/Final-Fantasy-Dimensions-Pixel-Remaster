@@ -280,8 +280,8 @@ void FieldMenu::T26Head(const Paint &P, const MenuView &v, const std::array<int3
         const render::Color w = t26::White();
         P.Text(v.Text(ids[0]), 38.f, 6.f, w);
         P.Text(v.Text(ids[1]), old ? 94.f : 104.f, 6.f, w);
-        P.Text(v.Text(ids[2]), old ? 160.f : 170.f, 6.f, w);
-        P.Right(v.Text(ids[2] + 1), old ? 196.f : lang::French() ? 211.f : 200.f, 6.f, w);  // (Milestone 222: after "Niv.")
+        P.Text(v.Text(ids[2]), old ? 160.f : lang::Spanish() ? 183.f : 170.f, 6.f, w);  // (PHASE4.md: after "Mago supremo")
+        P.Right(v.Text(ids[2] + 1), old ? 196.f : lang::French() ? 211.f : lang::Spanish() ? 213.f : 200.f, 6.f, w);  // (Milestone 222: after "Niv.")
         const auto stat = [&](int32_t record, float lx, float sx) {
             P.Text(v.Text(record), lx, 17.f, w);
             P.Right(v.Text(record + 1), sx - 1.f, 17.f, C(v.Color(record + 1)));
@@ -660,7 +660,7 @@ void FieldMenu::DrawJobPage(GameCore &game, const MenuView &v, float ox, float o
         if (f.slot == Word(0x38)) T26Member(P, MenuView{}, {}, f, 4.f, RowCols{}, false, true);
     P.Text(v.Text(0x48), 38.f, 6.f, w);
     P.Text(v.Text(0x49), 94.f, 6.f, w);  // (Milestone 166, TEXT ROOM: 88 -> 94 as T26Head's: a nine-letter name ran into the job)
-    P.Text(Joined(v, {0x4c, 0x4d}), 160.f, 6.f, C(v.Color(0x4c)));
+    P.Text(Joined(v, {0x4c, 0x4d}), lang::Spanish() ? 173.f : 160.f, 6.f, C(v.Color(0x4c)));
     P.Right(v.Text(0x47), 310.f, 6.f, C(v.Color(0x47)));
     const bool master = !v.Text(0x53).empty();
     P.Text(master ? v.Text(0x53) : Joined(v, {0x4f, 0x50, 0x51, 0x52}), 38.f, 17.f, C(v.Color(master ? 0x53 : 0x4f)));

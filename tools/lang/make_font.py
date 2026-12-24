@@ -22,7 +22,7 @@ import texts  # noqa: E402
 ROOT = texts.ROOT
 FONTS = os.path.join(ROOT, "build/scratch/fonts")
 # name -> (language index, Fusion's variant, its own name for the Settings row)
-LANGS = {"fr": (2, None, "Français"), "ja": (0, "ja", "日本語"), "zhs": (3, "zh_hans", "简体中文"), "zht": (4, "zh_hant", "繁體中文"), "ko": (5, "ko", "한국어")}
+LANGS = {"fr": (2, None, "Français"), "es": (6, None, "Español"), "ja": (0, "ja", "日本語"), "zhs": (3, "zh_hans", "简体中文"), "zht": (4, "zh_hant", "繁體中文"), "ko": (5, "ko", "한국어")}
 # (variant None: a Latin language, the English font's letters and latin.py's in the English cell, no download needed)
 TOP, ROWS = 8, 10
 # The three characters of the texts that Fusion's 10px size lacks (Milestone 223; Unifont's 16px ones do not fit the cell), put together from the font's
@@ -35,7 +35,7 @@ PARTS = {0x6006: [("怀", 0, 3, 0), ("枪", 4, 9, 4)],  # 怆
 def english(shift=1):
     """The English font's own glyphs (src/render/bitmap_font.cpp, read only) for ASCII and its three signs: Latin letters, digits and signs look
     the same in every language (PHASE3.md THE FONT). One row lower: its baseline (row 7) on the other glyphs' (8 rows above it: row 8); shift 0:
-    as the English font has them (French). With latin.py's letters, so another language's "Français" is French's own."""
+    as the English font has them (French). With latin.py's letters, so another language's "Français" and "Español" are those languages' own."""
     src = open(os.path.join(ROOT, "src/render/bitmap_font.cpp"), encoding="utf-8").read()
     body = src[src.index("kGlyphRows["):]
     rows = re.findall(r'"([.#]{5}(?: [.#]{5}){6})"', body[:body.index("};")])
@@ -47,7 +47,7 @@ def english(shift=1):
     for ch, r in re.findall(r"\{'(\\?.)',\s*\"([.#]{5}(?: [.#]{5}){8})\"", tail[:tail.index("};")]):
         out[ord(ch[-1])] = r
     out = {c: (6, [latin.bits(r) for r in v.split()] + [0] * (ROWS - len(v.split()))) for c, v in out.items()}
-    out.update({c: g for c, g in latin.rows(out).items() if not shift or chr(c) in "Çç"})
+    out.update({c: g for c, g in latin.rows(out).items() if not shift or chr(c) in "Ççñ"})
     return {c: (adv, [0] * shift + rows[:ROWS - shift]) for c, (adv, rows) in out.items()}
 
 
@@ -137,7 +137,7 @@ def characters(name):
         if f == "lang.cpp":  # (the languages' names; the Japanese line-break marks are lang::Wrap's)
             src = src[src.index("kList = {"):].split(";")[0]
         if f == "field_menu_name.cpp":  # (this language's pages of letters)
-            k = {"fr": "kFrench", "ja": "kJapanese", "zhs": "kChineseS", "zht": "kChineseT", "ko": "kKorean"}.get(name, "kEnglish")
+            k = {"fr": "kFrench", "es": "kSpanish", "ja": "kJapanese", "zhs": "kChineseS", "zht": "kChineseT", "ko": "kKorean"}.get(name, "kEnglish")
             src = src[src.index(k + "[] ="):].split("};")[0]
         for s in re.findall(r'"((?:[^"\\\n]|\\.)*)"', src):
             chars |= set(s)

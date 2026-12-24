@@ -97,7 +97,7 @@ void FieldScene::TextProbe(GameCore &game, const char *path) {
             std::vector<uint8_t> bytes;
             fs::ScriptMessages m;
             std::string why;
-            if (!a.obb->Read("msg" + std::to_string(c) + ".dat", &bytes) || !m.Parse(bytes, &why)) continue;
+            if (!a.ReadTexts("msg" + std::to_string(c) + ".dat", &bytes) || !m.Parse(bytes, &why)) continue;
             for (int id = 0; id < static_cast<int>(m.size()); ++id)
                 for (int k = 0; k < 2; ++k)
                     if (const std::string_view raw = k ? m.Speaker(id, lang) : m.Text(id, lang); has(raw))

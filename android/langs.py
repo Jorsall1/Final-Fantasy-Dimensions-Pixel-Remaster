@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""langs.py pc | emu SERIAL -- the six languages: title, a talk, the menu's pages, Settings, a battle in each, the emulator's pictures against the PC build's at the
+"""langs.py pc | emu SERIAL -- the seven languages: title, a talk, the menu's pages, Settings, a battle in each, the emulator's pictures against the PC build's at the
 same tick (1280x720; the PC build with the phone's rows, FFD_PHONE=1). One sheet per side to look at: build/android/langs/<side>.png."""
 import os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 import emu
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); O = R + "/build/android/langs"
-LANGS = ["ja", "en", "fr", "zhs", "zht", "ko"]  # (FFD_LANGUAGE counts in this order: fs::Language)
+LANGS = ["ja", "en", "fr", "zhs", "zht", "ko", "es"]  # (FFD_LANGUAGE counts in this order: fs::Language)
 F = "--scene field --map 400 --pos 16,30 --no-encounters --party 0,6,1,7 --magic 1,2,3 --item 1:5 --item 2:3 --item 30:1"
 PLAYS = {
     "title": ("--scene game", ["640 screenshot title.png", "650 quit"]),
@@ -29,7 +29,7 @@ def pc(job):
 
 
 def sheet(side):
-    s = Image.new("RGB", (8 * 480, 6 * 270))
+    s = Image.new("RGB", (8 * 480, len(LANGS) * 270))
     for y, l in enumerate(LANGS):
         for x, n in enumerate(SHOTS):
             f = f"{O}/{side}/{l}/{n}.png"

@@ -195,7 +195,7 @@ bool FieldScene::LoadChapter(GameCore &game, int chapter, std::string *error) {
         return false;
     // Script messages: msg<chapter>.dat.
     const std::string msg = "msg" + std::to_string(chapter) + ".dat";
-    if (!a.obb->Read(msg, &bytes) || !messages_.Parse(bytes, error)) {
+    if (!a.ReadTexts(msg, &bytes) || !messages_.Parse(bytes, error)) {
         if (error && error->empty()) *error = "main.obb: missing " + msg;
         return false;
     }
@@ -1889,7 +1889,9 @@ void FieldScene::SceneMainLive(GameCore &game) {
     PadInput &in = game.input();
     TalkWhileWalking(game);
     // PARITY: ENHANCEMENT (Milestone 161, T50) "Random Encounters: Off": the live ratio read as 0 (game/cheats.h)
-    events_vm_.set_cheat_no_random(!game.assets().settings.random_encounters && !cheats::Canary("encounters"));
+    // T183 (user 2026-12-24) "Half": every second step reads the ratio 0, so the original's check neither counts nor rolls there: twice the steps between two battles
+    const int random = game.assets().settings.random_encounters;
+    events_vm_.set_cheat_no_random((random == 0 || (random == 1 && steps_ % 2 != 0)) && !cheats::Canary("encounters"));
     // PARITY: ENHANCEMENT (Milestone 147, T5 (h)) X / Square = the on-screen Save button's 0x200000 (MovePlayer decides)
     chr_.ctl.trig = (in.Pressed(Key::Confirm) ? 0x100020 : 0) | (in.Pressed(Key::Menu) ? 0x400000 : 0) |
                     (in.Pressed(pad::KeyOf(pad::Act::SaveShortcut)) ? 0x200000 : 0) |
@@ -2545,8 +2547,10 @@ struct FieldScene::SentHost : game::fieldsent::Host {
         return static_cast<int32_t>((static_cast<uint32_t>(a & 0xff) << 24) | ((r & 0xff) << 16) | ((gg & 0xff) << 8) | (b & 0xff));
     }
     void SetColor(int32_t c) override { color = c; }
+    std::vector<std::pair<std::string, int32_t>> *taken = nullptr;  // (T181: the lines and their colours, not drawn)
     std::vector<PanelLine> *panel = nullptr;  // (T176: the lines at the screen's top go into the panel's window)
     void DrawString(const game::fieldsent::Line &s, int32_t x, int32_t y, int32_t align) override {
+        if (taken) return taken->emplace_back(s ? *s : std::string(), color), void();
         if (!g || !s || s->empty()) return;
         if (panel && y < 64) {
             for (const PanelLine &l : *panel)  // (the counters' events say their line again every 4 ticks: several at one place, the last one counts)
@@ -3977,6 +3981,14 @@ SceneId FieldScene::Tick(GameCore &game) {
         std::printf("field: test battle %d at tick %llu\n", game.field_start_battle(), static_cast<unsigned long long>(game.ticks()));
         StartTestBattle(game);
     }
+    // PARITY: ENHANCEMENT test hook (T180, block field_flash): FFD_FIELD_EFFECT_AT=<tick>@<an EFFECT line's bytes in hex>: a cutscene's line run alone
+    if (static const char *const at = std::getenv("FFD_FIELD_EFFECT_AT"); at && std::strchr(at, '@') && static_cast<long long>(game.ticks()) == std::atoll(at)) {
+        std::array<uint8_t, 32> l{0x25};
+        const char *h = std::strchr(at, '@') + 1;
+        for (size_t i = 1; i < l.size() && h[0] && h[1]; ++i, h += 2) l[i] = static_cast<uint8_t>(std::strtol(std::string(h, 2).c_str(), nullptr, 16));
+        int32_t wait[6] = {};
+        ScriptEffect(l.data(), wait);
+    }
     // The battle pause (the verified ModeBattlePause): the transition over the still field, the battle, the reload.
     if (InBattlePause() && !battle_.active()) {
         const bool reload = (chr_.ctl.c20 >> 16) == 1;
@@ -4241,6 +4253,7 @@ void FieldScene::DrawMapAndCharas(float alpha, const CharaProject &project,
     if (game_) {  // (T166: a tint or flash over the original's whole screen covers the whole view)
         const render::Viewport &v = game_->view();
         eg.screen = {static_cast<float>(v.vw) * 0.5f, static_cast<float>(v.vh) * 0.5f, static_cast<float>(v.vw), static_cast<float>(v.vh)};
+        eg.fill_view = true;  // (T180)
         static const bool log = std::getenv("FFD_SCREEN_EFC_LOG") != nullptr;
         if (log)
             eg.screen_log = [w = v.vw, h = v.vh](float l, float t, float r, float b) {
@@ -4716,10 +4729,131 @@ bool FieldScene::NextLinesOpenMessage() const {
     return false;
 }
 
+// T181 (user 2026-12-24: "don't let the credits get cut off", "don't let text touch"): the staff roll's names in the page's dark half (14:1411 .. 1441). The port's
+// font is wider than the original's: names were broken into two lines that ran into the next ones, or stood over the scene beside them. Here every name is whole,
+// the titles stand in the middle of the half, the two columns beside each other with a clear gap, nothing nearer than kEdge to the scene. The verified code gives
+// the lines, their heights, colours and times; a page it scrolls, or one without a dark half, is drawn as before. FFD_STAFF_CANARY=1: as before.
+// PARITY: ENHANCEMENT presentation of the staff roll
+bool FieldScene::DrawStaffNames(GameCore &game) {
+    static const bool canary = std::getenv("FFD_STAFF_CANARY") != nullptr;
+    if (canary || chapter_ != 14 || staff_map_ != map_id_ || staff_side_ == 0) return false;
+    struct Text {
+        std::vector<std::pair<std::string, int32_t>> lines;  // (whole ones, with their colours)
+        std::vector<std::pair<std::string, int32_t>> broken;
+        std::vector<int32_t> drop;  // (of `broken`: more room above a name than between its two lines)
+        int32_t x = 0, y = 0, step = 0, col = 0, w = 0, broken_w = 0;  // col: -1 / 1 the left / right one of a pair
+    };
+    std::vector<Text> all;
+    const auto width = [](const std::vector<std::pair<std::string, int32_t>> &l) {
+        int w = 0;
+        for (const auto &t : l) w = std::max(w, render::BitmapFont::TextWidth(t.first, kMsgScale));
+        return w;
+    };
+    for (size_t i = 0; i < sent_.slots.size(); ++i) {
+        const game::fieldsent::Slot &t = sent_.slots[i];
+        if (t.state == 0) continue;
+        if (t.mode != 0) return false;
+        game::fieldsent::State one = sent_;  // (this text alone through the verified draw: its lines and this tick's colours)
+        for (size_t k = 0; k < one.slots.size(); ++k)
+            if (k != i) one.slots[k].state = 0;
+        Text x;
+        SentHost h(*this, &game);
+        h.taken = &x.broken;
+        game::fieldsent::DrawSentence(h, one);
+        bool open = false;
+        for (const auto &l : x.broken) {  // (a line broken by the width keeps the space it broke at)
+            if (open) x.lines.back().first += l.first;
+            else x.lines.push_back(l);
+            open = !l.first.empty() && l.first.back() == ' ';
+        }
+        for (auto *v : {&x.lines, &x.broken})
+            for (auto &l : *v)
+                while (!l.first.empty() && l.first.back() == ' ') l.first.pop_back();
+        x.x = t.x + t.w / 2, x.y = t.y, x.step = 0x14 + t.spacing;
+        x.w = width(x.lines), x.broken_w = width(x.broken);
+        if (x.w > 0) all.push_back(std::move(x));
+    }
+    if (all.empty()) return true;
+    int left = 0, right = 0;
+    for (Text &a : all)
+        for (const Text &b : all)
+            if (&a != &b && a.y == b.y && a.x != b.x) a.col = a.x < b.x ? -1 : 1;
+    for (const Text &a : all)
+        if (a.col != 0) (a.col < 0 ? left : right) = std::max(a.col < 0 ? left : right, a.w);
+    const render::Viewport &v = game.view();
+    const float half = staff_side_ > 0 ? static_cast<float>(v.vw) - staff_edge_ : staff_edge_;
+    const float mid = staff_edge_ + static_cast<float>(staff_side_) * half * 0.5f;
+    // (6 i-mode px clear of the scene and of the view's side, 4 where that keeps the names whole: then the columns stand as far apart as they can, and only the
+    // two names of a row must not touch)
+    const float edge = static_cast<float>(left + right) + 12.f > half - 24.f ? 8.f : 12.f, room = half - 2.f * edge;
+    bool whole = true;
+    if (static_cast<float>(left + right) + 10.f > room) {
+        const float apart = room - static_cast<float>(left + right) * 0.5f;  // (the columns' middles)
+        for (const Text &a : all)
+            for (const Text &b : all)
+                for (size_t j = 0; a.col < 0 && b.col > 0 && a.y == b.y && j < std::min(a.lines.size(), b.lines.size()); ++j)
+                    whole = whole && apart - static_cast<float>(render::BitmapFont::TextWidth(a.lines[j].first, kMsgScale) + render::BitmapFont::TextWidth(b.lines[j].first, kMsgScale)) * 0.5f >= 8.f;
+    }
+    if (!whole) {  // (a narrow view: a name wider than its half of the room in two lines)
+        left = right = 0;
+        for (Text &a : all) {
+            if (a.col == 0) continue;
+            a.broken.clear(), a.drop.clear();
+            for (const auto &[text, color] : a.lines) {
+                const size_t at = text.rfind(' ');
+                if (at == std::string::npos || static_cast<float>(render::BitmapFont::TextWidth(text, kMsgScale)) <= (room - 10.f) * 0.5f) a.broken.emplace_back(text, color), a.drop.push_back(6);
+                else a.drop.insert(a.drop.end(), {6, 0}), a.broken.emplace_back(text.substr(0, at), color), a.broken.emplace_back(text.substr(at + 1), color);
+            }
+            a.broken_w = width(a.broken);
+        }
+        for (const Text &a : all)
+            if (a.col != 0) (a.col < 0 ? left : right) = std::max(a.col < 0 ? left : right, a.broken_w);
+    }
+    const float gap = whole ? std::min(room - static_cast<float>(left + right), 40.f) : std::clamp(room - static_cast<float>(left + right), 8.f, 40.f), pair = static_cast<float>(left + right) + gap;
+    // The blocks from top to bottom: one that would run into the next pushes it down, and the page stays in its middle.
+    std::sort(all.begin(), all.end(), [](const Text &a, const Text &b) { return a.y != b.y ? a.y < b.y : a.x < b.x; });
+    const auto shown = [&](const Text &a) -> const std::vector<std::pair<std::string, int32_t>> & {
+        return (a.col != 0 ? whole : static_cast<float>(a.w) <= room) ? a.lines : a.broken;
+    };
+    constexpr int kLine = render::BitmapFont::kCellH * kMsgScale;
+    const auto down = [&](const Text &a, size_t j) {  // (line j under the text's first)
+        int d = static_cast<int>(j) * a.step;
+        if (a.col != 0 && !whole)
+            for (size_t k = 1; k <= j && k < a.drop.size(); ++k) d += a.drop[k];
+        return d;
+    };
+    int push = 0;
+    for (size_t i = 0; i < all.size();) {
+        size_t n = i;
+        int bottom = 0;
+        const int y = all[i].y;
+        for (; n < all.size() && all[n].y == y; ++n) bottom = std::max(bottom, y + down(all[n], shown(all[n]).size() - 1) + kLine);
+        for (size_t k = i; k < n; ++k) all[k].y += push;
+        if (n < all.size()) push = std::max(push, bottom + push + (whole ? 2 : 8) - all[n].y);
+        i = n;
+    }
+    static const bool log = std::getenv("FFD_STAFF_LOG") != nullptr;
+    for (const Text &a : all) {
+        const auto &lines = shown(a);
+        const float at = a.col < 0 ? mid - pair * 0.5f + static_cast<float>(left) * 0.5f : a.col > 0 ? mid + pair * 0.5f - static_cast<float>(right) * 0.5f : mid;
+        for (size_t j = 0; j < lines.size(); ++j) {
+            const auto &[text, color] = lines[j];
+            const int tw = render::BitmapFont::TextWidth(text, kMsgScale);
+            const float x = std::floor(at - static_cast<float>(tw) * 0.5f), y = std::floor(v.safe_y + static_cast<float>(a.y - push / 2 + down(a, j)));
+            const render::Color c{static_cast<float>((color >> 16) & 0xff) / 255.f, static_cast<float>((color >> 8) & 0xff) / 255.f, static_cast<float>(color & 0xff) / 255.f, 1.f};
+            if (log)
+                std::printf("staff: page %d view %d %d half %d edge %d: %d %d %d \"%s\"\n", map_id_, v.vw, v.vh, staff_side_, static_cast<int>(staff_edge_), static_cast<int>(x), static_cast<int>(y), tw, text.c_str());
+            game.assets().font.Draw(text, x, y, kMsgScale, c, {0.f, 0.f, 0.f, 0.f});
+        }
+    }
+    return true;
+}
+
 // FieldClass::DrawSentence @ 0x3c6f58 (VERIFIED, game/field_sentence.cpp): only the text (and one map's
 // window); the dark behind the opening crawl is the scene itself, faded by PALETTE / FADE.
 // PARITY: GLUE-ADAPTER draw driver
 void FieldScene::DrawSentence(GameCore &game) {
+    if (DrawStaffNames(game)) return;
     SentHost h(*this, &game);
     std::vector<PanelLine> lines;
     if (panel_seen_) h.panel = &lines;
@@ -5017,6 +5151,11 @@ void FieldScene::DrawEncountEffectAndroid(GameCore &game, float alpha) {
 // A name the player typed stays (events_vm_ has it); a message window is never open under the menu.
 // PARITY: ENHANCEMENT the languages (PHASE3.md)
 void FieldScene::LanguageChanged(GameCore &game) {
+    if (std::vector<uint8_t> bytes; chapter_ >= 0) {  // (PHASE4.md: the chapter's texts with or without the Spanish ones)
+        std::string why;
+        if (!game.assets().ReadTexts("msg" + std::to_string(chapter_) + ".dat", &bytes) || !messages_.Parse(bytes, &why))
+            std::printf("text check: %s\n", why.c_str());
+    }
     events_vm_.set_language(static_cast<int>(game.assets().language));
     if (efx_) efx_->language = static_cast<int32_t>(game.assets().language);
     for (int k = 0; k < ability::kRosterSize; ++k)

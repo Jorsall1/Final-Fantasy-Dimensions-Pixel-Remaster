@@ -19,7 +19,7 @@ import make_font  # noqa: E402
 # The names stand in columns that clip and scroll (T105); a dialog wraps (menu::WrapText). 10: a place's name in its banner.
 # The other languages' messages are wrapped at spaces (0x18c = 396 px, SetMessage @ 0x3c45bc): there only a single word can be too wide.
 # Chinese ones after any character (CalcWordEnd: a character is a word), so none is too wide.
-WRAPPED = {"fr": 396, "zhs": 396, "zht": 396}
+WRAPPED = {"fr": 396, "es": 396, "zhs": 396, "zht": 396}
 ANYWHERE = {"zhs", "zht"}
 # Korean: the window grows for a line longer than its 420 px (field_scene.cpp WinGfx::Window, Milestone 223), up to 12 px before the screen's edge.
 WIDER = {"ko": 484}
@@ -37,8 +37,11 @@ def fit(name):
     out, n = [], 0
     for t, m, _, f, s in make_font.texts.texts(lang):
         k = 100 + f if t >= 100 else t
+        ends = 2 if name == "es" and t == 4 else 0  # (a Latin letter's last column is blank: "Enmascarado" fills the names' column to the pixel)
         if k == 100 and (t - 100, m) in sentences:
             k = 200
+        if t == 3 and s.count("\n") > 3 and name == "es":  # (a battle's message: the name and three lines, as the longest English one)
+            out.append((0, t, m, "more than four lines: " + s.split("\n")[0]))
         if k not in ROOM or (t < 100 and f):
             continue
         s = re.sub(r"<(\w{3})<?[^<>]*>?>", lambda x: tag.get(x.group(1), "999"), s)  # (a value: three digits)
@@ -47,7 +50,7 @@ def fit(name):
         for line in s.replace("\r", "").split("\n"):
             n += 1
             w = 2 * max(sum(adv.get(c, 6) for c in part) for part in (list(line) or [""] if k == 100 and name in ANYWHERE else line.split(" ") if k == 100 and name in WRAPPED else [line.rstrip(" ")]))
-            if w > room:
+            if w - ends > room:
                 out.append((w - room, t, m, line))
     return out, n
 
@@ -71,7 +74,7 @@ def loose(text, canary):
     out = []
     for f, s in text.items():
         name = os.path.basename(f)
-        if name in ("pad_layout.cpp", "main_live.cpp", "lang_android.cpp") or name.startswith(("event_sweep", "battle_sweep", "auto_")):
+        if name in ("pad_layout.cpp", "main_live.cpp") or name.startswith(("event_sweep", "battle_sweep", "auto_")):
             continue
         if canary and name == "field_menu_pages.cpp":
             s = s.replace('lang::Tr("This will', '("This will')

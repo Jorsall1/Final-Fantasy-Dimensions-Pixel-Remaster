@@ -301,6 +301,10 @@ private:
     void BuildChipRecords();
     void LogChipAnime();
     void DrawLayer(size_t layer, float cam_x, float cam_y, const render::Camera3D *cam);
+    bool map_carry_ = false;  // T181
+    int32_t staff_side_ = 0, staff_map_ = -1;  // (T181: the side of the staff roll page's dark half: -1 left, 1 right, 0 none; its map)
+    float staff_edge_ = 0.f;
+    bool DrawStaffNames(GameCore &game);
     const std::array<int32_t, 4> &MapEnds(fielddraw::ChipView &v);  // T165
     void LogHoles(fielddraw::ChipView &v);  // T167
     int map_ends_at_ = -1;
