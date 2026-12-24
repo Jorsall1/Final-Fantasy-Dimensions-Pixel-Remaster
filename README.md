@@ -1,6 +1,6 @@
 # Final Fantasy Dimensions Pixel Remaster
 
-An unofficial native Windows and Android version of **Final Fantasy Dimensions** with the pixel art of the original Japanese mobile (i-mode) release. You build it on your own PC from your own copy of the Android game (version 1.2.0).
+An unofficial native Windows and Android version of **Final Fantasy Dimensions** (Japanese: **Final Fantasy Legends**, ファイナルファンタジー レジェンズ) with the pixel art of the original Japanese mobile (i-mode) release. You build it on your own PC from your own copy of the Android game (version 1.2.0).
 
 **[Join our Final Fantasy Dimensions Discord](https://discord.gg/6HrKvaS52U)** to talk about this project.
 
