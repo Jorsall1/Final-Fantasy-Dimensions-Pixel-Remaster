@@ -49,14 +49,20 @@ private:
 
 // T157 (Milestone 218, the user's own request): the skills the story gives BY NAME (MAGIC_CONTROL to a member, not to the party) to the four
 // heroes of one side, by the job whose command lists them. The lines, every scenario: Ranger 147 (3:1327:17), Dancer 127 (7:720:10) and
-// 136 (12:812:4), Ninja 67..69 (9:900:9), Magus 47 (10:1025:23), Seer 23 (10:809:10), Paladin 220 (8:1500:24). (Of the same kind but no
-// job's skill: the fusions Magic Missile 155, Barlight 240, Endark 250; 11:100:9's Dispel is a line no path reaches; map 0's lines are the test map's.)
+// 136 (12:812:4), Ninja 67..69 (9:900:9), Magus 47 and Endark 250 (10:1025:23), Seer 23 (10:809:10) and Barlight 240 (10:1150:9), Paladin 220 (8:1500:24). (T185: 240
+// and 250 belong to the lists of the abilities Seer 71 / Magus 85, commands 20 / 21, learnt at job level 2. Of the same kind but no job's skill: Magic Missile 155; 11:100:9's Dispel is a line no path reaches; map 0's lines are the test map's.)
+// T185: and the skills it gives to the PARTY in play (MAGIC_CONTROL flags 3: that party's own learnt list, GameClass+0x21494 per bag, which the
+// other party's heroes do not see before PARTY_MERGE, 11:402:13): Dragoon 101 (1:1012:21, 2:1012:21, 2:1062:21, 3:1327:24), Bard 117
+// (4:1015:12, 4:1015:21), Dark Knight 95 (5:813:18), Dancer 135 (Dance of Veils, 9:301:13). (Bard 126, 12:1000:24, comes after the merge: everyone has it.)
 struct Starter {
     int32_t member, skill;
 };
-// What a main member in an other-side job still lacks: each of that job's skills above that a main member of the job's own side has learnt
-// (never earlier than the story gives it). FFD_T157_CANARY=nostarter: nothing (block t157 fails); =early: without asking the own side.
-std::vector<Starter> MissingStarters(const ability::GameState &g);
+// What a main member in an other-side job still lacks: each of that job's skills above that a main member of the job's own side
+// or any party has learnt (never earlier than the story gives it). `bags`: every party's learnt list (EventSystem::inventory().magic -- the
+// menu's and battle's GameState only hold the list in use). FFD_T157_CANARY=nostarter: nothing (block t157 fails); =noparty: the parties'
+// lists not asked; =early: without asking anyone.
+using PartyMagic = std::array<std::array<uint8_t, 0x20>, 3>;
+std::vector<Starter> MissingStarters(const ability::GameState &g, const PartyMagic &bags);
 // "all jobs: member <m> learns <skill>" (<when>: job / story / load), the log line the checks read.
 void LogStarter(const char *when, const Starter &s);
 

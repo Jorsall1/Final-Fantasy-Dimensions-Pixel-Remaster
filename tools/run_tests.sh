@@ -7848,7 +7848,8 @@ env -u LD_PRELOAD grep -q "^FAIL job 15, member 4: never carried out" "$OUT/t154
 # T157 (Milestone 218, the user's request): the skills the story gives by name to one side's four heroes (9 skills, 7 events), for the
 # recoloured jobs with the all-jobs option on (tools/t157_starters.py: its head names the cases): given on the Job page once the official
 # four have them, by the story's own event, by a load; not before the story, not with the option off; every skill used by all five in battle
-# (emu_ticks). Canary FFD_T157_CANARY=nostarter. t157e: the events, live.
+# (emu_ticks). Canary FFD_T157_CANARY=nostarter. t157e: the events, live. T185: and the four skills it gives to one PARTY (Darkness, Fan Dance,
+# Fire Breath, Lullaby), from the other party's own learnt list.
 env -u LD_PRELOAD python3 tools/t157_starters.py --write "$OUT" >"$OUT/t157.args.txt"
 # (Milestone 222: one after another they passed the 30-minute limit beside a full pool (M221, M222): three lanes by the job's number, the same
 #  cases -- a job's save (t157s_) and its two loads (t157l_ / t157o_) stay in one lane, in their order)
@@ -7875,20 +7876,20 @@ while IFS='|' read -r n e a; do
          [[ $n == t157s_* ]] || export FFD_BTL_TRACE="$OUT/$d/$n.btl"
          run "$d/$n" 0 --size 640x400 --mute --scene field --map 400 --pos 16,30 --no-encounters $a --replay "$OUT/$n.txt"
      fi) </dev/null
-    [[ $n == t157[gb]_* ]] && { env -u LD_PRELOAD PYTHONPATH="$PYLIB:tools/parity" python3 tools/parity/emu_ticks.py orig/android/lib/arm64-v8a/libjniproxy.so \
+    [[ $n == t157[gbp]_* ]] && { env -u LD_PRELOAD PYTHONPATH="$PYLIB:tools/parity" python3 tools/parity/emu_ticks.py orig/android/lib/arm64-v8a/libjniproxy.so \
         orig/android/assets/main.obb "$OUT/$d/$n.btl" >"$OUT/$d/emu_ticks_$n.log" 2>&1 </dev/null || true; }
 done <"$OUT/t157.args.txt"
 :
 }
 block t157
 t_t157() {
-t157_cases t157 gbslo
+t157_cases t157 gbpslo
 env -u LD_PRELOAD python3 tools/t157_starters.py --check "$OUT/t157" || { echo "FAIL t157"; step_failed $LINENO; }
 :
 }
 block t157_canary
 t_t157_canary() {
-t157_cases t157c gbslo nostarter
+t157_cases t157c gbpslo nostarter
 env -u LD_PRELOAD python3 tools/t157_starters.py --check "$OUT/t157c" --expect-fail | env -u LD_PRELOAD tail -1 | env -u LD_PRELOAD grep "^caught" && echo "ok   t157 canary nostarter caught" || { echo "FAIL t157 canary"; step_failed $LINENO; }
 :
 }
@@ -7898,7 +7899,7 @@ local d="$OUT/t157e"
 rm -rf "${d:?}"; mkdir -p "$d"
 run t157e_dump 0 --dump-events "$d/events.txt"
 env -u LD_PRELOAD ASAN_OPTIONS=detect_leaks=0 python3 tools/t157_starters.py --events "$PWD/$BUILD/ffd" "$d/events.txt" "$d/on" | env -u LD_PRELOAD tee "$d/on.txt" | env -u LD_PRELOAD tail -8
-[[ $(env -u LD_PRELOAD grep -c "^ok " "$d/on.txt") == 7 ]] && ! env -u LD_PRELOAD grep -q FAIL "$d/on.txt" || { echo "FAIL t157e"; step_failed $LINENO; }
+[[ $(env -u LD_PRELOAD grep -c "^ok " "$d/on.txt") == 16 ]] && ! env -u LD_PRELOAD grep -q FAIL "$d/on.txt" || { echo "FAIL t157e"; step_failed $LINENO; }
 :
 }
 # T158 (Milestone 218, found by STEP 6 (a)'s common events): Item -> Discard -> an item that may not be discarded (its +0x26 bit 8: all 41 of

@@ -112,7 +112,7 @@ Updating keeps your saves, but make a copy first, just in case.
 
 ## Good to know
 
-- [All changes in 1.0.3](../../releases/tag/v1.0.3)
+- [All changes in 1.0.4](../../releases/tag/v1.0.4)
 - To update later, choose your existing game folder in a newer builder.
 - The story has been played from New Game to the credits by an automatic test player.
 

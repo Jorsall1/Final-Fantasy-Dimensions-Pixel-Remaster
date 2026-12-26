@@ -7,6 +7,9 @@
   t157b_<j>  before the story point (nobody has them): the same Job page change gives nothing, the lists are empty.
   t157s_<j>  a save made without them (canary nostarter);  t157l_<j> it loaded with the option on: they are there;
   t157o_<j>  it loaded with the option off: nothing is learnt, the members are Jobless.
+  t157p_<j>  (T185) the skills of PARTY, which the story gives to the party in play, not by name: they stand in the OTHER party's learnt list
+             only (its bag, FFD_START_BAGS; t157s_ / t157l_ too), so the official user here has none of them; the recoloured four, changed on
+             the Job page, get them and have them in the battle's list.
   events     the story's own events (the lines read from the event dump, so an unlisted skill is noticed): the recoloured users already in
              the job get the skill when the event gives it to the official four, not before.
 
@@ -24,12 +27,17 @@ sys.path[:0] = [HERE, os.path.join(HERE, "parity")]
 import childproc  # noqa: E402
 import t154_jobs as t154  # noqa: E402
 
-NAMED = {10: [147], 14: [127, 136], 15: [220], 16: [67, 68, 69], 17: [23], 18: [47]}
-FUSIONS = {155, 240, 250}  # (Magic Missile, Barlight, Endark: given the same way, but in no job's command list)
+NAMED = {9: [101], 10: [147], 11: [117], 12: [95], 14: [127, 135, 136], 15: [220], 16: [67, 68, 69], 17: [23, 240], 18: [47, 250]}
+PARTY = {95, 101, 117, 135}  # (given to the party in play, MAGIC_CONTROL flags 3)
+MERGED = {126}  # (Hero's Song, 12:1000:24: after PARTY_MERGE, one list for all)
+FUSIONS = {155}  # (Magic Missile: given the same way, but in no job's command list)
+SET = {17: (71, 20), 18: (85, 21)}  # (T185: Barlight 240 / Endark 250 stand in the list of an ability the job learns at level 2 and the player sets: command 20 / 21)
+BAREN = {240, 250}
 DEAD = {(11, 100, 9)}  # (no path reaches its lines: FUNCTION_MAP "Milestone 202")
 LEARN = re.compile(r"^all jobs: member (\d+) learns (\d+) \((\w+)\)$")
 USED = re.compile(r"^battle: (\w+) casts ([\w ]+) \(\d+ MP\)")
-SKILL = {"Precise Shot": 147, "Cure Waltz": 127, "Saber Dance": 136, "Charge": 220, "Flame": 67, "Flood": 68, "Blitz": 69, "Holy": 23, "Meteor": 47}
+SKILL = {"Precise Shot": 147, "Cure Waltz": 127, "Saber Dance": 136, "Charge": 220, "Flame": 67, "Flood": 68, "Blitz": 69, "Holy": 23, "Meteor": 47,
+         "Darkness": 95, "Fire Breath": 101, "Lovely Lullaby": 117, "Dance of Veils": 135}
 
 
 def known(m, ids):
@@ -37,8 +45,18 @@ def known(m, ids):
             if (v := sum(1 << (i - 8 * (o - 0x5C)) for i in ids if 0 <= i - 8 * (o - 0x5C) < 32))]
 
 
-def battle_keys(j, given):
-    k = t154.Keys()
+def byname(j):
+    return [x for x in NAMED[j] if x not in PARTY]
+
+
+def bags(j):
+    """The other party's learnt list (its bag: Light 0, Darkness 1) holds the skills the story gives to a party."""
+    p, light = [x for x in NAMED[j] if x in PARTY], j % 2
+    return " 'FFD_START_BAGS=b%d %s b%d'" % (1 - light, " ".join("m%d" % x for x in p), light) if p else ""
+
+
+def battle_keys(j, kind):
+    k, given = t154.Keys(), kind == "g"
     for i in range(5):  # the Job page: Jobless -> the job (t154_jobs.py m_keys)
         k.p("menu", step=34), k.p("up*2", step=5), k.p("confirm"), k.p("down*%d" % i), k.p("confirm"), k.wait(10), k.p("confirm", "right")
         for b, w in (("confirm", 20), ("confirm", 30), ("confirm", 30), ("cancel", 20), ("confirm", 20), ("cancel", 10), ("cancel", 10)):
@@ -46,11 +64,11 @@ def battle_keys(j, given):
         k.wait(100)
     k.battle = k.f + 60
     k.f += 700
-    for r in range(len(NAMED[j]) if given else 1):
+    for r in range(len(set(NAMED[j]) - BAREN) if given else 1):
         for i in range(5):
             k.p("down", "confirm", step=14), k.wait(10)
             if i == 0 and r == 0:
-                k.shot("t157%s_%d_list" % ("g" if given else "b", j))
+                k.shot("t157%s_%d_list" % (kind, j))
             if given:
                 k.p("down*%d" % r, "confirm", "confirm", step=16)  # (the bar's list: one column)
             else:
@@ -63,19 +81,19 @@ def cases():
     out = []
     for j in NAMED:
         ps = t154.party(j)
-        for kind in "gb":
-            k = battle_keys(j, kind == "g")
-            a = t154.start_args(j, False) + (" " + " ".join(known(ps[-1], NAMED[j])) if kind == "g" else "")
-            env = "FFD_ALL_JOBS=1 FFD_START_LEVEL=70 FFD_BATTLE_AT=%d FFD_BTL_SEED=5 FFD_BTL_LIST=1" % (k.battle // 2)
+        for kind in "gb" + ("p" if bags(j) else ""):
+            k = battle_keys(j, kind)
+            a = t154.start_args(j, False) + (" " + " ".join(known(ps[-1], NAMED[j] if kind == "g" else byname(j))) if kind != "b" else "")
+            env = "FFD_ALL_JOBS=1 FFD_START_LEVEL=70 FFD_BATTLE_AT=%d FFD_BTL_SEED=5 FFD_BTL_LIST=1" % (k.battle // 2) + (bags(j) if kind == "p" else "")
             out.append(("t157%s_%d" % (kind, j), env, a, k))
         a = ["--party", ",".join(map(str, ps)), "--jobs", str(j)] + ["--job %d:%d:20:0" % (m, j) for m in ps]
-        a += sum([t154.clear(m) for m in ps], []) + known(ps[-1], NAMED[j])
+        a += sum([t154.clear(m) for m in ps], []) + known(ps[-1], byname(j))
         qs, rs = t154.Keys(40), t154.Keys(340)  # (run_tests.sh block t150's Quick Save / Resume)
         for b, w in [("menu", 75)] + [("up", 15)] * 3 + [("up", 20)] + [("confirm", 40)] * 3 + [("wait*0", 60)]:
             qs.p(b, step=w)
         for b, w in (("start", 60), ("confirm", 60), ("up", 10), ("confirm", 30), ("confirm", 220), ("confirm", 100)):
             rs.p(b, step=w)
-        out.append(("t157s_%d" % j, "FFD_ALL_JOBS=1 FFD_T157_CANARY=nostarter", " ".join(a), qs))
+        out.append(("t157s_%d" % j, "FFD_ALL_JOBS=1 FFD_T157_CANARY=nostarter" + bags(j), " ".join(a), qs))
         out.append(("t157l_%d" % j, "FFD_ALL_JOBS=1", "", rs))
         out.append(("t157o_%d" % j, "FFD_ALL_JOBS=0", "", rs))
     return out
@@ -91,21 +109,21 @@ def write(out):
 def check_job(out, j, skills):
     ps, fails = t154.party(j), []
     want = {(m, s) for m in ps[:-1] for s in skills}
-    for kind in "gblo":
+    for kind in "gblo" + ("p" if bags(j) else ""):
         name = "t157%s_%d" % (kind, j)
         lines = open(os.path.join(out, name + ".log"), errors="replace").read().splitlines()
         got = [(int(m[1]), int(m[2]), m[3]) for m in map(LEARN.match, lines) if m]
         if any("runtime error" in x or "ERROR: AddressSanitizer" in x or "unhandled" in x for x in lines):
             fails.append(name + ": a sanitizer error / an unhandled call")
-        w = want if kind in "gl" else set()
-        when = {"g": {"job"}, "l": {"load"}}.get(kind, set())
+        w = want if kind in "glp" else set()
+        when = {"g": {"job"}, "p": {"job"}, "l": {"load"}}.get(kind, set())
         if {(m, s) for m, s, _ in got} != w or len(got) != len(w) or {x for *_, x in got} != when:
             fails.append("%s: learnt %s, wanted %d" % (name, got, len(w)))
         if kind == "o" and sum("all jobs off:" in x and x.endswith("Jobless") for x in lines) != 4:
             fails.append(name + ": the four are not Jobless with the option off")
         if kind in "lo" and not any(x.startswith("field: loaded ") and "map" in x for x in lines):
             fails.append(name + ": nothing loaded")
-        if kind not in "gb":
+        if kind not in "gbp":
             continue
         p = os.path.join(out, "emu_ticks_%s.log" % name)
         emu = open(p).read() if os.path.exists(p) else ""
@@ -120,11 +138,12 @@ def check_job(out, j, skills):
             elif m := USED.match(x):
                 used[t154.NAMES.index(m[1])].add(SKILL.get(m[2], m[2]))
         for m in ps:
-            text = " ".join(map(str, skills)) if kind == "g" else ""
+            mine = {"g": skills, "p": skills if m != ps[-1] else byname(j)}.get(kind, [])
+            text = " ".join(map(str, mine))
             if lists[m] != {text} and not (j > 16 and kind == "g"):  # (White / Black Magic: a grid with gaps, the log stops at the first; the cast shows it)
                 fails.append("%s: %s's list is %s, wanted [%s]" % (name, t154.NAMES[m], sorted(lists[m]), text))
-            if used[m] != (set(skills) if kind == "g" else set()):
-                fails.append("%s: %s used %s, wanted %s" % (name, t154.NAMES[m], sorted(used[m]), skills if kind == "g" else []))
+            if used[m] != (set(skills) - BAREN if kind == "g" else set()):
+                fails.append("%s: %s used %s, wanted %s" % (name, t154.NAMES[m], sorted(used[m]), sorted(set(skills) - BAREN) if kind == "g" else []))
     return fails
 
 
@@ -146,7 +165,7 @@ def check(out, expect_fail):
 
 
 def given_lines(dump):
-    """The events that teach a skill to a main member by name, map 0's test events left out: {(c, m, e): {(member, skill)}}"""
+    """The events that teach a skill to a main member by name, or one of an other-side job's to the party in play (member -1), map 0's test events left out: {(c, m, e): {(member, skill)}}"""
     out, ev = {}, None
     for l in open(dump, errors="replace"):
         if l.startswith("event "):
@@ -155,6 +174,8 @@ def given_lines(dump):
             b = [int(x, 16) for x in m.groups()]
             if ev[1] and b[3] & 3 == 1 and b[0] < 8 and ev not in DEAD:
                 out.setdefault(ev, set()).add((b[0], b[1] << 8 | b[2]))
+            elif ev[1] and b[3] & 3 == 3 and any((b[1] << 8 | b[2]) in t154.SKILLS[j] for j in range(9, 17)) and b[2] not in MERGED:
+                out.setdefault(ev, set()).add((-1, b[1] << 8 | b[2]))
     return out
 
 
@@ -189,7 +210,7 @@ def events(ffd, dump, out, expect_fail):
     for ev, gives in evs.items():
         skills = {x for _, x in gives} - FUSIONS
         for x in sorted(skills - set(skill_job)):
-            print("FAIL t157 event %d:%d:%d gives %d by name: not in all_jobs.cpp's table" % (*ev, x))
+            print("FAIL t157 event %d:%d:%d gives %d: not in all_jobs.cpp's table" % (*ev, x))
             bad += 1
         for j in sorted({skill_job[x] for x in skills if x in skill_job}):
             mine = sorted(x for x in skills if skill_job.get(x) == j)

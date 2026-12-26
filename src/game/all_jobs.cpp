@@ -34,12 +34,13 @@ std::vector<int32_t> OtherSideMembers(const ability::GameState &g) {
     return out;
 }
 
-// PARITY: ENHANCEMENT (T157) the story's named skills a recoloured job still lacks (the member's learnt bits +0x5c..)
-std::vector<Starter> MissingStarters(const ability::GameState &g) {
+// PARITY: ENHANCEMENT (T157, T185) the story's skills a recoloured job still lacks (the member's learnt bits +0x5c..)
+std::vector<Starter> MissingStarters(const ability::GameState &g, const PartyMagic &bags) {
     struct Named {
         uint8_t job, skill;
     };
-    static constexpr Named kNamed[] = {{10, 147}, {14, 127}, {14, 136}, {15, 220}, {16, 67}, {16, 68}, {16, 69}, {17, 23}, {18, 47}};
+    static constexpr Named kNamed[] = {{9, 101},  {10, 147}, {11, 117}, {12, 95}, {14, 127}, {14, 135}, {14, 136},
+                                       {15, 220}, {16, 67},  {16, 68},  {16, 69}, {17, 23},  {17, 240}, {18, 47},  {18, 250}};
     static const std::string canary = [] { const char *e = std::getenv("FFD_T157_CANARY"); return std::string(e ? e : ""); }();
     std::vector<Starter> out;
     if (canary == "nostarter") return out;
@@ -47,7 +48,8 @@ std::vector<Starter> MissingStarters(const ability::GameState &g) {
     for (const Named &n : kNamed) {
         if ((static_cast<size_t>(n.job) + 1) * 0x98 > (g.t ? g.t->jobs.size() : 0)) continue;
         const uint8_t side = g.t->jobs[static_cast<size_t>(n.job) * 0x98 + 0x10];
-        const bool given = canary == "early" || std::any_of(g.roster.begin(), g.roster.end(), [&](const ability::MemberImage &m) {
+        const bool party = std::any_of(bags.begin(), bags.end(), [&](const auto &b) { return (b[n.skill >> 3] >> (n.skill & 7) & 1) != 0; });
+        const bool given = canary == "early" || (party && canary != "noparty") || std::any_of(g.roster.begin(), g.roster.end(), [&](const ability::MemberImage &m) {
             return MainMember(m.data()) && m[0x32] == side && knows(m.data(), n.skill);
         });
         if (!given) continue;

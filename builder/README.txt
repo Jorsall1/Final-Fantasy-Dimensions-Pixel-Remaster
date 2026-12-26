@@ -1,7 +1,15 @@
-FINAL FANTASY DIMENSIONS PIXEL REMASTER 1.0.3 - BUILDER FOR PC AND ANDROID
+FINAL FANTASY DIMENSIONS PIXEL REMASTER 1.0.4 - BUILDER FOR PC AND ANDROID
 
 Makes the PC version from your own copy of the Android game, version 1.2.0,
 and, if you tick a box, an Android version too.
+
+NEW IN 1.0.4
+  - Settings, Cheat tab, "Characters Can Use All Jobs": heroes in the other side's jobs
+    now get six skills they were missing. Darkness (Dark Knight), Dance of Veils (Dancer)
+    and Endark (Magus) for Sol, Aigis, Dusk and Sarah; Fire Breath (Dragoon), Lovely
+    Lullaby (Bard) and Barlight (Seer) for Nacht, Alba, Diana and Glaive. They come once
+    the story has given them to the job's own heroes. Saves you already have get them
+    when you load them with the option on.
 
 NEW IN 1.0.3
   - Spanish (Español), the seventh language: Settings, Display tab, Language.

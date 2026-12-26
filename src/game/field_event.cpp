@@ -514,7 +514,7 @@ struct EventSystem::ScriptHost final : fieldscript::Host {
                 if (a[0] >= 0 && a[0] < kGroups) party::SetUsePartyNumber(t, a[0]);
                 return 0;
             case fs_::kInitControlMember: host.ScriptInitControlMember(); return 0;
-            case fs_::kLearnMagicGlobal: e.LearnMagicGlobal(a[0]); return 0;
+            case fs_::kLearnMagicGlobal: e.LearnMagicGlobal(a[0]); return host.ScriptGameCall(f, a);  // (T185: the scene's ENHANCEMENT after it)
             case fs_::kForgetMagicGlobal:
                 if (a[0] >= 0) gmain::ForgetMagicGlobal(e.inv_.magic[0].data(), e.inv_.bag, a[0]);
                 return 0;

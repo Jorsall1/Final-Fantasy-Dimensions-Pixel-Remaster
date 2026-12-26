@@ -190,7 +190,7 @@ void FieldScene::DropOtherSideJobs(GameCore &game) {
 void FieldScene::GiveStarterSkills(const char *when) {
     const ability::GameState *g = battle_.LiveState();
     if (!game_ || !game_->assets().settings.all_jobs || !g) return;
-    for (const alljobs::Starter &s : alljobs::MissingStarters(*g)) {
+    for (const alljobs::Starter &s : alljobs::MissingStarters(*g, events_vm_.inventory().magic)) {
         MemberRecord(s.member)[0x5c + (s.skill >> 3)] |= static_cast<uint8_t>(1u << (s.skill & 7));
         alljobs::LogStarter(when, s);
     }

@@ -14,7 +14,7 @@ ABIS=("$@"); [[ ${#ABIS[@]} -gt 0 ]] || ABIS=(arm64-v8a)
 SDK=${ANDROID_HOME:-$HOME/Android/sdk}; BT=$SDK/build-tools/35.0.0; JAR=$SDK/platforms/android-35/android.jar
 NDK=$SDK/ndk/28.2.13676358; SDL=$HOME/Android/src/sdl/SDL2-2.32.10
 KEYS=$HOME/projects/ffd-android-keys; JAVA=${JAVA_HOME:-$HOME/.local/opt/jdk21}/bin
-MIN=26; TARGET=35; CODE=$(cat android/VERSION); NAME=1.0.3  # (NAME: the public release, the same as the builder's; CODE grows with every APK)
+MIN=26; TARGET=35; CODE=$(cat android/VERSION); NAME=1.0.4  # (NAME: the public release, the same as the builder's; CODE grows with every APK)
 B=$PWD/build/android; W=$B/$KIND; rm -rf "$W"; mkdir -p "$W/res" "$W/gen" "$W/classes" "$W/root"
 
 for abi in "${ABIS[@]}"; do

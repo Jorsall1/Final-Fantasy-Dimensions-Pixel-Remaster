@@ -185,6 +185,7 @@ struct LivePageHost final : menucls::Host {
     std::pair<int32_t, int32_t> *t127_reset_ = nullptr;  // (T127's canary: the members a swap moved this step)
     PageSession *s = nullptr;
     menucls::Ctx *c = nullptr;
+    const alljobs::PartyMagic *party_magic = nullptr;        // (T185) every party's learnt list
     menucls::WorldHost *world = nullptr;                     // the field (the world map page)
     std::function<bool(std::string *)> save_suspend;         // GameClass::SaveSuspendData
     bool save_enabled = false;                               // FieldClass::IsSaveEnabled
@@ -258,7 +259,8 @@ struct LivePageHost final : menucls::Host {
                     r = menucls::InitMenuMode(*c, a0, arg(1) != 0, arg(2) != 0);
                 }
                 if (AllJobs())  // T157 (Milestone 218, ENHANCEMENT): the Job page's ChangeJob runs in here; the story's named skills come with it
-                    for (const alljobs::Starter &x : alljobs::MissingStarters(g)) {  // (after Widen: it asks the members' own sides)
+                    for (const alljobs::Starter &x : alljobs::MissingStarters(g, *party_magic)) {  // (after Widen: it asks the members' own sides)
+                        if (ability::IsMagicLearn(g, g.roster[static_cast<size_t>(x.member)], x.skill)) continue;  // (T185: the party in play has it)
                         btl::LearnMagicIdx(g, x.member, x.skill);
                         alljobs::LogStarter("job", x);
                     }
@@ -557,6 +559,7 @@ void FieldMenu::StartMenu(GameCore &game, int32_t page) {
     host.game = &game;
     host.s = s.get();
     host.world = world_;
+    host.party_magic = &vm_->inventory().magic;
     menucls::Ctx c{menu, g, host};
     host.c = &c;
     menucls::MenuInit(c, page, true);
@@ -732,6 +735,7 @@ void FieldMenu::TickPage(GameCore &game) {
     host.game = &game;
     host.s = &s;
     host.world = world_;
+    host.party_magic = &vm_->inventory().magic;
     host.save_enabled = save_allowed_;
     host.save_suspend = [this](std::string *why) { return save_ && save_(savebin::kSuspendSlot, why); };
     host.list_pick = std::exchange(s.list_pick, false);

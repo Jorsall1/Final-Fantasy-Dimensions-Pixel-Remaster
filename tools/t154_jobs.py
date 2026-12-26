@@ -236,8 +236,11 @@ def a_keys(j, name):
 BAGS = {"x": "b1 {b} b0 {a}", "y": "b1 {b} b0 {a} b1", "z": "b1 {b} b0 {a} g"}
 
 
+STORY = {9: 101, 10: 147}  # (T185: once one party has it, the recoloured of the other get it: all_jobs.h MissingStarters -- left out of x / y, block t157 tests it)
+
+
 def want_skills(j, kind):
-    s = list(SKILLS[j])
+    s = [x for x in SKILLS[j] if kind not in "xy" or x != STORY.get(j)]
     return {"m": s, "z": s, "x": s[:len(s) // 2], "y": s[len(s) // 2:]}.get(kind, [])
 
 
@@ -258,8 +261,9 @@ def cases():
                 k = m_keys(j, name, kind == "m")
                 a, env = start_args(j, kind == "m"), "FFD_START_LEVEL=70 FFD_BATTLE_AT=%d" % (k.battle // 2)
             if kind in BAGS:
-                half = len(SKILLS[j]) // 2
-                env += " 'FFD_START_BAGS=%s'" % BAGS[kind].format(a=" ".join("m%d" % x for x in SKILLS[j][:half]), b=" ".join("m%d" % x for x in SKILLS[j][half:]))
+                sk = want_skills(j, kind) if kind == "z" else [x for x in SKILLS[j] if x != STORY[j]]
+                half = len(sk) // 2
+                env += " 'FFD_START_BAGS=%s'" % BAGS[kind].format(a=" ".join("m%d" % x for x in sk[:half]), b=" ".join("m%d" % x for x in sk[half:]))
             out.append((name, env + " FFD_BTL_SEED=%d FFD_MENU_OPS=1 FFD_MENU_VIEW=each FFD_BTL_LIST=1" % SEED.get(name, 5), a, k))
     return out
 

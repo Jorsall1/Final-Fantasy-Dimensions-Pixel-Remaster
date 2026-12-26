@@ -3673,6 +3673,7 @@ int32_t FieldScene::ScriptGameCall(fieldscript::Fn f, const std::array<int32_t, 
             if (a[1] >= 0 && a[1] <= 0xff) MemberRecord(a[0])[0x5c + (a[1] >> 3)] |= static_cast<uint8_t>(1u << (a[1] & 7));
             GiveStarterSkills("story");
             return 0;
+        case fs_::kLearnMagicGlobal: GiveStarterSkills("story"); return 0;  // (T185; the party's list: EventSystem did it)
         case fs_::kEquip:
         case fs_::kUnEquip:
         case fs_::kChangeJob: {
